@@ -44,12 +44,14 @@
     .spread-entry p { margin: 0; max-width: 62ch; }
     .about {
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
+      grid-template-columns: auto minmax(0, 1fr) minmax(300px, 440px);
       gap: clamp(24px, 4vw, 56px);
       align-items: start;
     }
     .about-text { display: grid; gap: var(--space-4); max-width: 62ch; min-width: 0; }
     .about-text p { margin: 0; }
+    .about-side { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+    @media (max-width: 1100px) and (min-width: 761px) { .about { grid-template-columns: auto minmax(0, 1fr); } .about-side { grid-column: 2; } }
     .dots { border: 0; border-top: var(--stroke-heavy) dotted var(--rule); margin: 0; }
     .contact { display: grid; gap: var(--space-2); }
     .foot { border-top: var(--stroke-heavy) solid var(--frame); padding-bottom: 52px; }
@@ -231,10 +233,23 @@
       .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(18vh + 8px); }
     }
     /* Snake: one calm plate, full motif, facts underneath */
+    /* Lead with a status window beside the title (fills the right half) */
+    .lead-grid--status { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 440px); align-items: end; }
+    .lead-status { margin: 0 0 var(--space-4); }
+    .lead-status .pb-readout { padding: 16px 18px 18px; }
+    @media (max-width: 900px) { .lead-grid--status { grid-template-columns: minmax(0, 1fr); } .lead-status { max-width: 520px; } }
+    /* Snake: motif left, facts + spec right */
+    .heine-pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+    .heine-pair__side { display: grid; gap: var(--space-4); align-content: start; }
+    .heine-pair .heine-facts { grid-template-columns: minmax(0, 1fr); border-top: var(--stroke-frame) solid var(--frame); }
+    .heine-pair .heine-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-left: 0; border-top: var(--stroke-hair) solid var(--rule); }
+    .heine-pair .heine-facts div:first-child { border-top: 0; }
+    .heine-pair .heine-facts dd { margin: 0; }
+    @media (max-width: 900px) { .heine-pair { grid-template-columns: minmax(0, 1fr); } }
     .heine-solo { margin: 0; display: grid; gap: var(--space-3); }
     .heine-solo__img { border: var(--stroke-frame) solid var(--frame); background: var(--panel); padding: clamp(24px, 5vw, 72px); display: grid; place-items: center; }
     .heine-solo__img img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(72vh, 760px); }
-    .heine-solo__img + .heine-facts { margin-top: calc(-1 * var(--space-3)); }
+    .heine-solo > .heine-solo__img + .heine-facts { margin-top: calc(-1 * var(--space-3)); }
     .heine-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border: var(--stroke-frame) solid var(--frame); border-top: 0; }
     .heine-facts div { padding: 12px 16px 14px; border-left: var(--stroke-hair) solid var(--rule); }
     .heine-facts div:first-child { border-left: 0; }
@@ -301,39 +316,51 @@
         <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
       <div class="wrap dossier-stack">
-        <div class="lead-grid lead-grid--solo">
+        <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 01 · Werkzeug / Analyse <span class="pb-cursor" aria-hidden="true"></span></p>
             <h1 class="pb-h1">Rosenregen</h1>
             <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Rosenregen, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
           </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>rosenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+                <dt>Stand</dt><dd class="is-hl">Testdateien und Decoder fertig</dd>
+                <dt>Decoder</dt><dd>eigener DST-Leser, ohne fremde Bibliothek</dd>
+                <dt>Testmotive</dt><dd>5 · Ellbogen, zwei Farben, Linie, Satinsäule, Fenster</dd>
+                <dt>Wissensbasis</dt><dd>557 Begriffe · 603 Bedienschritte</dd>
+                <dt>Nächster Schritt</dt><dd>die Software selbst, in Rust</dd>
+            </dl>
+          </figure>
         </div>
 
         <figure class="heine-solo">
           <span class="pb-label">Artwork · Stickmotiv</span>
-          <div class="heine-solo__img">
-            <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy">
+          <div class="heine-pair">
+            <div class="heine-solo__img">
+              <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy">
+            </div>
+            <div class="heine-pair__side">
+              <dl class="heine-facts">
+                <div><dt>Größe</dt><dd>207,5 × 281,3 mm</dd></div>
+                <div><dt>Stiche</dt><dd>45.148</dd></div>
+                <div><dt>Sprünge</dt><dd>238</dd></div>
+                <div><dt>Farben</dt><dd>3</dd></div>
+                <div><dt>Reihenabstand</dt><dd>meist 0,35 mm</dd></div>
+              </dl>
+              <figcaption class="shot" style="font-size:15px;line-height:22px;color:var(--text-muted);max-width:70ch">„Dieses Schlangenmotiv habe ich in Inkscape mit Ink/Stitch für die Stickmaschine digitalisiert.“ Die Flächen sind als Füllstich mit Unterlage angelegt.</figcaption>
+              <div class="pb-window pb-crt">
+                <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                <dl class="pb-readout" style="padding:18px 20px 20px">
+                  <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
+                  <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
+                  <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
+                  <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
+                </dl>
+              </div>
+            </div>
           </div>
-          <dl class="heine-facts">
-            <div><dt>Größe</dt><dd>207,5 × 281,3 mm</dd></div>
-            <div><dt>Stiche</dt><dd>45.148</dd></div>
-            <div><dt>Sprünge</dt><dd>238</dd></div>
-            <div><dt>Farben</dt><dd>3</dd></div>
-            <div><dt>Reihenabstand</dt><dd>meist 0,35 mm</dd></div>
-          </dl>
-          <figcaption class="shot" style="font-size:15px;line-height:22px;color:var(--text-muted);max-width:70ch">„Dieses Schlangenmotiv habe ich in Inkscape mit Ink/Stitch für die Stickmaschine digitalisiert.“ Die Flächen sind als Füllstich mit Unterlage angelegt.</figcaption>
         </figure>
-
-        <div class="pb-window pb-crt" style="max-width:640px">
-          <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-          <dl class="pb-readout" style="padding:18px 20px 20px">
-            <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
-            <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
-            <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
-            <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
-          </dl>
-        </div>
-
         <div class="pb-pair" aria-label="Ausgangsmaterial und Befund">
           <figure class="pb-plate">
             <span class="pb-label">Ausgangsmaterial</span>
@@ -449,12 +476,22 @@ sew  (70,40)   end
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--solo">
+        <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Software</p>
             <h2 class="pb-h2">SCHEDA</h2>
             <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
           </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>scheda · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+                <dt>Version</dt><dd class="is-hl">v0.8 · Prototyp</dd>
+                <dt>Quellen</dt><dd>rund 20 offene Museumsarchive</dd>
+                <dt>Läuft</dt><dd>Suche, Galerie, Download, ZIP mit Quellenliste</dd>
+                <dt>Technik</dt><dd>JavaScript · Node.js · Rust/Tauri</dd>
+                <dt>Offen</dt><dd>Desktop-App in Rust/Tauri</dd>
+            </dl>
+          </figure>
         </div>
 
         <figure class="shot pb-plate">
@@ -532,12 +569,22 @@ sew  (70,40)   end
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--solo">
+        <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 03 · Werkzeug / Produktion</p>
             <h2 class="pb-h2">Nadelöhr</h2>
             <p class="pb-lede">Vom Kundenwunsch bis zur Maschine: eine Auftragsnummer, mehrere Ansichten. KI übernimmt die Schreib- und Übertragungsarbeit, Menschen entscheiden über Datei und Muster. Daran will ich in den nächsten Jahren arbeiten: KI in der Auftragssteuerung echter Textilproduktion.</p>
           </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>nadeloehr · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+                <dt>Stationen</dt><dd>8</dd>
+                <dt>Läuft</dt><dd class="is-hl">3 · Freigabe, Dateicheck, Auftragsblatt</dd>
+                <dt>Teilweise</dt><dd>2 · Vorschau, Angebot</dd>
+                <dt>Konzept</dt><dd>3 · Anfrage, Maschine, Nachbestellung</dd>
+                <dt>Daten</dt><dd>bleiben im Browser</dd>
+            </dl>
+          </figure>
         </div>
 
         <div>
@@ -608,8 +655,11 @@ sew  (70,40)   end
           <div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div>
           <div class="about-text">
             <p class="pb-lede">Ich komme aus dem Grafikdesign und baue Werkzeuge, die ich selbst brauche: für Bildarchive, Experimente und Handwerk. Den Code schreiben KI-Agenten nach meinen Vorgaben. Gestaltung, Entscheidungen und Prüfung bleiben bei mir.</p>
+            <p>Mein Schwerpunkt für die nächsten Jahre: KI in der Auftragssteuerung von Textilproduktion. Am liebsten arbeite ich dort, wo Gestaltung, Stickdatei und Maschine zusammenkommen.</p>
 
-            <div class="pb-window pb-crt" style="max-width:440px">
+          </div>
+          <div class="about-side">
+            <div class="pb-window pb-crt">
               <div class="pb-window__bar"><code>status</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <dl class="pb-readout" style="padding:16px 18px 18px">
                 <dt>Fach</dt><dd>Grafikdesign</dd>
