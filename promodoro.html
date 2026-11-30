@@ -184,6 +184,28 @@
     [data-accent="rose"] a:hover, [data-accent="rose"] .pb-readout dd.is-hl, [data-accent="rose"] .heine-rec b,
     [data-accent="rose"] .pb-pair__arrow, [data-accent="rose"] .pb-console__log b, [data-accent="rose"] .pb-hl { color: var(--signal-text); }
     [data-accent="rose"] .heine-ui { --hui-em-hi: var(--signal-text); }
+    /* Nadelöhr accent: thread gold, taken from the yellow cloth in the Bonnier painting */
+    [data-accent="gold"] { --signal: #d9a521; --on-signal: #0d0c0b; --phosphor: rgba(217, 165, 33, 0.5); --shadow-window: 8px 8px 0 #d9a521; }
+    .pb-toolbar .pb-tabs a[data-tab-accent="gold"] { --tab-dot: #d9a521; }
+    /* Nadelöhr: the order line as a row of stations */
+    .line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--stroke-frame) solid var(--frame); counter-reset: st; }
+    .line li { position: relative; padding: 16px 16px 18px; border-left: var(--stroke-hair) solid var(--rule); border-top: var(--stroke-hair) solid var(--rule); display: grid; gap: 8px; align-content: start; counter-increment: st; }
+    .line li:nth-child(4n+1) { border-left: 0; }
+    .line li:nth-child(-n+4) { border-top: 0; }
+    .line li::before { content: counter(st, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .line h3 { margin: 0; font-size: 17px; line-height: 22px; }
+    .line p { margin: 0; font-size: 15px; line-height: 22px; color: var(--text-muted); }
+    .line .st { justify-self: start; font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border: var(--stroke-hair) solid var(--rule); color: var(--text-muted); }
+    .line .st--on { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+    .line .st--part { border-color: var(--signal); color: var(--signal); }
+    .line-key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .line-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .line-key i { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--signal); }
+    .line-key i.on { background: var(--signal); }
+    .line-key i.off { border-color: var(--rule); }
+    .check-frame { display: block; width: 100%; height: 780px; border: 0; background: #ece4d3; }
+    @media (max-width: 900px) { .line { grid-template-columns: repeat(2, minmax(0, 1fr)); } .line li:nth-child(n) { border-left: var(--stroke-hair) solid var(--rule); border-top: var(--stroke-hair) solid var(--rule); } .line li:nth-child(2n+1) { border-left: 0; } .line li:nth-child(-n+2) { border-top: 0; } }
+    @media (max-width: 520px) { .line { grid-template-columns: minmax(0, 1fr); } .line li:nth-child(n) { border-left: 0; border-top: var(--stroke-hair) solid var(--rule); } .line li:first-child { border-top: 0; } .check-frame { height: 640px; } }
     /* Lead painting: fades out of the top of the page into the Ink */
     .sheet-lead--paint { position: relative; isolation: isolate; overflow: clip; padding-top: 0; }
     .lead-veil { position: relative; z-index: -1; height: clamp(360px, 70vh, 760px); margin-bottom: clamp(-240px, -19vh, -120px); line-height: 0; }
@@ -253,16 +275,17 @@
     <nav class="pb-tabs" aria-label="Bereiche">
       <a href="#reverse" data-tab-accent="rose" aria-current="page">Rosenregen</a>
       <a href="#scheda" data-tab-accent="emerald">Scheda</a>
+      <a href="#nadeloehr" data-tab-accent="gold">Nadelöhr</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 02</span> · Dossiers</span>
+    <span class="pb-tally"><span data-folio-now>01 / 03</span> · Dossiers</span>
     <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
     <span class="pb-toolbar__progress" aria-hidden="true"></span>
   </header>
 
   <main>
     <!-- ═══════════ SHEET 1: ROSENREGEN (INK · ROSE RED · LEAD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="01 / 02" style="--sheet-z:1">
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="01 / 03" style="--sheet-z:1">
       <div class="lead-veil">
         <img src="assets/eva-bonnier-dressmakers-1887.jpg" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="">
       </div>
@@ -403,7 +426,7 @@ sew  (70,40)   end
     </section>
 
     <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 02" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 03" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
       </div>
@@ -480,8 +503,75 @@ sew  (70,40)   end
       </div>
     </section>
 
+
+    <!-- ═══════════ SHEET 3: NADELÖHR (INK · THREAD GOLD) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="nadeloehr" data-accent="gold" data-log="nadeloehr" data-folio="03 / 03" style="--sheet-z:3">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Anfrage|Freigabe|Datei|Maschine"></div>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid lead-grid--solo">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 03 · Werkzeug / Produktion</p>
+            <h2 class="pb-h2">Nadelöhr</h2>
+            <p class="pb-lede">Vom Kundenwunsch bis zur Maschine: eine Auftragsnummer, mehrere Ansichten. KI übernimmt die Schreib- und Übertragungsarbeit, Menschen entscheiden über Datei und Muster. Daran will ich in den nächsten Jahren arbeiten: KI in der Auftragssteuerung echter Textilproduktion.</p>
+          </div>
+        </div>
+
+        <div>
+          <span class="pb-label">Die Auftragsstrecke</span>
+          <ol class="line" aria-label="Stationen eines Sonderauftrags">
+            <li><h3>Anfrage</h3><p>KI liest Mail oder Formular und füllt Artikel, Menge, Farbe und Position aus.</p><span class="st">Konzept</span></li>
+            <li><h3>Entwurf und Vorschau</h3><p>Ich gestalte das Motiv. Die Vorschau zeigt es auf dem Artikel, in der bestellten Größe.</p><span class="st st--part">Teilweise</span></li>
+            <li><h3>Angebot</h3><p>Stichzahl und Maße kommen aus der Datei, nicht aus einer Schätzung.</p><span class="st st--part">Teilweise</span></li>
+            <li><h3>Freigabe</h3><p>Eine Version, ein Link. Jede spätere Änderung setzt die Freigabe zurück.</p><span class="st st--on">Läuft</span></li>
+            <li><h3>Dateicheck</h3><p>Istmaß gegen freigegebenes Maß, Prüfsumme der Datei. Falsche Exporte stoppen hier.</p><span class="st st--on">Läuft</span></li>
+            <li><h3>Auftragsblatt</h3><p>Werkstattblatt mit Position, Garnfolge, Maßen und Stichvorschau.</p><span class="st st--on">Läuft</span></li>
+            <li><h3>Maschine und Rückmeldung</h3><p>Datei per USB oder Ordner. Laufzeit und Fadenrisse über offene Schnittstellen, wo die Maschine sie anbietet.</p><span class="st">Konzept</span></li>
+            <li><h3>Nachbestellung</h3><p>Dieselbe freigegebene Basis. Nur Menge und Größen ändern sich.</p><span class="st">Konzept</span></li>
+          </ol>
+          <p class="line-key"><span><i class="on"></i>Läuft im Prototyp</span><span><i></i>Teilweise</span><span><i class="off"></i>Konzept</span></p>
+        </div>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen will</h2>
+            <p>Bei Sonderaufträgen gehen dieselben Angaben durch viele Hände: Vertrieb, Atelier, Lieferant, Werkstatt, Qualitätssicherung. Jede Übertragung kostet Zeit und kann einen Fehler in die Serie tragen. Ich will eine Strecke bauen, in der eine Auftragsnummer alle Ansichten zusammenhält.</p>
+          </div>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst mache</h2>
+            <p>Logo und Entwurf, die Stickdatei, die Abnahme von Datei und Muster und den Ablauf selbst. Ich lege fest, an welchen Stellen ein Mensch entscheiden muss.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h2 class="pb-h3"><span class="pb-note__key">C</span>Wo KI hilft</h2>
+            <p>Anfragen lesen und in Felder übertragen, Vorschauen und Stichzahlen für Angebote, Texte für Freigaben und Lieferanten, und den Code. Nicht: die finale Stickdatei und die Musterabnahme. Automatisch digitalisierte Dateien brauchen vor der Produktion eine Prüfung.</p>
+          </div>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
+            <p>Läuft: Der Dateicheck liest DST-Dateien, vergleicht die Istmaße mit dem freigegebenen Maß und hält mit einer Prüfsumme fest, welche Datei zum Auftrag gehört. Daraus entsteht ein druckbares Auftragsblatt. Getestet mit meinen Dateien Escadron du Futur (455,2 × 50,2 mm) und SCHLANGENFRIST. Offen: die Anbindung an Warenwirtschaft und Maschinen. Sie hängt davon ab, welche Systeme ein Betrieb nutzt.</p>
+          </div>
+        </div>
+
+        <div class="pb-demo" id="nadeloehr-demo">
+          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
+          <p style="margin:0;max-width:62ch">„Beispieldatei laden“ klicken: Für einen 90 mm breiten Bruststick ist eine 207,5 mm breite Rückendatei ausgewählt. Der Check stoppt die Übergabe. Mit „Istmaße als Demo-Soll übernehmen“ springt er auf „Maße passen“. Eigene DST-Dateien funktionieren auch; sie bleiben im Browser.</p>
+          <div class="pb-window">
+            <div class="pb-window__bar"><code>nadeloehr · dateicheck</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <iframe class="check-frame" src="werkstatt/dateicheck.html" title="Dateicheck: Stickdatei gegen freigegebene Maße prüfen" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="links pb-label">
+          <span>Prototyp</span>
+          <span>HTML · JavaScript · eigener DST-Decoder · Daten bleiben im Browser</span>
+          <a href="werkstatt/dateicheck.html" target="_blank" rel="noopener">Dateicheck im Vollbild ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════ SHEET 5: ÜBER & FOOTER (INK · RED) ═══════════ -->
-    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:3">
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:4">
       <section class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
