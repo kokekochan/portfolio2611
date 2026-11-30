@@ -207,19 +207,27 @@
     @media (max-width: 900px) { .line { grid-template-columns: repeat(2, minmax(0, 1fr)); } .line li:nth-child(n) { border-left: var(--stroke-hair) solid var(--rule); border-top: var(--stroke-hair) solid var(--rule); } .line li:nth-child(2n+1) { border-left: 0; } .line li:nth-child(-n+2) { border-top: 0; } }
     @media (max-width: 520px) { .line { grid-template-columns: minmax(0, 1fr); } .line li:nth-child(n) { border-left: 0; border-top: var(--stroke-hair) solid var(--rule); } .line li:first-child { border-top: 0; } .check-frame { height: 640px; } }
     /* Lead painting: fades out of the top of the page into the Ink */
-    .sheet-lead--paint { position: relative; isolation: isolate; overflow: clip; padding-top: 0; }
-    .lead-veil { position: relative; z-index: -1; height: clamp(360px, 70vh, 760px); margin-bottom: clamp(-240px, -19vh, -120px); line-height: 0; }
-    .lead-veil img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 24%;
+    /* Painted heads: a painting fades out of the top of a sheet into the Ink */
+    .sheet--paint { position: relative; isolation: isolate; overflow: clip; }
+    .sheet-lead--paint { padding-top: 0; }
+    .paint-head { position: relative; margin-bottom: clamp(-240px, -19vh, -120px); }
+    .paint-head + .wrap { position: relative; z-index: 1; }
+    .lead-veil { position: relative; height: clamp(360px, 70vh, 760px); line-height: 0; }
+    .lead-veil img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%);
               mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%); }
     .lead-veil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
-    .lead-credit { position: absolute; right: max(var(--gutter), calc((100% - var(--max)) / 2)); top: clamp(16px, 2.4vw, 28px); z-index: 1; margin: 0;
+    .lead-credit { position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--max)) / 2)); top: clamp(16px, 2.4vw, 28px); margin: 0;
       padding: 4px 8px; background: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); }
     .lead-credit a { color: inherit; }
-    .sheet-lead--paint .pb-h1 { text-shadow: .045em .03em 0 color-mix(in srgb, var(--second-ink) 55%, transparent), 0 0 32px var(--ground); }
+    .sheet--paint .pb-h1, .sheet--paint .pb-h2 { text-shadow: .045em .03em 0 color-mix(in srgb, var(--second-ink) 55%, transparent), 0 0 32px var(--ground); }
+    @media (max-width: 900px) {
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(19vh + 8px); max-width: calc(100% - 2 * var(--gutter)); }
+    }
     @media (max-width: 760px) {
-      .lead-veil { height: 58vh; margin-bottom: -18vh; }
-      .lead-veil img { object-position: 46% 40%; }
+      .paint-head { margin-bottom: -18vh; }
+      .lead-veil { height: 58vh; }
+      .lead-veil img { object-position: var(--focus-sm, 46% 40%); }
       .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(18vh + 8px); }
     }
     /* Snake: one calm plate, full motif, facts underneath */
@@ -285,11 +293,13 @@
 
   <main>
     <!-- ═══════════ SHEET 1: ROSENREGEN (INK · ROSE RED · LEAD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="01 / 03" style="--sheet-z:1">
-      <div class="lead-veil">
-        <img src="assets/eva-bonnier-dressmakers-1887.jpg" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="">
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="01 / 03" style="--sheet-z:1">
+      <div class="paint-head">
+        <div class="lead-veil">
+          <img src="assets/eva-bonnier-dressmakers-1887.jpg" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="">
+        </div>
+        <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
-      <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       <div class="wrap dossier-stack">
         <div class="lead-grid lead-grid--solo">
           <div class="lead-head">
@@ -426,21 +436,25 @@ sew  (70,40)   end
     </section>
 
     <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 03" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 03" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
       </div>
 
+      <div class="paint-head" style="--focus:50% 42%;--focus-sm:50% 45%">
+        <div class="lead-veil">
+          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+        </div>
+        <p class="lead-credit">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
+
       <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid">
+        <div class="lead-grid lead-grid--solo">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Software</p>
             <h2 class="pb-h2">SCHEDA</h2>
             <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
           </div>
-          <figure class="lead-mascot">
-            <img src="assets/scheda-francesca.png" alt="Francesca, das Maskottchen von SCHEDA, mit Baskenmütze, Brille und Aktenordner" width="800" height="899">
-          </figure>
         </div>
 
         <figure class="shot pb-plate">
@@ -505,9 +519,16 @@ sew  (70,40)   end
 
 
     <!-- ═══════════ SHEET 3: NADELÖHR (INK · THREAD GOLD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="nadeloehr" data-accent="gold" data-log="nadeloehr" data-folio="03 / 03" style="--sheet-z:3">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="nadeloehr" data-accent="gold" data-log="nadeloehr" data-folio="03 / 03" style="--sheet-z:3">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Anfrage|Freigabe|Datei|Maschine"></div>
+      </div>
+
+      <div class="paint-head" style="--focus:50% 30%;--focus-sm:62% 30%">
+        <div class="lead-veil">
+          <img src="assets/liebermann-flachsscheuer-1887-1600.jpg" srcset="assets/liebermann-flachsscheuer-1887-800.jpg 800w, assets/liebermann-flachsscheuer-1887-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+        </div>
+        <p class="lead-credit">Max Liebermann, Flachsscheuer in Laren, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Max_Liebermann_-_Flachsscheuer_in_Laren_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
