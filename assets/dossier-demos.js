@@ -1,7 +1,7 @@
 /* Dossier demos:
-   1. SCHEDA offline search (Fig. 01)
-   2. Garden of Despair Protocol 2.0 — 5-arm synthetic showcase & causal arm inspector (Fig. 02)
-   3. Heine software preview in the section purple (Fig. 03)
+   1. SCHEDA offline search (Fig. 02)
+   2. Garden of Despair Protocol 2.0 — 5-arm synthetic showcase & causal arm inspector (Fig. 03)
+   3. Heine software preview in the section purple (Fig. 01, page lead)
    Plain JS, no framework. */
 (function () {
   'use strict';

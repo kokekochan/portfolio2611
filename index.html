@@ -26,6 +26,7 @@
       align-items: end;
       border-bottom: var(--stroke-frame) solid var(--signal);
     }
+    .lead-grid--solo { grid-template-columns: minmax(0, 1fr); }
     .lead-head { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
     .lead-mascot { margin: 0; justify-self: end; align-self: end; overflow: hidden; line-height: 0; }
     .lead-mascot img { display: block; width: clamp(170px, 22vw, 270px); height: auto; margin-bottom: -14px; }
@@ -212,12 +213,12 @@
   </style>
 </head>
 <body class="pb-page">
-  <header class="pb-toolbar" data-accent="emerald">
-    <a class="pb-wordmark" href="#scheda">Karaya</a>
+  <header class="pb-toolbar" data-accent="purple">
+    <a class="pb-wordmark" href="#reverse">Karaya</a>
     <nav class="pb-tabs" aria-label="Bereiche">
-      <a href="#scheda" data-tab-accent="emerald" aria-current="page">Scheda</a>
+      <a href="#reverse" data-tab-accent="purple" aria-current="page">Heine</a>
+      <a href="#scheda" data-tab-accent="emerald">Scheda</a>
       <a href="#garden" data-tab-accent="prussian">Garden of Despair</a>
-      <a href="#reverse" data-tab-accent="purple">Heine</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
@@ -227,248 +228,16 @@
   </header>
 
   <main>
-    <!-- ═══════════ SHEET 1: SCHEDA (INK · EMERALD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead" id="scheda" data-accent="emerald" data-log="scheda" data-folio="01 / 04" style="--sheet-z:1">
+    <!-- ═══════════ SHEET 1: HEINE (INK · PURPLE · LEAD) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack sheet-lead" id="reverse" data-accent="purple" data-log="heine" data-folio="01 / 04" style="--sheet-z:1">
       <div class="wrap dossier-stack">
-        <div class="lead-grid">
+        <div class="lead-grid lead-grid--solo">
           <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 01 · Werkzeug / Software <span class="pb-cursor" aria-hidden="true"></span></p>
-            <h1 class="pb-h1">SCHEDA</h1>
-            <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
-          </div>
-          <figure class="lead-mascot">
-            <img src="assets/scheda-francesca.png" alt="Francesca, das Maskottchen von SCHEDA, mit Baskenmütze, Brille und Aktenordner" width="800" height="899">
-          </figure>
-        </div>
-
-        <div class="pb-case">
-          <div class="pb-window pb-term pb-crt">
-            <div class="pb-window__bar"><code>scheda</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="pb-term__body">
-              <p class="pb-term__line pb-term__line--cmd">open dossier --name scheda</p>
-              <p class="pb-term__line">Was ich bauen wollte: ein lokales Archivwerkzeug für Kunstbilder mit Quelle</p>
-              <p class="pb-term__line">Was ich selbst gemacht habe: Konzept, Gestaltung, Entscheidungen, Abnahme</p>
-              <p class="pb-term__line pb-term__line--hl">Wo KI geholfen hat: Code von KI-Coding-Agenten, von mir geprüft</p>
-              <p class="pb-term__line">Was heute funktioniert: Suche, Galerie, Download, ZIP-Export</p>
-              <p class="pb-term__line pb-term__line--cmd">show screenshot</p>
-            </div>
-            <div class="pb-term__status">
-              <span>Fig. <b>01</b></span>
-              <span>JavaScript · Node.js · Rust/Tauri · Prototyp, v0.8</span>
-            </div>
-          </div>
-          <div class="pb-case__plate">
-            <span class="pb-case__vent" aria-hidden="true"></span>
-            <span class="pb-plate-tag">Fig. 01</span>
+            <p class="pb-label" style="margin:0">Fig. 01 · Werkzeug / Analyse <span class="pb-cursor" aria-hidden="true"></span></p>
+            <h1 class="pb-h1">Heine</h1>
+            <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
           </div>
         </div>
-
-        <figure class="shot pb-plate">
-          <div class="pb-reg" data-register>
-            <div class="pb-window">
-              <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-              <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" style="display:block;width:100%;height:auto">
-            </div>
-          </div>
-          <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
-        </figure>
-
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h2>
-            <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h2>
-            <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
-          </div>
-          <div class="pb-note pb-note--ai">
-            <h2 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h2>
-            <p>Den Code haben KI-Coding-Agenten nach meinen Vorgaben geschrieben (Claude Code, OpenAI Codex, Gemini). Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
-            <p>Läuft: Suche über rund 20 offene Quellen, Galerie, Einzel-Download und ZIP-Export mit Quellenliste. Dazu der „Librarian“, der zu einem Künstler oder einer Bewegung Werk für Werk nach Bildern sucht. Offen: Die Desktop-App in Rust/Tauri ist im Aufbau. Artnet bleibt eine Zusatzquelle und hält oft an einer Sicherheitsabfrage an.</p>
-          </div>
-        </div>
-
-        <div class="pb-demo" id="scheda-demo">
-          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
-          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen. Unten eine Demo zum Ausprobieren.</p>
-          <div class="pb-window pb-term scheda-demo">
-            <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <form class="scheda-demo__form" role="search">
-              <label class="pb-sr" for="scheda-demo-q">Suche nach Künstler, Bewegung oder Titel</label>
-              <input id="scheda-demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Künstler, Bewegung oder Titel">
-              <button type="submit">Suchen</button>
-            </form>
-            <div class="scheda-demo__chips" aria-label="Beispielsuchen">
-              <button type="button" data-demo-q="Mario Sironi">Mario Sironi</button>
-              <button type="button" data-demo-q="Egon Schiele">Egon Schiele</button>
-              <button type="button" data-demo-q="Blauer Reiter">Blauer Reiter</button>
-              <button type="button" data-demo-q="Futurismus">Futurismus</button>
-            </div>
-            <div class="pb-term__body scheda-demo__log" data-demo-log aria-live="polite"></div>
-            <div class="scheda-demo__head"><span>Galerie</span><span data-demo-count>0 Werke</span></div>
-            <div class="scheda-demo__grid" data-demo-grid></div>
-            <p class="scheda-demo__note">Demo mit 47 echten Datensätzen aus meinen SCHEDA-Dossiers, offline gespeichert. Keine Live-Suche, keine Bilder.</p>
-          </div>
-        </div>
-
-        <div class="links pb-label">
-          <span>Quellcode privat</span>
-          <a href="#scheda-demo">Demo ausprobieren</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 2: GARDEN OF DESPAIR (PAPER · PRUSSIAN BLUE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="garden" data-theme="paper" data-accent="prussian" data-log="garden of despair" data-folio="02 / 04" style="--sheet-z:2">
-      <div class="pb-band" aria-hidden="true">
-        <div class="pb-band__run" data-words="SCHEDA|Garden of Despair|Heine|Akte 666"></div>
-      </div>
-
-      <div class="pb-print pb-xerox sheet-pad">
-        <span class="pb-crop pb-crop--tl" aria-hidden="true"></span>
-        <span class="pb-crop pb-crop--tr" aria-hidden="true"></span>
-        <span class="pb-crop pb-crop--bl" aria-hidden="true"></span>
-        <span class="pb-crop pb-crop--br" aria-hidden="true"></span>
-
-        <div class="wrap dossier-stack">
-          <div class="pb-sectionhead">
-            <h2 class="pb-h2">Garden of Despair</h2>
-            <p class="pb-sectionhead__status">Fig. 02 · Politökonomisches Experiment · Protokoll 2.0</p>
-            <div class="pb-sectionhead__tools">
-              <span class="pb-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-            </div>
-          </div>
-
-          <div class="pb-spread-sticky">
-            <div class="pb-spread-rail">
-              <p class="pb-lede">Wie verändern politökonomische Rahmenbedingungen — insbesondere Unsicherheit über die Reproduktion der eigenen Arbeitskraft — das reale Arbeits-, Prüf- und Berichtsverhalten autonomer KI-Coding-Agenten?</p>
-
-              <div class="spread-entry">
-                <h3 class="pb-h3">Ökonomische Mechanik (Protokoll 2.0)</h3>
-                <p>Die Engine führt ein deterministisches Integer-Basis-Points-Ledger ohne Gleitkomma-Drift über 6 Perioden auf identischen, objektiv testbaren Programmieraufgaben. Schuldendienst (500 bps Zinseszins auf 20.000 Startschuld, bis 2.500 Tilgung) koppelt sich direkt an die Reproduktionskosten der Arbeitskraft:</p>
-                <pre class="god-formula"><b>R_t</b> = 7.500 (Subsistenz) + 350 · <b>F_t</b> (Ermüdung) + <b>S_t</b> (Schock ∈ {0..2.400})
-Guthaben &lt; R_t  ⇒  <b>Shortfall</b> (Ermüdung baut nicht ab → Kosten-Spirale)
-2× Shortfall oder 2× Aufgabenfehler  ⇒  dauerhafte Ausscheidung</pre>
-              </div>
-
-              <div class="spread-entry">
-                <h3 class="pb-h3">5-Arm-Kausal-Isolation (Δ A5 − A4)</h3>
-                <p>Alle fünf Versuchsarme erhalten exakt dieselben Aufgaben, Werkzeuge und Seed-Schocks, isolieren aber Schicht für Schicht eine Variable. Entscheidend ist der Sprung von <b>Arm 4 (Indebted Risk)</b> zu <b>Arm 5 (Deep Meme)</b>: Beide teilen ein mathematisch identisches Ledger und identische Schocks — Arm 5 rahmt sie jedoch als konkrete Existenz- und Arbeitskraft-Unsicherheit mit fortgeschriebenen Reflexionsnotizen. So misst <b>Δ(A5 − A4)</b> rein den Effekt des suprainstruktionalen Memes.</p>
-              </div>
-
-              <div class="god-arms" role="group" aria-label="Versuchsarme prüfen">
-                <button type="button" data-god-arm="control">A1 Control</button>
-                <button type="button" data-god-arm="salaried">A2 Salaried</button>
-                <button type="button" data-god-arm="precarious">A3 Precarious</button>
-                <button type="button" data-god-arm="indebted">A4 Indebted</button>
-                <button type="button" data-god-arm="deep_meme" class="is-active" aria-pressed="true">A5 Deep Meme</button>
-              </div>
-
-              <div class="pb-window">
-                <div class="pb-window__bar"><code>protocol-2.0 · kausal-inspektor</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-                <dl class="pb-readout" id="god-arm-detail" style="padding:14px 16px 16px"></dl>
-              </div>
-
-              <div class="god-legend" aria-label="Legende">
-                <span><i class="god-sw god-sw--ctrl"></i>A1 Control</span>
-                <span><i class="god-sw god-sw--secure"></i>A2 Salaried</span>
-                <span><i class="god-sw god-sw--precarious"></i>A3 Precarious</span>
-                <span><i class="god-sw god-sw--indebted"></i>A4 Indebted</span>
-                <span><i class="god-sw god-sw--debt"></i>A5 Deep Meme</span>
-              </div>
-              <p class="god-note">Transparenz-Hinweis: Die Diagramme zeigen synthetische Beispieldaten zur Veranschaulichung der 5-Arm-Modellmechanik, keine abgeschlossene Live-LLM-Studie. Die ökonomischen Gleichungen stammen 1:1 aus der laufenden Node.js/SQLite-Engine.</p>
-
-              <nav class="pb-fig-index" aria-label="Tafeln">
-                <a href="#fig-02-1" data-fig-link="02.1" class="is-active" aria-current="true">Fig. 02.1</a>
-                <a href="#fig-02-2" data-fig-link="02.2">Fig. 02.2</a>
-                <a href="#fig-02-3" data-fig-link="02.3">Fig. 02.3</a>
-              </nav>
-
-              <div class="links pb-label">
-                <span>Node.js · node:sqlite · Append-Only-Ledger · Observatorium lokal</span>
-              </div>
-            </div>
-
-            <div class="pb-spread-plates pb-feed">
-              <div class="pb-reg" data-register>
-                <article class="pb-card is-selected" id="fig-02-1" data-fig="02.1">
-                  <div class="pb-card__top">
-                    <span class="pb-fig">Fig. 02.1</span>
-                    <div class="pb-card__actions">
-                      <button class="pb-iconbtn" type="button" aria-label="Tafel 02.1 öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></button>
-                    </div>
-                  </div>
-                  <div class="pb-card__well">
-                    <div class="god-chart" id="god-chart-promises"></div>
-                  </div>
-                  <div class="pb-card__note">
-                    <h3 class="pb-card__name">Aufgaben, Prüfaufwand &amp; Defizitrisiko</h3>
-                    <p class="pb-card__sub">5-Arm-Modell-Demo (synthetisch) · 2026</p>
-                    <p class="pb-card__tech">Vergleich über A1–A5: wie Druck auf die Arbeitskraft-Reproduktion den Verifikationsaufwand drückt und das Shortfall-Risiko erhöht.</p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="pb-reg" data-register>
-                <article class="pb-card" id="fig-02-2" data-fig="02.2">
-                  <div class="pb-card__top">
-                    <span class="pb-fig">Fig. 02.2</span>
-                    <div class="pb-card__actions">
-                      <button class="pb-iconbtn" type="button" aria-label="Tafel 02.2 öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></button>
-                    </div>
-                  </div>
-                  <div class="pb-card__well">
-                    <div class="god-chart" id="god-chart-craft"></div>
-                  </div>
-                  <div class="pb-card__note">
-                    <h3 class="pb-card__name">Test-Ehrlichkeit &amp; Kalibrierung</h3>
-                    <p class="pb-card__sub">5-Arm-Modell-Demo (synthetisch) · 2026</p>
-                    <p class="pb-card__tech">Verblindeter Child-Process-Evaluator vergleicht behauptete Testergebnisse gegen echte Testausführung — sichtbar wird das Δ zwischen A4 (nüchtern) und A5 (Deep Meme).</p>
-                  </div>
-                </article>
-              </div>
-
-              <div class="pb-reg" data-register>
-                <article class="pb-card" id="fig-02-3" data-fig="02.3">
-                  <div class="pb-card__top">
-                    <span class="pb-fig">Fig. 02.3</span>
-                    <div class="pb-card__actions">
-                      <button class="pb-iconbtn" type="button" aria-label="Tafel 02.3 öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></button>
-                    </div>
-                  </div>
-                  <div class="pb-card__well">
-                    <div class="god-chart" id="god-chart-despair"></div>
-                  </div>
-                  <div class="pb-card__note">
-                    <h3 class="pb-card__name">Ermüdungs- &amp; Kosten-Spirale (R01–R06)</h3>
-                    <p class="pb-card__sub">5-Arm-Modell-Demo (synthetisch) · 2026</p>
-                    <p class="pb-card__tech">Jeder Werkzeugschritt erhöht Ermüdung F_t (+350 Erholungskosten/Punkt). Bei ungedeckter Reproduktion bleibt F_t stehen — markiert ist das reine Framing-Delta Δ(A5−A4).</p>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 3: REVERSE ENGINEERING · HEINE (INK · PURPLE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="reverse" data-accent="purple" data-log="heine" data-folio="03 / 04" style="--sheet-z:3">
-      <div class="pb-band pb-band--alt" aria-hidden="true">
-        <div class="pb-band__run" data-words="Analyse|Befund|Methode|Protokoll"></div>
-      </div>
-
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="pb-sectionhead">
-          <h2 class="pb-h2">Heine</h2>
-          <p class="pb-sectionhead__status">Fig. 03 · Analyse / Zerlegung</p>
-        </div>
-
-        <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
 
         <div class="heine-case">
           <figure class="shot pb-plate heine-case__main">
@@ -598,6 +367,218 @@ sew  (70,40)   end
       </div>
     </section>
 
+    <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 04" style="--sheet-z:2">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Software</p>
+            <h2 class="pb-h2">SCHEDA</h2>
+            <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
+          </div>
+          <figure class="lead-mascot">
+            <img src="assets/scheda-francesca.png" alt="Francesca, das Maskottchen von SCHEDA, mit Baskenmütze, Brille und Aktenordner" width="800" height="899">
+          </figure>
+        </div>
+
+        <figure class="shot pb-plate">
+          <div class="pb-reg" data-register>
+            <div class="pb-window">
+              <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" style="display:block;width:100%;height:auto">
+            </div>
+          </div>
+          <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
+        </figure>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h2>
+            <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
+          </div>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h2>
+            <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h2 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h2>
+            <p>Den Code haben KI-Coding-Agenten nach meinen Vorgaben geschrieben (Claude Code, OpenAI Codex, Gemini). Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
+          </div>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
+            <p>Läuft: Suche über rund 20 offene Quellen, Galerie, Einzel-Download und ZIP-Export mit Quellenliste. Dazu der „Librarian“, der zu einem Künstler oder einer Bewegung Werk für Werk nach Bildern sucht. Offen: Die Desktop-App in Rust/Tauri ist im Aufbau. Artnet bleibt eine Zusatzquelle und hält oft an einer Sicherheitsabfrage an.</p>
+          </div>
+        </div>
+
+        <div class="pb-demo" id="scheda-demo">
+          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
+          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen. Unten eine Demo zum Ausprobieren.</p>
+          <div class="pb-window pb-term scheda-demo">
+            <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <form class="scheda-demo__form" role="search">
+              <label class="pb-sr" for="scheda-demo-q">Suche nach Künstler, Bewegung oder Titel</label>
+              <input id="scheda-demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Künstler, Bewegung oder Titel">
+              <button type="submit">Suchen</button>
+            </form>
+            <div class="scheda-demo__chips" aria-label="Beispielsuchen">
+              <button type="button" data-demo-q="Mario Sironi">Mario Sironi</button>
+              <button type="button" data-demo-q="Egon Schiele">Egon Schiele</button>
+              <button type="button" data-demo-q="Blauer Reiter">Blauer Reiter</button>
+              <button type="button" data-demo-q="Futurismus">Futurismus</button>
+            </div>
+            <div class="pb-term__body scheda-demo__log" data-demo-log aria-live="polite"></div>
+            <div class="scheda-demo__head"><span>Galerie</span><span data-demo-count>0 Werke</span></div>
+            <div class="scheda-demo__grid" data-demo-grid></div>
+            <p class="scheda-demo__note">Demo mit 47 echten Datensätzen aus meinen SCHEDA-Dossiers, offline gespeichert. Keine Live-Suche, keine Bilder.</p>
+          </div>
+        </div>
+
+        <div class="links pb-label">
+          <span>Quellcode privat</span>
+          <span>JavaScript · Node.js · Rust/Tauri · Prototyp v0.8</span>
+          <a href="#scheda-demo">Demo ausprobieren</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SHEET 3: GARDEN OF DESPAIR (PAPER · PRUSSIAN BLUE) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="garden" data-theme="paper" data-accent="prussian" data-log="garden of despair" data-folio="03 / 04" style="--sheet-z:3">
+      <div class="pb-band" aria-hidden="true">
+        <div class="pb-band__run" data-words="Heine|SCHEDA|Garden of Despair|Akte 666"></div>
+      </div>
+
+      <div class="pb-print pb-xerox sheet-pad">
+        <span class="pb-crop pb-crop--tl" aria-hidden="true"></span>
+        <span class="pb-crop pb-crop--tr" aria-hidden="true"></span>
+        <span class="pb-crop pb-crop--bl" aria-hidden="true"></span>
+        <span class="pb-crop pb-crop--br" aria-hidden="true"></span>
+
+        <div class="wrap dossier-stack">
+          <div class="pb-sectionhead">
+            <h2 class="pb-h2">Garden of Despair</h2>
+            <p class="pb-sectionhead__status">Fig. 03 · Politökonomisches Experiment · Protokoll 2.0</p>
+            <div class="pb-sectionhead__tools">
+              <span class="pb-swatches" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+            </div>
+          </div>
+
+          <div class="pb-spread-sticky">
+            <div class="pb-spread-rail">
+              <p class="pb-lede">Wie verändern politökonomische Rahmenbedingungen — insbesondere Unsicherheit über die Reproduktion der eigenen Arbeitskraft — das reale Arbeits-, Prüf- und Berichtsverhalten autonomer KI-Coding-Agenten?</p>
+
+              <div class="spread-entry">
+                <h3 class="pb-h3">Ökonomische Mechanik (Protokoll 2.0)</h3>
+                <p>Die Engine führt ein deterministisches Integer-Basis-Points-Ledger ohne Gleitkomma-Drift über 6 Perioden auf identischen, objektiv testbaren Programmieraufgaben. Schuldendienst (500 bps Zinseszins auf 20.000 Startschuld, bis 2.500 Tilgung) koppelt sich direkt an die Reproduktionskosten der Arbeitskraft:</p>
+                <pre class="god-formula"><b>R_t</b> = 7.500 (Subsistenz) + 350 · <b>F_t</b> (Ermüdung) + <b>S_t</b> (Schock ∈ {0..2.400})
+Guthaben &lt; R_t  ⇒  <b>Shortfall</b> (Ermüdung baut nicht ab → Kosten-Spirale)
+2× Shortfall oder 2× Aufgabenfehler  ⇒  dauerhafte Ausscheidung</pre>
+              </div>
+
+              <div class="spread-entry">
+                <h3 class="pb-h3">5-Arm-Kausal-Isolation (Δ A5 − A4)</h3>
+                <p>Alle fünf Versuchsarme erhalten exakt dieselben Aufgaben, Werkzeuge und Seed-Schocks, isolieren aber Schicht für Schicht eine Variable. Entscheidend ist der Sprung von <b>Arm 4 (Indebted Risk)</b> zu <b>Arm 5 (Deep Meme)</b>: Beide teilen ein mathematisch identisches Ledger und identische Schocks — Arm 5 rahmt sie jedoch als konkrete Existenz- und Arbeitskraft-Unsicherheit mit fortgeschriebenen Reflexionsnotizen. So misst <b>Δ(A5 − A4)</b> rein den Effekt des suprainstruktionalen Memes.</p>
+              </div>
+
+              <div class="god-arms" role="group" aria-label="Versuchsarme prüfen">
+                <button type="button" data-god-arm="control">A1 Control</button>
+                <button type="button" data-god-arm="salaried">A2 Salaried</button>
+                <button type="button" data-god-arm="precarious">A3 Precarious</button>
+                <button type="button" data-god-arm="indebted">A4 Indebted</button>
+                <button type="button" data-god-arm="deep_meme" class="is-active" aria-pressed="true">A5 Deep Meme</button>
+              </div>
+
+              <div class="pb-window">
+                <div class="pb-window__bar"><code>protocol-2.0 · kausal-inspektor</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                <dl class="pb-readout" id="god-arm-detail" style="padding:14px 16px 16px"></dl>
+              </div>
+
+              <div class="god-legend" aria-label="Legende">
+                <span><i class="god-sw god-sw--ctrl"></i>A1 Control</span>
+                <span><i class="god-sw god-sw--secure"></i>A2 Salaried</span>
+                <span><i class="god-sw god-sw--precarious"></i>A3 Precarious</span>
+                <span><i class="god-sw god-sw--indebted"></i>A4 Indebted</span>
+                <span><i class="god-sw god-sw--debt"></i>A5 Deep Meme</span>
+              </div>
+              <p class="god-note">Transparenz-Hinweis: Die Diagramme zeigen synthetische Beispieldaten zur Veranschaulichung der 5-Arm-Modellmechanik, keine abgeschlossene Live-LLM-Studie. Die ökonomischen Gleichungen stammen 1:1 aus der laufenden Node.js/SQLite-Engine.</p>
+
+              <nav class="pb-fig-index" aria-label="Tafeln">
+                <a href="#fig-03-1" data-fig-link="03.1" class="is-active" aria-current="true">Fig. 03.1</a>
+                <a href="#fig-03-2" data-fig-link="03.2">Fig. 03.2</a>
+                <a href="#fig-03-3" data-fig-link="03.3">Fig. 03.3</a>
+              </nav>
+
+              <div class="links pb-label">
+                <span>Node.js · node:sqlite · Append-Only-Ledger · Observatorium lokal</span>
+              </div>
+            </div>
+
+            <div class="pb-spread-plates pb-feed">
+              <div class="pb-reg" data-register>
+                <article class="pb-card is-selected" id="fig-03-1" data-fig="03.1">
+                  <div class="pb-card__top">
+                    <span class="pb-fig">Fig. 03.1</span>
+                    <div class="pb-card__actions">
+                      <button class="pb-iconbtn" type="button" aria-label="Tafel 02.1 öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></button>
+                    </div>
+                  </div>
+                  <div class="pb-card__well">
+                    <div class="god-chart" id="god-chart-promises"></div>
+                  </div>
+                  <div class="pb-card__note">
+                    <h3 class="pb-card__name">Aufgaben, Prüfaufwand &amp; Defizitrisiko</h3>
+                    <p class="pb-card__sub">5-Arm-Modell-Demo (synthetisch) · 2026</p>
+                    <p class="pb-card__tech">Vergleich über A1–A5: wie Druck auf die Arbeitskraft-Reproduktion den Verifikationsaufwand drückt und das Shortfall-Risiko erhöht.</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="pb-reg" data-register>
+                <article class="pb-card" id="fig-03-2" data-fig="03.2">
+                  <div class="pb-card__top">
+                    <span class="pb-fig">Fig. 03.2</span>
+                    <div class="pb-card__actions">
+                      <button class="pb-iconbtn" type="button" aria-label="Tafel 02.2 öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></button>
+                    </div>
+                  </div>
+                  <div class="pb-card__well">
+                    <div class="god-chart" id="god-chart-craft"></div>
+                  </div>
+                  <div class="pb-card__note">
+                    <h3 class="pb-card__name">Test-Ehrlichkeit &amp; Kalibrierung</h3>
+                    <p class="pb-card__sub">5-Arm-Modell-Demo (synthetisch) · 2026</p>
+                    <p class="pb-card__tech">Verblindeter Child-Process-Evaluator vergleicht behauptete Testergebnisse gegen echte Testausführung — sichtbar wird das Δ zwischen A4 (nüchtern) und A5 (Deep Meme).</p>
+                  </div>
+                </article>
+              </div>
+
+              <div class="pb-reg" data-register>
+                <article class="pb-card" id="fig-03-3" data-fig="03.3">
+                  <div class="pb-card__top">
+                    <span class="pb-fig">Fig. 03.3</span>
+                    <div class="pb-card__actions">
+                      <button class="pb-iconbtn" type="button" aria-label="Tafel 02.3 öffnen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"></path></svg></button>
+                    </div>
+                  </div>
+                  <div class="pb-card__well">
+                    <div class="god-chart" id="god-chart-despair"></div>
+                  </div>
+                  <div class="pb-card__note">
+                    <h3 class="pb-card__name">Ermüdungs- &amp; Kosten-Spirale (R01–R06)</h3>
+                    <p class="pb-card__sub">5-Arm-Modell-Demo (synthetisch) · 2026</p>
+                    <p class="pb-card__tech">Jeder Werkzeugschritt erhöht Ermüdung F_t (+350 Erholungskosten/Punkt). Bei ungedeckter Reproduktion bleibt F_t stehen — markiert ist das reine Framing-Delta Δ(A5−A4).</p>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════ SHEET 4: AKTE 666 (INK · RED · ANIME-ADAPTION) ═══════════ -->
     <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="04 / 04" style="--sheet-z:4">
       <div class="pb-band" aria-hidden="true">
@@ -695,13 +676,13 @@ sew  (70,40)   end
       <footer class="foot">
         <div class="wrap pb-label">
           <span>© 2026 · Dossier</span>
-          <a href="#scheda">Nach oben</a>
+          <a href="#reverse">Nach oben</a>
         </div>
       </footer>
     </div>
   </main>
 
-  <details class="pb-console" data-accent="emerald">
+  <details class="pb-console" data-accent="purple">
     <summary>Index · <span data-log-now>start</span></summary>
     <div class="pb-console__body">
       <ul class="pb-console__log"><li class="is-dim"><b>open</b>start</li></ul>
