@@ -210,7 +210,9 @@
     @media (max-width: 520px) { .line { grid-template-columns: minmax(0, 1fr); } .line li:nth-child(n) { border-left: 0; border-top: var(--stroke-hair) solid var(--rule); } .line li:first-child { border-top: 0; } .check-frame { height: 640px; } }
     /* Lead painting: fades out of the top of the page into the Ink */
     /* Painted heads: a painting fades out of the top of a sheet into the Ink */
-    .sheet--paint { position: relative; isolation: isolate; overflow: clip; }
+    /* stacked sheets are already positioned (sticky); position: relative here would break the stack */
+    .sheet--paint { isolation: isolate; overflow: clip; }
+    .sheet--paint:not(.pb-sheet--stack) { position: relative; }
     .sheet-lead--paint { padding-top: 0; }
     .paint-head { position: relative; margin-bottom: clamp(-240px, -19vh, -120px); }
     .paint-head + .wrap { position: relative; z-index: 1; }
