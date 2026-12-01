@@ -293,8 +293,6 @@
   </style>
   <style>
     .check-frame--asm { height: 1500px; }
-    /* the long word must fit next to the status window */
-    #stichasm .pb-h1 { font-size: clamp(34px, 5.6vw, 84px); overflow-wrap: anywhere; }
     .idea-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); border-top: var(--stroke-frame) solid var(--frame); }
     .idea-list li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 6px 24px; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--rule); }
     .idea-list li:first-child { border-top: 0; }
@@ -304,11 +302,11 @@
   </style>
 </head>
 <body class="pb-page">
-  <header class="pb-toolbar" data-accent="purple">
-    <a class="pb-wordmark" href="#stichasm">Karaya</a>
+  <header class="pb-toolbar" data-accent="rose">
+    <a class="pb-wordmark" href="#reverse">Karaya</a>
     <nav class="pb-tabs" aria-label="Bereiche">
-      <a href="#stichasm" data-tab-accent="purple" aria-current="page">Stichassembler</a>
-      <a href="#reverse" data-tab-accent="rose">Stickdateien</a>
+      <a href="#reverse" data-tab-accent="rose" aria-current="page">Stickdateien</a>
+      <a href="#stichasm" data-tab-accent="purple">Experiment</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
     <span class="pb-tally"><span data-folio-now>01 / 02</span> · Dossiers</span>
@@ -317,94 +315,19 @@
   </header>
 
   <main>
-    <!-- ═══════════ SHEET 1: STICHASSEMBLER (INK · PURPLE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="stichasm" data-accent="purple" data-log="stichassembler" data-folio="01 / 02" style="--sheet-z:1">
-      <div class="paint-head" style="--focus:50% 30%;--focus-sm:62% 30%">
+    <!-- ═══════════ SHEET 1: ROSENREGEN (INK · ROSE) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="01 / 02" style="--sheet-z:1">
+      <div class="paint-head">
         <div class="lead-veil">
-          <img src="assets/liebermann-flachsscheuer-1887-1600.jpg" srcset="assets/liebermann-flachsscheuer-1887-800.jpg 800w, assets/liebermann-flachsscheuer-1887-1600.jpg 1600w" sizes="100vw" alt="">
+          <img src="assets/eva-bonnier-dressmakers-1887.jpg" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="">
         </div>
-        <p class="lead-credit">Max Liebermann, Flachsscheuer in Laren, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Max_Liebermann_-_Flachsscheuer_in_Laren_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
       <div class="wrap dossier-stack">
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 01 · Sprachmodell / Maschine <span class="pb-cursor" aria-hidden="true"></span></p>
-            <h1 class="pb-h1">Stichassembler</h1>
-            <p class="pb-lede">Ein Sprachmodell schreibt ein Stickprogramm als Text. Der Stichassembler übersetzt es in eine DST-Datei und stoppt jede Zeile, die die Maschine nicht sauber sticken kann.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>stichassembler · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-                <dt>Liest</dt><dd>Text in 9 Befehlen</dd>
-                <dt>Schreibt</dt><dd>DST, Raster 0,1 mm</dd>
-                <dt>Prüft</dt><dd class="is-hl">Rahmen, Stichlänge, Ende, Tippfehler</dd>
-                <dt>Rückprüfung</dt><dd>zweiter Decoder, jede Position</dd>
-                <dt>Daten</dt><dd>bleiben im Browser</dd>
-            </dl>
-          </figure>
-        </div>
-
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
-            <p>Ich wollte wissen, ob ein Sprachmodell eine Stickmaschine direkt ansprechen kann. Nicht über ein Bild, sondern über Befehle, so wie Assembler einen Prozessor anspricht. Das Sprachmodell entscheidet dabei nichts. Ein fester Prüfer entscheidet, ob die Datei auf die Maschine darf.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
-            <p>Die Idee und die Richtung: Das Sprachmodell schreibt, der Prüfer entscheidet. Die echte Stickdatei in Beispiel C ist meine eigene. Mein DST-Decoder aus Rosenregen war die Grundlage für das Lesen und Schreiben der Datensätze.</p>
-          </div>
-          <div class="pb-note pb-note--ai">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
-            <p>Die Sprache, den Assembler, den Prüfer und diese Demo hat ein KI-Coding-Agent nach meinen Vorgaben gebaut (Claude Code). Beispiel A ist die unveränderte Antwort eines Sprachmodells (Claude) auf den Prompt, der in der Demo steht.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
-            <p>Läuft: Text übersetzen und prüfen, Vorschau, Listing mit den Bytes je Zeile, DST speichern, Rückprüfung mit einem getrennten Decoder. Meine echte Datei mit 38.381 Datensätzen wird zurückübersetzt und neu übersetzt; alle 115.143 Bytes nach dem Kopf bleiben gleich. Eine fremde Bibliothek (pyembroidery) liest die Datei aus Beispiel A mit denselben Werten. Nicht enthalten: herstellereigene Formate, Füllstiche, Unterlage, Schrift und echte Maschinenwerte. Ein Sprachmodell ist nicht eingebaut; die Antwort wird eingefügt.</p>
-          </div>
-        </div>
-
-        <div class="pb-demo" id="stichasm-demo">
-          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
-          <p style="margin:0;max-width:62ch">Zuerst „Beispiel B“ klicken: Der Prüfer findet vier Fehler und stoppt die Datei. Dann „Beispiel C“: Meine echte Stickdatei läuft rückwärts in Befehle und wieder vorwärts in Bytes, ohne ein Byte zu verlieren.</p>
-          <div class="pb-window">
-            <div class="pb-window__bar"><code>stichassembler · demo</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <iframe class="check-frame check-frame--asm" src="werkstatt/stichassembler.html" title="Stichassembler: Stickprogramm als Text übersetzen und prüfen" loading="lazy"></iframe>
-          </div>
-        </div>
-
-        <div class="dossier-stack" style="gap:var(--space-3)">
-          <span class="pb-label">Wohin das führen kann · Ideen, nicht gebaut</span>
-          <ul class="idea-list">
-            <li><h3>Schulung</h3><p>Übungsdateien aus wenigen Zeilen Text: dasselbe Motiv mit zu langen Stichen, zu dichtem Satin, falschem Rahmen. Jeder Fehler ist im Listing bis zum Byte sichtbar.</p></li>
-            <li><h3>Support</h3><p>Eine Kundendatei zurückübersetzen und die Zeile zeigen, die das Problem macht, statt die ganze Datei zu beschreiben.</p></li>
-            <li><h3>Technische Stickerei</h3><p>Wege, die aus Geometrie entstehen und nicht aus einer Zeichnung: Spiralen, Raster, Leiterbahnen. Hier passt ein Programm als Text besser als ein Bild.</p></li>
-          </ul>
-        </div>
-
-        <div class="links pb-label">
-          <span>Prototyp</span>
-          <span>HTML · JavaScript · eigener DST-Decoder · Daten bleiben im Browser</span>
-          <a href="werkstatt/stichassembler.html" target="_blank" rel="noopener">Stichassembler im Vollbild ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 2: ROSENREGEN (INK · ROSE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="02 / 02" style="--sheet-z:2">
-      <div class="pb-band pb-band--alt" aria-hidden="true">
-        <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
-      </div>
-      <div class="paint-head">
-        <div class="lead-veil">
-          <img src="assets/eva-bonnier-dressmakers-1887.jpg" loading="lazy" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="">
-        </div>
-        <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 02 · Stickdateien / Werkzeug</p>
-            <h2 class="pb-h2">Rosenregen</h2>
+            <p class="pb-label" style="margin:0">Fig. 01 · Stickdateien / Werkzeug <span class="pb-cursor" aria-hidden="true"></span></p>
+            <h1 class="pb-h1">Rosenregen</h1>
             <p class="pb-lede">Ich digitalisiere meine Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Ich lese Stickdateien Byte für Byte mit einem eigenen Decoder. Daraus entsteht Rosenregen, eine eigene Software zum Digitalisieren.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
@@ -512,6 +435,72 @@ sew  (70,40)   end
       </div>
     </section>
 
+    <!-- ═══════════ SHEET 2: STICHASSEMBLER (INK · PURPLE) · EXPERIMENT ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="stichasm" data-accent="purple" data-log="stichassembler" data-folio="02 / 02" style="--sheet-z:2">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Text|Prüfer|Datei|Maschine"></div>
+      </div>
+      <div class="paint-head" style="--focus:50% 30%;--focus-sm:62% 30%">
+        <div class="lead-veil">
+          <img src="assets/liebermann-flachsscheuer-1887-1600.jpg" loading="lazy" srcset="assets/liebermann-flachsscheuer-1887-800.jpg 800w, assets/liebermann-flachsscheuer-1887-1600.jpg 1600w" sizes="100vw" alt="">
+        </div>
+        <p class="lead-credit">Max Liebermann, Flachsscheuer in Laren, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Max_Liebermann_-_Flachsscheuer_in_Laren_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid lead-grid--status">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 02 · Experiment / Sprachmodell</p>
+            <h2 class="pb-h2">Stichassembler</h2>
+            <p class="pb-lede">Ein Experiment: Ein Sprachmodell schreibt ein Stickprogramm als Text. Ein fester Prüfer macht daraus eine DST-Datei oder stoppt sie, wenn die Maschine sie nicht sauber sticken kann.</p>
+          </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>stichassembler · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+                <dt>Liest</dt><dd>Text in 9 Befehlen</dd>
+                <dt>Schreibt</dt><dd>DST, Raster 0,1 mm</dd>
+                <dt>Prüft</dt><dd class="is-hl">Rahmen, Stichlänge, Ende, Tippfehler</dd>
+                <dt>Rückprüfung</dt><dd>zweiter Decoder, jede Position</dd>
+                <dt>Daten</dt><dd>bleiben im Browser</dd>
+            </dl>
+          </figure>
+        </div>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
+            <p>Ich wollte wissen, ob ein Sprachmodell eine Stickmaschine direkt ansprechen kann. Nicht über ein Bild, sondern über Befehle, so wie Assembler einen Prozessor anspricht. Das Sprachmodell entscheidet dabei nichts. Ein fester Prüfer entscheidet, ob die Datei auf die Maschine darf.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
+            <p>Die Idee und die Richtung: Das Sprachmodell schreibt, der Prüfer entscheidet. Die echte Stickdatei in Beispiel C ist meine eigene. Mein DST-Decoder aus Rosenregen war die Grundlage für das Lesen und Schreiben der Datensätze.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
+            <p>Die Sprache, den Assembler, den Prüfer und diese Demo hat ein KI-Coding-Agent nach meinen Vorgaben gebaut (Claude Code). Beispiel A ist die unveränderte Antwort eines Sprachmodells (Claude) auf den Prompt, der in der Demo steht.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
+            <p>Läuft: Text übersetzen und prüfen, Vorschau, Listing mit den Bytes je Zeile, DST speichern, Rückprüfung mit einem getrennten Decoder. Meine echte Datei mit 38.381 Datensätzen wird zurückübersetzt und neu übersetzt; alle 115.143 Bytes nach dem Kopf bleiben gleich. Eine fremde Bibliothek (pyembroidery) liest die Datei aus Beispiel A mit denselben Werten. Nicht enthalten: herstellereigene Formate, Füllstiche, Unterlage, Schrift und echte Maschinenwerte. Ein Sprachmodell ist nicht eingebaut; die Antwort wird eingefügt.</p>
+          </div>
+        </div>
+
+        <div class="pb-demo" id="stichasm-demo">
+          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
+          <p style="margin:0;max-width:62ch">Zuerst „Beispiel B“ klicken: Der Prüfer findet vier Fehler und stoppt die Datei. Dann „Beispiel C“: Meine echte Stickdatei läuft rückwärts in Befehle und wieder vorwärts in Bytes, ohne ein Byte zu verlieren.</p>
+          <div class="pb-window">
+            <div class="pb-window__bar"><code>stichassembler · demo</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <iframe class="check-frame check-frame--asm" src="werkstatt/stichassembler.html" title="Stichassembler: Stickprogramm als Text übersetzen und prüfen" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="links pb-label">
+          <span>Prototyp</span>
+          <span>HTML · JavaScript · eigener DST-Decoder · Daten bleiben im Browser</span>
+          <a href="werkstatt/stichassembler.html" target="_blank" rel="noopener">Stichassembler im Vollbild ↗</a>
+        </div>
+      </div>
+    </section>
+
     <!-- ═══════════ ÜBER & FOOTER (INK · RED) ═══════════ -->
     <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:3">
       <section class="wrap dossier-stack sheet-pad">
@@ -529,7 +518,7 @@ sew  (70,40)   end
           <div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div>
           <div class="about-text">
             <p class="pb-lede">Ich komme aus dem Grafikdesign. In einer Druckerei mit Textilbereich in Düsseldorf habe ich Maschinen bedient und Reinzeichnungen geprüft. Seitdem digitalisiere ich meine Motive selbst.</p>
-            <p>Ich will dort arbeiten, wo Stickmaschine und Software sich treffen: Stickdateien verstehen, Kunden bei der Software helfen, Schulungsmaterial machen. Meine Werkzeuge baue ich mir dort, wo dieselbe Arbeit immer wieder von Hand gemacht wird.</p>
+            <p>Ich bin Designerin. Ich will das Digitalisieren von Grund auf lernen, bei den Menschen, die die Maschinen bauen: Stickprogramme, Mustermotive, Schulungsmaterial. Meine Werkzeuge baue ich mir dort, wo dieselbe Arbeit immer wieder von Hand gemacht wird.</p>
           </div>
           <div class="about-side">
             <div class="pb-window pb-crt">
@@ -538,7 +527,7 @@ sew  (70,40)   end
                 <dt>Fach</dt><dd>Grafikdesign</dd>
                 <dt>Maschinen</dt><dd>Druckerei und Textil, 2018–2019</dd>
                 <dt>Digitalisieren</dt><dd>Inkscape mit Ink/Stitch</dd>
-                <dt>Programmieren</dt><dd>Rust, eigene Werkzeuge</dd>
+                <dt>Werkzeuge</dt><dd>eigene, mit KI gebaut</dd>
                 <dt>Sprachen</dt><dd>Deutsch, Englisch, Spanisch</dd>
                 <dt>Wohnort</dt><dd>Ratingen</dd>
                 <dt>Ortszeit</dt><dd data-clock>--:--:--</dd>
@@ -559,14 +548,14 @@ sew  (70,40)   end
       <footer class="foot">
         <div class="wrap pb-label">
           <span>© 2026 · Dossier</span>
-          <a href="#stichasm">Nach oben</a>
+          <a href="#reverse">Nach oben</a>
         </div>
       </footer>
     </div>
   </main>
   </main>
 
-  <details class="pb-console" data-accent="purple">
+  <details class="pb-console" data-accent="rose">
     <summary>Index · <span data-log-now>start</span></summary>
     <div class="pb-console__body">
       <ul class="pb-console__log"><li class="is-dim"><b>open</b>start</li></ul>
