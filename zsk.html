@@ -1,0 +1,588 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Karaya — Dossier</title>
+  <link rel="stylesheet" href="tokens.css">
+  <link rel="stylesheet" href="components/bundle.css">
+  <script src="components/bundle.js"></script>
+  <style>
+    :root { --gutter: clamp(16px, 4vw, 56px); --max: 1240px; }
+    html, body { margin: 0; overflow-x: clip; }
+    .wrap {
+      max-width: calc(var(--max) + 2 * var(--gutter));
+      margin: 0 auto;
+      padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
+      padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
+    }
+    .sheet-pad { padding-block: clamp(52px, 7.5vw, 104px); }
+    .sheet-lead { padding-block: clamp(44px, 6vw, 80px) clamp(52px, 7.5vw, 104px); }
+    .dossier-stack { display: grid; gap: var(--space-5); }
+    .lead-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, auto);
+      gap: clamp(20px, 3vw, 48px);
+      align-items: end;
+      border-bottom: var(--stroke-frame) solid var(--signal);
+    }
+    .lead-grid--solo { grid-template-columns: minmax(0, 1fr); }
+    .lead-head { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
+    .lead-mascot { margin: 0; justify-self: end; align-self: end; overflow: hidden; line-height: 0; }
+    .lead-mascot img { display: block; width: clamp(170px, 22vw, 270px); height: auto; margin-bottom: -14px; }
+    .wide { aspect-ratio: 16 / 10; width: 100%; }
+    .shot { margin: 0; display: grid; gap: var(--space-3); }
+    .shot figcaption { max-width: 70ch; font-size: 15px; line-height: 22px; color: var(--text-muted); }
+    .links { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+    .spread-entry {
+      padding-top: var(--space-3);
+      border-top: var(--stroke-hair) solid var(--rule);
+      display: grid;
+      gap: var(--space-2);
+    }
+    .spread-entry p { margin: 0; max-width: 62ch; }
+    .about {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) minmax(300px, 440px);
+      gap: clamp(24px, 4vw, 56px);
+      align-items: start;
+    }
+    .about-text { display: grid; gap: var(--space-4); max-width: 62ch; min-width: 0; }
+    .about-text p { margin: 0; }
+    .about-side { display: grid; gap: var(--space-4); align-content: start; min-width: 0; }
+    @media (max-width: 1100px) and (min-width: 761px) { .about { grid-template-columns: auto minmax(0, 1fr); } .about-side { grid-column: 2; } }
+    .dots { border: 0; border-top: var(--stroke-heavy) dotted var(--rule); margin: 0; }
+    .contact { display: grid; gap: var(--space-2); }
+    .foot { border-top: var(--stroke-heavy) solid var(--frame); padding-bottom: 52px; }
+    .foot .wrap {
+      padding-block: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 24px;
+    }
+    /* SCHEDA offline demo */
+    .scheda-demo { margin-top: var(--space-2); min-width: 0; }
+    .scheda-demo__form { display: flex; gap: 0; padding: 14px 16px 0; }
+    .scheda-demo__form input {
+      flex: 1 1 auto; min-width: 0; font: 15px/1 var(--font-mono); color: var(--text);
+      background: var(--ground); border: var(--stroke-frame) solid var(--frame); border-right: 0;
+      border-radius: 0; padding: 11px 12px; outline: none;
+    }
+    .scheda-demo__form input:focus-visible { border-color: var(--signal); }
+    .scheda-demo button {
+      font: 700 13px/1 var(--font-sans); letter-spacing: .1em; text-transform: uppercase; cursor: pointer;
+      border: var(--stroke-frame) solid var(--frame); border-radius: 0; padding: 10px 14px;
+      background: transparent; color: var(--text);
+    }
+    .scheda-demo__form button { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+    .scheda-demo button:hover { animation: demo-snap .12s steps(2, end) forwards; }
+    @keyframes demo-snap { to { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--signal); } }
+    .scheda-demo__form button:hover { animation-name: demo-snap-go; }
+    @keyframes demo-snap-go { to { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--frame); } }
+    .scheda-demo__chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 16px 0; }
+    .scheda-demo__chips button { font-size: 11px; padding: 7px 10px; }
+    .scheda-demo__log { min-height: 112px; }
+    .scheda-demo__head {
+      display: flex; justify-content: space-between; gap: 12px; padding: 10px 16px;
+      border-top: var(--stroke-hair) solid var(--rule); border-bottom: var(--stroke-hair) solid var(--rule);
+      font: 700 12px/1.2 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; color: var(--text-muted);
+    }
+    .scheda-demo__head [data-demo-count] { color: var(--signal); }
+    .scheda-demo__grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(min(230px, 100%), 1fr));
+      gap: 12px; padding: 16px; max-height: 560px; overflow-y: auto; align-content: start;
+    }
+    .scheda-card {
+      display: grid; gap: 6px; align-content: start; padding: 12px 12px 14px;
+      background: var(--ground); border: var(--stroke-frame) solid var(--frame); min-width: 0;
+    }
+    .scheda-card__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .scheda-card__rights {
+      font: 700 10px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+      padding: 4px 6px; background: var(--signal); color: var(--on-signal);
+    }
+    .scheda-card__rights.is-unknown { background: transparent; color: var(--text-muted); outline: 1px solid var(--rule); }
+    .scheda-card__title { margin: 4px 0 0; font: 700 17px/1.2 var(--font-sans); overflow-wrap: anywhere; }
+    .scheda-card p { margin: 0; overflow-wrap: anywhere; }
+    .scheda-card__who { font: 14px/1.3 var(--font-sans); }
+    .scheda-card__meta, .scheda-card__src { font: 12px/1.45 var(--font-mono); color: var(--text-muted); }
+    .scheda-demo__note { margin: 0; padding: 10px 16px 14px; font: 12px/1.5 var(--font-mono); color: var(--text-muted); border-top: var(--stroke-hair) solid var(--rule); }
+    /* Garden of Despair charts & Protocol 2.0 mechanics */
+    .god-chart { width: 100%; background: var(--ground); }
+    .god-chart svg { display: block; width: 100%; height: auto; }
+    .god-tick, .god-val { font: 10px var(--font-mono); fill: var(--text-muted); }
+    .god-val { fill: var(--text); }
+    .god-cat { font: 700 9.5px var(--font-sans); fill: var(--text); letter-spacing: .04em; }
+    .god-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 700 11px/1.2 var(--font-sans); letter-spacing: .08em; text-transform: uppercase; }
+    .god-legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .god-sw { display: inline-block; width: 13px; height: 13px; border: 1.5px solid var(--text); }
+    .god-sw--ctrl { background: radial-gradient(var(--text) 1.3px, transparent 1.3px) 0 0 / 5px 5px var(--ground); }
+    .god-sw--secure { background: var(--text); }
+    .god-sw--precarious { background: repeating-linear-gradient(135deg, var(--text) 0 2px, var(--ground) 2px 5px); }
+    .god-sw--indebted { background: repeating-linear-gradient(-45deg, var(--signal) 0 2px, var(--ground) 2px 5px); }
+    .god-sw--debt { background: var(--signal); }
+    .god-note { margin: 0; max-width: 62ch; font: 12px/1.5 var(--font-mono); color: var(--text-muted); }
+    .god-formula {
+      margin: 0; padding: 12px 14px; background: var(--panel); border-left: 3px solid var(--signal);
+      font: 13px/1.55 var(--font-mono); color: var(--text); overflow-x: auto;
+    }
+    .god-formula b { color: var(--signal); }
+    .god-arms { display: flex; flex-wrap: wrap; gap: 6px; }
+    .god-arms button {
+      font: 700 11px/1 var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+      padding: 7px 9px; border: var(--stroke-frame) solid var(--frame); background: var(--ground);
+      color: var(--text); cursor: pointer;
+    }
+    .god-arms button.is-active, .god-arms button:hover { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+    /* Heine plates, snake case study & software preview (section rose red) */
+    .heine-hex, .heine-rec { margin: 0; font: 13px/1.7 var(--font-mono); white-space: pre; overflow-x: auto; }
+    .heine-hex { padding: 18px 18px 20px; aspect-ratio: 4 / 3; box-sizing: border-box; display: grid; align-content: center; }
+    .heine-hex__dim { color: var(--text-muted); }
+    .heine-out { aspect-ratio: 4 / 3; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 14px 18px 18px; box-sizing: border-box; color: var(--signal); }
+    .heine-out svg { width: 100%; height: 100%; min-height: 0; }
+    .heine-rec { color: var(--text); }
+    .heine-rec b { color: var(--signal); }
+    .heine-ui {
+      --hui-em: #3a0f18; --hui-em-hi: var(--signal, #e8475c); --hui-sil: #D4D4CE; --hui-bg: #141011; --hui-panel: #1c1617; --hui-rule: #3b2a2d;
+      border: var(--stroke-frame) solid var(--hui-sil); background: var(--hui-bg); color: var(--hui-sil);
+      box-shadow: 8px 8px 0 var(--hui-em-hi); font-family: var(--font-mono);
+    }
+    .heine-ui__bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
+      padding: 8px 12px; background: var(--hui-em); color: var(--hui-sil); border-bottom: 2px solid var(--hui-sil);
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+    }
+    .heine-ui__tools {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 12px;
+      background: var(--hui-panel); border-bottom: 1px solid var(--hui-rule);
+    }
+    .heine-ui__group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .heine-ui button {
+      font: 700 11px/1 var(--font-mono); letter-spacing: .09em; text-transform: uppercase;
+      padding: 7px 10px; border: 1.5px solid var(--hui-rule); background: var(--hui-bg); color: var(--hui-sil); cursor: pointer;
+    }
+    .heine-ui button:hover { border-color: var(--hui-em-hi); color: var(--hui-em-hi); }
+    .heine-ui button.is-on { background: var(--hui-em-hi); border-color: var(--hui-em-hi); color: #1a0a0d; }
+    .heine-ui__body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .9fr); }
+    .heine-ui__stage { padding: 14px; background: #100c0d; border-right: 1px solid var(--hui-rule); display: grid; align-items: center; }
+    .heine-ui__stage svg { display: block; width: 100%; height: auto; }
+    .heine-ui__stage svg.is-portrait { width: auto; max-width: 100%; height: min(460px, 68vh); margin: 0 auto; }
+    .heine-ui button[hidden] { display: none; }
+    .heine-ui__insp { padding: 14px; background: var(--hui-panel); display: grid; gap: 10px; align-content: start; }
+    .heine-ui__insp h4 { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--hui-em-hi); border-bottom: 1px solid var(--hui-rule); padding-bottom: 6px; }
+    .heine-ui__dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 11.5px; line-height: 1.45; }
+    .heine-ui__dl dt { color: #a08a8e; text-transform: uppercase; letter-spacing: .06em; }
+    .heine-ui__dl dd { margin: 0; color: var(--hui-sil); overflow-wrap: anywhere; }
+    .heine-ui__dl dd b { color: var(--hui-em-hi); }
+    .heine-ui__status {
+      padding: 7px 12px; background: var(--hui-em); color: var(--hui-sil); border-top: 1px solid var(--hui-rule);
+      font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    }
+    /* Rosenregen accent: deep rose red (fills use --signal, small text uses the lighter --signal-text) */
+    [data-accent="rose"] { --signal: #b0122f; --signal-text: #e8475c; --on-signal: #ece6da; --second-ink: #5c0c1c; --phosphor: rgba(232, 71, 92, 0.45); --shadow-window: 8px 8px 0 #b0122f; }
+    .pb-toolbar .pb-tabs a[data-tab-accent="rose"] { --tab-dot: #b0122f; }
+    [data-accent="rose"] a:hover, [data-accent="rose"] .pb-readout dd.is-hl, [data-accent="rose"] .heine-rec b,
+    [data-accent="rose"] .pb-pair__arrow, [data-accent="rose"] .pb-console__log b, [data-accent="rose"] .pb-hl { color: var(--signal-text); }
+    [data-accent="rose"] .heine-ui { --hui-em-hi: var(--signal-text); }
+    /* Nadelöhr accent: thread gold, taken from the yellow cloth in the Bonnier painting */
+    [data-accent="gold"] { --signal: #d9a521; --on-signal: #0d0c0b; --phosphor: rgba(217, 165, 33, 0.5); --shadow-window: 8px 8px 0 #d9a521; }
+    .pb-toolbar .pb-tabs a[data-tab-accent="gold"] { --tab-dot: #d9a521; }
+    /* Nadelöhr: the order line as a row of stations */
+    .line { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border: var(--stroke-frame) solid var(--frame); counter-reset: st; }
+    .line li { position: relative; padding: 16px 16px 18px; border-left: var(--stroke-hair) solid var(--rule); border-top: var(--stroke-hair) solid var(--rule); display: grid; gap: 8px; align-content: start; counter-increment: st; }
+    .line li:nth-child(4n+1) { border-left: 0; }
+    .line li:nth-child(-n+4) { border-top: 0; }
+    .line li::before { content: counter(st, decimal-leading-zero); font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .line h3 { margin: 0; font-size: 17px; line-height: 22px; }
+    .line p { margin: 0; font-size: 15px; line-height: 22px; color: var(--text-muted); }
+    .line .st { justify-self: start; font-family: var(--font-mono); font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; border: var(--stroke-hair) solid var(--rule); color: var(--text-muted); }
+    .line .st--on { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
+    .line .st--part { border-color: var(--signal); color: var(--signal); }
+    .line-key { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 8px 0 0; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .line-key span { display: inline-flex; align-items: center; gap: 6px; }
+    .line-key i { display: inline-block; width: 10px; height: 10px; border: 1px solid var(--signal); }
+    .line-key i.on { background: var(--signal); }
+    .line-key i.off { border-color: var(--rule); }
+    .check-frame { display: block; width: 100%; height: 1080px; border: 0; background: #ece4d3; }
+    @media (max-width: 900px) { .line { grid-template-columns: repeat(2, minmax(0, 1fr)); } .line li:nth-child(n) { border-left: var(--stroke-hair) solid var(--rule); border-top: var(--stroke-hair) solid var(--rule); } .line li:nth-child(2n+1) { border-left: 0; } .line li:nth-child(-n+2) { border-top: 0; } }
+    @media (max-width: 520px) { .line { grid-template-columns: minmax(0, 1fr); } .line li:nth-child(n) { border-left: 0; border-top: var(--stroke-hair) solid var(--rule); } .line li:first-child { border-top: 0; } .check-frame { height: 760px; } }
+    /* Lead painting: fades out of the top of the page into the Ink */
+    /* Painted heads: a painting fades out of the top of a sheet into the Ink */
+    .sheet--paint { position: relative; isolation: isolate; overflow: clip; }
+    .sheet-lead--paint { padding-top: 0; }
+    .paint-head { position: relative; margin-bottom: clamp(-240px, -19vh, -120px); }
+    .paint-head + .wrap { position: relative; z-index: 1; }
+    .lead-veil { position: relative; height: clamp(360px, 70vh, 760px); line-height: 0; }
+    .lead-veil img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%);
+              mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%); }
+    .lead-veil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
+    .lead-credit { position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--max)) / 2)); top: clamp(16px, 2.4vw, 28px); margin: 0;
+      padding: 4px 8px; background: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); }
+    .lead-credit a { color: inherit; }
+    .sheet--paint .pb-h1, .sheet--paint .pb-h2 { text-shadow: .045em .03em 0 color-mix(in srgb, var(--second-ink) 55%, transparent), 0 0 32px var(--ground); }
+    @media (max-width: 900px) {
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(19vh + 8px); max-width: calc(100% - 2 * var(--gutter)); }
+    }
+    @media (max-width: 760px) {
+      .paint-head { margin-bottom: -18vh; }
+      .lead-veil { height: 58vh; }
+      .lead-veil img { object-position: var(--focus-sm, 46% 40%); }
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(18vh + 8px); }
+    }
+    /* Snake: one calm plate, full motif, facts underneath */
+    /* Lead with a status window beside the title (fills the right half) */
+    .lead-grid--status { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 440px); align-items: end; }
+    .lead-status { margin: 0 0 var(--space-4); }
+    .lead-status .pb-readout { padding: 16px 18px 18px; }
+    @media (max-width: 900px) { .lead-grid--status { grid-template-columns: minmax(0, 1fr); } .lead-status { max-width: 520px; } }
+    /* Snake: motif left, facts + spec right */
+    .heine-pair { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); align-items: start; }
+    .heine-pair__side { display: grid; gap: var(--space-4); align-content: start; }
+    .heine-pair .heine-facts { grid-template-columns: minmax(0, 1fr); border-top: var(--stroke-frame) solid var(--frame); }
+    .heine-pair .heine-facts div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; border-left: 0; border-top: var(--stroke-hair) solid var(--rule); }
+    .heine-pair .heine-facts div:first-child { border-top: 0; }
+    .heine-pair .heine-facts dd { margin: 0; }
+    @media (max-width: 900px) { .heine-pair { grid-template-columns: minmax(0, 1fr); } }
+    .heine-solo { margin: 0; display: grid; gap: var(--space-3); }
+    .heine-solo__img { border: var(--stroke-frame) solid var(--frame); background: var(--panel); padding: clamp(24px, 5vw, 72px); display: grid; place-items: center; }
+    .heine-solo__img img { display: block; width: auto; max-width: 100%; height: auto; max-height: min(72vh, 760px); }
+    .heine-solo > .heine-solo__img + .heine-facts { margin-top: calc(-1 * var(--space-3)); }
+    .heine-facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); margin: 0; border: var(--stroke-frame) solid var(--frame); border-top: 0; }
+    .heine-facts div { padding: 12px 16px 14px; border-left: var(--stroke-hair) solid var(--rule); }
+    .heine-facts div:first-child { border-left: 0; }
+    .heine-facts dt { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
+    .heine-facts dd { margin: 4px 0 0; font-size: 17px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    @media (max-width: 900px) { .heine-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .heine-facts div { border-left: 0; border-top: var(--stroke-hair) solid var(--rule); } .heine-facts div:nth-child(-n+2) { border-top: 0; } .heine-facts div:nth-child(even) { border-left: var(--stroke-hair) solid var(--rule); } }
+    @media (max-width: 480px) { .heine-facts div { padding: 10px 12px 12px; } .heine-facts dd { font-size: 15px; } }
+    .heine-case { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-5, 32px); align-items: start; }
+    .heine-case__img { background: #111; border: var(--stroke-frame) solid var(--frame); padding: clamp(12px, 3vw, 28px); }
+    .heine-case__img img { display: block; width: 100%; height: auto; }
+    .heine-case__main .heine-case__img img { max-height: 82vh; object-fit: contain; }
+    @media (max-width: 760px) { .heine-case { grid-template-columns: minmax(0, 1fr); } }
+    /* Akte 666: Japanese title as a spine along the live station */
+    .akte-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 1.8vw, 24px); align-items: stretch; }
+    .akte-spine {
+      margin: 0; writing-mode: vertical-rl; text-orientation: upright;
+      display: flex; align-items: center; justify-content: flex-start; letter-spacing: .08em;
+      padding: 6px clamp(10px, 1.2vw, 16px) 6px 0; border-right: 2px solid var(--signal);
+      font: 700 clamp(22px, 3vw, 46px)/1 "Yu Gothic UI", "Yu Gothic", "Meiryo", "Hiragino Sans", "Noto Sans JP", sans-serif;
+      color: var(--signal);
+    }
+    @media (max-width: 760px) {
+      .akte-stage { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+      .akte-spine { writing-mode: horizontal-tb; justify-content: flex-start; padding: 0 0 10px; border-right: 0; border-bottom: 2px solid var(--signal); font-size: clamp(20px, 6.2vw, 28px); letter-spacing: .04em; }
+    }
+    /* Akte 666 live computer frame */
+    .akte-frame { position: relative; width: 100%; aspect-ratio: 1360 / 880; background: #050303; }
+    .akte-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
+    @media (max-width: 860px) {
+      .heine-ui__body { grid-template-columns: minmax(0, 1fr); }
+      .heine-ui__stage { border-right: 0; border-bottom: 1px solid var(--hui-rule); }
+    }
+    @media (prefers-reduced-motion: reduce) { .scheda-demo button:hover { animation: none; } }
+    @media (max-width: 760px) {
+      .pb-page { font-size: 16px; }
+      .lead-grid { grid-template-columns: minmax(0, 1fr); }
+      .lead-mascot { justify-self: start; }
+      .lead-mascot img { width: clamp(150px, 46vw, 220px); }
+      .about { grid-template-columns: minmax(0, 1fr); }
+    }
+  </style>
+  <style>
+    .check-frame--asm { height: 1500px; }
+    /* the long word must fit next to the status window */
+    #stichasm .pb-h1 { font-size: clamp(34px, 5.6vw, 84px); overflow-wrap: anywhere; }
+    .idea-list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--space-3); border-top: var(--stroke-frame) solid var(--frame); }
+    .idea-list li { display: grid; grid-template-columns: minmax(0, 14rem) minmax(0, 1fr); gap: 6px 24px; padding-top: var(--space-3); border-top: var(--stroke-hair) solid var(--rule); }
+    .idea-list li:first-child { border-top: 0; }
+    .idea-list h3 { margin: 0; font-size: 17px; line-height: 22px; }
+    .idea-list p { margin: 0; max-width: 62ch; color: var(--text-muted); }
+    @media (max-width: 760px) { .idea-list li { grid-template-columns: minmax(0, 1fr); } }
+  </style>
+</head>
+<body class="pb-page">
+  <header class="pb-toolbar" data-accent="purple">
+    <a class="pb-wordmark" href="#stichasm">Karaya</a>
+    <nav class="pb-tabs" aria-label="Bereiche">
+      <a href="#stichasm" data-tab-accent="purple" aria-current="page">Stichassembler</a>
+      <a href="#reverse" data-tab-accent="rose">Stickdateien</a>
+      <a href="#about" data-tab-accent="red">Über</a>
+    </nav>
+    <span class="pb-tally"><span data-folio-now>01 / 02</span> · Dossiers</span>
+    <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
+    <span class="pb-toolbar__progress" aria-hidden="true"></span>
+  </header>
+
+  <main>
+    <!-- ═══════════ SHEET 1: STICHASSEMBLER (INK · PURPLE) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="stichasm" data-accent="purple" data-log="stichassembler" data-folio="01 / 02" style="--sheet-z:1">
+      <div class="paint-head" style="--focus:50% 30%;--focus-sm:62% 30%">
+        <div class="lead-veil">
+          <img src="assets/liebermann-flachsscheuer-1887-1600.jpg" srcset="assets/liebermann-flachsscheuer-1887-800.jpg 800w, assets/liebermann-flachsscheuer-1887-1600.jpg 1600w" sizes="100vw" alt="">
+        </div>
+        <p class="lead-credit">Max Liebermann, Flachsscheuer in Laren, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Max_Liebermann_-_Flachsscheuer_in_Laren_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
+      <div class="wrap dossier-stack">
+        <div class="lead-grid lead-grid--status">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 01 · Sprachmodell / Maschine <span class="pb-cursor" aria-hidden="true"></span></p>
+            <h1 class="pb-h1">Stichassembler</h1>
+            <p class="pb-lede">Ein Sprachmodell schreibt ein Stickprogramm als Text. Der Stichassembler übersetzt es in eine DST-Datei und stoppt jede Zeile, die die Maschine nicht sauber sticken kann.</p>
+          </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>stichassembler · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+                <dt>Liest</dt><dd>Text in 9 Befehlen</dd>
+                <dt>Schreibt</dt><dd>DST, Raster 0,1 mm</dd>
+                <dt>Prüft</dt><dd class="is-hl">Rahmen, Stichlänge, Ende, Tippfehler</dd>
+                <dt>Rückprüfung</dt><dd>zweiter Decoder, jede Position</dd>
+                <dt>Daten</dt><dd>bleiben im Browser</dd>
+            </dl>
+          </figure>
+        </div>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
+            <p>Ich wollte wissen, ob ein Sprachmodell eine Stickmaschine direkt ansprechen kann. Nicht über ein Bild, sondern über Befehle, so wie Assembler einen Prozessor anspricht. Das Sprachmodell entscheidet dabei nichts. Ein fester Prüfer entscheidet, ob die Datei auf die Maschine darf.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
+            <p>Die Idee und die Richtung: Das Sprachmodell schreibt, der Prüfer entscheidet. Die echte Stickdatei in Beispiel C ist meine eigene. Mein DST-Decoder aus Rosenregen war die Grundlage für das Lesen und Schreiben der Datensätze.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
+            <p>Die Sprache, den Assembler, den Prüfer und diese Demo hat ein KI-Coding-Agent nach meinen Vorgaben gebaut (Claude Code). Beispiel A ist die unveränderte Antwort eines Sprachmodells (Claude) auf den Prompt, der in der Demo steht.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
+            <p>Läuft: Text übersetzen und prüfen, Vorschau, Listing mit den Bytes je Zeile, DST speichern, Rückprüfung mit einem getrennten Decoder. Meine echte Datei mit 38.381 Datensätzen wird zurückübersetzt und neu übersetzt; alle 115.143 Bytes nach dem Kopf bleiben gleich. Eine fremde Bibliothek (pyembroidery) liest die Datei aus Beispiel A mit denselben Werten. Nicht enthalten: herstellereigene Formate, Füllstiche, Unterlage, Schrift und echte Maschinenwerte. Ein Sprachmodell ist nicht eingebaut; die Antwort wird eingefügt.</p>
+          </div>
+        </div>
+
+        <div class="pb-demo" id="stichasm-demo">
+          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
+          <p style="margin:0;max-width:62ch">Zuerst „Beispiel B“ klicken: Der Prüfer findet vier Fehler und stoppt die Datei. Dann „Beispiel C“: Meine echte Stickdatei läuft rückwärts in Befehle und wieder vorwärts in Bytes, ohne ein Byte zu verlieren.</p>
+          <div class="pb-window">
+            <div class="pb-window__bar"><code>stichassembler · demo</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <iframe class="check-frame check-frame--asm" src="werkstatt/stichassembler.html" title="Stichassembler: Stickprogramm als Text übersetzen und prüfen" loading="lazy"></iframe>
+          </div>
+        </div>
+
+        <div class="dossier-stack" style="gap:var(--space-3)">
+          <span class="pb-label">Wohin das führen kann · Ideen, nicht gebaut</span>
+          <ul class="idea-list">
+            <li><h3>Schulung</h3><p>Übungsdateien aus wenigen Zeilen Text: dasselbe Motiv mit zu langen Stichen, zu dichtem Satin, falschem Rahmen. Jeder Fehler ist im Listing bis zum Byte sichtbar.</p></li>
+            <li><h3>Support</h3><p>Eine Kundendatei zurückübersetzen und die Zeile zeigen, die das Problem macht, statt die ganze Datei zu beschreiben.</p></li>
+            <li><h3>Technische Stickerei</h3><p>Wege, die aus Geometrie entstehen und nicht aus einer Zeichnung: Spiralen, Raster, Leiterbahnen. Hier passt ein Programm als Text besser als ein Bild.</p></li>
+          </ul>
+        </div>
+
+        <div class="links pb-label">
+          <span>Prototyp</span>
+          <span>HTML · JavaScript · eigener DST-Decoder · Daten bleiben im Browser</span>
+          <a href="werkstatt/stichassembler.html" target="_blank" rel="noopener">Stichassembler im Vollbild ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SHEET 2: ROSENREGEN (INK · ROSE) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="rose" data-log="rosenregen" data-folio="02 / 02" style="--sheet-z:2">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
+      </div>
+      <div class="paint-head">
+        <div class="lead-veil">
+          <img src="assets/eva-bonnier-dressmakers-1887.jpg" loading="lazy" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="">
+        </div>
+        <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid lead-grid--status">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 02 · Stickdateien / Werkzeug</p>
+            <h2 class="pb-h2">Rosenregen</h2>
+            <p class="pb-lede">Ich digitalisiere meine Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Ich lese Stickdateien Byte für Byte mit einem eigenen Decoder. Daraus entsteht Rosenregen, eine eigene Software zum Digitalisieren.</p>
+          </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>rosenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+                <dt>Stand</dt><dd class="is-hl">Testdateien und Decoder fertig</dd>
+                <dt>Decoder</dt><dd>eigener DST-Leser, ohne fremde Bibliothek</dd>
+                <dt>Testmotive</dt><dd>5 · Ellbogen, zwei Farben, Linie, Satinsäule, Fenster</dd>
+                <dt>Wissensbasis</dt><dd>557 Begriffe · 603 Bedienschritte</dd>
+                <dt>Nächster Schritt</dt><dd>die Software selbst, in Rust</dd>
+            </dl>
+          </figure>
+        </div>
+
+        <figure class="heine-solo">
+          <span class="pb-label">Artwork · Stickmotiv</span>
+          <div class="heine-pair">
+            <div class="heine-solo__img">
+              <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy">
+            </div>
+            <div class="heine-pair__side">
+              <dl class="heine-facts">
+                <div><dt>Größe</dt><dd>207,5 × 281,3 mm</dd></div>
+                <div><dt>Stiche</dt><dd>45.148</dd></div>
+                <div><dt>Sprünge</dt><dd>238</dd></div>
+                <div><dt>Farben</dt><dd>3</dd></div>
+                <div><dt>Reihenabstand</dt><dd>meist 0,35 mm</dd></div>
+              </dl>
+              <figcaption class="shot" style="font-size:15px;line-height:22px;color:var(--text-muted);max-width:70ch">„Dieses Schlangenmotiv habe ich in Inkscape mit Ink/Stitch für die Stickmaschine digitalisiert.“ Die Flächen sind als Füllstich mit Unterlage angelegt.</figcaption>
+              <div class="pb-window pb-crt">
+                <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                <dl class="pb-readout" style="padding:18px 20px 20px">
+                  <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
+                  <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
+                  <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
+                  <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </figure>
+        <div class="pb-pair" aria-label="Ausgangsmaterial und Befund">
+          <figure class="pb-plate">
+            <span class="pb-label">Ausgangsmaterial</span>
+            <div class="pb-reg" data-register>
+              <div class="pb-window">
+                <div class="pb-window__bar"><code>input</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                <pre class="heine-hex" aria-label="Rohdaten der Datei elbow.dst"><span class="heine-hex__dim">0000  LA:elbow  ST: 6  CO: 0
+      +X: 70  -X: 20  +Y: 0  -Y: 40
+      … 512 Bytes Kopf …</span>
+0200  0a 05 03   0a 05 03   50 a0 03
+0209  00 05 83   50 a0 03   00 00 f3</pre>
+              </div>
+            </div>
+            <figcaption>elbow.dst: 530 Bytes. Ein Kopf mit 512 Bytes, danach sechs Datensätze zu je 3 Bytes. Der Kopf gibt die Maße falsch an, deshalb wird er nicht verwendet.</figcaption>
+          </figure>
+          <span class="pb-pair__arrow" aria-hidden="true">→</span>
+          <figure class="pb-plate">
+            <span class="pb-label">Befund / Ergebnis</span>
+            <div class="pb-reg" data-register>
+              <div class="pb-window">
+                <div class="pb-window__bar"><code>output</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                <div class="heine-out">
+                  <svg viewBox="-12 -12 184 112" role="img" aria-label="Decodierter Stichweg: drei Stiche nach rechts und oben, ein Sprung ohne Faden, ein Stich nach oben">
+                    <g transform="translate(0,90) scale(20,-20)" fill="none">
+                      <polyline points="0,0 2,0 4,0 4,2" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                      <line x1="4" y1="2" x2="7" y2="2" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+                      <line x1="7" y1="2" x2="7" y2="4" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                      <g fill="var(--text)"><rect x="-.15" y="-.15" width=".3" height=".3"/><rect x="1.85" y="-.15" width=".3" height=".3"/><rect x="3.85" y="-.15" width=".3" height=".3"/><rect x="3.85" y="1.85" width=".3" height=".3"/><rect x="6.85" y="1.85" width=".3" height=".3"/><rect x="6.85" y="3.85" width=".3" height=".3"/></g>
+                    </g>
+                  </svg>
+                  <pre class="heine-rec">sew  (20, 0)   sew  (40, 0)
+sew  (40,20)   jump (70,20)
+sew  (70,40)   end
+<b>RESULT PASS</b></pre>
+                </div>
+              </div>
+            </div>
+            <figcaption>Mein Decoder liest die Datensätze ohne fremde Bibliothek: drei Stiche, ein Sprung ohne Faden, ein Stich, Ende. Raster 0,1 mm. Jede Koordinate und die Reihenfolge stimmen mit der Vorgabe überein.</figcaption>
+          </figure>
+        </div>
+
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
+            <p>Eine Stick-Software, die sich für Profis vertraut anfühlt, aber unabhängig geschrieben ist und offline läuft. Dafür muss ich zuerst genau verstehen, wie Stickmaschinen-Dateien aufgebaut sind und wie die vorhandene Software arbeitet.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
+            <p>Ich habe die Spezifikation geschrieben: wie man auf der Zeichenfläche arbeitet, die Architektur und die Meilensteine. Ich habe die Regeln festgelegt: kein dekompilierter Code, nur öffentliche Dokumentation und eigene Beobachtung. Fünf Testmotive legen fest, was richtig ist, bevor die Software existiert: Ellbogen, zwei Farben, Linie, Satinsäule, Fenster.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
+            <p>KI-Agenten (Claude Code, Gemini) haben die Prüfwerkzeuge geschrieben und aus dem öffentlichen Handbuch eine durchsuchbare Wissensbasis gebaut: 557 Begriffe, 603 Bedienschritte und 630 Aussagen aus den ersten 85 Seiten, jede mit Seitenverweis. Wie genau diese Aussagen sind, wird als Nächstes stichprobenartig geprüft.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
+            <p>Fertig und reproduzierbar: die Testdateien, ihre Prüfung und das Verzeichnis der Begriffe und Bedienschritte. Offen: rund 1.150 weitere Handbuchseiten, die Suchqualität und die eigentliche Software in Rust. Rosenregen ist ein internes Projekt; über eine Veröffentlichung ist noch nicht entschieden.</p>
+          </div>
+        </div>
+        <div class="links pb-label">
+          <span>Dokumentation intern · nicht öffentlich</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ ÜBER & FOOTER (INK · RED) ═══════════ -->
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:3">
+      <section class="wrap dossier-stack sheet-pad">
+        <div class="pb-sectionhead">
+          <h2 class="pb-h2">Über</h2>
+          <div class="pb-sectionhead__tools">
+            <span class="pb-relabel">
+              <span class="pb-redact" style="--len:10" aria-hidden="true"></span>
+              <span class="pb-dymo">Karaya</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="about">
+          <div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div>
+          <div class="about-text">
+            <p class="pb-lede">Ich komme aus dem Grafikdesign. In einer Druckerei mit Textilbereich in Düsseldorf habe ich Maschinen bedient und Reinzeichnungen geprüft. Seitdem digitalisiere ich meine Motive selbst.</p>
+            <p>Ich will dort arbeiten, wo Stickmaschine und Software sich treffen: Stickdateien verstehen, Kunden bei der Software helfen, Schulungsmaterial machen. Meine Werkzeuge baue ich mir dort, wo dieselbe Arbeit immer wieder von Hand gemacht wird.</p>
+          </div>
+          <div class="about-side">
+            <div class="pb-window pb-crt">
+              <div class="pb-window__bar"><code>status</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <dl class="pb-readout" style="padding:16px 18px 18px">
+                <dt>Fach</dt><dd>Grafikdesign</dd>
+                <dt>Maschinen</dt><dd>Druckerei und Textil, 2018–2019</dd>
+                <dt>Digitalisieren</dt><dd>Inkscape mit Ink/Stitch</dd>
+                <dt>Programmieren</dt><dd>Rust, eigene Werkzeuge</dd>
+                <dt>Sprachen</dt><dd>Deutsch, Englisch, Spanisch</dd>
+                <dt>Wohnort</dt><dd>Ratingen</dd>
+                <dt>Ortszeit</dt><dd data-clock>--:--:--</dd>
+              </dl>
+            </div>
+
+            <hr class="dots">
+
+            <div class="contact">
+              <span class="pb-label">Kontakt &amp; Links</span>
+              <span><a href="mailto:juno_henseler@outlook.com">juno_henseler@outlook.com</a></span>
+              <span><a href="https://github.com/kokekochan">github.com/kokekochan</a></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <div class="wrap pb-label">
+          <span>© 2026 · Dossier</span>
+          <a href="#stichasm">Nach oben</a>
+        </div>
+      </footer>
+    </div>
+  </main>
+  </main>
+
+  <details class="pb-console" data-accent="purple">
+    <summary>Index · <span data-log-now>start</span></summary>
+    <div class="pb-console__body">
+      <ul class="pb-console__log"><li class="is-dim"><b>open</b>start</li></ul>
+    </div>
+  </details>
+
+  <script>
+    window.PB && PB.init();
+    // Size the demo frame to its content, so the page has one scroll bar only
+    document.querySelectorAll('.check-frame--asm').forEach(f => {
+      const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = d.documentElement.scrollHeight + 'px'; } catch (e) {} };
+      f.addEventListener('load', () => {
+        fit();
+        try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
+      });
+    });
+  </script>
+</body>
+</html>

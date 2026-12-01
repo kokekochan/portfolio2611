@@ -1,0 +1,764 @@
+<!doctype html><!-- Stichassembler · © 2026 Juno Henseler (Karaya). Alle Rechte vorbehalten. Nutzung, Kopie oder Weitergabe nur mit schriftlicher Zustimmung. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Stichassembler</title>
+<style>
+  /* ── Settings: colours of the paper sheet and the colour slots in the preview ── */
+  :root{--paper:#ece4d3;--panel:#e2d8c3;--ink:#1a1714;--muted:#5e574e;--rule:#b9ae99;--red:#b8001f;--green:#245640;--gold:#7a5a00}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Bahnschrift,"Segoe UI",sans-serif}
+  main{width:min(100% - 48px,1100px);margin:40px auto}
+  header{border-bottom:3px solid var(--ink);padding-bottom:24px;margin-bottom:24px}
+  .label,code,output,textarea,.mono,td,th{font-family:"Cascadia Mono",Consolas,monospace}
+  .label{letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-size:.81rem}
+  h1{margin:8px 0;font-size:clamp(2.2rem,6vw,4rem);line-height:1;text-wrap:balance;text-transform:uppercase}
+  p{margin:8px 0 0;max-width:68ch}
+  .samples{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+  .samples output{flex:1 1 100%;color:var(--muted);font-size:.88rem}
+  button,.filebtn{min-height:44px;padding:8px 12px;background:var(--paper);border:1px solid var(--ink);border-radius:0;color:var(--ink);font:inherit;cursor:pointer;display:inline-flex;align-items:center}
+  button:hover:not(:disabled),.filebtn:hover{background:var(--ink);color:var(--paper)}
+  button:disabled{opacity:.5;cursor:not-allowed}
+  .filebtn input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+  .filebtn:focus-within{outline:3px solid var(--red);outline-offset:2px}
+  :focus-visible{outline:3px solid var(--red);outline-offset:2px}
+  section{min-width:0;border:2px solid var(--ink);background:var(--panel)}
+  section+section,.grid+section,section+.grid{margin-top:24px}
+  .grid>section{margin-top:0}
+  h2{font-size:.88rem;margin:0;padding:8px 16px;background:var(--ink);color:var(--paper);text-transform:uppercase;letter-spacing:.08em}
+  .body{padding:16px}
+  .grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:start}
+  textarea{display:block;width:100%;min-height:420px;resize:vertical;padding:10px 12px;background:var(--paper);color:var(--ink);border:1px solid var(--muted);border-radius:0;font-size:14px;line-height:21px;tab-size:4;white-space:pre;overflow:auto}
+  .prompt{margin:0;padding:12px 14px;background:var(--paper);border-left:3px solid var(--ink);font-size:15px}
+  .status{display:block;font-weight:700;font-size:1.05rem;color:var(--muted)}
+  .status[data-level=pass]{color:var(--green)}
+  .status[data-level=warn]{color:var(--gold)}
+  .status[data-level=fail]{color:var(--red)}
+  ol.issues{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px;max-height:300px;overflow:auto}
+  ol.issues li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;align-items:baseline;font-size:.94rem}
+  ol.issues button{min-height:32px;padding:2px 8px;font:12px/1 "Cascadia Mono",Consolas,monospace}
+  ol.issues .E button{border-color:var(--red);color:var(--red)}
+  ol.issues .W button{border-color:var(--gold);color:var(--gold)}
+  ol.issues .E button:hover{background:var(--red);color:var(--paper)}
+  ol.issues .W button:hover{background:var(--gold);color:var(--paper)}
+  dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:12px 0 0}
+  dt{color:var(--muted)}
+  dd{margin:0;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+  .ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+  canvas{display:block;width:100%;height:auto;background:var(--paper);border:1px solid var(--rule)}
+  small{display:block;margin-top:8px;color:var(--muted);font-size:.81rem}
+  .key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px;font-size:.81rem;color:var(--muted)}
+  .key span{display:inline-flex;align-items:center;gap:6px}
+  .key i{display:inline-block;width:18px;height:0;border-top:2px solid var(--ink)}
+  .key i.j{border-top:1px dashed var(--muted)}
+  .key i.e{width:9px;height:9px;border:2px solid var(--red)}
+  .key i.h{border-top:3px solid var(--red)}
+  .listwrap{max-height:420px;overflow:auto;border:1px solid var(--rule);background:var(--paper)}
+  table{border-collapse:collapse;width:100%;font-size:13px}
+  th,td{text-align:left;padding:4px 10px;border-bottom:1px solid var(--rule);vertical-align:top;white-space:pre}
+  th{position:sticky;top:0;background:var(--ink);color:var(--paper);font-weight:700;letter-spacing:.06em}
+  td.n{color:var(--muted);text-align:right}
+  td.hex{color:var(--muted)}
+  tr.sel td{background:var(--ink);color:var(--paper)}
+  tbody tr{cursor:pointer}
+  tbody tr:hover td{background:var(--panel)}
+  tr.sel:hover td{background:var(--ink)}
+  tr.lE td.n{color:var(--red);font-weight:700}
+  .spec td,.spec th{white-space:normal}
+  .spec td:first-child{white-space:pre;font-weight:700}
+  .rights{margin-top:32px;padding-top:16px;border-top:1px solid var(--rule);color:var(--muted);font-size:.81rem}
+  [hidden]{display:none!important}
+  @media(max-width:860px){main{width:calc(100% - 32px);margin:24px auto}.grid{grid-template-columns:minmax(0,1fr)}textarea{min-height:300px}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="label">Stickprogramm · Demo</span>
+    <h1>Stichassembler</h1>
+    <p>Ein Sprachmodell schreibt ein Stickprogramm als Text. Der Assembler übersetzt jede Zeile in DST-Datensätze. Der Prüfer stoppt alles, was die Maschine nicht sauber sticken kann.</p>
+  </header>
+
+  <div class="samples">
+    <button type="button" data-sample="ok">Beispiel A: Antwort des Sprachmodells</button>
+    <button type="button" data-sample="bad">Beispiel B: Antwort mit Fehlern</button>
+    <button type="button" id="loadReal">Beispiel C: echte Stickdatei zurückübersetzen</button>
+    <label class="filebtn">Eigene DST zurückübersetzen<input id="file" type="file" accept=".dst"></label>
+    <output id="sampleNote" aria-live="polite">Beispiel wählen oder ein Programm schreiben. Alles bleibt in diesem Browser.</output>
+  </div>
+
+  <section aria-labelledby="h-prompt">
+    <h2 id="h-prompt">Prompt</h2>
+    <div class="body">
+      <p class="prompt" id="promptText">Noch kein Beispiel gewählt.</p>
+      <p><button type="button" id="copySpec">Sprachbeschreibung kopieren</button></p>
+      <small id="copyNote">Die Sprachbeschreibung in ein beliebiges Sprachmodell einfügen, ein Motiv beschreiben und die Antwort hier einfügen.</small>
+    </div>
+  </section>
+
+  <div class="grid" style="margin-top:24px">
+    <section aria-labelledby="h-src">
+      <h2 id="h-src">Programm</h2>
+      <div class="body">
+        <label for="src" class="label">Quelltext · Einheit mm · Mitte des Rahmens = 0 0 · y nach oben</label>
+        <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="srcNote"></textarea>
+        <small id="srcNote">Jede Änderung wird sofort neu übersetzt und geprüft.</small>
+      </div>
+    </section>
+    <section aria-labelledby="h-check">
+      <h2 id="h-check">Prüfer</h2>
+      <div class="body">
+        <output id="status" class="status" aria-live="polite">Noch kein Programm</output>
+        <ol class="issues" id="issues"></ol>
+        <dl id="facts" hidden>
+          <dt>Stiche</dt><dd id="fSt"></dd>
+          <dt>Sprünge</dt><dd id="fJu"></dd>
+          <dt>Farbwechsel</dt><dd id="fCo"></dd>
+          <dt>Stichmaß</dt><dd id="fSize"></dd>
+          <dt>Rahmen</dt><dd id="fHoop"></dd>
+          <dt>Längster Stich</dt><dd id="fLong"></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+
+  <section aria-labelledby="h-prev">
+    <h2 id="h-prev">Vorschau</h2>
+    <div class="body">
+      <canvas id="cv" width="1000" height="620" aria-label="Vorschau der Stichpfade im Rahmen"></canvas>
+      <div class="key">
+        <span><i></i>Stich, Farbe je Nadel schematisch</span>
+        <span><i class="j"></i>Sprung ohne Faden</span>
+        <span><i class="e"></i>Fehlerstelle</span>
+        <span><i class="h"></i>gewählte Zeile</span>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-list">
+    <h2 id="h-list">Listing · Zeile → Datensätze</h2>
+    <div class="body">
+      <div class="listwrap"><table id="listing"><thead><tr><th>Zeile</th><th>Quelltext</th><th>Datens.</th><th>Bytes (DST, je 3)</th></tr></thead><tbody></tbody></table></div>
+      <small id="listNote">Eine Zeile anklicken: Ihre Stiche werden in der Vorschau markiert.</small>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-out">
+    <h2 id="h-out">DST-Datei</h2>
+    <div class="body">
+      <dl id="outFacts" hidden>
+        <dt>Datei</dt><dd id="oName"></dd>
+        <dt>Größe</dt><dd id="oSize"></dd>
+        <dt>Prüfsumme SHA-256</dt><dd id="oHash" class="mono"></dd>
+        <dt>Rückprüfung</dt><dd id="oBack"></dd>
+        <dt id="oOrigT" hidden>Gegen Original</dt><dd id="oOrig" hidden></dd>
+      </dl>
+      <p><button type="button" id="dl" disabled>DST-Datei speichern</button></p>
+      <small>Speichern geht nur ohne Fehler. Die Rückprüfung liest die fertige Datei mit einem zweiten, getrennten Decoder und vergleicht jede Position.</small>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-spec" class="spec">
+    <h2 id="h-spec">Die Sprache</h2>
+    <div class="body">
+      <div class="listwrap" style="max-height:none"><table>
+        <thead><tr><th>Befehl</th><th>Bedeutung</th></tr></thead>
+        <tbody>
+          <tr><td>NAME n</td><td>Name der Datei.</td></tr>
+          <tr><td>HOOP b h</td><td>Rahmengröße in mm. Alle Punkte müssen darin liegen.</td></tr>
+          <tr><td>COLOR n</td><td>Nadel oder Farbe n. Ein Wechsel schreibt einen Farbwechsel in die Datei.</td></tr>
+          <tr><td>JUMP x y</td><td>Sprung ohne Faden zu x y.</td></tr>
+          <tr><td>STITCH x y</td><td>Ein Stich zu x y.</td></tr>
+          <tr><td>RUN x y [s]</td><td>Laufstich zu x y, Stichlänge s (Standard 2,5 mm).</td></tr>
+          <tr><td>SATIN x y b [a]</td><td>Satinsäule von der aktuellen Position zu x y, Breite b, Abstand a (Standard 0,4 mm).</td></tr>
+          <tr><td>CIRCLE x y r [s]</td><td>Laufstich-Kreis um x y mit Radius r. Springt zuerst zum Startpunkt rechts.</td></tr>
+          <tr><td>END</td><td>Ende. Muss die letzte Zeile sein.</td></tr>
+          <tr><td>; Text</td><td>Kommentar.</td></tr>
+        </tbody>
+      </table></div>
+      <small>Prüfregeln: Fehler stoppen die Datei (unbekannter Befehl, falsche Werte, Punkt außerhalb des Rahmens, Stich länger als 12,1 mm, END fehlt). Hinweise lassen sie durch (Stich länger als 7 mm, Stich kürzer als 0,3 mm). Die Grenzwerte sind meine Annahmen und lassen sich anpassen.</small>
+    </div>
+  </section>
+
+  <p class="rights">© 2026 Juno Henseler (Karaya). Alle Rechte vorbehalten. Diese Demo dient nur zur Ansicht. Keine Verbindung zur ZSK Stickmaschinen GmbH. Sie schreibt das offene Format DST, keine herstellereigenen Formate. Nutzung, Kopie oder Weitergabe des Codes nur mit meiner schriftlichen Zustimmung.</p>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ── Settings ─────────────────────────────────────────────────────────── */
+  const CFG = {
+    unitsPerMm: 10,          // DST grid is 0.1 mm
+    maxRecord: 121,          // largest move in one DST record, in units
+    hardStitchMm: 12.1,      // longer stitch = error
+    longStitchMm: 7,         // longer stitch = hint
+    shortStitchMm: 0.3,      // shorter stitch = hint
+    defaultHoop: [100, 100], // mm, used when HOOP is missing
+    defaultRun: 2.5,
+    defaultSatin: 0.4,
+    listingLimit: 500,       // source lines shown in the listing
+    palette: ['#1a1714', '#1f4e8c', '#245640', '#7a5a00', '#6b2f86', '#0e6f77', '#8a5a3c', '#5e574e'] // red stays free for errors
+  };
+  const U = CFG.unitsPerMm;
+
+  const SPEC = `Du schreibst Stickprogramme in der Sprache STICHASM. Gib nur das Programm aus, ohne Erklärung und ohne Codeblock.
+Einheit: Millimeter. Der Punkt 0 0 ist die Mitte des Rahmens. x zeigt nach rechts, y nach oben. Ein Befehl pro Zeile. Kommentare nach ;
+NAME n          Name der Datei
+HOOP b h        Rahmengröße in mm
+COLOR n         Nadel oder Farbe n (ganze Zahl)
+JUMP x y        Sprung ohne Faden zu x y
+STITCH x y      ein Stich zu x y
+RUN x y [s]     Laufstich zu x y, Stichlänge s (Standard 2.5)
+SATIN x y b [a] Satinsäule von der aktuellen Position zu x y, Breite b, Abstand a (Standard 0.4)
+CIRCLE x y r [s] Laufstich-Kreis um x y mit Radius r, springt zuerst zum Punkt x+r y
+END             Ende, immer die letzte Zeile
+Regeln: Alle Punkte liegen im Rahmen. Kein Stich ist länger als 7 mm oder kürzer als 0.3 mm. Satin höchstens 7 mm breit.`;
+
+  const SAMPLES = {
+    ok: {
+      prompt: 'Schreibe ein Stichprogramm in der Sprache STICHASM. Motiv: ein Prüfmuster für einen Rahmen 100 × 100 mm. Ein Quadrat mit 60 mm Seitenlänge als Laufstich in Farbe 1, darin ein Kreis mit 20 mm Radius in Farbe 2, und quer durch die Mitte ein Satinbalken, 50 mm lang und 4 mm breit, in Farbe 3.',
+      note: 'Beispiel A: Diese Antwort hat ein Sprachmodell (Claude, Anthropic) auf den Prompt geschrieben, zusammen mit der Sprachbeschreibung. Unverändert.',
+      src: `; Prüfmuster · Rahmen 100 × 100 mm
+NAME pruefmuster
+HOOP 100 100
+
+; Quadrat 60 mm, Laufstich
+COLOR 1
+JUMP -30 -30
+RUN 30 -30 2.5
+RUN 30 30 2.5
+RUN -30 30 2.5
+RUN -30 -30 2.5
+
+; Kreis, Radius 20 mm
+COLOR 2
+CIRCLE 0 0 20 2.5
+
+; Satinbalken 50 × 4 mm
+COLOR 3
+JUMP -25 0
+SATIN 25 0 4 0.4
+END
+`
+    },
+    bad: {
+      prompt: 'Derselbe Prompt wie bei Beispiel A.',
+      note: 'Beispiel B: Ich habe typische Fehler von Sprachmodellen von Hand eingebaut: ein Stich über 60 mm, ein zu großer Kreis, ein Tippfehler, zu breiter Satin, END fehlt.',
+      src: `; Prüfmuster · mit eingebauten Fehlern
+NAME pruefmuster-fehler
+HOOP 100 100
+
+COLOR 1
+JUMP -30 -30
+RUN 30 -30 2.5
+STITCH 30 30
+RUN -30 30 2.5
+RUN -30 -30
+
+COLOR 2
+CIRCLE 0 0 55 2.5
+
+COLOR 3
+JUMP -25 0
+SATTIN 25 0 4 0.4
+SATIN 25 0 9 0.4
+`
+    }
+  };
+
+  /* ── Small helpers ────────────────────────────────────────────────────── */
+  const $ = id => document.getElementById(id);
+  const fmt = (v, d = 1) => v.toLocaleString('de-DE', { minimumFractionDigits: d, maximumFractionDigits: d });
+  const int = v => v.toLocaleString('de-DE');
+  const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const hex2 = b => b.toString(16).padStart(2, '0');
+
+  function lev(a, b) {
+    const m = a.length, n = b.length, d = Array.from({ length: m + 1 }, (_, i) => [i, ...Array(n).fill(0)]);
+    for (let j = 1; j <= n; j++) d[0][j] = j;
+    for (let i = 1; i <= m; i++) for (let j = 1; j <= n; j++)
+      d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    return d[m][n];
+  }
+
+  /* ── Assembler: text → records ────────────────────────────────────────── */
+  // A record is { t: 's' stitch | 'j' jump | 'c' colour change | 'e' end, x, y (absolute, 0.1 mm), line }
+  const OPS = {
+    NAME: [1, 1], HOOP: [2, 2], COLOR: [1, 1], JUMP: [2, 2], STITCH: [2, 2],
+    RUN: [2, 3], SATIN: [3, 4], CIRCLE: [3, 4], END: [0, 0]
+  };
+
+  function assemble(text) {
+    const lines = text.split(/\r?\n/);
+    const issues = [];
+    const agg = new Map();   // aggregated issues: key line|kind
+    const recs = [];
+    const lineRecs = new Map(); // line → [from, to)
+    let name = 'stickprogramm', hoop = null, hoopWarned = false;
+    let cur = { x: 0, y: 0 }, color = null, ended = false, drew = false, endLine = 0, afterEndWarned = false;
+    let longest = 0;
+
+    const issue = (level, line, msg) => issues.push({ level, line, msg });
+    const bump = (level, line, kind, val) => {
+      const k = line + '|' + kind;
+      const a = agg.get(k) || { level, line, kind, count: 0, max: 0 };
+      a.count++; a.max = Math.max(a.max, val); agg.set(k, a);
+    };
+    const needHoop = ln => {
+      if (!hoop) {
+        hoop = { w: CFG.defaultHoop[0], h: CFG.defaultHoop[1] };
+        if (!hoopWarned) { issue('W', ln, `Kein HOOP vor dem ersten Stich. Geprüft wird mit ${CFG.defaultHoop[0]} × ${CFG.defaultHoop[1]} mm.`); hoopWarned = true; }
+      }
+    };
+
+    function move(type, xmm, ymm, ln) {
+      needHoop(ln);
+      if (color === null) color = 1;
+      const x = Math.round(xmm * U), y = Math.round(ymm * U);
+      if (Math.abs(x) > hoop.w * U / 2 + 1e-9 || Math.abs(y) > hoop.h * U / 2 + 1e-9)
+        bump('E', ln, 'hoop', Math.max(Math.abs(xmm) - hoop.w / 2, Math.abs(ymm) - hoop.h / 2));
+      const dx = x - cur.x, dy = y - cur.y;
+      if (type === 's') {
+        const dist = Math.hypot(dx, dy) / U;
+        longest = Math.max(longest, dist);
+        if (dist > CFG.hardStitchMm) bump('E', ln, 'hard', dist);
+        else if (dist > CFG.longStitchMm) bump('W', ln, 'long', dist);
+        else if (dist > 0 && dist < CFG.shortStitchMm) bump('W', ln, 'short', dist);
+        drew = true;
+      }
+      const k = Math.max(1, Math.ceil(Math.max(Math.abs(dx), Math.abs(dy)) / CFG.maxRecord));
+      const x0 = cur.x, y0 = cur.y;
+      for (let i = 1; i <= k; i++) recs.push({ t: type, x: x0 + Math.round(dx * i / k), y: y0 + Math.round(dy * i / k), line: ln });
+      cur = { x, y };
+    }
+
+    lines.forEach((raw, idx) => {
+      const ln = idx + 1;
+      const code = raw.replace(/;.*$/, '').trim();
+      if (!code) return;
+      if (ended) { if (!afterEndWarned) { issue('W', ln, 'Nach END wird nichts mehr übersetzt.'); afterEndWarned = true; } return; }
+      const parts = code.split(/\s+/);
+      const op = parts[0].toUpperCase();
+      const args = parts.slice(1);
+      const start = recs.length;
+
+      if (!OPS[op]) {
+        const near = Object.keys(OPS).map(k => [k, lev(op, k)]).sort((a, b) => a[1] - b[1])[0];
+        issue('E', ln, `Unbekannter Befehl „${parts[0]}“.` + (near[1] <= 2 ? ` Gemeint ist vielleicht ${near[0]}.` : ''));
+        return;
+      }
+      const [mn, mx] = OPS[op];
+      if (args.length < mn || args.length > mx) {
+        issue('E', ln, `${op} braucht ${mn === mx ? mn : mn + ' bis ' + mx} Werte, gefunden: ${args.length}.`);
+        return;
+      }
+      if (op === 'NAME') { name = args[0]; return; }
+      const nums = args.map(a => Number(a.replace(',', '.')));
+      if (nums.some(v => !Number.isFinite(v))) { issue('E', ln, `${op}: „${args.find((a, i) => !Number.isFinite(nums[i]))}“ ist keine Zahl.`); return; }
+
+      switch (op) {
+        case 'HOOP':
+          if (nums[0] <= 0 || nums[1] <= 0) { issue('E', ln, 'HOOP: Breite und Höhe müssen größer als 0 sein.'); return; }
+          if (drew) issue('W', ln, 'HOOP steht nach den ersten Stichen. Diese wurden mit dem alten Rahmen geprüft.');
+          hoop = { w: nums[0], h: nums[1] };
+          break;
+        case 'COLOR': {
+          const n = nums[0];
+          if (!Number.isInteger(n) || n < 1 || n > 99) { issue('E', ln, 'COLOR: Nadel muss eine ganze Zahl von 1 bis 99 sein.'); return; }
+          if (color === null) { color = n; break; }
+          if (n === color) { issue('W', ln, `Farbe ${n} ist schon aktiv. Kein Farbwechsel.`); break; }
+          recs.push({ t: 'c', x: cur.x, y: cur.y, line: ln, color: n });
+          color = n;
+          break;
+        }
+        case 'JUMP': move('j', nums[0], nums[1], ln); break;
+        case 'STITCH': move('s', nums[0], nums[1], ln); break;
+        case 'RUN': {
+          const step = nums[2] ?? CFG.defaultRun;
+          if (step <= 0) { issue('E', ln, 'RUN: Stichlänge muss größer als 0 sein.'); return; }
+          const sx = cur.x / U, sy = cur.y / U, L = Math.hypot(nums[0] - sx, nums[1] - sy);
+          const n = Math.max(1, Math.ceil(L / step - 1e-9));
+          for (let i = 1; i <= n; i++) move('s', sx + (nums[0] - sx) * i / n, sy + (nums[1] - sy) * i / n, ln);
+          break;
+        }
+        case 'SATIN': {
+          const [tx, ty, w] = nums, gap = nums[3] ?? CFG.defaultSatin;
+          if (w <= 0 || gap <= 0) { issue('E', ln, 'SATIN: Breite und Abstand müssen größer als 0 sein.'); return; }
+          const sx = cur.x / U, sy = cur.y / U, L = Math.hypot(tx - sx, ty - sy);
+          if (L === 0) { issue('E', ln, 'SATIN: Start und Ziel sind derselbe Punkt.'); return; }
+          const nx = -(ty - sy) / L, ny = (tx - sx) / L, n = Math.max(1, Math.ceil(L / gap));
+          for (let i = 0; i <= n; i++) {
+            const px = sx + (tx - sx) * i / n, py = sy + (ty - sy) * i / n, s = (i % 2 ? -1 : 1) * w / 2;
+            move('s', px + nx * s, py + ny * s, ln);
+          }
+          move('s', tx, ty, ln);
+          break;
+        }
+        case 'CIRCLE': {
+          const [cx, cy, r] = nums, step = nums[3] ?? CFG.defaultRun;
+          if (r <= 0 || step <= 0) { issue('E', ln, 'CIRCLE: Radius und Stichlänge müssen größer als 0 sein.'); return; }
+          const n = Math.max(6, Math.ceil(2 * Math.PI * r / step));
+          if (Math.round((cx + r) * U) !== cur.x || Math.round(cy * U) !== cur.y) move('j', cx + r, cy, ln);
+          for (let i = 1; i <= n; i++) move('s', cx + r * Math.cos(2 * Math.PI * i / n), cy + r * Math.sin(2 * Math.PI * i / n), ln);
+          break;
+        }
+        case 'END':
+          recs.push({ t: 'e', x: cur.x, y: cur.y, line: ln });
+          ended = true; endLine = ln;
+          break;
+      }
+      if (recs.length > start) lineRecs.set(ln, [start, recs.length]);
+    });
+
+    for (const a of agg.values()) {
+      const n = a.count === 1 ? '1 Stich' : `${int(a.count)} Stiche`;
+      if (a.kind === 'hoop') issue('E', a.line, `${a.count === 1 ? '1 Punkt liegt' : int(a.count) + ' Punkte liegen'} außerhalb des Rahmens, bis ${fmt(a.max)} mm.`);
+      if (a.kind === 'hard') issue('E', a.line, `${n} länger als ${fmt(CFG.hardStitchMm)} mm (bis ${fmt(a.max)} mm). Lose Fäden. Laufstich verwenden.`);
+      if (a.kind === 'long') issue('W', a.line, `${n} länger als ${fmt(CFG.longStitchMm, 0)} mm (bis ${fmt(a.max)} mm). Gefahr von losen Schlaufen.`);
+      if (a.kind === 'short') issue('W', a.line, `${n} kürzer als ${fmt(CFG.shortStitchMm)} mm. Gefahr von Fadenriss.`);
+    }
+    if (!ended) issue('E', lines.length, 'END fehlt. Ohne END endet die Datei nicht sauber.');
+    if (!recs.some(r => r.t === 's')) issue('E', 1, 'Das Programm enthält keine Stiche.');
+    issues.sort((a, b) => a.line - b.line || (a.level === b.level ? 0 : a.level === 'E' ? -1 : 1));
+    return { name, hoop: hoop || { w: CFG.defaultHoop[0], h: CFG.defaultHoop[1] }, recs, issues, lineRecs, lines, longest, endLine };
+  }
+
+  /* ── DST writer ───────────────────────────────────────────────────────── */
+  function encodeRecord(dx, dy, t) {
+    let b0 = 0, b1 = 0, b2 = 0, x = dx, y = dy;
+    if (x > 40) { b2 |= 0x04; x -= 81; } if (x < -40) { b2 |= 0x08; x += 81; }
+    if (x > 13) { b1 |= 0x04; x -= 27; } if (x < -13) { b1 |= 0x08; x += 27; }
+    if (x > 4) { b0 |= 0x04; x -= 9; } if (x < -4) { b0 |= 0x08; x += 9; }
+    if (x > 1) { b1 |= 0x01; x -= 3; } if (x < -1) { b1 |= 0x02; x += 3; }
+    if (x > 0) { b0 |= 0x01; x -= 1; } if (x < 0) { b0 |= 0x02; x += 1; }
+    if (y > 40) { b2 |= 0x20; y -= 81; } if (y < -40) { b2 |= 0x10; y += 81; }
+    if (y > 13) { b1 |= 0x20; y -= 27; } if (y < -13) { b1 |= 0x10; y += 27; }
+    if (y > 4) { b0 |= 0x20; y -= 9; } if (y < -4) { b0 |= 0x10; y += 9; }
+    if (y > 1) { b1 |= 0x80; y -= 3; } if (y < -1) { b1 |= 0x40; y += 3; }
+    if (y > 0) { b0 |= 0x80; y -= 1; } if (y < 0) { b0 |= 0x40; y += 1; }
+    if (x !== 0 || y !== 0) throw new Error('Datensatz zu groß');
+    b2 |= 0x03;
+    if (t === 'j') b2 |= 0x80;
+    if (t === 'c') b2 |= 0xC0;
+    if (t === 'e') return [0, 0, 0xF3];
+    return [b0, b1, b2];
+  }
+
+  function writeDst(asm) {
+    const { recs } = asm;
+    let px = 0, py = 0, minX = 0, maxX = 0, minY = 0, maxY = 0;
+    const body = [];
+    for (const r of recs) {
+      body.push(...encodeRecord(r.x - px, r.y - py, r.t));
+      px = r.x; py = r.y;
+      minX = Math.min(minX, px); maxX = Math.max(maxX, px); minY = Math.min(minY, py); maxY = Math.max(maxY, py);
+    }
+    const label = asm.name.normalize('NFKD').replace(/[^\x20-\x7e]/g, '_').slice(0, 16).padEnd(16, ' ');
+    const p = (v, n) => String(v).padStart(n, ' ');
+    const colors = recs.filter(r => r.t === 'c').length;
+    const count = recs.filter(r => r.t !== 'e').length;
+    const head = 'LA:' + label + '\r' + 'ST:' + p(count, 7) + '\r' + 'CO:' + p(colors, 3) + '\r' +
+      '+X:' + p(maxX, 5) + '\r' + '-X:' + p(-minX, 5) + '\r' + '+Y:' + p(maxY, 5) + '\r' + '-Y:' + p(-minY, 5) + '\r' +
+      'AX:+' + p(0, 5) + '\r' + 'AY:+' + p(0, 5) + '\r' + 'MX:+' + p(0, 5) + '\r' + 'MY:+' + p(0, 5) + '\r' + 'PD:******\r';
+    const out = new Uint8Array(512 + body.length);
+    out.fill(0x20, 0, 512);
+    for (let i = 0; i < head.length; i++) out[i] = head.charCodeAt(i);
+    out[head.length] = 0x1A;
+    out.set(body, 512);
+    return out;
+  }
+
+  /* ── DST reader (separate code path, used for the back-check and to disassemble) ── */
+  function readDst(bytes) {
+    const tri = (b, bits) => bits.reduce((s, [byte, mask, val]) => s + ((b[byte] & mask) ? val : 0), 0);
+    const XB = [[0, 0x01, 1], [0, 0x02, -1], [0, 0x04, 9], [0, 0x08, -9], [1, 0x01, 3], [1, 0x02, -3], [1, 0x04, 27], [1, 0x08, -27], [2, 0x04, 81], [2, 0x08, -81]];
+    const YB = [[0, 0x80, 1], [0, 0x40, -1], [0, 0x20, 9], [0, 0x10, -9], [1, 0x80, 3], [1, 0x40, -3], [1, 0x20, 27], [1, 0x10, -27], [2, 0x20, 81], [2, 0x10, -81]];
+    let head = '';
+    for (let i = 0; i < Math.min(512, bytes.length); i++) { if (bytes[i] === 0x1A) break; head += String.fromCharCode(bytes[i]); }
+    const la = (head.match(/LA:([^\r]*)/) || [, ''])[1].trim();
+    const out = []; let x = 0, y = 0, ended = false;
+    for (let i = 512; i + 2 < bytes.length; i += 3) {
+      const b = [bytes[i], bytes[i + 1], bytes[i + 2]];
+      if ((b[2] & 0xF3) === 0xF3) { out.push({ t: 'e', x, y }); ended = true; break; }
+      x += tri(b, XB); y += tri(b, YB);
+      const t = (b[2] & 0xC3) === 0xC3 ? 'c' : (b[2] & 0x80) ? 'j' : 's';
+      out.push({ t, x, y });
+    }
+    return { label: la, recs: out, ended };
+  }
+
+  function disassemble(bytes, fileName) {
+    const d = readDst(bytes);
+    if (!d.recs.length) throw new Error('Keine Datensätze gefunden.');
+    let minX = 0, maxX = 0, minY = 0, maxY = 0;
+    for (const r of d.recs) { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y); }
+    const hw = Math.ceil(2 * Math.max(maxX, -minX) / U / 10) * 10 + 10, hh = Math.ceil(2 * Math.max(maxY, -minY) / U / 10) * 10 + 10;
+    const nm = (d.label || fileName.replace(/\.dst$/i, '')).replace(/\s+/g, '_') || 'datei';
+    const L = [`; zurückübersetzt aus ${fileName} · ${int(d.recs.length)} Datensätze`, `NAME ${nm}`, `HOOP ${hw} ${hh}`, 'COLOR 1'];
+    let c = 1;
+    const mm = v => (v / U).toFixed(1);
+    for (const r of d.recs) {
+      if (r.t === 's') L.push(`STITCH ${mm(r.x)} ${mm(r.y)}`);
+      else if (r.t === 'j') L.push(`JUMP ${mm(r.x)} ${mm(r.y)}`);
+      else if (r.t === 'c') L.push(`COLOR ${++c}`);
+      else L.push('END');
+    }
+    if (!d.ended) L.push('END');
+    return L.join('\n') + '\n';
+  }
+
+  /* ── Preview ──────────────────────────────────────────────────────────── */
+  const cv = $('cv'), ctx = cv.getContext('2d');
+  function draw(asm, selLine) {
+    const want = cv.clientWidth && cv.clientWidth < 600 ? 1000 : 620; // square on phones
+    if (cv.height !== want) cv.height = want;
+    const W = cv.width, H = cv.height, pad = 28;
+    ctx.clearRect(0, 0, W, H);
+    ctx.fillStyle = '#ece4d3'; ctx.fillRect(0, 0, W, H);
+    const hw = asm.hoop.w * U / 2, hh = asm.hoop.h * U / 2;
+    let minX = -hw, maxX = hw, minY = -hh, maxY = hh;
+    for (const r of asm.recs) { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y); }
+    const s = Math.min((W - 2 * pad) / (maxX - minX || 1), (H - 2 * pad) / (maxY - minY || 1));
+    const ox = (W - (maxX - minX) * s) / 2 - minX * s, oy = (H - (maxY - minY) * s) / 2 + maxY * s;
+    const X = v => ox + v * s, Y = v => oy - v * s;
+
+    // hoop and centre mark
+    ctx.save(); ctx.strokeStyle = '#5e574e'; ctx.lineWidth = 1.5; ctx.setLineDash([8, 6]);
+    ctx.strokeRect(X(-hw), Y(hh), 2 * hw * s, 2 * hh * s); ctx.restore();
+    ctx.strokeStyle = '#b9ae99'; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.moveTo(X(0) - 8, Y(0)); ctx.lineTo(X(0) + 8, Y(0)); ctx.moveTo(X(0), Y(0) - 8); ctx.lineTo(X(0), Y(0) + 8); ctx.stroke();
+    ctx.fillStyle = '#5e574e'; ctx.font = '13px "Cascadia Mono", Consolas, monospace';
+    ctx.fillText(`Rahmen ${fmt(asm.hoop.w, 0)} × ${fmt(asm.hoop.h, 0)} mm`, X(-hw) + 6, Y(hh) - 8 < 14 ? Y(hh) + 18 : Y(hh) - 8);
+
+    // stitches by colour block, jumps dashed
+    let px = 0, py = 0, slot = 0;
+    const dense = asm.recs.length > 8000;
+    for (const r of asm.recs) {
+      if (r.t === 'c') { slot++; px = r.x; py = r.y; continue; }
+      if (r.t === 'e') break;
+      if (r.t === 'j') {
+        ctx.save(); ctx.strokeStyle = '#9b948a'; ctx.lineWidth = 1; ctx.setLineDash([4, 4]);
+        ctx.beginPath(); ctx.moveTo(X(px), Y(py)); ctx.lineTo(X(r.x), Y(r.y)); ctx.stroke(); ctx.restore();
+      } else {
+        ctx.strokeStyle = CFG.palette[slot % CFG.palette.length]; ctx.lineWidth = dense ? 0.7 : 1.4;
+        ctx.beginPath(); ctx.moveTo(X(px), Y(py)); ctx.lineTo(X(r.x), Y(r.y)); ctx.stroke();
+      }
+      px = r.x; py = r.y;
+    }
+    // selected line on top
+    if (selLine && asm.lineRecs.has(selLine)) {
+      const [a, b] = asm.lineRecs.get(selLine);
+      let qx = a > 0 ? asm.recs[a - 1].x : 0, qy = a > 0 ? asm.recs[a - 1].y : 0;
+      ctx.strokeStyle = '#b8001f'; ctx.lineWidth = 3;
+      for (let i = a; i < b; i++) {
+        const r = asm.recs[i];
+        if (r.t === 's' || r.t === 'j') { ctx.beginPath(); ctx.moveTo(X(qx), Y(qy)); ctx.lineTo(X(r.x), Y(r.y)); ctx.stroke(); }
+        qx = r.x; qy = r.y;
+      }
+    }
+    // error spots: points outside the hoop
+    ctx.strokeStyle = '#b8001f'; ctx.lineWidth = 2;
+    let marks = 0;
+    for (const r of asm.recs) {
+      if ((r.t === 's' || r.t === 'j') && (Math.abs(r.x) > hw || Math.abs(r.y) > hh)) {
+        ctx.strokeRect(X(r.x) - 4, Y(r.y) - 4, 8, 8);
+        if (++marks > 400) break;
+      }
+    }
+    // stitches over the hard limit
+    px = 0; py = 0;
+    for (const r of asm.recs) {
+      if (r.t === 's') {
+        const ln = Math.hypot(r.x - px, r.y - py) / U;
+        if (ln > CFG.hardStitchMm / 2 && asm.issues.some(i => i.line === r.line && i.level === 'E' && /länger als/.test(i.msg))) {
+          ctx.strokeRect(X(r.x) - 4, Y(r.y) - 4, 8, 8);
+        }
+      }
+      px = r.x; py = r.y;
+    }
+  }
+
+  /* ── UI ───────────────────────────────────────────────────────────────── */
+  const src = $('src');
+  let asm = null, dst = null, selLine = 0, origBody = null, timer = 0;
+
+  function jumpToLine(n) {
+    const lines = src.value.split('\n');
+    let pos = 0;
+    for (let i = 0; i < n - 1 && i < lines.length; i++) pos += lines[i].length + 1;
+    src.focus();
+    src.setSelectionRange(pos, pos + (lines[n - 1] || '').length);
+    src.scrollTop = Math.max(0, (n - 4) * 21);
+    selectLine(n);
+  }
+
+  function selectLine(n) {
+    selLine = n;
+    document.querySelectorAll('#listing tbody tr').forEach(tr => tr.classList.toggle('sel', +tr.dataset.line === n));
+    if (asm) draw(asm, selLine);
+  }
+
+  async function sha256(bytes) {
+    try {
+      const h = await crypto.subtle.digest('SHA-256', bytes);
+      return [...new Uint8Array(h)].map(hex2).join('');
+    } catch { return 'nicht verfügbar (nur über https oder localhost)'; }
+  }
+
+  function renderListing() {
+    const tb = $('listing').tBodies[0];
+    const errLines = new Set(asm.issues.filter(i => i.level === 'E').map(i => i.line));
+    const rows = [];
+    let shown = 0;
+    // byte offsets: record i starts at 512 + 3i
+    for (let i = 0; i < asm.lines.length && shown < CFG.listingLimit; i++) {
+      const ln = i + 1, text = asm.lines[i];
+      if (!text.trim()) continue;
+      shown++;
+      const rr = asm.lineRecs.get(ln);
+      let n = '', bytes = '';
+      if (rr && dst) {
+        const [a, b] = rr; n = String(b - a);
+        const parts = [];
+        for (let k = a; k < Math.min(b, a + 3); k++) parts.push(hex2(dst[512 + 3 * k]) + ' ' + hex2(dst[513 + 3 * k]) + ' ' + hex2(dst[514 + 3 * k]));
+        bytes = parts.join('   ') + (b - a > 3 ? `   … +${b - a - 3}` : '');
+      } else if (rr) { n = String(rr[1] - rr[0]); }
+      rows.push(`<tr data-line="${ln}" class="${errLines.has(ln) ? 'lE' : ''}${ln === selLine ? ' sel' : ''}"><td class="n">${ln}</td><td>${esc(text)}</td><td class="n">${n}</td><td class="hex">${bytes}</td></tr>`);
+    }
+    tb.innerHTML = rows.join('');
+    const total = asm.lines.filter(l => l.trim()).length;
+    $('listNote').textContent = total > shown
+      ? `Gezeigt: die ersten ${int(shown)} von ${int(total)} Zeilen. Eine Zeile anklicken: Ihre Stiche werden in der Vorschau markiert.`
+      : 'Eine Zeile anklicken: Ihre Stiche werden in der Vorschau markiert.';
+  }
+
+  async function run() {
+    asm = assemble(src.value);
+    const errs = asm.issues.filter(i => i.level === 'E'), warns = asm.issues.filter(i => i.level === 'W');
+    dst = null;
+    try { if (asm.recs.length) dst = writeDst(asm); } catch (e) { errs.push({ level: 'E', line: 1, msg: e.message }); }
+
+    const st = $('status');
+    if (!src.value.trim()) { st.dataset.level = ''; st.textContent = 'Noch kein Programm'; }
+    else if (errs.length) { st.dataset.level = 'fail'; st.textContent = `Gestoppt: ${errs.length} ${errs.length === 1 ? 'Fehler' : 'Fehler'}${warns.length ? `, ${warns.length} ${warns.length === 1 ? 'Hinweis' : 'Hinweise'}` : ''}`; }
+    else if (warns.length) { st.dataset.level = 'warn'; st.textContent = `Frei mit ${warns.length} ${warns.length === 1 ? 'Hinweis' : 'Hinweisen'}`; }
+    else { st.dataset.level = 'pass'; st.textContent = 'Frei: keine Fehler, keine Hinweise'; }
+
+    const shownIssues = asm.issues.slice(0, 60);
+    $('issues').innerHTML = shownIssues.map(i =>
+      `<li class="${i.level}"><button type="button" data-line="${i.line}" aria-label="Zu Zeile ${i.line}">${i.level === 'E' ? 'Fehler' : 'Hinweis'} · Z. ${i.line}</button><span>${esc(i.msg)}</span></li>`).join('') +
+      (asm.issues.length > 60 ? `<li><span></span><span>… und ${asm.issues.length - 60} weitere</span></li>` : '');
+
+    // facts
+    const sts = asm.recs.filter(r => r.t === 's');
+    const has = asm.recs.length > 0;
+    $('facts').hidden = !has;
+    if (has) {
+      let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+      for (const r of sts) { minX = Math.min(minX, r.x); maxX = Math.max(maxX, r.x); minY = Math.min(minY, r.y); maxY = Math.max(maxY, r.y); }
+      $('fSt').textContent = int(sts.length);
+      $('fJu').textContent = int(asm.recs.filter(r => r.t === 'j').length);
+      $('fCo').textContent = int(asm.recs.filter(r => r.t === 'c').length);
+      $('fSize').textContent = sts.length ? `${fmt((maxX - minX) / U)} × ${fmt((maxY - minY) / U)} mm` : '—';
+      $('fHoop').textContent = `${fmt(asm.hoop.w, 0)} × ${fmt(asm.hoop.h, 0)} mm`;
+      $('fLong').textContent = `${fmt(asm.longest)} mm`;
+    }
+
+    // output and back-check
+    $('outFacts').hidden = !dst;
+    $('dl').disabled = !dst || errs.length > 0;
+    if (dst) {
+      const fname = asm.name.replace(/[^\w.-]+/g, '_') + '.dst';
+      $('oName').textContent = fname;
+      $('oSize').textContent = `${int(dst.length)} Bytes · ${int(asm.recs.length)} Datensätze`;
+      const back = readDst(dst);
+      const same = back.recs.length === asm.recs.length && back.recs.every((r, i) => r.t === asm.recs[i].t && r.x === asm.recs[i].x && r.y === asm.recs[i].y);
+      $('oBack').innerHTML = same
+        ? `<span class="ok">bestanden</span> · ${int(back.recs.length)} von ${int(asm.recs.length)} Datensätzen gleich`
+        : `<span class="bad">abweichend</span> · gelesen ${int(back.recs.length)}, erwartet ${int(asm.recs.length)}`;
+      if (origBody) {
+        const body = dst.subarray(512);
+        const eq = body.length === origBody.length && body.every((b, i) => b === origBody[i]);
+        $('oOrigT').hidden = $('oOrig').hidden = false;
+        $('oOrig').innerHTML = eq
+          ? `<span class="ok">byte-gleich</span> · alle ${int(body.length)} Bytes nach dem Kopf stimmen mit der Originaldatei überein`
+          : `<span class="bad">nicht gleich</span> · ${int(body.length)} gegen ${int(origBody.length)} Bytes. Seit dem Laden wurde der Text geändert, oder die Datei nutzt Sonderfälle.`;
+      } else { $('oOrigT').hidden = $('oOrig').hidden = true; }
+      $('oHash').textContent = '…';
+      const h = await sha256(dst);
+      if (asm && dst) $('oHash').textContent = h;
+    }
+    renderListing();
+    draw(asm, selLine);
+  }
+
+  function schedule() { clearTimeout(timer); timer = setTimeout(run, 180); }
+
+  function loadSample(key) {
+    const s = SAMPLES[key];
+    origBody = null; selLine = 0;
+    src.value = s.src;
+    $('promptText').textContent = s.prompt;
+    $('sampleNote').textContent = s.note;
+    run();
+  }
+
+  function loadBytes(bytes, fileName, note) {
+    try {
+      src.value = disassemble(bytes, fileName);
+      origBody = (() => { const d = readDst(bytes); return bytes.subarray(512, 512 + 3 * d.recs.length); })();
+      selLine = 0;
+      $('promptText').textContent = 'Kein Prompt: Hier läuft der Weg rückwärts. Die Datei wird in Befehle zurückübersetzt und dann neu übersetzt.';
+      $('sampleNote').textContent = note;
+      run();
+    } catch (e) {
+      $('sampleNote').textContent = 'Die Datei ließ sich nicht lesen: ' + e.message;
+    }
+  }
+
+  document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', () => loadSample(b.dataset.sample)));
+  $('loadReal').addEventListener('click', async () => {
+    $('sampleNote').textContent = 'Lade die Datei …';
+    try {
+      const r = await fetch('beispiel-schlangenfrist-umriss.dst');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const b = new Uint8Array(await r.arrayBuffer());
+      loadBytes(b, 'beispiel-schlangenfrist-umriss.dst', 'Beispiel C: der vereinfachte Umriss meiner Stickdatei SCHLANGENFRIST. Die Datei wird in Befehle zurückübersetzt und neu übersetzt. „Gegen Original“ zeigt, ob jedes Byte gleich bleibt.');
+    } catch (e) {
+      $('sampleNote').textContent = 'Die Beispieldatei ließ sich nicht laden (' + e.message + '). Die Seite muss über einen Webserver laufen.';
+    }
+  });
+  $('file').addEventListener('change', async e => {
+    const f = e.target.files[0];
+    if (!f) return;
+    const b = new Uint8Array(await f.arrayBuffer());
+    loadBytes(b, f.name, `Eigene Datei: ${f.name}. Sie bleibt in diesem Browser.`);
+    e.target.value = '';
+  });
+  src.addEventListener('input', () => { schedule(); });
+  $('issues').addEventListener('click', e => { const b = e.target.closest('button[data-line]'); if (b) jumpToLine(+b.dataset.line); });
+  $('listing').addEventListener('click', e => { const tr = e.target.closest('tr[data-line]'); if (tr) selectLine(+tr.dataset.line); });
+  $('dl').addEventListener('click', () => {
+    if (!dst) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([dst], { type: 'application/octet-stream' }));
+    a.download = $('oName').textContent;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  });
+  $('copySpec').addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(SPEC); $('copyNote').textContent = 'Kopiert. In ein Sprachmodell einfügen, das Motiv beschreiben, die Antwort oben in „Programm“ einfügen.'; }
+    catch { src.value = '; Sprachbeschreibung (kopieren Sie diesen Text von Hand)\n; ' + SPEC.replace(/\n/g, '\n; ') + '\n'; run(); $('copyNote').textContent = 'Kopieren ist hier gesperrt. Die Beschreibung steht jetzt als Kommentar im Programmfeld.'; }
+  });
+
+  // Expose the pure functions for tests (no effect on the page)
+  window.STICHASM = { assemble, writeDst, readDst, disassemble, encodeRecord };
+  loadSample('ok');
+  addEventListener('resize', () => { if (asm) draw(asm, selLine); });
+})();
+</script>
+</body>
+</html>
