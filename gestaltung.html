@@ -230,17 +230,18 @@
     <nav class="pb-tabs" aria-label="Bereiche">
       <a href="#turbo" data-tab-accent="turbo" aria-current="page">Turbo Lovers</a>
       <a href="#reverse" data-tab-accent="purple">Heine</a>
+      <a href="#scheda" data-tab-accent="emerald">SCHEDA</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 03</span> · Dossiers</span>
+    <span class="pb-tally"><span data-folio-now>01 / 04</span> · Dossiers</span>
     <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
     <span class="pb-toolbar__progress" aria-hidden="true"></span>
   </header>
 
   <main>
     <!-- ═══════════ SHEET 1: TURBO LOVERS (INK · ROSE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 03" style="--sheet-z:1">
+    <section class="pb-sheet pb-sheet--stack sheet-lead" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 04" style="--sheet-z:1">
       <div class="wrap dossier-stack">
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
@@ -272,7 +273,7 @@
       </div>
     </section>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="reverse" data-accent="purple" data-log="heine" data-folio="02 / 03" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="reverse" data-accent="purple" data-log="heine" data-folio="02 / 04" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
       </div>
@@ -415,7 +416,86 @@ sew  (70,40)   end
 
     <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="03 / 03" style="--sheet-z:3">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 04" style="--sheet-z:3">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 03 · Werkzeug / Software</p>
+            <h2 class="pb-h2">SCHEDA</h2>
+            <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
+          </div>
+          <figure class="lead-mascot">
+            <img src="assets/scheda-francesca.png" alt="Francesca, das Maskottchen von SCHEDA, mit Baskenmütze, Brille und Aktenordner" width="800" height="899">
+          </figure>
+        </div>
+
+        <figure class="shot pb-plate">
+          <div class="pb-reg" data-register>
+            <div class="pb-window">
+              <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" style="display:block;width:100%;height:auto">
+            </div>
+          </div>
+          <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
+        </figure>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h2>
+            <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
+          </div>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h2>
+            <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h2 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h2>
+            <p>Den Code haben KI-Coding-Agenten nach meinen Vorgaben geschrieben (Claude Code, OpenAI Codex, Gemini). Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
+          </div>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
+            <p>Läuft: Suche über rund 20 offene Quellen, Galerie, Einzel-Download und ZIP-Export mit Quellenliste. Dazu der „Librarian“, der zu einem Künstler oder einer Bewegung Werk für Werk nach Bildern sucht. Offen: Die Desktop-App in Rust/Tauri ist im Aufbau. Artnet bleibt eine Zusatzquelle und hält oft an einer Sicherheitsabfrage an.</p>
+          </div>
+        </div>
+
+        <div class="pb-demo" id="scheda-demo">
+          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
+          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen. Unten eine Demo zum Ausprobieren.</p>
+          <div class="pb-window pb-term scheda-demo">
+            <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <form class="scheda-demo__form" role="search">
+              <label class="pb-sr" for="scheda-demo-q">Suche nach Künstler, Bewegung oder Titel</label>
+              <input id="scheda-demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Künstler, Bewegung oder Titel">
+              <button type="submit">Suchen</button>
+            </form>
+            <div class="scheda-demo__chips" aria-label="Beispielsuchen">
+              <button type="button" data-demo-q="Mario Sironi">Mario Sironi</button>
+              <button type="button" data-demo-q="Egon Schiele">Egon Schiele</button>
+              <button type="button" data-demo-q="Blauer Reiter">Blauer Reiter</button>
+              <button type="button" data-demo-q="Futurismus">Futurismus</button>
+            </div>
+            <div class="pb-term__body scheda-demo__log" data-demo-log aria-live="polite"></div>
+            <div class="scheda-demo__head"><span>Galerie</span><span data-demo-count>0 Werke</span></div>
+            <div class="scheda-demo__grid" data-demo-grid></div>
+            <p class="scheda-demo__note">Demo mit 47 echten Datensätzen aus meinen SCHEDA-Dossiers, offline gespeichert. Keine Live-Suche, keine Bilder.</p>
+          </div>
+        </div>
+
+        <div class="links pb-label">
+          <span>Quellcode privat</span>
+          <span>JavaScript · Node.js · Rust/Tauri · Prototyp v0.8</span>
+          <a href="#scheda-demo">Demo ausprobieren</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SHEET 3: GARDEN OF DESPAIR (PAPER · PRUSSIAN BLUE) ═══════════ -->
+
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="04 / 04" style="--sheet-z:4">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
@@ -423,7 +503,7 @@ sew  (70,40)   end
       <div class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Akte 666</h2>
-          <p class="pb-sectionhead__status">Fig. 03 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
+          <p class="pb-sectionhead__status">Fig. 04 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
         </div>
 
         <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
@@ -470,7 +550,7 @@ sew  (70,40)   end
     </section>
 
     <!-- ═══════════ SHEET 5: ÜBER & FOOTER (INK · RED) ═══════════ -->
-    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:4">
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:5">
       <section class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
