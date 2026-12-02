@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
   <title>Karaya — Dossier</title>
+  <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components/bundle.css">
   <script src="components/bundle.js"></script>
@@ -211,6 +212,32 @@
       .lead-mascot img { width: clamp(150px, 46vw, 220px); }
       .about { grid-template-columns: minmax(0, 1fr); }
     }
+    /* Painted heads: a painting fades out of the top of a sheet into the Ink */
+    /* stacked sheets are already positioned (sticky); position: relative here would break the stack */
+    .sheet--paint { isolation: isolate; overflow: clip; }
+    .sheet--paint:not(.pb-sheet--stack) { position: relative; }
+    .sheet-lead--paint { padding-top: 0; }
+    .paint-head { position: relative; margin-bottom: clamp(-240px, -19vh, -120px); }
+    .paint-head[hidden] { display: none; }
+    .paint-head + .wrap { position: relative; z-index: 1; }
+    .lead-veil { position: relative; height: clamp(360px, 70vh, 760px); line-height: 0; }
+    .lead-veil img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%);
+              mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%); }
+    .lead-veil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
+    .lead-credit { position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--max)) / 2)); top: clamp(16px, 2.4vw, 28px); margin: 0;
+      padding: 4px 8px; background: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); }
+    .lead-credit a { color: inherit; }
+    .sheet--paint .pb-h1, .sheet--paint .pb-h2 { text-shadow: .045em .03em 0 color-mix(in srgb, var(--second-ink) 55%, transparent), 0 0 32px var(--ground); }
+    @media (max-width: 900px) {
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(19vh + 8px); max-width: calc(100% - 2 * var(--gutter)); }
+    }
+    @media (max-width: 760px) {
+      .paint-head { margin-bottom: -18vh; }
+      .lead-veil { height: 58vh; }
+      .lead-veil img { object-position: var(--focus-sm, 46% 40%); }
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(18vh + 8px); }
+    }
       /* Turbo Lovers accent: the shop's own pink on plum */
     [data-accent="turbo"] { --signal: #FF7FB6; --signal-text: #FF7FB6; --on-signal: #2a1020; --second-ink: #7F3F5B; --phosphor: rgba(255, 127, 182, 0.45); --shadow-window: 8px 8px 0 #FF7FB6; }
     .pb-toolbar .pb-tabs a[data-tab-accent="turbo"] { --tab-dot: #FF7FB6; }
@@ -241,7 +268,13 @@
 
   <main>
     <!-- ═══════════ SHEET 1: TURBO LOVERS (INK · ROSE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 04" style="--sheet-z:1">
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 04" style="--sheet-z:1">
+      <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 30%;--focus-sm:62% 30%">
+        <div class="lead-veil">
+          <img src="assets/liebermann-flachsscheuer-1887-1600.jpg" srcset="assets/liebermann-flachsscheuer-1887-800.jpg 800w, assets/liebermann-flachsscheuer-1887-1600.jpg 1600w" sizes="100vw" alt="">
+        </div>
+        <p class="lead-credit">Max Liebermann, Flachsscheuer in Laren, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Max_Liebermann_-_Flachsscheuer_in_Laren_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
       <div class="wrap dossier-stack">
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
@@ -273,9 +306,15 @@
       </div>
     </section>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="reverse" data-accent="purple" data-log="heine" data-folio="02 / 04" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="purple" data-log="heine" data-folio="02 / 04" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
+      </div>
+      <div class="paint-head" data-collage="assets/collagen/heine.jpg">
+        <div class="lead-veil">
+          <img src="assets/eva-bonnier-dressmakers-1887.jpg" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="" loading="lazy">
+        </div>
+        <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
       <div class="wrap dossier-stack sheet-pad">
         <div class="lead-grid lead-grid--solo">
@@ -416,9 +455,16 @@ sew  (70,40)   end
 
     <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 04" style="--sheet-z:3">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 04" style="--sheet-z:3">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
+      </div>
+
+      <div class="paint-head" data-collage="assets/collagen/scheda.jpg" style="--focus:50% 42%;--focus-sm:50% 45%">
+        <div class="lead-veil">
+          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+        </div>
+        <p class="lead-credit">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
@@ -498,6 +544,13 @@ sew  (70,40)   end
     <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="04 / 04" style="--sheet-z:4">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
+      </div>
+
+      <div class="paint-head" data-collage="assets/collagen/akte.jpg" hidden>
+        <div class="lead-veil">
+          <img alt="" loading="lazy">
+        </div>
+        <p class="lead-credit">Collage · Juno Henseler</p>
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
@@ -610,6 +663,30 @@ sew  (70,40)   end
   <script src="assets/dossier-demos.js"></script>
   <script>
     window.PB && PB.init();
+    (function () {
+      var heads = document.querySelectorAll('.paint-head[data-collage]');
+      for (var i = 0; i < heads.length; i++) (function (head) {
+        var url = head.getAttribute('data-collage');
+        if (!url || !window.fetch) return;
+        fetch(url, { method: 'HEAD' }).then(function (res) {
+          if (!res.ok) return;
+          var img = head.querySelector('img');
+          if (!img) return;
+          img.removeAttribute('srcset');
+          img.removeAttribute('sizes');
+          img.removeAttribute('width');
+          img.removeAttribute('height');
+          img.src = url;
+          head.style.removeProperty('--focus');
+          head.style.removeProperty('--focus-sm');
+          head.hidden = false;
+          var sheet = head.closest('.pb-sheet');
+          if (sheet) sheet.classList.add('sheet--paint');
+          var credit = head.querySelector('.lead-credit');
+          if (credit) credit.textContent = 'Collage \u00b7 Juno Henseler';
+        }).catch(function () {});
+      })(heads[i]);
+    })();
   </script>
 </body>
 </html>
