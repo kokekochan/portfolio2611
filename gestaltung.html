@@ -10,7 +10,38 @@
   <link rel="stylesheet" href="components/bundle.css">
   <script src="components/bundle.js"></script>
   <style>
-    :root { --gutter: clamp(16px, 4vw, 56px); --max: 1240px; }
+    :root {
+      --gutter: clamp(16px, 4vw, 56px);
+      --max: 1240px;
+      --stage-head: 380px;
+      --stage-head-pull: -110px;
+      --stage-tl: 540px;
+      --stage-plate: 480px;
+      --stage-workbench: 420px;
+      --stage-screen: 500px;
+      --stage-lore: 440px;
+      --stage-akte: 560px;
+      --mascot-h: 180px;
+      --tl-signal: #FFB8D6;
+      --tl-signal-text: #FFB8D6;
+      --tl-on-signal: #1a0c12;
+      --tl-second-ink: #7F3F5B;
+      --tl-phosphor: rgba(255, 184, 214, 0.45);
+      --tl-frame-bg: #BE1B31;
+    }
+    @media (max-width: 760px) {
+      :root {
+        --stage-head: 240px;
+        --stage-head-pull: -76px;
+        --stage-tl: 440px;
+        --stage-plate: 320px;
+        --stage-workbench: 300px;
+        --stage-screen: 260px;
+        --stage-lore: 420px;
+        --stage-akte: 260px;
+        --mascot-h: 148px;
+      }
+    }
     html, body { margin: 0; overflow-x: clip; }
     .wrap {
       max-width: calc(var(--max) + 2 * var(--gutter));
@@ -21,6 +52,15 @@
     .sheet-pad { padding-block: clamp(52px, 7.5vw, 104px); }
     .sheet-lead { padding-block: clamp(44px, 6vw, 80px) clamp(52px, 7.5vw, 104px); }
     .dossier-stack { display: grid; gap: var(--space-5); }
+    .pb-wordmark { padding: 4px; width: 36px; height: 36px; min-height: 36px; justify-content: center; }
+    .pb-logo-mark { display: block; width: 24px; height: 24px; }
+    .pb-icon-stamp {
+      position: relative; z-index: 1;
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 6px; border: var(--stroke-frame) solid var(--frame); background: var(--ground);
+      box-shadow: var(--shadow-sticker);
+    }
+    .pb-relabel > .pb-icon-stamp { margin-left: 22px; margin-top: 22px; }
     .lead-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, auto);
@@ -31,7 +71,9 @@
     .lead-grid--solo { grid-template-columns: minmax(0, 1fr); }
     .lead-head { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
     .lead-mascot { margin: 0; justify-self: end; align-self: end; overflow: hidden; line-height: 0; }
-    .lead-mascot img { display: block; width: clamp(170px, 22vw, 270px); height: auto; margin-bottom: -14px; }
+    .lead-mascot img { display: block; height: var(--mascot-h); width: auto; margin-bottom: -10px; }
+    .scheda-shot { height: var(--stage-screen); overflow: hidden; background: var(--ground); }
+    .scheda-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     .wide { aspect-ratio: 16 / 10; width: 100%; }
     .shot { margin: 0; display: grid; gap: var(--space-3); }
     .shot figcaption { max-width: 70ch; font-size: 15px; line-height: 22px; color: var(--text-muted); }
@@ -135,7 +177,7 @@
       color: var(--text); cursor: pointer;
     }
     .god-arms button.is-active, .god-arms button:hover { background: var(--signal); border-color: var(--signal); color: var(--on-signal); }
-    /* Heine plates, snake case study & software preview (section purple) */
+    /* Heine plates, snake case study & software preview (section slate) */
     .heine-hex, .heine-rec { margin: 0; font: 13px/1.7 var(--font-mono); white-space: pre; overflow-x: auto; }
     .heine-hex { padding: 18px 18px 20px; aspect-ratio: 4 / 3; box-sizing: border-box; display: grid; align-content: center; }
     .heine-hex__dim { color: var(--text-muted); }
@@ -144,7 +186,7 @@
     .heine-rec { color: var(--text); }
     .heine-rec b { color: var(--signal); }
     .heine-ui {
-      --hui-em: #2a1d3d; --hui-em-hi: var(--signal, #b77cff); --hui-sil: #D4D4CE; --hui-bg: #121114; --hui-panel: #1a181d; --hui-rule: #332d3b;
+      --hui-em: #1c242c; --hui-em-hi: var(--signal, #8fa6bc); --hui-sil: #D4D4CE; --hui-bg: #111316; --hui-panel: #171a1f; --hui-rule: #303c48;
       border: var(--stroke-frame) solid var(--hui-sil); background: var(--hui-bg); color: var(--hui-sil);
       box-shadow: 8px 8px 0 var(--hui-em-hi); font-family: var(--font-mono);
     }
@@ -163,27 +205,81 @@
       padding: 7px 10px; border: 1.5px solid var(--hui-rule); background: var(--hui-bg); color: var(--hui-sil); cursor: pointer;
     }
     .heine-ui button:hover { border-color: var(--hui-em-hi); color: var(--hui-em-hi); }
-    .heine-ui button.is-on { background: var(--hui-em-hi); border-color: var(--hui-em-hi); color: #140d1f; }
+    .heine-ui button.is-on { background: var(--hui-em-hi); border-color: var(--hui-em-hi); color: var(--on-signal, #0e1318); }
     .heine-ui__body { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(240px, .9fr); }
-    .heine-ui__stage { padding: 14px; background: #0e0d10; border-right: 1px solid var(--hui-rule); display: grid; align-items: center; }
-    .heine-ui__stage svg { display: block; width: 100%; height: auto; }
-    .heine-ui__stage svg.is-portrait { width: auto; max-width: 100%; height: min(460px, 68vh); margin: 0 auto; }
+    .heine-ui__stage { padding: 14px; background: #0d0f12; border-right: 1px solid var(--hui-rule); display: grid; align-items: center; height: var(--stage-workbench); box-sizing: border-box; overflow: hidden; }
+    .heine-ui__stage svg, .heine-ui__stage svg.is-portrait { display: block; width: 100%; height: 100%; max-height: 100%; margin: 0; }
     .heine-ui button[hidden] { display: none; }
     .heine-ui__insp { padding: 14px; background: var(--hui-panel); display: grid; gap: 10px; align-content: start; }
     .heine-ui__insp h4 { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--hui-em-hi); border-bottom: 1px solid var(--hui-rule); padding-bottom: 6px; }
     .heine-ui__dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 11.5px; line-height: 1.45; }
-    .heine-ui__dl dt { color: #948da0; text-transform: uppercase; letter-spacing: .06em; }
+    .heine-ui__dl dt { color: #8c96a2; text-transform: uppercase; letter-spacing: .06em; }
     .heine-ui__dl dd { margin: 0; color: var(--hui-sil); overflow-wrap: anywhere; }
     .heine-ui__dl dd b { color: var(--hui-em-hi); }
     .heine-ui__status {
       padding: 7px 12px; background: var(--hui-em); color: var(--hui-sil); border-top: 1px solid var(--hui-rule);
       font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
     }
-    .heine-case { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: var(--space-5, 32px); align-items: start; }
-    .heine-case__img { background: #111; border: var(--stroke-frame) solid var(--frame); padding: clamp(12px, 3vw, 28px); }
-    .heine-case__img img { display: block; width: 100%; height: auto; }
-    .heine-case__main .heine-case__img img { max-height: 82vh; object-fit: contain; }
+    .heine-case { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-5, 32px); align-items: start; }
+    .heine-case__img { background: #111; border: var(--stroke-frame) solid var(--frame); padding: clamp(12px, 2.4vw, 24px); height: var(--stage-plate); box-sizing: border-box; display: grid; place-items: center; overflow: hidden; }
+    .heine-case__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
     @media (max-width: 760px) { .heine-case { grid-template-columns: minmax(0, 1fr); } }
+    /* LORE-LEY interactive VRAM & ablation inspector (dark green / forest) */
+    .lore-ui {
+      --lui-bar: #163222; --lui-hi: var(--signal-text, #4eb87c); --lui-solid: var(--signal, #2d7a4f);
+      --lui-bg: #0b110d; --lui-panel: #111a14; --lui-rule: #253d2e;
+      border: var(--stroke-frame) solid var(--frame); background: var(--lui-bg); color: var(--text);
+      box-shadow: var(--shadow-window); font-family: var(--font-mono);
+      height: var(--stage-lore); box-sizing: border-box;
+      display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden;
+    }
+    .lore-ui__bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px;
+      padding: 8px 12px; background: var(--lui-bar); color: var(--text); border-bottom: 2px solid var(--frame);
+      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+    }
+    .lore-ui__tools {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 9px 12px;
+      background: var(--lui-panel); border-bottom: 1px solid var(--lui-rule);
+    }
+    .lore-ui__group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lore-ui button {
+      font: 700 11px/1 var(--font-mono); letter-spacing: .07em; text-transform: uppercase;
+      padding: 6px 9px; border: 1.5px solid var(--lui-rule); background: var(--lui-bg); color: var(--text); cursor: pointer;
+    }
+    .lore-ui button:hover { border-color: var(--lui-hi); color: var(--lui-hi); }
+    .lore-ui button.is-on { background: var(--lui-solid); border-color: var(--lui-hi); color: var(--on-signal, #ece6da); }
+    .lore-ui__body {
+      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, .9fr);
+      min-height: 0; overflow-y: auto;
+    }
+    .lore-ui__stage { padding: 14px; background: var(--lui-bg); border-right: 1px solid var(--lui-rule); display: grid; gap: 10px; align-content: start; min-width: 0; }
+    .lore-ui__insp { padding: 14px; background: var(--lui-panel); display: grid; gap: 10px; align-content: start; min-width: 0; }
+    .lore-ui__h { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--lui-hi); border-bottom: 1px solid var(--lui-rule); padding-bottom: 5px; }
+    .lore-vram { display: grid; gap: 6px; }
+    .lore-vram[hidden] { display: none; }
+    .lore-vram__track { display: flex; height: 20px; border: 1.5px solid var(--lui-rule); background: #070a08; }
+    .lore-vram__seg { height: 100%; }
+    .lore-vram__seg--w { background: var(--lui-solid); }
+    .lore-vram__seg--kv { background: #64d192; }
+    .lore-vram__seg--free { background: transparent; }
+    .lore-vram__legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 11px; color: var(--text-muted); }
+    .lore-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 12px; line-height: 1.4; }
+    .lore-list li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; padding-top: 6px; border-top: 1px solid var(--lui-rule); }
+    .lore-list li:first-child { border-top: 0; padding-top: 0; }
+    .lore-tag { font-weight: 700; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--lui-hi); white-space: nowrap; }
+    .lore-ui__dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 11.5px; line-height: 1.45; }
+    .lore-ui__dl dt { color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
+    .lore-ui__dl dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
+    .lore-ui__dl dd b { color: var(--lui-hi); }
+    .lore-ui__status {
+      padding: 7px 12px; background: var(--lui-bar); color: var(--text); border-top: 1px solid var(--lui-rule);
+      font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    }
+    @media (max-width: 860px) {
+      .lore-ui__body { grid-template-columns: minmax(0, 1fr); }
+      .lore-ui__stage { border-right: 0; border-bottom: 1px solid var(--lui-rule); }
+    }
     /* Akte 666: Japanese title as a spine along the live station */
     .akte-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 1.8vw, 24px); align-items: stretch; }
     .akte-spine {
@@ -198,7 +294,7 @@
       .akte-spine { writing-mode: horizontal-tb; justify-content: flex-start; padding: 0 0 10px; border-right: 0; border-bottom: 2px solid var(--signal); font-size: clamp(20px, 6.2vw, 28px); letter-spacing: .04em; }
     }
     /* Akte 666 live computer frame */
-    .akte-frame { position: relative; width: 100%; aspect-ratio: 1360 / 880; background: #050303; }
+    .akte-frame { position: relative; width: 100%; height: var(--stage-akte); background: #050303; }
     .akte-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
     @media (max-width: 860px) {
       .heine-ui__body { grid-template-columns: minmax(0, 1fr); }
@@ -209,7 +305,6 @@
       .pb-page { font-size: 16px; }
       .lead-grid { grid-template-columns: minmax(0, 1fr); }
       .lead-mascot { justify-self: start; }
-      .lead-mascot img { width: clamp(150px, 46vw, 220px); }
       .about { grid-template-columns: minmax(0, 1fr); }
     }
     /* Painted heads: a painting fades out of the top of a sheet into the Ink */
@@ -217,10 +312,11 @@
     .sheet--paint { isolation: isolate; overflow: clip; }
     .sheet--paint:not(.pb-sheet--stack) { position: relative; }
     .sheet-lead--paint { padding-top: 0; }
-    .paint-head { position: relative; margin-bottom: clamp(-240px, -19vh, -120px); }
+    .paint-head { position: relative; margin-bottom: var(--stage-head-pull); }
     .paint-head[hidden] { display: none; }
+    .paint-head:not([hidden]) + .sheet-pad { padding-top: var(--space-4); }
     .paint-head + .wrap { position: relative; z-index: 1; }
-    .lead-veil { position: relative; height: clamp(360px, 70vh, 760px); line-height: 0; }
+    .lead-veil { position: relative; height: var(--stage-head); line-height: 0; }
     .lead-veil img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%);
               mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%); }
@@ -230,50 +326,63 @@
     .lead-credit a { color: inherit; }
     .sheet--paint .pb-h1, .sheet--paint .pb-h2 { text-shadow: .045em .03em 0 color-mix(in srgb, var(--second-ink) 55%, transparent), 0 0 32px var(--ground); }
     @media (max-width: 900px) {
-      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(19vh + 8px); max-width: calc(100% - 2 * var(--gutter)); }
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(-1 * var(--stage-head-pull) + 8px); max-width: calc(100% - 2 * var(--gutter)); }
     }
     @media (max-width: 760px) {
-      .paint-head { margin-bottom: -18vh; }
-      .lead-veil { height: 58vh; }
-      .lead-veil img { object-position: var(--focus-sm, 46% 40%); }
-      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(18vh + 8px); }
+      .lead-veil img { object-position: var(--focus-sm, 46% 36%); }
+      .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(-1 * var(--stage-head-pull) + 8px); }
     }
-      /* Turbo Lovers accent: the shop's own pink on plum */
-    [data-accent="turbo"] { --signal: #FF7FB6; --signal-text: #FF7FB6; --on-signal: #2a1020; --second-ink: #7F3F5B; --phosphor: rgba(255, 127, 182, 0.45); --shadow-window: 8px 8px 0 #FF7FB6; }
-    .pb-toolbar .pb-tabs a[data-tab-accent="turbo"] { --tab-dot: #FF7FB6; }
+    /* Custom section accents: Turbo (live-synced), Slate (Heine), Forest (LORE-LEY) */
+    [data-accent="turbo"] {
+      --signal: var(--tl-signal); --signal-text: var(--tl-signal-text); --on-signal: var(--tl-on-signal);
+      --second-ink: var(--tl-second-ink); --phosphor: var(--tl-phosphor); --shadow-window: 8px 8px 0 var(--tl-signal);
+    }
+    .pb-toolbar .pb-tabs a[data-tab-accent="turbo"] { --tab-dot: var(--tl-signal); }
     [data-accent="turbo"] a:hover, [data-accent="turbo"] .pb-readout dd.is-hl, [data-accent="turbo"] .pb-console__log b { color: var(--signal-text); }
+    [data-accent="slate"] {
+      --signal: #8fa6bc; --signal-text: #a5bbd0; --on-signal: #0e1318;
+      --second-ink: #38495a; --phosphor: rgba(143, 166, 188, 0.42); --shadow-window: 8px 8px 0 #8fa6bc;
+    }
+    .pb-toolbar .pb-tabs a[data-tab-accent="slate"] { --tab-dot: #8fa6bc; }
+    [data-accent="slate"] a:hover, [data-accent="slate"] .pb-readout dd.is-hl, [data-accent="slate"] .pb-console__log b { color: var(--signal-text); }
+    [data-accent="forest"] {
+      --signal: #2d7a4f; --signal-text: #4eb87c; --on-signal: #ece6da;
+      --second-ink: #163d28; --phosphor: rgba(45, 122, 79, 0.45); --shadow-window: 8px 8px 0 #2d7a4f;
+    }
+    .pb-toolbar .pb-tabs a[data-tab-accent="forest"] { --tab-dot: #2d7a4f; }
+    [data-accent="forest"] a:hover, [data-accent="forest"] .pb-readout dd.is-hl, [data-accent="forest"] .pb-console__log b { color: var(--signal-text); }
     .lead-grid--status { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 440px); align-items: end; }
     .lead-status { margin: 0 0 var(--space-4); }
     .lead-status .pb-readout { padding: 16px 18px 18px; }
     @media (max-width: 900px) { .lead-grid--status { grid-template-columns: minmax(0, 1fr); } .lead-status { max-width: 520px; } }
-    .tl-frame { position: relative; width: 100%; aspect-ratio: 16 / 10; background: #7F3F5B; }
+    .tl-frame { position: relative; width: 100%; height: var(--stage-tl); background: var(--tl-frame-bg, #BE1B31); }
     .tl-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
-    @media (max-width: 760px) { .tl-frame { aspect-ratio: 9 / 16; } }
   </style>
 </head>
 <body class="pb-page">
   <header class="pb-toolbar" data-accent="turbo">
-    <a class="pb-wordmark" href="#turbo">Karaya</a>
+    <a class="pb-wordmark" href="#turbo" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></a>
     <nav class="pb-tabs" aria-label="Bereiche">
       <a href="#turbo" data-tab-accent="turbo" aria-current="page">Turbo Lovers</a>
-      <a href="#reverse" data-tab-accent="purple">Heine</a>
+      <a href="#reverse" data-tab-accent="slate">Heine</a>
       <a href="#scheda" data-tab-accent="emerald">SCHEDA</a>
+      <a href="#loreley" data-tab-accent="forest">LORE-LEY</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 04</span> · Dossiers</span>
+    <span class="pb-tally"><span data-folio-now>01 / 05</span> · Dossiers</span>
     <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
     <span class="pb-toolbar__progress" aria-hidden="true"></span>
   </header>
 
   <main>
-    <!-- ═══════════ SHEET 1: TURBO LOVERS (INK · ROSE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 04" style="--sheet-z:1">
-      <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 30%;--focus-sm:62% 30%">
+    <!-- ═══════════ SHEET 1: TURBO LOVERS (INK · LIVE THEME) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 05" style="--sheet-z:1">
+      <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 25%;--focus-sm:45% 28%">
         <div class="lead-veil">
-          <img src="assets/liebermann-flachsscheuer-1887-1600.jpg" srcset="assets/liebermann-flachsscheuer-1887-800.jpg 800w, assets/liebermann-flachsscheuer-1887-1600.jpg 1600w" sizes="100vw" alt="">
+          <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="">
         </div>
-        <p class="lead-credit">Max Liebermann, Flachsscheuer in Laren, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Max_Liebermann_-_Flachsscheuer_in_Laren_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit">John William Waterhouse, Consulting the Oracle, 1884 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Consulting_the_Oracle_-_Tate_Britain.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
       <div class="wrap dossier-stack">
         <div class="lead-grid lead-grid--status">
@@ -287,7 +396,7 @@
             <dl class="pb-readout">
                 <dt>Typ</dt><dd>Ein-Produkt-Shop</dd>
                 <dt>Bild</dt><dd class="is-hl">Herz aus Punkten, Punktkarte</dd>
-                <dt>Farben</dt><dd>#7F3F5B · #FF7FB6</dd>
+                <dt>Farben</dt><dd data-tl-colors>Amy Rose · #BE1B31 · #FFB8D6</dd>
                 <dt>Schrift</dt><dd>Monospace</dd>
                 <dt>Zahlung</dt><dd>nur Monero</dd>
             </dl>
@@ -296,7 +405,7 @@
         <figure class="shot">
           <div class="pb-window">
             <div class="pb-window__bar"><code>turbo-lovers/index.html · live</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="tl-frame"><iframe src="turbo-lovers/index.html" title="Turbo Lovers, der Shop live" loading="lazy"></iframe></div>
+            <div class="tl-frame"><iframe src="turbo-lovers/index.html" title="Turbo Lovers, der Shop live"></iframe></div>
           </div>
           <figcaption>Der echte Shop, live im Portfolio. Klicken, scrollen und durch den Shop gehen.</figcaption>
         </figure>
@@ -306,23 +415,32 @@
       </div>
     </section>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="purple" data-log="heine" data-folio="02 / 04" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="slate" data-log="heine" data-folio="02 / 05" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
       </div>
-      <div class="paint-head" data-collage="assets/collagen/heine.jpg">
+      <div class="paint-head" data-collage="assets/collagen/heine.jpg" style="--focus:50% 36%;--focus-sm:50% 38%">
         <div class="lead-veil">
-          <img src="assets/eva-bonnier-dressmakers-1887.jpg" srcset="assets/eva-bonnier-dressmakers-1887-800.jpg 800w, assets/eva-bonnier-dressmakers-1887.jpg 1340w" sizes="100vw" width="1340" height="1028" alt="" loading="lazy">
+          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 800w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
         </div>
-        <p class="lead-credit">Eva Bonnier, Dressmakers, 1887 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/Category:Eva_Bonnier" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit">Adolph Menzel, Das Eisenwalzwerk, 1875 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
       <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--solo">
+        <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Analyse</p>
             <h2 class="pb-h2">Heine</h2>
             <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
           </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
+              <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
+              <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
+              <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
+            </dl>
+          </figure>
         </div>
 
         <div class="heine-case">
@@ -340,16 +458,6 @@
             </div>
             <figcaption>Kopf der Schlange. Die Flächen sind als Füllstich mit Unterlage angelegt, meist mit 0,35 mm Reihenabstand. Die Stickdatei hat 45.148 Stiche und 238 Sprünge in drei Farben.</figcaption>
           </figure>
-        </div>
-
-        <div class="pb-window pb-crt" style="max-width:640px">
-          <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-          <dl class="pb-readout" style="padding:18px 20px 20px">
-            <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
-            <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
-            <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
-            <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
-          </dl>
         </div>
 
         <div class="pb-pair" aria-label="Ausgangsmaterial und Befund">
@@ -399,12 +507,12 @@ sew  (70,40)   end
             <p>Eine Stick-Software, die sich für Profis vertraut anfühlt, aber unabhängig geschrieben ist und offline läuft. Dafür muss ich zuerst genau verstehen, wie Stickmaschinen-Dateien aufgebaut sind und wie die vorhandene Software arbeitet.</p>
           </div>
           <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
             <p>Ich habe die Spezifikation geschrieben: wie man auf der Zeichenfläche arbeitet, die Architektur und die Meilensteine. Ich habe die Regeln festgelegt: kein dekompilierter Code, nur öffentliche Dokumentation und eigene Beobachtung. Fünf Testmotive legen fest, was richtig ist, bevor die Software existiert: Ellbogen, zwei Farben, Linie, Satinsäule, Fenster.</p>
           </div>
-          <div class="pb-note pb-note--ai">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
-            <p>KI-Agenten (Claude Code, Gemini) haben die Prüfwerkzeuge geschrieben und aus dem öffentlichen Handbuch eine durchsuchbare Wissensbasis gebaut: 557 Begriffe, 603 Bedienschritte und 630 Aussagen aus den ersten 85 Seiten, jede mit Seitenverweis. Wie genau diese Aussagen sind, wird als Nächstes stichprobenartig geprüft.</p>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h3>
+            <p>Prüfwerkzeuge und eine durchsuchbare Wissensbasis aus dem öffentlichen Handbuch aufgebaut: 557 Begriffe, 603 Bedienschritte und 630 Aussagen aus den ersten 85 Seiten, jeweils mit Seitenverweis. Die Genauigkeit der Einträge wird als Nächstes stichprobenartig geprüft.</p>
           </div>
           <div class="pb-note">
             <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
@@ -453,9 +561,9 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
+    <!-- ═══════════ SHEET 3: SCHEDA (INK · EMERALD) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 04" style="--sheet-z:3">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 05" style="--sheet-z:3">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
       </div>
@@ -483,7 +591,9 @@ sew  (70,40)   end
           <div class="pb-reg" data-register>
             <div class="pb-window">
               <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-              <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" style="display:block;width:100%;height:auto">
+              <div class="scheda-shot">
+                <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884">
+              </div>
             </div>
           </div>
           <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
@@ -495,12 +605,12 @@ sew  (70,40)   end
             <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
           </div>
           <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h2>
+            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h2>
             <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
           </div>
-          <div class="pb-note pb-note--ai">
-            <h2 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h2>
-            <p>Den Code haben KI-Coding-Agenten nach meinen Vorgaben geschrieben (Claude Code, OpenAI Codex, Gemini). Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
+          <div class="pb-note">
+            <h2 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h2>
+            <p>Umsetzung als lokales Werkzeug mit eigener Galerie, Rechte-Anzeige und ZIP-Export. Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
           </div>
           <div class="pb-note">
             <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
@@ -539,9 +649,110 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 3: GARDEN OF DESPAIR (PAPER · PRUSSIAN BLUE) ═══════════ -->
+    <!-- ═══════════ SHEET 4: LORE-LEY (INK · FOREST) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="04 / 04" style="--sheet-z:4">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="loreley" data-accent="forest" data-log="lore-ley" data-folio="04 / 05" style="--sheet-z:4">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="HOW, NOT IF|8 GB VRAM|ABLATION|LORE-LEY"></div>
+      </div>
+
+      <div class="paint-head" data-collage="assets/collagen/loreley.jpg" style="--focus:50% 62%;--focus-sm:46% 66%">
+        <div class="lead-veil">
+          <img src="assets/boecklin-heiliger-hain-1882-1600.jpg" srcset="assets/boecklin-heiliger-hain-1882-800.jpg 800w, assets/boecklin-heiliger-hain-1882-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+        </div>
+        <p class="lead-credit">Arnold Böcklin, Der heilige Hain, 1882 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:B%C3%B6cklin_-_Der_heilige_Hain,_1882,_110.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid lead-grid--status">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 04 · Experiment / Architektur</p>
+            <h2 class="pb-h2">LORE-LEY</h2>
+            <p class="pb-lede">Wie viel nutzbare Intelligenz lässt sich aus fester Verbraucher-Hardware holen, ohne ein riesiges Cloud-Modell? LORE-LEY zerlegt lokale Agentenarbeit in Datenbank-Speicher, deterministische Werkzeuge und messbare Ablationsstufen auf 8 GB VRAM.</p>
+          </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>lore-ley · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Hardware</dt><dd>RTX 2070 SUPER (8 GB) · Ryzen 5 3600X · 32 GB RAM</dd>
+              <dt>Ziel</dt><dd>Lokaler Coding-Agent &amp; Linux-Umgebung (CachyOS)</dd>
+              <dt>Prinzip</dt><dd class="is-hl">HOW, NOT IF · keine Hardware-Upgrades</dd>
+              <dt>Evidenz</dt><dd>E1–E4 · Klassen T / M-eq / M-ref</dd>
+              <dt>Stand</dt><dd>Forschungsdirektive Rev. 2 · Mess-Harness offen</dd>
+            </dl>
+          </figure>
+        </div>
+
+        <figure class="shot">
+          <span class="pb-label">Experiment-Inspektor · Ablation &amp; Funktions-Split</span>
+          <div class="pb-reg" data-register>
+            <div class="lore-ui" id="loreley-ui">
+              <div class="lore-ui__bar">
+                <span>LORE-LEY · REFERENZSYSTEM RTX 2070 SUPER (8 GB VRAM · SM_75)</span>
+                <span>CACHYOS · ARCH</span>
+              </div>
+              <div class="lore-ui__tools">
+                <div class="lore-ui__group" role="group" aria-label="Ablationsstufen">
+                  <button type="button" data-lore-stage="1" class="is-on" aria-pressed="true">01 Basis</button>
+                  <button type="button" data-lore-stage="2" aria-pressed="false">02 + Speicher</button>
+                  <button type="button" data-lore-stage="3" aria-pressed="false">03 + Deterministik</button>
+                  <button type="button" data-lore-stage="4" aria-pressed="false">04 + Test-Time</button>
+                  <button type="button" data-lore-stage="5" aria-pressed="false">05 + Fire Teams</button>
+                  <button type="button" data-lore-stage="6" aria-pressed="false">06 Voll</button>
+                </div>
+                <div class="lore-ui__group" role="group" aria-label="Ansicht">
+                  <button type="button" data-lore-split aria-pressed="false">Funktions-Split</button>
+                </div>
+              </div>
+              <div class="lore-ui__body">
+                <div class="lore-ui__stage">
+                  <div class="lore-vram" data-lore-vram>
+                    <h4 class="lore-ui__h">VRAM-Aufteilung (8 GB GDDR6 · 448 GB/s)</h4>
+                    <div class="lore-vram__track" data-lore-bar></div>
+                    <div class="lore-vram__legend" data-lore-legend></div>
+                  </div>
+                  <h4 class="lore-ui__h" data-lore-list-title>Aktive Mechanismen</h4>
+                  <ul class="lore-list" data-lore-list></ul>
+                </div>
+                <div class="lore-ui__insp">
+                  <h4 class="lore-ui__h">Messrahmen</h4>
+                  <dl class="lore-ui__dl" data-lore-dl></dl>
+                </div>
+              </div>
+              <div class="lore-ui__status" data-lore-status></div>
+            </div>
+          </div>
+          <figcaption>Interaktives Schema aus der LORE-LEY-Forschungsdirektive (Rev. 2): Jede der 6 Ablationsstufen wird bei gleichem Zeit-, Token- und Energiebudget gegen eine feste Basis verglichen; alle Benchmark-Läufe auf der Ziel-GPU sind als offen (M-ref) markiert.</figcaption>
+        </figure>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich untersuchen will</h3>
+            <p>Welche Teile eines Coding-Agents wirklich neuronale Rechenleistung brauchen — und welche sich schneller und verlässlicher an Datenbanken, Compiler, LSP und deterministische Werkzeuge abgeben lassen.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
+            <p>Die Forschungsdirektive (Rev. 2) mit fester Referenzhardware, 10 Untersuchungsfeldern (Tier 1–3), Evidenzklassen (E1–E4), Nachweiskarten und einem additiven wie Leave-one-out-Ablationsplan formuliert.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Methodik &amp; Prüfung</h3>
+            <p>Keine Behauptungen ohne Primärquelle, keine verschwiegenen Negativergebnisse, Pflicht zu gleichen Compute-Budgets (Wall-Clock, Tokens, Energie) und mindestens 3 Seeds plus eigene Held-out-Aufgaben.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Stand heute</h3>
+            <p>Direktive vollständig festgelegt (Anwendung 1: lokaler Coding-Agent für 10k–100k LOC; Anwendung 2: persistente Linux-Umgebung Lore-Ley auf CachyOS). Offen: Benchmark-Läufe auf der Zielhardware und der erste Mess-Harness.</p>
+          </div>
+        </div>
+
+        <div class="links pb-label">
+          <span>Forschungsdirektive Rev. 2 · intern</span>
+          <span>RTX 2070 SUPER · CachyOS · SQLite / FTS5 / LSP</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SHEET 5: AKTE 666 (INK · RED) ═══════════ -->
+
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="05 / 05" style="--sheet-z:5">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
@@ -556,7 +767,7 @@ sew  (70,40)   end
       <div class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Akte 666</h2>
-          <p class="pb-sectionhead__status">Fig. 04 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
+          <p class="pb-sectionhead__status">Fig. 05 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
         </div>
 
         <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
@@ -582,12 +793,12 @@ sew  (70,40)   end
             <p>Eine gestalterische Interface-Übung auf Basis des Animes „Schwarzesmarken“: Wie würde eine interne 1983er-Überwachungsakte aus der Welt der Serie als echte, bedienbare CRT-Datenstation aussehen?</p>
           </div>
           <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
             <p>Die Adaption der Anime-Vorlage ins Hardware-Terminal-Format: Konzept, Monitor-Anmutung, Monochrom-Rot-Phosphor-Farbraum, Auswahl der Szenenbilder aus dem Anime, deutsche Akten-Texte und visuelle Abnahme aller neun Ansichten.</p>
           </div>
-          <div class="pb-note pb-note--ai">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
-            <p>Umsetzung von HTML, CSS-Gehäuse, Bayer-8×8-Rot-Dithering auf Canvas, getippter Ausgabe und Live-Ortungskarte in reinem JavaScript nach meinen Vorgaben.</p>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h3>
+            <p>HTML, CSS-Gehäuse, Bayer-8×8-Rot-Dithering auf Canvas, getippte Ausgabe und Live-Ortungskarte in reinem JavaScript, abgestimmt auf feste 1360×880-Skalierung im Fenster und Vollbild.</p>
           </div>
           <div class="pb-note">
             <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
@@ -602,15 +813,15 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 5: ÜBER & FOOTER (INK · RED) ═══════════ -->
-    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:5">
+    <!-- ═══════════ SHEET 6: ÜBER & FOOTER (INK · RED) ═══════════ -->
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:6">
       <section class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
           <div class="pb-sectionhead__tools">
             <span class="pb-relabel">
-              <span class="pb-redact" style="--len:10" aria-hidden="true"></span>
-              <span class="pb-dymo">Karaya</span>
+              <span class="pb-redact" style="--len:8" aria-hidden="true"></span>
+              <span class="pb-icon-stamp" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></span>
             </span>
           </div>
         </div>
@@ -618,14 +829,14 @@ sew  (70,40)   end
         <div class="about">
           <div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div>
           <div class="about-text">
-            <p class="pb-lede">Ich komme aus dem Grafikdesign und baue Werkzeuge, die ich selbst brauche: für Bildarchive, Experimente und Handwerk. Den Code schreiben KI-Agenten nach meinen Vorgaben. Gestaltung, Entscheidungen und Prüfung bleiben bei mir.</p>
+            <p class="pb-lede">Ich komme aus dem Grafikdesign und baue Werkzeuge, die ich selbst brauche: für Bildarchive, Experimente und Handwerk. Für die Softwareentwicklung nutze ich KI; Gestaltung, Konzeption und Prüfung liegen bei mir.</p>
 
             <div class="pb-window pb-crt" style="max-width:440px">
               <div class="pb-window__bar"><code>status</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <dl class="pb-readout" style="padding:16px 18px 18px">
                 <dt>Fach</dt><dd>Grafikdesign</dd>
                 <dt>Sprachen</dt><dd>Deutsch, Englisch, Spanisch</dd>
-                <dt>Werkzeuge</dt><dd>Alle Adobe Programme, Claude Code, Codex, Gemini</dd>
+                <dt>Werkzeuge</dt><dd>Alle Adobe Programme, Inkscape / Ink/Stitch, KI-Werkzeuge (Softwareentwicklung)</dd>
                 <dt>Ortszeit</dt><dd data-clock>--:--:--</dd>
               </dl>
             </div>
@@ -658,11 +869,237 @@ sew  (70,40)   end
   </details>
 
   <script src="assets/scheda-demo-data.js"></script>
-  <script src="assets/garden-data.js"></script>
   <script src="assets/heine-snake-data.js"></script>
   <script src="assets/dossier-demos.js"></script>
   <script>
     window.PB && PB.init();
+
+    /* Sync #turbo accent & readout live with Turbo Lovers random/picked theme */
+    (function () {
+      function parseHex(h) {
+        if (!/^#[0-9a-f]{6}$/i.test(String(h || ''))) return null;
+        return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+      }
+      function relLum(rgb) {
+        var c = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+      }
+      function liftToInk(rgb) {
+        var inkLum = 0.0056;
+        var out = rgb.slice();
+        for (var step = 0; step < 12; step++) {
+          if ((relLum(out) + 0.05) / (inkLum + 0.05) >= 4.5) break;
+          out = out.map(function (v) { return Math.min(255, Math.round(v + (255 - v) * 0.22)); });
+        }
+        return '#' + out.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase();
+      }
+      function applyTurboTheme(msg) {
+        var bg = parseHex(msg.bg), fg = parseHex(msg.fg);
+        if (!bg || !fg) return;
+        var lumBg = relLum(bg), lumFg = relLum(fg);
+        var bright = lumFg >= lumBg ? fg : bg;
+        var dark = lumFg >= lumBg ? bg : fg;
+        var sig = liftToInk(bright);
+        var sigRgb = parseHex(sig);
+        var onSig = relLum(sigRgb) > 0.34 ? '#0d0c0b' : '#ece6da';
+        var secHex = '#' + dark.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase();
+        var root = document.documentElement.style;
+        root.setProperty('--tl-signal', sig);
+        root.setProperty('--tl-signal-text', sig);
+        root.setProperty('--tl-on-signal', onSig);
+        root.setProperty('--tl-second-ink', secHex);
+        root.setProperty('--tl-phosphor', 'rgba(' + sigRgb[0] + ',' + sigRgb[1] + ',' + sigRgb[2] + ',0.45)');
+        root.setProperty('--tl-frame-bg', msg.bg);
+        var dd = document.querySelector('[data-tl-colors]');
+        if (dd) dd.textContent = (msg.name ? msg.name + ' \u00b7 ' : '') + msg.bg.toUpperCase() + ' \u00b7 ' + msg.fg.toUpperCase();
+      }
+      window.addEventListener('message', function (ev) {
+        if (ev.data && ev.data.type === 'tl-theme') applyTurboTheme(ev.data);
+      });
+      var tlFrame = document.querySelector('.tl-frame iframe');
+      if (tlFrame) {
+        var ping = function () { try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-get-theme' }, '*'); } catch (e) {} };
+        tlFrame.addEventListener('load', ping);
+        ping();
+      }
+    })();
+
+    /* Interactive LORE-LEY ablation & function-split inspector */
+    (function () {
+      var ui = document.getElementById('loreley-ui');
+      if (!ui) return;
+      var STAGES = {
+        '1': {
+          title: 'Stufe 01 · Konventionelle Basis',
+          wPct: 68, kvPct: 22, wText: 'Gewichte ~5,4 GB (Q4)', kvText: 'KV-Cache ~1,8 GB (4k–16k)', fText: 'Puffer ~0,8 GB',
+          items: [
+            ['Loop', 'Ein einzelnes kleines Code-Modell (GGUF) direkt in 8 GB VRAM'],
+            ['Retrieval', 'Ad-hoc-Dateilesen ohne strukturierte Indexierung'],
+            ['Verifikation', 'Optionaler Testlauf nach Fertigstellung des Entwurfs']
+          ],
+          dl: [
+            ['Konfiguration', '1 · Konventioneller lokaler Coding-Agent'],
+            ['VRAM / RAM', '<b>~7,2 GB</b> / 8 GB VRAM · CPU minimal'],
+            ['Budget', 'Wall-Clock · Tokens · Energie (Referenzkurve)'],
+            ['Klasse', 'T · Direktive Rev. 2 · <b>M-ref offen</b>']
+          ],
+          status: 'STUFE 01 BASIS · VERGLEICHSGRUNDLAGE OHNE STRUKTUR-SPEICHER'
+        },
+        '2': {
+          title: 'Stufe 02 · + Datenbank-Speicher',
+          wPct: 62, kvPct: 20, wText: 'Code-SLM ~5,0 GB', kvText: 'KV-Cache ~1,6 GB', fText: 'Embeddings CPU / Frei ~1,4 GB',
+          items: [
+            ['SQLite + FTS5', 'Volltextsuche und strukturierte Projekt- und Fehlerzustände auf NVMe'],
+            ['sqlite-vec / Graph', 'Semantischer, episodischer und relationaler Wissensspeicher außerhalb der Gewichte'],
+            ['Kontext-Disziplin', 'Modell als semantische Schnittstelle zu strukturierten Abfragen']
+          ],
+          dl: [
+            ['Konfiguration', '2 · Basis + strukturiertes Gedächtnis'],
+            ['VRAM / RAM', '<b>~6,6 GB</b> VRAM · DB & Index auf NVMe / 32 GB RAM'],
+            ['Budget', 'Prefill-Verkürzung durch gezielten Retrieval-Kontext'],
+            ['Klasse', 'T · Ablation 1→2 · <b>M-ref offen</b>']
+          ],
+          status: 'STUFE 02 + SPEICHER · SQLITE, FTS5 & WISSENSGRAPH'
+        },
+        '3': {
+          title: 'Stufe 03 · + Deterministik & Prozeduren',
+          wPct: 58, kvPct: 18, wText: 'Code-SLM ~4,6 GB', kvText: 'KV-Cache ~1,5 GB', fText: 'Puffer ~1,9 GB',
+          items: [
+            ['LSP & tree-sitter', 'Strukturelles Parsing, Symbolsuche und Typen ohne neuronale Tokens'],
+            ['Compiler & Linter', 'Sofortiges hartes Feedback nach jedem Edit vor nächstem Modellschritt'],
+            ['Prozedur-Archiv', 'Ausführbare Abläufe mit Vorbedingungen, Prüf- und Abbruchkriterien']
+          ],
+          dl: [
+            ['Konfiguration', '3 · + Deterministische Werkzeuge & Prozeduren'],
+            ['VRAM / RAM', '<b>~6,1 GB</b> VRAM · LSP / Compiler auf Ryzen 5 3600X'],
+            ['Budget', 'Weniger generierte Tokens pro geprüfter Änderung'],
+            ['Klasse', 'T · Ablation 2→3 · <b>M-ref offen</b>']
+          ],
+          status: 'STUFE 03 + DETERMINISTIK · TREE-SITTER, LSP & PROZEDUREN'
+        },
+        '4': {
+          title: 'Stufe 04 · + Test-Time Compute',
+          wPct: 58, kvPct: 24, wText: 'Code-SLM ~4,6 GB', kvText: 'Prefix-KV + N Samples ~1,9 GB', fText: 'Puffer ~1,5 GB',
+          items: [
+            ['Best-of-N', 'Mehrere unabhängige Kandidaten bei festem Wall-Clock-Budget statt Teil-Offload'],
+            ['Externe Verifier', 'Compiler, Typprüfer und Testsuites filtern Fehlversuche objektiv aus'],
+            ['Prefix-Reuse', 'Gemeinsamer Kontext bleibt für N Läufe im VRAM-Cache']
+          ],
+          dl: [
+            ['Konfiguration', '4 · + Inferenz-Suche & Verifikation'],
+            ['VRAM / RAM', '<b>~6,5 GB</b> VRAM · KV-Cache-Wiederverwendung'],
+            ['Budget', 'Vergleich kleines SLM × N Samples vs. großes Offload-Modell'],
+            ['Klasse', 'T · Ablation 3→4 · <b>M-ref offen</b>']
+          ],
+          status: 'STUFE 04 + TEST-TIME · BEST-OF-N MIT EXTERNEN VERIFIERN'
+        },
+        '5': {
+          title: 'Stufe 05 · + Spezialisierte Fire Teams',
+          wPct: 56, kvPct: 22, wText: 'Geteiltes SLM / Swap ~4,5 GB', kvText: 'Rollen-Kontext ~1,8 GB', fText: 'Swap-Reserve ~1,7 GB',
+          items: [
+            ['Enge Rollen', 'Orchestrierung, Forschung, Ausführung, Falsifikation auf einer GPU'],
+            ['Baseline-Pflicht', 'Vergleich gegen Einzel-Agent + Best-of-N bei identischem Compute'],
+            ['Audit-Spur', 'Jeder Rollenwechsel und Modell-Swap wird als Kostenfaktor mitgeloggt']
+          ],
+          dl: [
+            ['Konfiguration', '5 · + Spezialisierte Fire Teams'],
+            ['VRAM / RAM', '<b>1 GPU gemeinsam</b> (Swap-Kosten im Budget gemessen)'],
+            ['Budget', 'Gegen Einzel-Agent + Best-of-N geprüft'],
+            ['Klasse', 'T · Ablation 4→5 · <b>M-ref offen</b>']
+          ],
+          status: 'STUFE 05 + FIRE TEAMS · GLEICHES BUDGET GEGEN BEST-OF-N'
+        },
+        '6': {
+          title: 'Stufe 06 · Vollarchitektur (Additiv + Leave-One-Out)',
+          wPct: 58, kvPct: 24, wText: 'SLM + Grammatik ~4,6 GB', kvText: 'Prefix-KV ~1,9 GB', fText: 'Systempuffer ~1,5 GB',
+          items: [
+            ['Constrained Output', 'Grammatiken & JSON-Schemas (llama.cpp / Outlines) gegen Formatfehler'],
+            ['Linux-Integration', 'CachyOS · User-Units, D-Bus/Sockets, Sandbox (bwrap / Landlock / seccomp)'],
+            ['Persona getrennt', 'Charakter und Gedächtnis strikt von Systemrechten isoliert']
+          ],
+          dl: [
+            ['Konfiguration', '6 · LORE-LEY Gesamtarchitektur'],
+            ['Testsets', 'Öffentliche + private Held-out-Commits (min. 3 Seeds)'],
+            ['Ablation', 'Additiv (1→6) & Leave-One-Out je Mechanismus'],
+            ['Klasse', 'T · Direktive Rev. 2 · <b>M-ref offen</b>']
+          ],
+          status: 'STUFE 06 VOLL · ADDITIVE & LEAVE-ONE-OUT ABLATION'
+        }
+      };
+      var SPLIT = {
+        title: 'Funktions-Zerlegung des Coding-Agents (Abschnitt 4)',
+        items: [
+          ['NOTWENDIG', 'Planung, unklare Absichtserkennung und Fehlerdiagnose über mehrere Dateien'],
+          ['TEILWEISE', 'Kontextauswahl & Edit-Erzeugung (geführt durch Grammatik, FTS5 und Repo-Map)'],
+          ['NICHT NEURAL', 'Syntax (tree-sitter), Typen/LSP, Compiler-Checks, Tests, Git-Rollback & Sandbox']
+        ],
+        dl: [
+          ['Forschungsfrage', 'Welche Funktion braucht wirklich neuronale Rechenzeit?'],
+          ['Mechanismus', 'Hybrid: SLM als Schnittstelle zu SQLite, LSP & Verifiern'],
+          ['Bewertung', 'Einsparung in Tokens & Wall-Clock je zerlegter Funktion'],
+          ['Evidenzklasse', '<b>E1–E4</b> · Negativbefunde verpflichtend']
+        ],
+        status: 'FUNKTIONS-SPLIT · NEURAL VS. HYBRID VS. DETERMINISTISCH'
+      };
+
+      var activeStage = '1';
+      var showSplit = false;
+      var stageBtns = ui.querySelectorAll('[data-lore-stage]');
+      var splitBtn = ui.querySelector('[data-lore-split]');
+      var vramWrap = ui.querySelector('[data-lore-vram]');
+      var barEl = ui.querySelector('[data-lore-bar]');
+      var legendEl = ui.querySelector('[data-lore-legend]');
+      var listTitle = ui.querySelector('[data-lore-list-title]');
+      var listEl = ui.querySelector('[data-lore-list]');
+      var dlEl = ui.querySelector('[data-lore-dl]');
+      var statusEl = ui.querySelector('[data-lore-status]');
+
+      function render() {
+        var s = STAGES[activeStage] || STAGES['1'];
+        vramWrap.hidden = showSplit;
+        if (!showSplit) {
+          var freePct = Math.max(0, 100 - s.wPct - s.kvPct);
+          barEl.innerHTML =
+            '<span class="lore-vram__seg lore-vram__seg--w" style="width:' + s.wPct + '%"></span>' +
+            '<span class="lore-vram__seg lore-vram__seg--kv" style="width:' + s.kvPct + '%"></span>' +
+            '<span class="lore-vram__seg lore-vram__seg--free" style="width:' + freePct + '%"></span>';
+          legendEl.innerHTML =
+            '<span>' + s.wText + '</span><span>' + s.kvText + '</span><span>' + s.fText + '</span>';
+        }
+        var data = showSplit ? SPLIT : s;
+        listTitle.textContent = data.title;
+        listEl.innerHTML = data.items.map(function (it) {
+          return '<li><span class="lore-tag">' + it[0] + '</span><span>' + it[1] + '</span></li>';
+        }).join('');
+        dlEl.innerHTML = data.dl.map(function (row) {
+          return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
+        }).join('');
+        statusEl.textContent = data.status;
+
+        Array.prototype.forEach.call(stageBtns, function (b) {
+          var on = !showSplit && b.getAttribute('data-lore-stage') === activeStage;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        splitBtn.classList.toggle('is-on', showSplit);
+        splitBtn.setAttribute('aria-pressed', showSplit ? 'true' : 'false');
+      }
+
+      Array.prototype.forEach.call(stageBtns, function (b) {
+        b.addEventListener('click', function () {
+          activeStage = b.getAttribute('data-lore-stage') || '1';
+          showSplit = false;
+          render();
+        });
+      });
+      splitBtn.addEventListener('click', function () {
+        showSplit = !showSplit;
+        render();
+      });
+      render();
+    })();
+
+    /* Auto-swap interim paintings when collages are dropped into assets/collagen/ */
     (function () {
       var heads = document.querySelectorAll('.paint-head[data-collage]');
       for (var i = 0; i < heads.length; i++) (function (head) {
@@ -677,8 +1114,8 @@ sew  (70,40)   end
           img.removeAttribute('width');
           img.removeAttribute('height');
           img.src = url;
-          head.style.removeProperty('--focus');
-          head.style.removeProperty('--focus-sm');
+          head.style.setProperty('--focus', '50% 0%');
+          head.style.setProperty('--focus-sm', '50% 0%');
           head.hidden = false;
           var sheet = head.closest('.pb-sheet');
           if (sheet) sheet.classList.add('sheet--paint');
