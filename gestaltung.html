@@ -18,16 +18,16 @@
       --stage-tl: 540px;
       --stage-plate: 480px;
       --stage-workbench: 420px;
-      --stage-screen: 500px;
+      --stage-screen: 360px;
       --stage-lore: 440px;
       --stage-akte: 560px;
       --mascot-h: 180px;
-      --tl-signal: #FFB8D6;
-      --tl-signal-text: #FFB8D6;
-      --tl-on-signal: #1a0c12;
-      --tl-second-ink: #7F3F5B;
-      --tl-phosphor: rgba(255, 184, 214, 0.45);
-      --tl-frame-bg: #BE1B31;
+      --tl-signal: #F5EEE4;
+      --tl-signal-text: #F5EEE4;
+      --tl-on-signal: #0d0c0b;
+      --tl-second-ink: #741022;
+      --tl-phosphor: rgba(245, 238, 228, 0.45);
+      --tl-frame-bg: #741022;
     }
     @media (max-width: 760px) {
       :root {
@@ -36,7 +36,7 @@
         --stage-tl: 440px;
         --stage-plate: 320px;
         --stage-workbench: 300px;
-        --stage-screen: 260px;
+        --stage-screen: 220px;
         --stage-lore: 420px;
         --stage-akte: 260px;
         --mascot-h: 148px;
@@ -74,6 +74,22 @@
     .lead-mascot img { display: block; height: var(--mascot-h); width: auto; margin-bottom: -10px; }
     .scheda-shot { height: var(--stage-screen); overflow: hidden; background: var(--ground); }
     .scheda-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    #scheda .dossier-stack { gap: var(--space-4); }
+    #scheda .sheet-pad { padding-bottom: clamp(36px, 5vw, 64px); }
+    #scheda .pb-note { padding: 14px 22px 16px 0; }
+    #scheda .pb-note:nth-child(even) { padding: 14px 0 16px 22px; }
+    @media (max-width: 760px) { #scheda .pb-note, #scheda .pb-note:nth-child(even) { padding: 14px 0 16px; } }
+    .scheda-fold { border: var(--stroke-frame) solid var(--frame); background: var(--ground); }
+    .scheda-fold > summary {
+      padding: 12px 16px; cursor: pointer; font: 700 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+      color: var(--signal); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    }
+    .scheda-fold > summary::-webkit-details-marker { display: none; }
+    .scheda-fold > summary::after { content: "+ Öffnen"; color: var(--text-muted); }
+    .scheda-fold[open] > summary::after { content: "− Schließen"; }
+    .scheda-fold .scheda-demo { margin-top: 0; border: 0; border-top: var(--stroke-hair) solid var(--rule); box-shadow: none; }
+    .scheda-demo__log { min-height: 64px; }
+    .scheda-demo__grid { max-height: 240px; padding: 12px; gap: 10px; }
     .wide { aspect-ratio: 16 / 10; width: 100%; }
     .shot { margin: 0; display: grid; gap: var(--space-3); }
     .shot figcaption { max-width: 70ch; font-size: 15px; line-height: 22px; color: var(--text-muted); }
@@ -363,7 +379,7 @@
   <header class="pb-toolbar" data-accent="turbo">
     <a class="pb-wordmark" href="#turbo" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></a>
     <nav class="pb-tabs" aria-label="Bereiche">
-      <a href="#turbo" data-tab-accent="turbo" aria-current="page">Turbo Lovers</a>
+      <a href="#turbo" data-tab-accent="turbo" aria-current="page">love.rs</a>
       <a href="#reverse" data-tab-accent="slate">Heine</a>
       <a href="#scheda" data-tab-accent="emerald">SCHEDA</a>
       <a href="#loreley" data-tab-accent="forest">LORE-LEY</a>
@@ -376,8 +392,8 @@
   </header>
 
   <main>
-    <!-- ═══════════ SHEET 1: TURBO LOVERS (INK · LIVE THEME) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="turbo lovers" data-folio="01 / 05" style="--sheet-z:1">
+    <!-- ═══════════ SHEET 1: LOVE.RS (INK · LIVE THEME) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="01 / 05" style="--sheet-z:1">
       <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 25%;--focus-sm:45% 28%">
         <div class="lead-veil">
           <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="">
@@ -388,29 +404,28 @@
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 01 · Website / Shop <span class="pb-cursor" aria-hidden="true"></span></p>
-            <h1 class="pb-h1">Turbo Lovers</h1>
+            <h1 class="pb-h1">love.rs</h1>
             <p class="pb-lede">Ein Shop für ein einziges Produkt. Ein Herz aus Lichtpunkten auf einer Weltkarte aus Punkten, in Rosa auf Pflaume, gesetzt in Monospace. Unten läuft der echte Shop.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>turbo lovers · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <div class="pb-window__bar"><code>love.rs · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
                 <dt>Typ</dt><dd>Ein-Produkt-Shop</dd>
                 <dt>Bild</dt><dd class="is-hl">Herz aus Punkten, Punktkarte</dd>
-                <dt>Farben</dt><dd data-tl-colors>Amy Rose · #BE1B31 · #FFB8D6</dd>
+                <dt>Farben</dt><dd data-tl-colors>Saya · #741022 · #F5EEE4</dd>
                 <dt>Schrift</dt><dd>Monospace</dd>
-                <dt>Zahlung</dt><dd>nur Monero</dd>
             </dl>
           </figure>
         </div>
         <figure class="shot">
           <div class="pb-window">
             <div class="pb-window__bar"><code>turbo-lovers/index.html · live</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <div class="tl-frame"><iframe src="turbo-lovers/index.html" title="Turbo Lovers, der Shop live"></iframe></div>
+            <div class="tl-frame"><iframe src="turbo-lovers/index.html" title="love.rs, der Shop live"></iframe></div>
           </div>
           <figcaption>Der echte Shop, live im Portfolio. Klicken, scrollen und durch den Shop gehen.</figcaption>
         </figure>
         <div class="links pb-label">
-          <a href="turbo-lovers/index.html" target="_blank" rel="noopener">Turbo Lovers im Vollbild öffnen ↗</a>
+          <a href="turbo-lovers/index.html" target="_blank" rel="noopener">love.rs im Vollbild öffnen ↗</a>
         </div>
       </div>
     </section>
@@ -618,33 +633,36 @@ sew  (70,40)   end
           </div>
         </div>
 
-        <div class="pb-demo" id="scheda-demo">
+        <div class="pb-demo" id="scheda-demo" style="padding:14px 16px;gap:8px">
           <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
-          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen. Unten eine Demo zum Ausprobieren.</p>
-          <div class="pb-window pb-term scheda-demo">
-            <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <form class="scheda-demo__form" role="search">
-              <label class="pb-sr" for="scheda-demo-q">Suche nach Künstler, Bewegung oder Titel</label>
-              <input id="scheda-demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Künstler, Bewegung oder Titel">
-              <button type="submit">Suchen</button>
-            </form>
-            <div class="scheda-demo__chips" aria-label="Beispielsuchen">
-              <button type="button" data-demo-q="Mario Sironi">Mario Sironi</button>
-              <button type="button" data-demo-q="Egon Schiele">Egon Schiele</button>
-              <button type="button" data-demo-q="Blauer Reiter">Blauer Reiter</button>
-              <button type="button" data-demo-q="Futurismus">Futurismus</button>
+          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen.</p>
+          <details class="scheda-fold">
+            <summary>Offline-Demo öffnen · 47 echte Datensätze</summary>
+            <div class="pb-window pb-term scheda-demo">
+              <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <form class="scheda-demo__form" role="search">
+                <label class="pb-sr" for="scheda-demo-q">Suche nach Künstler, Bewegung oder Titel</label>
+                <input id="scheda-demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Künstler, Bewegung oder Titel">
+                <button type="submit">Suchen</button>
+              </form>
+              <div class="scheda-demo__chips" aria-label="Beispielsuchen">
+                <button type="button" data-demo-q="Mario Sironi">Mario Sironi</button>
+                <button type="button" data-demo-q="Egon Schiele">Egon Schiele</button>
+                <button type="button" data-demo-q="Blauer Reiter">Blauer Reiter</button>
+                <button type="button" data-demo-q="Futurismus">Futurismus</button>
+              </div>
+              <div class="pb-term__body scheda-demo__log" data-demo-log aria-live="polite"></div>
+              <div class="scheda-demo__head"><span>Galerie</span><span data-demo-count>0 Werke</span></div>
+              <div class="scheda-demo__grid" data-demo-grid></div>
+              <p class="scheda-demo__note">Demo mit 47 echten Datensätzen aus meinen SCHEDA-Dossiers, offline gespeichert. Keine Live-Suche, keine Bilder.</p>
             </div>
-            <div class="pb-term__body scheda-demo__log" data-demo-log aria-live="polite"></div>
-            <div class="scheda-demo__head"><span>Galerie</span><span data-demo-count>0 Werke</span></div>
-            <div class="scheda-demo__grid" data-demo-grid></div>
-            <p class="scheda-demo__note">Demo mit 47 echten Datensätzen aus meinen SCHEDA-Dossiers, offline gespeichert. Keine Live-Suche, keine Bilder.</p>
-          </div>
+          </details>
         </div>
 
         <div class="links pb-label">
           <span>Quellcode privat</span>
           <span>JavaScript · Node.js · Rust/Tauri · Prototyp v0.8</span>
-          <a href="#scheda-demo">Demo ausprobieren</a>
+          <a href="#scheda-demo">Demo öffnen</a>
         </div>
       </div>
     </section>
@@ -752,16 +770,16 @@ sew  (70,40)   end
 
     <!-- ═══════════ SHEET 5: AKTE 666 (INK · RED) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="05 / 05" style="--sheet-z:5">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="akte666" data-accent="red" data-log="akte 666" data-folio="05 / 05" style="--sheet-z:5">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
 
-      <div class="paint-head" data-collage="assets/collagen/akte.jpg" hidden>
+      <div class="paint-head" data-collage="assets/collagen/akte.jpg" style="--focus:50% 34%;--focus-sm:50% 34%">
         <div class="lead-veil">
-          <img alt="" loading="lazy">
+          <img src="akte-666/bilder/katia-06.jpg" alt="" loading="lazy">
         </div>
-        <p class="lead-credit">Collage · Juno Henseler</p>
+        <p class="lead-credit">Schwarzesmarken (2016) · Szenenbild · Katia Waldheim</p>
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
