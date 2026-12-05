@@ -18,10 +18,9 @@
       --stage-tl: 540px;
       --stage-plate: 480px;
       --stage-workbench: 420px;
-      --stage-screen: 360px;
+      --stage-screen: 460px;
       --stage-lore: 440px;
       --stage-akte: 560px;
-      --mascot-h: 180px;
       --tl-signal: #F5EEE4;
       --tl-signal-text: #F5EEE4;
       --tl-on-signal: #0d0c0b;
@@ -36,10 +35,9 @@
         --stage-tl: 440px;
         --stage-plate: 320px;
         --stage-workbench: 300px;
-        --stage-screen: 220px;
+        --stage-screen: 260px;
         --stage-lore: 420px;
         --stage-akte: 260px;
-        --mascot-h: 148px;
       }
     }
     html, body { margin: 0; overflow-x: clip; }
@@ -55,12 +53,35 @@
     .pb-wordmark { padding: 4px; width: 36px; height: 36px; min-height: 36px; justify-content: center; }
     .pb-logo-mark { display: block; width: 24px; height: 24px; }
     .pb-icon-stamp {
-      position: relative; z-index: 1;
       display: inline-flex; align-items: center; justify-content: center;
-      padding: 6px; border: var(--stroke-frame) solid var(--frame); background: var(--ground);
-      box-shadow: var(--shadow-sticker);
+      padding: 6px; border: 1.5px solid var(--rule); background: var(--ground);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--signal) 42%, #000);
     }
-    .pb-relabel > .pb-icon-stamp { margin-left: 22px; margin-top: 22px; }
+    .title-row { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 16px); }
+    .app-logo { flex: none; width: clamp(34px, 3.6vw, 44px); height: clamp(34px, 3.6vw, 44px); display: block; }
+    /* Unified dark-hardware identity (modeled on LORE-LEY inspector) */
+    .pb-band__run, .pb-band--alt .pb-band__run {
+      background: var(--ground); color: var(--text-muted);
+      border-top: 2px solid var(--signal); border-bottom: 1px solid var(--rule);
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; padding: 7px 0;
+      box-shadow: none;
+    }
+    .pb-band__run span::after { color: var(--signal); opacity: .75; }
+    .pb-window {
+      border: 1.5px solid var(--rule); background: var(--panel);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--signal) 42%, #000);
+    }
+    @media (max-width: 760px) {
+      .pb-window { box-shadow: 3px 3px 0 color-mix(in srgb, var(--signal) 42%, #000); }
+    }
+    .pb-window__bar {
+      background: color-mix(in srgb, var(--signal) 15%, var(--panel)); color: var(--text);
+      border-bottom: 1px solid var(--rule); padding: 6px 12px;
+      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .12em;
+    }
+    .pb-window__controls i { width: 9px; height: 9px; border: 1.5px solid var(--text-muted); opacity: .65; }
+    .pb-window__controls i:last-child { background: var(--signal); border-color: var(--signal); opacity: .9; }
+    .pb-demo { border: 1.5px solid var(--rule); background: color-mix(in srgb, var(--panel) 55%, var(--ground)); }
     .lead-grid {
       display: grid;
       grid-template-columns: minmax(0, 1.35fr) minmax(0, auto);
@@ -70,16 +91,11 @@
     }
     .lead-grid--solo { grid-template-columns: minmax(0, 1fr); }
     .lead-head { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
-    .lead-mascot { margin: 0; justify-self: end; align-self: end; overflow: hidden; line-height: 0; }
-    .lead-mascot img { display: block; height: var(--mascot-h); width: auto; margin-bottom: -10px; }
     .scheda-shot { height: var(--stage-screen); overflow: hidden; background: var(--ground); }
     .scheda-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
     #scheda .dossier-stack { gap: var(--space-4); }
-    #scheda .sheet-pad { padding-bottom: clamp(36px, 5vw, 64px); }
-    #scheda .pb-note { padding: 14px 22px 16px 0; }
-    #scheda .pb-note:nth-child(even) { padding: 14px 0 16px 22px; }
-    @media (max-width: 760px) { #scheda .pb-note, #scheda .pb-note:nth-child(even) { padding: 14px 0 16px; } }
-    .scheda-fold { border: var(--stroke-frame) solid var(--frame); background: var(--ground); }
+    #scheda .sheet-pad { padding-bottom: clamp(40px, 5vw, 68px); }
+    .scheda-fold { border: 1.5px solid var(--rule); background: var(--ground); }
     .scheda-fold > summary {
       padding: 12px 16px; cursor: pointer; font: 700 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
       color: var(--signal); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -203,13 +219,13 @@
     .heine-rec b { color: var(--signal); }
     .heine-ui {
       --hui-em: #1c242c; --hui-em-hi: var(--signal, #8fa6bc); --hui-sil: #D4D4CE; --hui-bg: #111316; --hui-panel: #171a1f; --hui-rule: #303c48;
-      border: var(--stroke-frame) solid var(--hui-sil); background: var(--hui-bg); color: var(--hui-sil);
-      box-shadow: 8px 8px 0 var(--hui-em-hi); font-family: var(--font-mono);
+      border: 1.5px solid var(--hui-rule); background: var(--hui-bg); color: var(--hui-sil);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--hui-em-hi) 42%, #000); font-family: var(--font-mono);
     }
     .heine-ui__bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px;
-      padding: 8px 12px; background: var(--hui-em); color: var(--hui-sil); border-bottom: 2px solid var(--hui-sil);
-      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+      padding: 6px 12px; background: color-mix(in srgb, var(--hui-em-hi) 15%, var(--hui-panel)); color: var(--hui-sil); border-bottom: 1px solid var(--hui-rule);
+      font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
     }
     .heine-ui__tools {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding: 10px 12px;
@@ -244,15 +260,15 @@
     .lore-ui {
       --lui-bar: #163222; --lui-hi: var(--signal-text, #4eb87c); --lui-solid: var(--signal, #2d7a4f);
       --lui-bg: #0b110d; --lui-panel: #111a14; --lui-rule: #253d2e;
-      border: var(--stroke-frame) solid var(--frame); background: var(--lui-bg); color: var(--text);
-      box-shadow: var(--shadow-window); font-family: var(--font-mono);
+      border: 1.5px solid var(--lui-rule); background: var(--lui-bg); color: var(--text);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--lui-solid) 45%, #000); font-family: var(--font-mono);
       height: var(--stage-lore); box-sizing: border-box;
       display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden;
     }
     .lore-ui__bar {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px;
-      padding: 8px 12px; background: var(--lui-bar); color: var(--text); border-bottom: 2px solid var(--frame);
-      font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700;
+      padding: 6px 12px; background: color-mix(in srgb, var(--lui-solid) 18%, var(--lui-panel)); color: var(--text); border-bottom: 1px solid var(--lui-rule);
+      font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
     }
     .lore-ui__tools {
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 9px 12px;
@@ -333,7 +349,7 @@
     .paint-head:not([hidden]) + .sheet-pad { padding-top: var(--space-4); }
     .paint-head + .wrap { position: relative; z-index: 1; }
     .lead-veil { position: relative; height: var(--stage-head); line-height: 0; }
-    .lead-veil img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
+    .lead-veil img, .lead-veil video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%);
               mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%); }
     .lead-veil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
@@ -345,7 +361,7 @@
       .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(-1 * var(--stage-head-pull) + 8px); max-width: calc(100% - 2 * var(--gutter)); }
     }
     @media (max-width: 760px) {
-      .lead-veil img { object-position: var(--focus-sm, 46% 36%); }
+      .lead-veil img, .lead-veil video { object-position: var(--focus-sm, 46% 36%); }
       .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(-1 * var(--stage-head-pull) + 8px); }
     }
     /* Custom section accents: Turbo (live-synced), Slate (Heine), Forest (LORE-LEY) */
@@ -404,7 +420,10 @@
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 01 · Website / Shop <span class="pb-cursor" aria-hidden="true"></span></p>
-            <h1 class="pb-h1">love.rs</h1>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 7h5v2h4V7h5v5l-7 7-7-7z" fill="#ece6da"/><rect x="10" y="10" width="4" height="4" fill="var(--signal)"/></svg>
+              <h1 class="pb-h1">love.rs</h1>
+            </div>
             <p class="pb-lede">Ein Shop für ein einziges Produkt. Ein Herz aus Lichtpunkten auf einer Weltkarte aus Punkten, in Rosa auf Pflaume, gesetzt in Monospace. Unten läuft der echte Shop.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
@@ -412,7 +431,7 @@
             <dl class="pb-readout">
                 <dt>Typ</dt><dd>Ein-Produkt-Shop</dd>
                 <dt>Bild</dt><dd class="is-hl">Herz aus Punkten, Punktkarte</dd>
-                <dt>Farben</dt><dd data-tl-colors>Saya · #741022 · #F5EEE4</dd>
+                <dt>Farben</dt><dd data-tl-colors>Bilebirth · #741022 · #F5EEE4</dd>
                 <dt>Schrift</dt><dd>Monospace</dd>
             </dl>
           </figure>
@@ -444,7 +463,10 @@
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Analyse</p>
-            <h2 class="pb-h2">Heine</h2>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="3" height="14" fill="#ece6da"/><rect x="16" y="5" width="3" height="14" fill="#ece6da"/><polygon points="8,14 16,8 16,12 8,18" fill="var(--signal)"/></svg>
+              <h2 class="pb-h2">Heine</h2>
+            </div>
             <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
@@ -591,14 +613,24 @@ sew  (70,40)   end
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid">
+        <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 03 · Werkzeug / Software</p>
-            <h2 class="pb-h2">SCHEDA</h2>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="7" height="2" fill="var(--signal)"/><rect x="5" y="7" width="14" height="12" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="8" y="11" width="8" height="2" fill="var(--signal)"/><rect x="8" y="14" width="5" height="2" fill="#ece6da"/></svg>
+              <h2 class="pb-h2">SCHEDA</h2>
+            </div>
             <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
           </div>
-          <figure class="lead-mascot">
-            <img src="assets/scheda-francesca.png" alt="Francesca, das Maskottchen von SCHEDA, mit Baskenmütze, Brille und Aktenordner" width="800" height="899">
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>scheda · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Version</dt><dd class="is-hl">v0.8 · Prototyp</dd>
+              <dt>Quellen</dt><dd>rund 20 offene Museumsarchive</dd>
+              <dt>Läuft</dt><dd>Suche, Galerie, Download, ZIP mit Quellenliste</dd>
+              <dt>Technik</dt><dd>JavaScript · Node.js · Rust/Tauri</dd>
+              <dt>Offen</dt><dd>Desktop-App in Rust/Tauri</dd>
+            </dl>
           </figure>
         </div>
 
@@ -685,7 +717,10 @@ sew  (70,40)   end
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
             <p class="pb-label" style="margin:0">Fig. 04 · Experiment / Architektur</p>
-            <h2 class="pb-h2">LORE-LEY</h2>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="10.5" y="5" width="3" height="14" fill="#ece6da"/><polygon points="10.5,12.5 5,7 5,4.5 10.5,10" fill="var(--signal-text)"/><polygon points="13.5,12.5 19,7 19,4.5 13.5,10" fill="var(--signal-text)"/></svg>
+              <h2 class="pb-h2">LORE-LEY</h2>
+            </div>
             <p class="pb-lede">Wie viel nutzbare Intelligenz lässt sich aus fester Verbraucher-Hardware holen, ohne ein riesiges Cloud-Modell? LORE-LEY zerlegt lokale Agentenarbeit in Datenbank-Speicher, deterministische Werkzeuge und messbare Ablationsstufen auf 8 GB VRAM.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
@@ -775,7 +810,7 @@ sew  (70,40)   end
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
 
-      <div class="paint-head" data-collage="assets/collagen/akte.jpg" style="--focus:50% 34%;--focus-sm:50% 34%">
+      <div class="paint-head" data-collage="assets/collagen/akte.jpg" data-loop="assets/collagen/akte-loop.mp4" style="--focus:50% 34%;--focus-sm:50% 34%">
         <div class="lead-veil">
           <img src="akte-666/bilder/katia-06.jpg" alt="" loading="lazy">
         </div>
@@ -784,7 +819,10 @@ sew  (70,40)   end
 
       <div class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
-          <h2 class="pb-h2">Akte 666</h2>
+          <div class="title-row">
+            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="11" y="7" width="2" height="10" fill="var(--signal)"/><rect x="7" y="11" width="10" height="2" fill="var(--signal)"/></svg>
+            <h2 class="pb-h2">Akte 666</h2>
+          </div>
           <p class="pb-sectionhead__status">Fig. 05 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
         </div>
 
@@ -837,10 +875,7 @@ sew  (70,40)   end
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
           <div class="pb-sectionhead__tools">
-            <span class="pb-relabel">
-              <span class="pb-redact" style="--len:8" aria-hidden="true"></span>
-              <span class="pb-icon-stamp" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></span>
-            </span>
+            <span class="pb-icon-stamp" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></span>
           </div>
         </div>
 
@@ -1117,11 +1152,11 @@ sew  (70,40)   end
       render();
     })();
 
-    /* Auto-swap interim paintings when collages are dropped into assets/collagen/ */
+    /* Auto-swap interim headers when looping video or collages exist in assets/collagen/ */
     (function () {
-      var heads = document.querySelectorAll('.paint-head[data-collage]');
-      for (var i = 0; i < heads.length; i++) (function (head) {
-        var url = head.getAttribute('data-collage');
+      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var heads = document.querySelectorAll('.paint-head[data-collage], .paint-head[data-loop]');
+      function swapCollage(head, url) {
         if (!url || !window.fetch) return;
         fetch(url, { method: 'HEAD' }).then(function (res) {
           if (!res.ok) return;
@@ -1140,6 +1175,35 @@ sew  (70,40)   end
           var credit = head.querySelector('.lead-credit');
           if (credit) credit.textContent = 'Collage \u00b7 Juno Henseler';
         }).catch(function () {});
+      }
+      for (var i = 0; i < heads.length; i++) (function (head) {
+        var loopUrl = !reduceMotion && head.getAttribute('data-loop');
+        var colUrl = head.getAttribute('data-collage');
+        if (loopUrl && window.fetch) {
+          fetch(loopUrl, { method: 'HEAD' }).then(function (res) {
+            if (res.ok) {
+              var veil = head.querySelector('.lead-veil');
+              var img = veil && veil.querySelector('img');
+              if (veil && img) {
+                var vid = document.createElement('video');
+                vid.autoplay = true;
+                vid.muted = true;
+                vid.loop = true;
+                vid.playsInline = true;
+                if (img.src) vid.poster = img.src;
+                vid.src = loopUrl;
+                veil.replaceChild(vid, img);
+                head.hidden = false;
+                var sheet = head.closest('.pb-sheet');
+                if (sheet) sheet.classList.add('sheet--paint');
+                return;
+              }
+            }
+            swapCollage(head, colUrl);
+          }).catch(function () { swapCollage(head, colUrl); });
+        } else {
+          swapCollage(head, colUrl);
+        }
       })(heads[i]);
     })();
   </script>
