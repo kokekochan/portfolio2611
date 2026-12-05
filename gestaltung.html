@@ -13,14 +13,13 @@
     :root {
       --gutter: clamp(16px, 4vw, 56px);
       --max: 1240px;
-      --stage-head: 380px;
-      --stage-head-pull: -110px;
-      --stage-tl: 540px;
-      --stage-plate: 480px;
-      --stage-workbench: 420px;
-      --stage-screen: 460px;
-      --stage-lore: 440px;
-      --stage-akte: 560px;
+      --stage-head: 300px;
+      --stage-head-pull: -100px;
+      --stage-tl: 500px;
+      --stage-plate: 420px;
+      --stage-workbench: 390px;
+      --stage-screen: 440px;
+      --stage-lore: 420px;
       --tl-signal: #F5EEE4;
       --tl-signal-text: #F5EEE4;
       --tl-on-signal: #0d0c0b;
@@ -30,14 +29,13 @@
     }
     @media (max-width: 760px) {
       :root {
-        --stage-head: 240px;
-        --stage-head-pull: -76px;
-        --stage-tl: 440px;
-        --stage-plate: 320px;
-        --stage-workbench: 300px;
-        --stage-screen: 260px;
-        --stage-lore: 420px;
-        --stage-akte: 260px;
+        --stage-head: 200px;
+        --stage-head-pull: -68px;
+        --stage-tl: 400px;
+        --stage-plate: 280px;
+        --stage-workbench: 280px;
+        --stage-screen: 250px;
+        --stage-lore: 400px;
       }
     }
     html, body { margin: 0; overflow-x: clip; }
@@ -47,9 +45,9 @@
       padding-left: max(var(--gutter), env(safe-area-inset-left, 0px));
       padding-right: max(var(--gutter), env(safe-area-inset-right, 0px));
     }
-    .sheet-pad { padding-block: clamp(52px, 7.5vw, 104px); }
-    .sheet-lead { padding-block: clamp(44px, 6vw, 80px) clamp(52px, 7.5vw, 104px); }
-    .dossier-stack { display: grid; gap: var(--space-5); }
+    .sheet-pad { padding-block: clamp(24px, 3.5vw, 48px); }
+    .sheet-lead { padding-block: clamp(24px, 3.2vw, 40px) clamp(24px, 3.5vw, 48px); }
+    .dossier-stack { display: grid; gap: clamp(18px, 2.2vw, 24px); }
     .pb-wordmark { padding: 4px; width: 36px; height: 36px; min-height: 36px; justify-content: center; }
     .pb-logo-mark { display: block; width: 24px; height: 24px; }
     .pb-icon-stamp {
@@ -90,11 +88,11 @@
       border-bottom: var(--stroke-frame) solid var(--signal);
     }
     .lead-grid--solo { grid-template-columns: minmax(0, 1fr); }
-    .lead-head { display: grid; gap: var(--space-3); padding-bottom: var(--space-4); }
+    .lead-head { display: grid; gap: var(--space-2); padding-bottom: var(--space-3); }
     .scheda-shot { height: var(--stage-screen); overflow: hidden; background: var(--ground); }
     .scheda-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
-    #scheda .dossier-stack { gap: var(--space-4); }
-    #scheda .sheet-pad { padding-bottom: clamp(40px, 5vw, 68px); }
+    #scheda .dossier-stack { gap: clamp(16px, 2vw, 20px); }
+    #scheda .sheet-pad { padding-bottom: clamp(24px, 3.5vw, 44px); }
     .scheda-fold { border: 1.5px solid var(--rule); background: var(--ground); }
     .scheda-fold > summary {
       padding: 12px 16px; cursor: pointer; font: 700 12px/1 var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
@@ -127,7 +125,7 @@
     .about-text p { margin: 0; }
     .dots { border: 0; border-top: var(--stroke-heavy) dotted var(--rule); margin: 0; }
     .contact { display: grid; gap: var(--space-2); }
-    .foot { border-top: var(--stroke-heavy) solid var(--frame); padding-bottom: 52px; }
+    .foot { border-top: var(--stroke-heavy) solid var(--frame); padding-bottom: 36px; }
     .foot .wrap {
       padding-block: 22px;
       display: flex;
@@ -313,7 +311,7 @@
       .lore-ui__stage { border-right: 0; border-bottom: 1px solid var(--lui-rule); }
     }
     /* Akte 666: Japanese title as a spine along the live station */
-    .akte-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 1.8vw, 24px); align-items: stretch; }
+    .akte-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 1.8vw, 24px); align-items: stretch; max-width: 980px; }
     .akte-spine {
       margin: 0; writing-mode: vertical-rl; text-orientation: upright;
       display: flex; align-items: center; justify-content: flex-start; letter-spacing: .08em;
@@ -326,7 +324,7 @@
       .akte-spine { writing-mode: horizontal-tb; justify-content: flex-start; padding: 0 0 10px; border-right: 0; border-bottom: 2px solid var(--signal); font-size: clamp(20px, 6.2vw, 28px); letter-spacing: .04em; }
     }
     /* Akte 666 live computer frame */
-    .akte-frame { position: relative; width: 100%; height: var(--stage-akte); background: #050303; }
+    .akte-frame { position: relative; width: 100%; aspect-ratio: 1360 / 880; height: auto; background: #050303; }
     .akte-frame iframe { display: block; width: 100%; height: 100%; border: 0; }
     @media (max-width: 860px) {
       .heine-ui__body { grid-template-columns: minmax(0, 1fr); }
@@ -346,7 +344,7 @@
     .sheet-lead--paint { padding-top: 0; }
     .paint-head { position: relative; margin-bottom: var(--stage-head-pull); }
     .paint-head[hidden] { display: none; }
-    .paint-head:not([hidden]) + .sheet-pad { padding-top: var(--space-4); }
+    .paint-head:not([hidden]) + .sheet-pad { padding-top: var(--space-3); }
     .paint-head + .wrap { position: relative; z-index: 1; }
     .lead-veil { position: relative; height: var(--stage-head); line-height: 0; }
     .lead-veil img, .lead-veil video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
@@ -384,7 +382,7 @@
     .pb-toolbar .pb-tabs a[data-tab-accent="forest"] { --tab-dot: #2d7a4f; }
     [data-accent="forest"] a:hover, [data-accent="forest"] .pb-readout dd.is-hl, [data-accent="forest"] .pb-console__log b { color: var(--signal-text); }
     .lead-grid--status { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 440px); align-items: end; }
-    .lead-status { margin: 0 0 var(--space-4); }
+    .lead-status { margin: 0 0 var(--space-3); }
     .lead-status .pb-readout { padding: 16px 18px 18px; }
     @media (max-width: 900px) { .lead-grid--status { grid-template-columns: minmax(0, 1fr); } .lead-status { max-width: 520px; } }
     .tl-frame { position: relative; width: 100%; height: var(--stage-tl); background: var(--tl-frame-bg, #BE1B31); }
@@ -818,15 +816,25 @@ sew  (70,40)   end
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
-        <div class="pb-sectionhead">
-          <div class="title-row">
-            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 9V5h4M15 5h4v4M19 15v4h-4M9 19H5v-4" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="11" y="7" width="2" height="10" fill="var(--signal)"/><rect x="7" y="11" width="10" height="2" fill="var(--signal)"/></svg>
-            <h2 class="pb-h2">Akte 666</h2>
+        <div class="lead-grid lead-grid--status">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 05 · Anime-Adaption (Schwarzesmarken)</p>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5.5 13.7,10.1 18.6,10.1 14.6,12.9 16.1,17.5 12,14.7 7.9,17.5 9.4,12.9 5.4,10.1 10.3,10.1" fill="var(--signal)"/></svg>
+              <h2 class="pb-h2">Akte 666</h2>
+            </div>
+            <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
           </div>
-          <p class="pb-sectionhead__status">Fig. 05 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>akte 666 · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Vorlage</dt><dd>Schwarzesmarken (2016)</dd>
+              <dt>Format</dt><dd class="is-hl">Robotron FFV-67 · 1360×880</dd>
+              <dt>Ansichten</dt><dd>9 Akten · Live-Ortung</dd>
+              <dt>Technik</dt><dd>HTML · CSS · Bayer-Canvas</dd>
+            </dl>
+          </figure>
         </div>
-
-        <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
 
         <figure class="shot">
           <div class="akte-stage">
