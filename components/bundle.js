@@ -249,16 +249,20 @@
       var barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
       document.documentElement.style.setProperty('--pb-toolbar-h', barH + 'px');
       var active = !reduced() && window.innerWidth > 760;
-      list.forEach(function (el) {
+      var heights = active ? list.map(function (el) { return el.offsetHeight; }) : null;
+      var vh = window.innerHeight;
+      list.forEach(function (el, idx) {
         if (!active) { el.style.removeProperty('--pb-sheet-top'); return; }
-        var top = Math.min(barH, window.innerHeight - el.offsetHeight);
+        var top = Math.min(barH, vh - heights[idx]);
         el.style.setProperty('--pb-sheet-top', Math.round(top) + 'px');
       });
     }
+    var roRaf = 0;
+    function scheduleSheets() { if (!roRaf) roRaf = requestAnimationFrame(function () { roRaf = 0; update(); }); }
     update();
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', scheduleSheets, { passive: true });
     if ('ResizeObserver' in window) {
-      var ro = new ResizeObserver(update);
+      var ro = new ResizeObserver(scheduleSheets);
       if (bar) ro.observe(bar);
       list.forEach(function (el) { ro.observe(el); });
     }
@@ -277,18 +281,23 @@
     function update() {
       raf = 0;
       var vh = window.innerHeight || 800, mid = vh * 0.5, band = vh * 0.24, stepSpan = Math.max(40, vh * 0.11);
-      items.forEach(function (el) {
+      var steps = items.map(function (el) {
         var r = el.getBoundingClientRect();
         var dist = Math.abs((r.top + r.height * 0.5) - mid);
-        var step = dist <= band ? 0 : Math.min(4, Math.ceil((dist - band) / stepSpan));
+        return dist <= band ? 0 : Math.min(4, Math.ceil((dist - band) / stepSpan));
+      });
+      for (var i = 0; i < items.length; i++) {
+        var el = items[i], step = steps[i];
+        if (el.__pbRegStep === step) continue;
+        el.__pbRegStep = step;
         el.style.setProperty('--pb-reg', String(step));
         el.classList.toggle('is-locked', step === 0);
-      });
+      }
     }
     function schedule() { if (!raf) raf = requestAnimationFrame(update); }
     update();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', schedule, { passive: true });
   }
 
   /* Live scroll spy: stepped toolbar progress, natural-offset anchor nav, active tab/folio, figure index, console log. */
@@ -303,6 +312,11 @@
     var consoleEl = document.querySelector('.pb-console');
     var consoleNow = document.querySelector('[data-log-now]');
     var currentSec = '';
+    var lastStepped = -1;
+    var lastFig = '';
+    var cachedMaxScroll = 1;
+    var cachedBarH = 0;
+    var cachedSecTops = [];
 
     function sheetNaturalTop(sheet) {
       var parent = sheet.parentElement, sum = parent ? parent.offsetTop : 0;
@@ -324,6 +338,13 @@
       return y;
     }
 
+    function measure() {
+      var doc = document.documentElement;
+      cachedMaxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      cachedBarH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
+      cachedSecTops = secList.map(naturalTop);
+    }
+
     /* Fix anchor navigation across sticky sheets by scrolling to the sheet's true natural offset. */
     Array.prototype.forEach.call(document.querySelectorAll('a[href^="#"]'), function (a) {
       a.addEventListener('click', function (ev) {
@@ -332,8 +353,8 @@
         var target = document.getElementById(id);
         if (!target) return;
         ev.preventDefault();
-        var barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
-        var y = Math.max(0, naturalTop(target) - (window.innerWidth > 760 ? barH : 0));
+        measure();
+        var y = Math.max(0, naturalTop(target) - (window.innerWidth > 760 ? cachedBarH : 0));
         window.scrollTo({ top: y, behavior: 'auto' });
         update();
         if (history.replaceState) history.replaceState(null, '', '#' + id);
@@ -343,18 +364,19 @@
     var raf = 0;
     function update() {
       raf = 0;
-      var doc = document.documentElement;
-      var maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      var pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      var sy = window.scrollY;
+      var pct = Math.max(0, Math.min(1, sy / cachedMaxScroll));
       var stepped = Math.round(pct * 50) / 50;
-      if (bar) bar.style.setProperty('--pb-progress', String(stepped));
+      if (bar && stepped !== lastStepped) {
+        lastStepped = stepped;
+        bar.style.setProperty('--pb-progress', String(stepped));
+      }
 
       if (secList.length) {
-        var barH = bar ? Math.round(bar.getBoundingClientRect().height) : 0;
-        var probe = window.scrollY + barH + window.innerHeight * 0.28;
+        var probe = sy + cachedBarH + window.innerHeight * 0.28;
         var chosen = secList[0];
         for (var i = 0; i < secList.length; i++) {
-          if (naturalTop(secList[i]) <= probe) chosen = secList[i];
+          if (cachedSecTops[i] <= probe) chosen = secList[i];
         }
         var id = chosen.getAttribute('id');
         if (id && id !== currentSec) {
@@ -388,18 +410,28 @@
           if (d < bestDist) { bestDist = d; best = card; }
         });
         var activeFig = best.getAttribute('data-fig');
-        figCards.forEach(function (card) { card.classList.toggle('is-selected', card === best); });
-        figLinks.forEach(function (lnk) {
-          var on = lnk.getAttribute('data-fig-link') === activeFig;
-          lnk.classList.toggle('is-active', on);
-          if (on) lnk.setAttribute('aria-current', 'true'); else lnk.removeAttribute('aria-current');
-        });
+        if (activeFig !== lastFig) {
+          lastFig = activeFig;
+          figCards.forEach(function (card) { card.classList.toggle('is-selected', card === best); });
+          figLinks.forEach(function (lnk) {
+            var on = lnk.getAttribute('data-fig-link') === activeFig;
+            lnk.classList.toggle('is-active', on);
+            if (on) lnk.setAttribute('aria-current', 'true'); else lnk.removeAttribute('aria-current');
+          });
+        }
       }
     }
+    var mRaf = 0;
+    function onResize() { if (!mRaf) mRaf = requestAnimationFrame(function () { mRaf = 0; measure(); update(); }); }
     function schedule() { if (!raf) raf = requestAnimationFrame(update); }
+    measure();
     update();
     window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
+    window.addEventListener('resize', onResize, { passive: true });
+    if ('ResizeObserver' in window) {
+      var mro = new ResizeObserver(onResize);
+      mro.observe(document.body);
+    }
   }
 
   /* Wire up every active zine & terminal helper found in a root. */

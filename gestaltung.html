@@ -346,11 +346,12 @@
     .paint-head[hidden] { display: none; }
     .paint-head:not([hidden]) + .sheet-pad { padding-top: var(--space-3); }
     .paint-head + .wrap { position: relative; z-index: 1; }
-    .lead-veil { position: relative; height: var(--stage-head); line-height: 0; }
-    .lead-veil img, .lead-veil video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%);
-      -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%);
-              mask-image: linear-gradient(to bottom, #000 0%, #000 34%, rgba(0,0,0,.5) 60%, transparent 90%); }
-    .lead-veil::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
+    .lead-veil { position: relative; height: var(--stage-head); line-height: 0; contain: layout paint; }
+    .lead-veil img, .lead-veil video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%); }
+    .lead-veil::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent 0%, transparent 34%, color-mix(in srgb, var(--ground) 50%, transparent) 60%, var(--ground) 90%); }
+    .lead-veil::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
+    .pb-sheet { contain: layout paint; }
+    .tl-frame, .akte-frame, .heine-case__img, .scheda-shot, .lore-ui { contain: layout paint; }
     .lead-credit { position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--max)) / 2)); top: clamp(16px, 2.4vw, 28px); margin: 0;
       padding: 4px 8px; background: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); }
     .lead-credit a { color: inherit; }
@@ -410,7 +411,7 @@
     <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="01 / 05" style="--sheet-z:1">
       <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 25%;--focus-sm:45% 28%">
         <div class="lead-veil">
-          <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="">
+          <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="" decoding="async">
         </div>
         <p class="lead-credit">John William Waterhouse, Consulting the Oracle, 1884 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Consulting_the_Oracle_-_Tate_Britain.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
@@ -453,7 +454,7 @@
       </div>
       <div class="paint-head" data-collage="assets/collagen/heine.jpg" style="--focus:50% 36%;--focus-sm:50% 38%">
         <div class="lead-veil">
-          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 800w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 800w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
         </div>
         <p class="lead-credit">Adolph Menzel, Das Eisenwalzwerk, 1875 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
@@ -482,14 +483,14 @@
           <figure class="shot pb-plate heine-case__main">
             <span class="pb-label">Artwork · Stickmotiv</span>
             <div class="heine-case__img">
-              <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy">
+              <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy" decoding="async">
             </div>
             <figcaption>„Dieses Schlangenmotiv habe ich in Inkscape mit Ink/Stitch für die Stickmaschine digitalisiert.“</figcaption>
           </figure>
           <figure class="shot pb-plate heine-case__detail">
             <span class="pb-label">Artwork · Detail</span>
             <div class="heine-case__img">
-              <img src="assets/heine-schlange-detail.png" alt="Ausschnitt: Kopf der Schlange mit offenem Maul und roter Zunge" width="1200" height="1200" loading="lazy">
+              <img src="assets/heine-schlange-detail.png" alt="Ausschnitt: Kopf der Schlange mit offenem Maul und roter Zunge" width="1200" height="1200" loading="lazy" decoding="async">
             </div>
             <figcaption>Kopf der Schlange. Die Flächen sind als Füllstich mit Unterlage angelegt, meist mit 0,35 mm Reihenabstand. Die Stickdatei hat 45.148 Stiche und 238 Sprünge in drei Farben.</figcaption>
           </figure>
@@ -605,7 +606,7 @@ sew  (70,40)   end
 
       <div class="paint-head" data-collage="assets/collagen/scheda.jpg" style="--focus:50% 42%;--focus-sm:50% 45%">
         <div class="lead-veil">
-          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
         </div>
         <p class="lead-credit">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
@@ -637,7 +638,7 @@ sew  (70,40)   end
             <div class="pb-window">
               <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <div class="scheda-shot">
-                <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884">
+                <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" decoding="async">
               </div>
             </div>
           </div>
@@ -706,7 +707,7 @@ sew  (70,40)   end
 
       <div class="paint-head" data-collage="assets/collagen/loreley.jpg" style="--focus:50% 62%;--focus-sm:46% 66%">
         <div class="lead-veil">
-          <img src="assets/boecklin-heiliger-hain-1882-1600.jpg" srcset="assets/boecklin-heiliger-hain-1882-800.jpg 800w, assets/boecklin-heiliger-hain-1882-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy">
+          <img src="assets/boecklin-heiliger-hain-1882-1600.jpg" srcset="assets/boecklin-heiliger-hain-1882-800.jpg 800w, assets/boecklin-heiliger-hain-1882-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
         </div>
         <p class="lead-credit">Arnold Böcklin, Der heilige Hain, 1882 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:B%C3%B6cklin_-_Der_heilige_Hain,_1882,_110.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
       </div>
@@ -810,7 +811,7 @@ sew  (70,40)   end
 
       <div class="paint-head" data-collage="assets/collagen/akte.jpg" data-loop="assets/collagen/akte-loop.mp4" style="--focus:50% 34%;--focus-sm:50% 34%">
         <div class="lead-veil">
-          <img src="akte-666/bilder/katia-06.jpg" alt="" loading="lazy">
+          <img src="akte-666/bilder/katia-06.jpg" alt="" loading="lazy" decoding="async">
         </div>
         <p class="lead-credit">Schwarzesmarken (2016) · Szenenbild · Katia Waldheim</p>
       </div>
@@ -1201,6 +1202,14 @@ sew  (70,40)   end
                 if (img.src) vid.poster = img.src;
                 vid.src = loopUrl;
                 veil.replaceChild(vid, img);
+                if ('IntersectionObserver' in window) {
+                  new IntersectionObserver(function (es) {
+                    es.forEach(function (e) {
+                      if (e.isIntersecting) vid.play().catch(function () {});
+                      else vid.pause();
+                    });
+                  }, { rootMargin: '200px' }).observe(vid);
+                }
                 head.hidden = false;
                 var sheet = head.closest('.pb-sheet');
                 if (sheet) sheet.classList.add('sheet--paint');
@@ -1213,6 +1222,16 @@ sew  (70,40)   end
           swapCollage(head, colUrl);
         }
       })(heads[i]);
+
+      /* Pause embedded turbo-lovers heart animation when #turbo is scrolled off-screen */
+      var tlFrame = document.querySelector('#turbo .tl-frame iframe');
+      if (tlFrame && 'IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-vis', on: e.isIntersecting }, '*'); } catch (_) {}
+          });
+        }, { rootMargin: '200px' }).observe(tlFrame);
+      }
     })();
   </script>
 </body>
