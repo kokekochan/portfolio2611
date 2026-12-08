@@ -382,6 +382,60 @@
     }
     .pb-toolbar .pb-tabs a[data-tab-accent="forest"] { --tab-dot: #2d7a4f; }
     [data-accent="forest"] a:hover, [data-accent="forest"] .pb-readout dd.is-hl, [data-accent="forest"] .pb-console__log b { color: var(--signal-text); }
+    [data-accent="rosewood"] {
+      --signal: #c23b4b; --signal-text: #e4707e; --on-signal: #fff8f6;
+      --second-ink: #5e1b24; --phosphor: rgba(194, 59, 75, 0.45); --shadow-window: 8px 8px 0 #c23b4b;
+    }
+    .pb-toolbar .pb-tabs a[data-tab-accent="rosewood"] { --tab-dot: #c23b4b; }
+    [data-accent="rosewood"] a:hover, [data-accent="rosewood"] .pb-readout dd.is-hl, [data-accent="rosewood"] .pb-console__log b { color: var(--signal-text); }
+    /* Rozenregen interactive theme & orchestration inspector */
+    .rozen-shot { height: var(--stage-screen); overflow: hidden; background: #1a0e12; contain: layout paint; }
+    .rozen-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .rozen-ui {
+      --rz-bg: #1a0e12; --rz-pane: #271b1e; --rz-fg: #f3e7da; --rz-rose: #c23b4b; --rz-vine: #6f8a5b; --rz-gold: #d4a857;
+      --rz-rule: rgba(243, 231, 218, 0.22);
+      border: 1.5px solid var(--rz-rule); background: var(--rz-bg); color: var(--rz-fg);
+      box-shadow: 4px 4px 0 color-mix(in srgb, var(--rz-rose) 50%, #000); font-family: var(--font-mono);
+      display: grid; grid-template-rows: auto auto auto auto; contain: layout paint;
+    }
+    .rozen-ui__bar {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px;
+      padding: 6px 12px; background: color-mix(in srgb, var(--rz-rose) 22%, var(--rz-pane)); color: var(--rz-fg);
+      border-bottom: 1px solid var(--rz-rule); font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
+    }
+    .rozen-ui__tools {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 12px; padding: 9px 12px;
+      background: var(--rz-pane); border-bottom: 1px solid var(--rz-rule);
+    }
+    .rozen-ui__group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .rozen-ui button {
+      font: 700 11px/1 var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+      padding: 6px 9px; border: 1.5px solid var(--rz-rule); background: var(--rz-bg); color: var(--rz-fg); cursor: pointer;
+    }
+    .rozen-ui button:hover { border-color: var(--rz-gold); }
+    .rozen-ui button.is-on { background: var(--rz-rose); border-color: var(--rz-rose); color: #fff8f6; }
+    .rozen-ui__body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .95fr); }
+    .rozen-ui__stage { padding: 14px; background: var(--rz-bg); border-right: 1px solid var(--rz-rule); display: grid; gap: 10px; align-content: start; min-width: 0; }
+    .rozen-ui__insp { padding: 14px; background: var(--rz-pane); display: grid; gap: 10px; align-content: start; min-width: 0; }
+    .rozen-ui__h { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-gold); border-bottom: 1px solid var(--rz-rule); padding-bottom: 5px; }
+    .rozen-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+    .rozen-sw { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--rz-rule); font-size: 11px; }
+    .rozen-sw i { display: inline-block; width: 12px; height: 12px; border: 1px solid rgba(255,255,255,.35); }
+    .rozen-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 12px; line-height: 1.45; }
+    .rozen-list li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; padding-top: 6px; border-top: 1px solid var(--rz-rule); }
+    .rozen-list li:first-child { border-top: 0; padding-top: 0; }
+    .rozen-tag { font-weight: 700; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--rz-gold); white-space: nowrap; }
+    .rozen-ui__dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 11.5px; line-height: 1.45; }
+    .rozen-ui__dl dt { opacity: .72; text-transform: uppercase; letter-spacing: .06em; }
+    .rozen-ui__dl dd { margin: 0; overflow-wrap: anywhere; }
+    .rozen-ui__status {
+      padding: 7px 12px; background: color-mix(in srgb, var(--rz-rose) 16%, var(--rz-bg)); color: var(--rz-fg);
+      border-top: 1px solid var(--rz-rule); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
+    }
+    @media (max-width: 860px) {
+      .rozen-ui__body { grid-template-columns: minmax(0, 1fr); }
+      .rozen-ui__stage { border-right: 0; border-bottom: 1px solid var(--rz-rule); }
+    }
     .lead-grid--status { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 440px); align-items: end; }
     .lead-status { margin: 0 0 var(--space-3); }
     .lead-status .pb-readout { padding: 16px 18px 18px; }
@@ -418,7 +472,7 @@
       .lore-ui { height: auto; overflow: visible; }
       .lore-ui__body { overflow: visible; }
       /* Comfortable phone tap targets & compact backdrop credit */
-      .heine-ui button, .lore-ui button, .scheda-demo button, .scheda-demo__chips button { min-height: 40px; padding: 8px 12px; }
+      .heine-ui button, .lore-ui button, .rozen-ui button, .scheda-demo button, .scheda-demo__chips button { min-height: 40px; padding: 8px 12px; }
       .win-launch { min-height: 34px; padding: 6px 10px; }
       .contact a, .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; }
       .lead-credit { font-size: 10.5px; line-height: 14px; padding: 3px 6px; }
@@ -433,17 +487,18 @@
       <a href="#reverse" data-tab-accent="slate">Heine</a>
       <a href="#scheda" data-tab-accent="emerald">SCHEDA</a>
       <a href="#loreley" data-tab-accent="forest">LORE-LEY</a>
+      <a href="#rozenregen" data-tab-accent="rosewood">Rozenregen</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 05</span> · Dossiers</span>
+    <span class="pb-tally"><span data-folio-now>01 / 06</span> · Dossiers</span>
     <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
     <span class="pb-toolbar__progress" aria-hidden="true"></span>
   </header>
 
   <main>
     <!-- ═══════════ SHEET 1: LOVE.RS (INK · LIVE THEME) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="01 / 05" style="--sheet-z:1">
+    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="01 / 06" style="--sheet-z:1">
       <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 25%;--focus-sm:45% 28%">
         <div class="lead-veil">
           <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="" decoding="async">
@@ -483,7 +538,7 @@
       </div>
     </section>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="slate" data-log="heine" data-folio="02 / 05" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="slate" data-log="heine" data-folio="02 / 06" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
       </div>
@@ -634,7 +689,7 @@ sew  (70,40)   end
 
     <!-- ═══════════ SHEET 3: SCHEDA (INK · EMERALD) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 05" style="--sheet-z:3">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 06" style="--sheet-z:3">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
       </div>
@@ -735,7 +790,7 @@ sew  (70,40)   end
 
     <!-- ═══════════ SHEET 4: LORE-LEY (INK · FOREST) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="loreley" data-accent="forest" data-log="lore-ley" data-folio="04 / 05" style="--sheet-z:4">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="loreley" data-accent="forest" data-log="lore-ley" data-folio="04 / 06" style="--sheet-z:4">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="HOW, NOT IF|8 GB VRAM|ABLATION|LORE-LEY"></div>
       </div>
@@ -837,9 +892,123 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 5: AKTE 666 (INK · RED) ═══════════ -->
+    <!-- ═══════════ SHEET 5: ROZENREGEN (INK · CRIMSON ROSE) ═══════════ -->
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="akte666" data-accent="red" data-log="akte 666" data-folio="05 / 05" style="--sheet-z:5">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="rozenregen" data-accent="rosewood" data-log="rozenregen" data-folio="05 / 06" style="--sheet-z:5">
+      <div class="pb-band" aria-hidden="true">
+        <div class="pb-band__run" data-words="ORCHESTRIERUNG|MULTI-EXECUTOR|SQLITE|ROZENREGEN"></div>
+      </div>
+
+      <div class="paint-head" data-collage="assets/collagen/rozenregen.jpg" style="--focus:50% 24%;--focus-sm:44% 24%">
+        <div class="lead-veil">
+          <img src="assets/waterhouse-soul-of-the-rose-1908-1600.jpg" srcset="assets/waterhouse-soul-of-the-rose-1908-800.jpg 800w, assets/waterhouse-soul-of-the-rose-1908-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+        </div>
+        <p class="lead-credit">John William Waterhouse, The Soul of the Rose, 1908 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="lead-grid lead-grid--status">
+          <div class="lead-head">
+            <p class="pb-label" style="margin:0">Fig. 05 · Werkzeug / Orchestrierung</p>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5 17,9 15.5,15.5 8.5,15.5 7,9" fill="var(--signal)"/><polygon points="12,8 14.5,10.5 13.5,14 10.5,14 9.5,10.5" fill="#0d0c0b"/><rect x="11" y="15.5" width="2" height="4" fill="#ece6da"/></svg>
+              <h2 class="pb-h2">Rozenregen</h2>
+            </div>
+            <p class="pb-lede">Ein lokaler Multi-Executor-Arbeitsplatz für KI-gestützte Softwarearbeit: Browser-Oberfläche, Antigravity-Sidecar und Rust/Tauri-Desktop-Shell auf einem gemeinsamen Node.js- und SQLite-Dienst — mit Diff-Prüfung, Ausgaben-Deckeln und acht Rozen-Maiden-Farbwelten.</p>
+          </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>rozenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Typ</dt><dd>Multi-Executor Harness</dd>
+              <dt>Oberflächen</dt><dd class="is-hl">Browser · Sidecar · Tauri</dd>
+              <dt>Laufzeiten</dt><dd>Gemini · Ergo · Codex · Claude</dd>
+              <dt>Speicher</dt><dd>Node.js &ge;22 · SQLite</dd>
+              <dt>Themes</dt><dd>8 Puppen-Paletten (Shinku)</dd>
+            </dl>
+          </figure>
+        </div>
+
+        <figure class="shot">
+          <div class="pb-reg" data-register>
+            <div class="pb-window">
+              <div class="pb-window__bar"><code>rozenregen · 127.0.0.1:17642</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <div class="rozen-shot">
+                <img src="assets/rozenregen-screen.png" alt="Rozenregen Arbeitsplatz im Shinku-Farbschema mit Missions-Seitenleiste, Art-Nouveau-Rosenornamenten, Eingabefeld und schwebendem Orchestrator-Begleiter" width="1440" height="900" loading="lazy" decoding="async">
+              </div>
+            </div>
+          </div>
+          <figcaption>Aktueller Desktop-Stand der lokalen Browser-Oberfläche im Standard-Theme Shinku (Rosenholz, Pergament, Karmesin und Gold): Missions-Verlauf links, Arbeitsfläche mit Vault- und Research-Einstiegen in der Mitte, schwebender Orchestrator-Begleiter rechts unten.</figcaption>
+        </figure>
+
+        <figure class="shot">
+          <p class="pb-label" style="margin:0">Farbwelten &amp; Betriebsmodi · interaktive Vorschau</p>
+          <div class="rozen-ui" id="rozen-ui">
+            <div class="rozen-ui__bar">
+              <span>ROZENREGEN · 8 PUPPEN-PALETTEN &amp; ORCHESTRIERUNG</span>
+              <span data-rz-hanzi>真紅 · SHINKU</span>
+            </div>
+            <div class="rozen-ui__tools">
+              <div class="rozen-ui__group" role="group" aria-label="Farbschema wählen">
+                <button type="button" class="is-on" data-rz-theme="shinku" aria-pressed="true">Shinku</button>
+                <button type="button" data-rz-theme="suigintou" aria-pressed="false">Suigintou</button>
+                <button type="button" data-rz-theme="suiseiseki" aria-pressed="false">Suiseiseki</button>
+                <button type="button" data-rz-theme="souseiseki" aria-pressed="false">Souseiseki</button>
+                <button type="button" data-rz-theme="hinaichigo" aria-pressed="false">Hinaichigo</button>
+                <button type="button" data-rz-theme="barasuishou" aria-pressed="false">Barasuishou</button>
+                <button type="button" data-rz-theme="kanaria" aria-pressed="false">Kanaria</button>
+                <button type="button" data-rz-theme="kirakishou" aria-pressed="false">Kirakishou</button>
+              </div>
+              <div class="rozen-ui__group" role="group" aria-label="Betriebsmodus wählen">
+                <button type="button" class="is-on" data-rz-mode="orchestrate" aria-pressed="true">Orchestrate</button>
+                <button type="button" data-rz-mode="direct" aria-pressed="false">Direct</button>
+                <button type="button" data-rz-mode="chat" aria-pressed="false">v1 Chat</button>
+              </div>
+            </div>
+            <div class="rozen-ui__body">
+              <div class="rozen-ui__stage">
+                <h4 class="rozen-ui__h" data-rz-mode-title>Orchestrate · Gemini plant, Worker führen aus</h4>
+                <ul class="rozen-list" data-rz-list></ul>
+                <div class="rozen-swatches" data-rz-swatches></div>
+              </div>
+              <div class="rozen-ui__insp">
+                <h4 class="rozen-ui__h">System-Grenzen &amp; Tokens</h4>
+                <dl class="rozen-ui__dl" data-rz-dl></dl>
+              </div>
+            </div>
+            <div class="rozen-ui__status" data-rz-status>SHINKU · 5TH DOLL · ORCHESTRATE · HARD CAP $0.50 / 12 STEPS</div>
+          </div>
+          <figcaption>Die acht echten Farbpaletten aus <code>ui/color.mjs</code> (alle kontrastgeprüft &ge; 4,5:1) und die drei Betriebsmodi des lokalen Dienstes.</figcaption>
+        </figure>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
+            <p>Ein einziges lokales Cockpit für mehrere KI-Coding-Laufzeiten mit nachvollziehbaren Workspace-Diffs, harten Ausgaben-Deckeln und wiederaufnehmbaren SQLite-Läufen statt verstreuter Terminal-Sitzungen.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
+            <p>Gestaltung, Informationsarchitektur und Abnahme: acht kontrastgeprüfte Rozen-Maiden-Paletten, heraldische Rosen-Ornamente, Typografie (Cinzel, Oswald, Jost, JetBrains Mono), Onboarding-Presets (Heine, Lore-Ley, Ryoku) sowie Missions-, Inspector- und Workbench-Ansichten.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Architektur &amp; Grenzen</h3>
+            <p>Gemeinsamer Node.js- und SQLite-Dienst (<code>chats.sqlite</code>, <code>spend-ledger.sqlite</code>) für Browser (SSE), Sidecar (Cursor-Polling) und Rust/Tauri-Desktop-Shell samt PTY-Host. Kooperativer Checkpoint-Transfer, Neustart-Wiederherstellung und 85%-Soft-Stop für USD-Guthaben.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Stand heute</h3>
+            <p>Lokal lauffähig über <code>127.0.0.1:17642</code>, Antigravity-Sidecar, Rust/Tauri-Build und Offline-Testsuite (<code>node --test</code>); privates Arbeits-Repository ohne öffentliche Demo-Instanz.</p>
+          </div>
+        </div>
+
+        <div class="links pb-label">
+          <span>Lokaler Dienst · 127.0.0.1:17642</span>
+          <span>Node.js · SQLite · Rust / Tauri · Multi-Executor</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SHEET 6: AKTE 666 (INK · RED) ═══════════ -->
+
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="akte666" data-accent="red" data-log="akte 666" data-folio="06 / 06" style="--sheet-z:6">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
@@ -854,7 +1023,7 @@ sew  (70,40)   end
       <div class="wrap dossier-stack sheet-pad">
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 05 · Anime-Adaption (Schwarzesmarken)</p>
+            <p class="pb-label" style="margin:0">Fig. 06 · Anime-Adaption (Schwarzesmarken)</p>
             <div class="title-row">
               <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5.5 13.7,10.1 18.6,10.1 14.6,12.9 16.1,17.5 12,14.7 7.9,17.5 9.4,12.9 5.4,10.1 10.3,10.1" fill="var(--signal)"/></svg>
               <h2 class="pb-h2">Akte 666</h2>
@@ -914,7 +1083,7 @@ sew  (70,40)   end
     </section>
 
     <!-- ═══════════ SHEET 6: ÜBER & FOOTER (INK · RED) ═══════════ -->
-    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:6">
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:7">
       <section class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
@@ -1192,6 +1361,129 @@ sew  (70,40)   end
       splitBtn.addEventListener('click', function () {
         showSplit = !showSplit;
         render();
+      });
+      render();
+    })();
+
+    /* Rozenregen interactive 8-doll palette & execution mode preview */
+    (function () {
+      var ui = document.getElementById('rozen-ui');
+      if (!ui) return;
+      var THEMES = {
+        shinku:      { name: 'Shinku · 5th Doll',      hanzi: '真紅',     bg: '#1A0E12', pane: '#271B1E', fg: '#F3E7DA', rose: '#C23B4B', vine: '#6F8A5B', gold: '#D4A857', rule: 'rgba(243,231,218,0.22)' },
+        suigintou:   { name: 'Suigintou · 1st Doll',   hanzi: '水銀燈',   bg: '#141218', pane: '#201D26', fg: '#C8C6D4', rose: '#A43A52', vine: '#4E6B5E', gold: '#B5A6C8', rule: 'rgba(200,198,212,0.22)' },
+        suiseiseki:  { name: 'Suiseiseki · 3rd Doll',  hanzi: '翠星石',   bg: '#10241A', pane: '#193225', fg: '#F3E5C6', rose: '#BE4752', vine: '#5D9B74', gold: '#CFA86A', rule: 'rgba(243,229,198,0.22)' },
+        souseiseki:  { name: 'Souseiseki · 4th Doll',  hanzi: '蒼星石',   bg: '#101724', pane: '#192334', fg: '#E6ECF5', rose: '#BF4958', vine: '#5B8770', gold: '#8FB3DF', rule: 'rgba(230,236,245,0.22)' },
+        hinaichigo:  { name: 'Hinaichigo · 6th Doll',  hanzi: '雛莓',     bg: '#21131C', pane: '#2F1D29', fg: '#F8E8EE', rose: '#E27D9E', vine: '#6E986D', gold: '#E0B96A', rule: 'rgba(248,232,238,0.22)' },
+        barasuishou: { name: 'Barasuishou · Fake 7th', hanzi: '薔薇水晶', bg: '#171221', pane: '#231C30', fg: '#E6DFF5', rose: '#C77DAE', vine: '#5C7E73', gold: '#B388EB', rule: 'rgba(230,223,245,0.22)' },
+        kanaria:     { name: 'Kanaria · 2nd Doll',     hanzi: '金絲雀',   bg: '#1B1910', pane: '#282519', fg: '#F5EED8', rose: '#CE6B58', vine: '#7E9A5A', gold: '#DFB24C', rule: 'rgba(245,238,216,0.22)' },
+        kirakishou:  { name: 'Kirakishou · 7th Doll',  hanzi: '雪華綺晶', bg: '#F4EFEA', pane: '#E8E0D8', fg: '#2A1F24', rose: '#B8667B', vine: '#5A7858', gold: '#8A6B3E', rule: 'rgba(42,31,36,0.22)' }
+      };
+      var MODES = {
+        orchestrate: {
+          title: 'Orchestrate · Gemini plant, Worker führen aus',
+          items: [
+            ['Planung', 'Gemini zerlegt das Briefing und delegiert an Ergo (Standard für Code-Edits), Codex oder Claude'],
+            ['Prüfung', 'Baseline-Diffs und beobachtete Exit-Codes werden strukturiert als accepted / needs revision / blocked gespeichert'],
+            ['Transfer', 'Kooperativer Checkpoint-Transfer übergibt Restbudget, Schritte und Diff-Verlauf an einen Ersatz-Worker']
+          ],
+          dl: [
+            ['Run-Deckel', '$0.50 · max. 12 Schritte · max. 2 Revisionen'],
+            ['Ergo-Pool', '85%-Soft-Stop mit expliziter Freigabe-Sperre'],
+            ['Persistenz', 'chats.sqlite & spend-ledger.sqlite (Neustart-Recovery)']
+          ],
+          tag: 'ORCHESTRATE · HARD CAP $0.50 / 12 STEPS'
+        },
+        direct: {
+          title: 'Direct · Ein begrenzter Worker direkt am Workspace',
+          items: [
+            ['Ausführung', 'Ein gewählter Executor (Ergo, Codex oder Claude) arbeitet direkt im begrenzten Schritt- und Kostenrahmen'],
+            ['Sicherheit', 'Shell-Tool optional deaktivierbar; vollständiger Diff gegen Pre-Run-Baseline ohne sauberes Git-Repo'],
+            ['Abbruch', 'Stop-Button beendet aktive Prozessbäume sauber (taskkill /T /F) und erhält Entwurf sowie Teilergebnisse']
+          ],
+          dl: [
+            ['Schritte', 'max. 12 Schritte · 8192 Tokens/Schritt'],
+            ['Timeout', '30 s je Kommando · Abbruch jederzeit'],
+            ['Clients', 'Browser-UI (SSE) · Sidecar · Tauri-Shell']
+          ],
+          tag: 'DIRECT · SINGLE BOUNDED WORKER'
+        },
+        chat: {
+          title: 'v1 Chat · Nur-Lese-Runden mit manueller Diff-Freigabe',
+          items: [
+            ['Read-Only', 'Codex (-s read-only) und Claude (plan mode) liefern strukturierte ratchet-edit-Vorschläge'],
+            ['Freigabe', 'Jede Dateiänderung wird manuell per Apply edit übernommen oder per Decline verworfen'],
+            ['Fallback', 'Bleibt auch ohne Gemini-Zugangsdaten vollständig lokal nutzbar']
+          ],
+          dl: [
+            ['Abrechnung', 'Subscription-Zähler (Codex/Claude) vs. USD-Ledger (Ergo)'],
+            ['Export', 'JSON-Backup über export.mjs (flag wx, überschreibt nie)'],
+            ['Oberfläche', 'Workbench: Terminal, Canvas, Vault, Governance, UX-Critic']
+          ],
+          tag: 'V1 CHAT · MANUAL APPLY / DECLINE'
+        }
+      };
+
+      var curTheme = 'shinku';
+      var curMode = 'orchestrate';
+      var tBtns = ui.querySelectorAll('[data-rz-theme]');
+      var mBtns = ui.querySelectorAll('[data-rz-mode]');
+      var hanziEl = ui.querySelector('[data-rz-hanzi]');
+      var titleEl = ui.querySelector('[data-rz-mode-title]');
+      var listEl = ui.querySelector('[data-rz-list]');
+      var swEl = ui.querySelector('[data-rz-swatches]');
+      var dlEl = ui.querySelector('[data-rz-dl]');
+      var statusEl = ui.querySelector('[data-rz-status]');
+
+      function render() {
+        var t = THEMES[curTheme] || THEMES.shinku;
+        var m = MODES[curMode] || MODES.orchestrate;
+        ui.style.setProperty('--rz-bg', t.bg);
+        ui.style.setProperty('--rz-pane', t.pane);
+        ui.style.setProperty('--rz-fg', t.fg);
+        ui.style.setProperty('--rz-rose', t.rose);
+        ui.style.setProperty('--rz-vine', t.vine);
+        ui.style.setProperty('--rz-gold', t.gold);
+        ui.style.setProperty('--rz-rule', t.rule);
+
+        hanziEl.textContent = t.hanzi + ' · ' + curTheme.toUpperCase();
+        titleEl.textContent = m.title;
+        listEl.innerHTML = m.items.map(function (it) {
+          return '<li><span class="rozen-tag">' + it[0] + '</span><span>' + it[1] + '</span></li>';
+        }).join('');
+        swEl.innerHTML = [
+          ['BG', t.bg], ['FG', t.fg], ['ROSE', t.rose], ['VINE', t.vine], ['GOLD', t.gold]
+        ].map(function (s) {
+          return '<span class="rozen-sw"><i style="background:' + s[1] + '"></i>' + s[0] + ' ' + s[1] + '</span>';
+        }).join('');
+        dlEl.innerHTML = m.dl.concat([['Theme', t.name + ' (' + t.hanzi + ')']]).map(function (row) {
+          return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
+        }).join('');
+        statusEl.textContent = t.name.toUpperCase() + ' · ' + m.tag;
+
+        Array.prototype.forEach.call(tBtns, function (b) {
+          var on = b.getAttribute('data-rz-theme') === curTheme;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+        Array.prototype.forEach.call(mBtns, function (b) {
+          var on = b.getAttribute('data-rz-mode') === curMode;
+          b.classList.toggle('is-on', on);
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+      }
+
+      Array.prototype.forEach.call(tBtns, function (b) {
+        b.addEventListener('click', function () {
+          curTheme = b.getAttribute('data-rz-theme') || 'shinku';
+          render();
+        });
+      });
+      Array.prototype.forEach.call(mBtns, function (b) {
+        b.addEventListener('click', function () {
+          curMode = b.getAttribute('data-rz-mode') || 'orchestrate';
+          render();
+        });
       });
       render();
     })();
