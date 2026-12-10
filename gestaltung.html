@@ -389,8 +389,7 @@
     .pb-toolbar .pb-tabs a[data-tab-accent="rosewood"] { --tab-dot: #c23b4b; }
     [data-accent="rosewood"] a:hover, [data-accent="rosewood"] .pb-readout dd.is-hl, [data-accent="rosewood"] .pb-console__log b { color: var(--signal-text); }
     /* Rozenregen interactive theme & orchestration inspector */
-    .rozen-shot { height: var(--stage-screen); overflow: hidden; background: #1a0e12; contain: layout paint; }
-    .rozen-shot img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; }
+    .rozen-shot img { display: block; width: 100%; height: auto; }
     .rozen-ui {
       --rz-bg: #1a0e12; --rz-pane: #271b1e; --rz-fg: #f3e7da; --rz-rose: #c23b4b; --rz-vine: #6f8a5b; --rz-gold: #d4a857;
       --rz-rule: rgba(243, 231, 218, 0.22);
@@ -899,7 +898,7 @@ sew  (70,40)   end
         <div class="pb-band__run" data-words="ORCHESTRIERUNG|MULTI-EXECUTOR|SQLITE|ROZENREGEN"></div>
       </div>
 
-      <div class="paint-head" data-collage="assets/collagen/rozenregen.jpg" style="--focus:50% 24%;--focus-sm:44% 24%">
+      <div class="paint-head" style="--focus:50% 24%;--focus-sm:44% 24%">
         <div class="lead-veil">
           <img src="assets/waterhouse-soul-of-the-rose-1908-1600.jpg" srcset="assets/waterhouse-soul-of-the-rose-1908-800.jpg 800w, assets/waterhouse-soul-of-the-rose-1908-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
         </div>
@@ -920,6 +919,7 @@ sew  (70,40)   end
             <div class="pb-window__bar"><code>rozenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
               <dt>Typ</dt><dd>Multi-Executor Harness</dd>
+              <dt>Stand</dt><dd>In Entwicklung</dd>
               <dt>Oberflächen</dt><dd class="is-hl">Browser · Sidecar · Tauri</dd>
               <dt>Laufzeiten</dt><dd>Gemini · Ergo · Codex · Claude</dd>
               <dt>Speicher</dt><dd>Node.js &ge;22 · SQLite</dd>
@@ -928,16 +928,16 @@ sew  (70,40)   end
           </figure>
         </div>
 
-        <figure class="shot">
+        <figure class="shot" id="rozenregen-mindmap">
           <div class="pb-reg" data-register>
             <div class="pb-window">
-              <div class="pb-window__bar"><code>rozenregen · 127.0.0.1:17642</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <div class="pb-window__bar"><code>rozenregen · mindmap</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <div class="rozen-shot">
-                <img src="assets/rozenregen-screen.png" alt="Rozenregen Arbeitsplatz im Shinku-Farbschema mit Missions-Seitenleiste, Art-Nouveau-Rosenornamenten, Eingabefeld und schwebendem Orchestrator-Begleiter" width="1440" height="900" loading="lazy" decoding="async">
+                <img src="assets/rozenregen-mindmap-1913w.webp" srcset="assets/rozenregen-mindmap-960w.webp 960w, assets/rozenregen-mindmap-1913w.webp 1913w" sizes="(max-width: 1280px) 100vw, 1240px" alt="Rozenregen im Entwicklungsstand mit Missionsliste, Mindmap mit zwei Notizen, Terminal und Aufgabenstatus" width="1913" height="917" loading="lazy" decoding="async">
               </div>
             </div>
           </div>
-          <figcaption>Aktueller Desktop-Stand der lokalen Browser-Oberfläche im Standard-Theme Shinku (Rosenholz, Pergament, Karmesin und Gold): Missions-Verlauf links, Arbeitsfläche mit Vault- und Research-Einstiegen in der Mitte, schwebender Orchestrator-Begleiter rechts unten.</figcaption>
+          <figcaption>Ich entwickle Rozenregen als lokalen Arbeitsplatz für KI-gestützte Softwarearbeit. Der Screenshot zeigt einen Testlauf der Mindmap, in der ich Arbeitsschritte visuell anordnen kann.</figcaption>
         </figure>
 
         <figure class="shot">
