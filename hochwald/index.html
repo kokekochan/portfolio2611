@@ -4,212 +4,358 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hochwald Wärmetechnik – Luft-Wasser-Wärmepumpen (Konzeptarbeit)</title>
-<meta name="description" content="Konzeptarbeit: Luft-Wasser-Wärmepumpen der HW-Serie. Leise, robust, für jedes Wetter gebaut.">
+<meta name="description" content="Konzeptarbeit: Sieben Kapitel über Luft-Wasser-Wärmepumpen, ein scrollbares 3D-Haus und eine offene Beispielrechnung.">
 <link rel="icon" href="data:,">
-<link rel="preload" as="image" type="image/webp" href="bilder/wald-morgen-1600w.webp" imagesrcset="bilder/wald-morgen-800w.webp 800w, bilder/wald-morgen-1600w.webp 1600w, bilder/wald-morgen-2400w.webp 2400w" imagesizes="100vw">
-<link rel="stylesheet" href="assets/hochwald.css">
+<link rel="stylesheet" href="assets/css/main.css">
+<script>
+  document.documentElement.classList.add('js');
+</script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three.module.js",
+    "three/addons/": "./assets/vendor/addons/"
+  }
+}
+</script>
 </head>
 <body>
-<a class="skip" href="#modelle">Zum Inhalt</a>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
 
-<!-- Zeichnung Außengerät -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="unit" viewBox="0 0 240 170">
-    <g fill="none" stroke="currentColor" stroke-width="1.5">
-      <rect x="12" y="12" width="216" height="140" />
-      <rect x="20" y="20" width="200" height="124" stroke-opacity=".35" />
-      <circle cx="96" cy="82" r="50" />
-      <circle cx="96" cy="82" r="8" />
-      <circle cx="96" cy="82" r="38" stroke-opacity=".35" />
-      <g stroke-opacity=".6">
-        <path d="M96 82 L96 44 M96 82 L129 63 M96 82 L129 101 M96 82 L96 120 M96 82 L63 101 M96 82 L63 63" />
-      </g>
-      <g stroke-opacity=".5">
-        <path d="M166 28v108M174 28v108M182 28v108M190 28v108M198 28v108M206 28v108" />
-      </g>
-      <path d="M0 160h240M30 152v8M210 152v8" />
-    </g>
-    <rect x="164" y="124" width="52" height="14" fill="#ff5b1f" />
-    <text x="190" y="134.5" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#140a05" letter-spacing="1">HW</text>
-  </symbol>
-  <symbol id="gauge" viewBox="0 0 120 68">
-    <g fill="none" stroke="currentColor">
-      <path d="M10 60 A50 50 0 0 1 110 60" stroke-width="1.5" stroke-opacity=".55" />
-      <path d="M10 60 A50 50 0 0 1 110 60" stroke-width="1.5" stroke-dasharray="1.5 8.2" transform="translate(0 0)" stroke-opacity="0" />
-      <g stroke-width="1.5" stroke-opacity=".8">
-        <path d="M10 60h8M110 60h-8M60 10v8M24.6 24.6l5.7 5.7M95.4 24.6l-5.7 5.7" />
-      </g>
-    </g>
-  </symbol>
-</svg>
+<div class="fog-layer" aria-hidden="true"><canvas id="fog"></canvas></div>
 
 <header class="top">
   <div class="wrap top__in">
-    <a class="logo" href="#" aria-label="Hochwald Wärmetechnik, Seitenanfang">Hochwald <small>Wärmetechnik</small></a>
+    <a class="logo" href="#start" aria-label="Hochwald Wärmetechnik, Seitenanfang">Hochwald <small>Wärmetechnik</small></a>
     <nav class="nav" aria-label="Hauptnavigation">
+      <a href="#haus">Das Haus</a>
+      <a href="#ersparnis">Ersparnis</a>
       <a href="#modelle">Modelle</a>
-      <a href="#datenblatt">Datenblatt</a>
-      <a href="#technik">Technik</a>
-      <a class="btn" href="#kontakt">Anfrage</a>
+      <a class="btn btn--small" href="#kontakt">Anfrage</a>
     </nav>
   </div>
   <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
 </header>
 
-<main>
-  <section class="hero" style="padding:0">
-    <picture>
-      <source type="image/webp" srcset="bilder/wald-morgen-800w.webp 800w, bilder/wald-morgen-1600w.webp 1600w, bilder/wald-morgen-2400w.webp 2400w" sizes="100vw">
-      <img src="bilder/wald-morgen-1600w.webp" width="1600" height="1106" alt="Morgennebel zieht durch einen Mischwald, das Licht färbt den Dunst orange" fetchpriority="high">
-    </picture>
+<main id="inhalt">
+  <section class="hero" id="start" data-fog="0.58" aria-labelledby="hero-title">
+    <video class="hero__video" id="hero-video" autoplay muted loop playsinline preload="metadata" poster="media/nebel-poster.webp">
+      <source src="media/nebel-720.webm" type="video/webm" media="(max-width: 700px)">
+      <source src="media/nebel-720.mp4" type="video/mp4" media="(max-width: 700px)">
+      <source src="media/nebel-1080.webm" type="video/webm">
+      <source src="media/nebel-1080.mp4" type="video/mp4">
+    </video>
+    <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__in">
-      <p class="hero__tag">HW-Serie / Luft-Wasser</p>
-      <h1>Wärme aus<br>der Umgebung.</h1>
+      <p class="eyebrow hero__tag">HW-Serie / Luft-Wasser</p>
+      <h1 id="hero-title">Wärme aus<br>der Umgebung.</h1>
       <p class="lead">Wärmepumpen für Haus und Hof. Leise, robust, für jedes Wetter gebaut.</p>
       <div class="hero__cta">
-        <a class="btn" href="#modelle">Modelle ansehen</a>
-        <a class="btn btn--ghost" href="#datenblatt">Datenblatt</a>
+        <a class="btn" href="#haus">Das Haus entdecken</a>
+        <a class="btn btn--ghost" href="#modelle">Modelle ansehen</a>
       </div>
     </div>
-    <div class="strip">
-      <ul>
+    <div class="strip" aria-label="Eckdaten">
+      <ul class="wrap">
         <li><b>R290</b><span>Kältemittel</span></li>
-        <li><b>−25 °C</b><span>Einsatzgrenze</span></li>
-        <li><b>ab 35 dB(A)</b><span>Schallleistung</span></li>
+        <li><b>−25 °C</b><span>Einsatzgrenze · Beispielwert</span></li>
+        <li><b>ab 35 dB(A)</b><span>Schallleistung · Beispielwert</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="modelle">
+  <div class="scene-scroll" id="haus-wrap">
+    <div class="scene-sticky" aria-hidden="true">
+      <canvas id="house-canvas"></canvas>
+      <div class="scene-vignette"></div>
+      <div class="scene-label scene-label--unit">Außeneinheit <span>HW-Serie</span></div>
+      <div class="scene-label scene-label--buffer">Pufferspeicher <span>Heizkreis</span></div>
+      <div class="scene-label scene-label--floor">Fußbodenheizung <span>Niedertemperatur</span></div>
+      <p class="scene-count"><span id="scene-chapter">02</span> / 07</p>
+    </div>
+
+    <section class="scene-step" id="haus" data-scene-step="0" data-fog="0.24" aria-labelledby="haus-title">
+      <div class="wrap scene-step__inner">
+        <article class="glass copy-panel rv">
+          <p class="kicker"><b>02</b> / Das Haus</p>
+          <h2 id="haus-title">Ein Haus.<br>Ein Kreislauf.</h2>
+          <p>Die Außeneinheit steht neben dem Haus. Innen verteilen Pufferspeicher und Fußbodenheizung die Wärme. Beim Scrollen fährt die Kamera näher heran.</p>
+          <p class="mono-note">Scrollen, um die Perspektive zu ändern</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="scene-step scene-step--labels" data-scene-step="1" aria-label="Bauteile des Hauses">
+      <div class="wrap scene-step__inner">
+        <p class="glass scene-caption rv">Dunkles Holz, große Glasflächen und ein gedämmter Heizkreislauf. Das Modell ist in Echtzeit gezeichnet, kein vorgerendertes Video.</p>
+      </div>
+    </section>
+
+    <section class="scene-step scene-step--xray" id="technik" data-scene-step="2" data-fog="0.12" aria-labelledby="technik-title">
+      <div class="wrap scene-step__inner">
+        <article class="glass copy-panel rv">
+          <p class="kicker"><b>03</b> / So funktioniert es</p>
+          <h2 id="technik-title">Der Kreislauf<br>wird sichtbar.</h2>
+          <p>Die Außenluft liefert den größten Teil der Energie. Der Verdichter hebt die Temperatur auf das Niveau des Heizkreislaufs.</p>
+          <ol class="heat-steps">
+            <li class="is-active" data-heat-step="0"><span>01</span><div><h3>Luft</h3><p>Der Ventilator führt Außenluft durch den Verdampfer.</p></div><output>−5 °C</output></li>
+            <li data-heat-step="1"><span>02</span><div><h3>Verdampfer</h3><p>Das Kältemittel nimmt Wärme auf und wird gasförmig.</p></div><output>−8 °C</output></li>
+            <li data-heat-step="2"><span>03</span><div><h3>Verdichter</h3><p>Druck und Temperatur des Gases steigen.</p></div><output>65 °C</output></li>
+            <li data-heat-step="3"><span>04</span><div><h3>Heizung</h3><p>Der Kondensator gibt Wärme an das Heizwasser ab.</p></div><output>35 °C</output></li>
+          </ol>
+          <div class="cycle" aria-hidden="true">
+            <svg viewBox="0 0 420 90">
+              <path class="cycle__track" d="M30 45 H390"/>
+              <path class="cycle__flow" d="M30 45 H390"/>
+              <g class="cycle__node is-active" data-cycle-node="0"><circle cx="30" cy="45" r="8"/><text x="30" y="76">Luft</text></g>
+              <g class="cycle__node" data-cycle-node="1"><circle cx="150" cy="45" r="8"/><text x="150" y="76">Verdampfer</text></g>
+              <g class="cycle__node" data-cycle-node="2"><circle cx="270" cy="45" r="8"/><text x="270" y="76">Verdichter</text></g>
+              <g class="cycle__node" data-cycle-node="3"><circle cx="390" cy="45" r="8"/><text x="390" y="76">Heizung</text></g>
+            </svg>
+          </div>
+          <p class="fine">Temperaturen sind illustrative Beispielwerte, keine Messdaten.</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <section class="chapter" id="ersparnis" data-fog="0.06" aria-labelledby="ersparnis-title">
     <div class="wrap">
       <div class="head rv">
         <div>
-          <p class="kicker"><b>01</b> / Modelle</p>
-          <h2>Drei Größen.<br>Ein Prinzip.</h2>
+          <p class="kicker"><b>04</b> / Ersparnis</p>
+          <h2 id="ersparnis-title">Rechnen statt<br>versprechen.</h2>
         </div>
-        <p>Für Einfamilienhaus, Altbau und Hofstelle. Alle Geräte teilen Gehäuse, Regelung und Anschlüsse.</p>
+        <p>Die Beispielrechnung vergleicht Heizkosten und CO₂ über 20 Jahre. Alle Annahmen und Quellen stehen unter den Diagrammen.</p>
+      </div>
+
+      <div class="calculator rv">
+        <form class="calc-controls" id="calc-form">
+          <div class="field">
+            <div class="field__top"><label for="area">Wohnfläche</label><output id="area-output" for="area">160 m²</output></div>
+            <input id="area" name="area" type="range" min="60" max="300" step="10" value="160">
+            <div class="range-ends" aria-hidden="true"><span>60 m²</span><span>300 m²</span></div>
+          </div>
+          <fieldset>
+            <legend>Heizung heute</legend>
+            <div class="segmented">
+              <label><input type="radio" name="fuel" value="gas" checked><span>Gas</span></label>
+              <label><input type="radio" name="fuel" value="oil"><span>Öl</span></label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="insulation">Dämmung</label>
+            <select id="insulation" name="insulation">
+              <option value="alt">Altbau</option>
+              <option value="partial" selected>Teilsaniert</option>
+              <option value="new">Neubau</option>
+            </select>
+          </div>
+          <p class="fine">Keine Beratung. Die Rechnung zeigt ein Modell, kein Angebot.</p>
+        </form>
+
+        <div class="calc-results">
+          <div class="savings" aria-live="polite" aria-atomic="true">
+            <span>Mögliche Ersparnis im ersten Jahr</span>
+            <strong id="savings-year">—</strong>
+            <small id="savings-note">Berechnung wird geladen …</small>
+          </div>
+          <div class="chart-grid">
+            <article class="chart-card">
+              <h3>Jährliche Heizkosten</h3>
+              <svg id="cost-bars" viewBox="0 0 440 260" role="img" aria-label="Vergleich der jährlichen Heizkosten"></svg>
+              <div class="chart-legend"><span><i class="old"></i>Heute</span><span><i class="new"></i>HW-Wärmepumpe</span></div>
+            </article>
+            <article class="chart-card">
+              <h3>CO₂ pro Jahr</h3>
+              <svg id="co2-ring" viewBox="0 0 260 260" role="img" aria-label="CO₂-Vergleich als Ringdiagramm"></svg>
+            </article>
+            <article class="chart-card chart-card--wide">
+              <div class="chart-card__head"><h3>Kosten über 20 Jahre</h3><span id="break-even" class="mono-note">—</span></div>
+              <svg id="cost-lines" viewBox="0 0 880 330" role="img" aria-label="Kumulierte Heizkosten über zwanzig Jahre"></svg>
+              <div class="chart-legend"><span><i class="old"></i>Heute</span><span><i class="new"></i>HW-Wärmepumpe inklusive Beispielinvestition</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <details class="rechenweg rv">
+        <summary>Rechenweg und Quellen</summary>
+        <div class="rechenweg__body">
+          <div>
+            <h3>Formel</h3>
+            <pre id="formula"><code>Wärmebedarf = Fläche × spezifischer Bedarf
+Altkosten = Wärmebedarf ÷ Nutzungsgrad × Brennstoffpreis
+WP-Kosten = Wärmebedarf ÷ SCOP × Wärmepumpentarif
+CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
+            <p class="fine">Die 20-Jahres-Kurve enthält die Beispielinvestition, Energiepreisentwicklung, CO₂-Preise und Wartung. Strom- und Brennstoffpreise sind Modellannahmen, keine Prognosen.</p>
+          </div>
+          <div class="tablewrap">
+            <table>
+              <thead><tr><th scope="col">Annahme</th><th scope="col">Wert</th><th scope="col">Quelle / Stand</th></tr></thead>
+              <tbody id="assumptions"></tbody>
+            </table>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="chapter chapter--install" id="installation" data-fog="0.16" aria-labelledby="installation-title">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <p class="kicker"><b>05</b> / Installation</p>
+          <h2 id="installation-title">Einbau ohne<br>Rätselraten.</h2>
+        </div>
+        <p>Die Montage wird als zusammenhängende Arbeit gezeigt: prüfen, aufstellen, anschließen und in Betrieb nehmen.</p>
+      </div>
+    </div>
+    <div class="install-frame" id="install-frame">
+      <video id="install-video" muted loop playsinline preload="none" poster="media/einbau-poster.webp">
+        <source data-src="media/einbau-720.webm" type="video/webm" media="(max-width: 700px)">
+        <source data-src="media/einbau-720.mp4" type="video/mp4" media="(max-width: 700px)">
+        <source data-src="media/einbau-1080.webm" type="video/webm">
+        <source data-src="media/einbau-1080.mp4" type="video/mp4">
+      </video>
+      <div class="install-frame__shade" aria-hidden="true"></div>
+      <ul class="install-facts">
+        <li><span>01</span><b>Vor Ort geprüft</b><p>Heizlast, Aufstellort und Heizkreislauf werden vor der Montage geklärt.</p></li>
+        <li><span>02</span><b>Bestehende Heizkörper</b><p>Ob sie ausreichen, hängt von Vorlauftemperatur und Auslegung ab.</p></li>
+        <li><span>03</span><b>Förderung möglich</b><p>Voraussetzungen und aktuelle Programme müssen vor Auftrag geprüft werden.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="chapter" id="modelle" data-fog="0.1" aria-labelledby="modelle-title">
+    <div class="wrap">
+      <div class="head rv">
+        <div>
+          <p class="kicker"><b>06</b> / Modelle</p>
+          <h2 id="modelle-title">Drei Größen.<br>Ein Prinzip.</h2>
+        </div>
+        <p>Alle Geräte teilen Gehäuse, Regelung und Anschlüsse. Die Werte sind Beispielwerte für diese Konzeptarbeit.</p>
       </div>
 
       <div class="models">
-        <article class="card" style="--a:-22.5deg">
+        <article class="model-card rv" data-model="HW-06">
           <div class="card__top"><b>HW-06</b><span>Kompakt</span></div>
-          <div class="card__art"><svg viewBox="0 0 240 170" role="img" aria-label="Zeichnung des Außengeräts HW-06"><use href="#unit"/></svg></div>
+          <div class="card__visual">
+            <svg viewBox="0 0 240 170" role="img" aria-label="Technische Zeichnung der Außeneinheit HW-06"><use href="#unit"/></svg>
+          </div>
           <div class="card__body">
-            <h3>HW-06</h3>
-            <p>Für Neubau und gut gedämmte Häuser bis etwa 140 m².</p>
-            <div class="gauge">
-              <svg viewBox="0 0 120 68" aria-hidden="true"><use href="#gauge" style="color:var(--bone)"/><line class="needle" x1="60" y1="60" x2="60" y2="18" stroke="#ff5b1f" stroke-width="2.5"/><circle cx="60" cy="60" r="4" fill="#ece8de"/></svg>
-              <dl><div><dt>Leistung</dt><dd>6 kW</dd></div><div><dt>SCOP</dt><dd>5,1</dd></div></dl>
-            </div>
+            <h3>HW-06</h3><p>Für Neubau und gut gedämmte Häuser.</p>
+            <dl><div><dt>Leistung</dt><dd>6 kW</dd></div><div><dt>SCOP</dt><dd>5,1</dd></div></dl>
           </div>
         </article>
-        <article class="card" style="--a:11.25deg">
+        <article class="model-card rv" data-model="HW-09">
           <div class="card__top"><b>HW-09</b><span>Standard</span></div>
-          <div class="card__art"><svg viewBox="0 0 240 170" role="img" aria-label="Zeichnung des Außengeräts HW-09"><use href="#unit"/></svg></div>
+          <div class="card__visual">
+            <svg viewBox="0 0 240 170" role="img" aria-label="Technische Zeichnung der Außeneinheit HW-09"><use href="#unit"/></svg>
+          </div>
           <div class="card__body">
-            <h3>HW-09</h3>
-            <p>Die Mitte der Reihe, für Bestandsbauten mit Heizkörpern.</p>
-            <div class="gauge">
-              <svg viewBox="0 0 120 68" aria-hidden="true"><use href="#gauge" style="color:var(--bone)"/><line class="needle" x1="60" y1="60" x2="60" y2="18" stroke="#ff5b1f" stroke-width="2.5"/><circle cx="60" cy="60" r="4" fill="#ece8de"/></svg>
-              <dl><div><dt>Leistung</dt><dd>9 kW</dd></div><div><dt>SCOP</dt><dd>5,0</dd></div></dl>
-            </div>
+            <h3>HW-09</h3><p>Die Mitte der Reihe, auch für Bestandsbauten.</p>
+            <dl><div><dt>Leistung</dt><dd>9 kW</dd></div><div><dt>SCOP</dt><dd>5,0</dd></div></dl>
           </div>
         </article>
-        <article class="card" style="--a:45deg">
+        <article class="model-card rv" data-model="HW-12">
           <div class="card__top"><b>HW-12</b><span>Hof</span></div>
-          <div class="card__art"><svg viewBox="0 0 240 170" role="img" aria-label="Zeichnung des Außengeräts HW-12"><use href="#unit"/></svg></div>
+          <div class="card__visual">
+            <svg viewBox="0 0 240 170" role="img" aria-label="Technische Zeichnung der Außeneinheit HW-12"><use href="#unit"/></svg>
+          </div>
           <div class="card__body">
-            <h3>HW-12</h3>
-            <p>Für große Häuser, Werkstatt oder Nebengebäude.</p>
-            <div class="gauge">
-              <svg viewBox="0 0 120 68" aria-hidden="true"><use href="#gauge" style="color:var(--bone)"/><line class="needle" x1="60" y1="60" x2="60" y2="18" stroke="#ff5b1f" stroke-width="2.5"/><circle cx="60" cy="60" r="4" fill="#ece8de"/></svg>
-              <dl><div><dt>Leistung</dt><dd>12 kW</dd></div><div><dt>SCOP</dt><dd>4,9</dd></div></dl>
-            </div>
+            <h3>HW-12</h3><p>Für große Häuser und Nebengebäude.</p>
+            <dl><div><dt>Leistung</dt><dd>12 kW</dd></div><div><dt>SCOP</dt><dd>4,9</dd></div></dl>
           </div>
         </article>
       </div>
-    </div>
-  </section>
+      <p class="fine model-hint">Auf Geräten mit Maus: Karte überfahren, um die Außeneinheit zu drehen.</p>
 
-  <section id="datenblatt" class="sheet">
-    <div class="wrap">
-      <div class="head rv">
-        <div>
+      <div class="sheet rv">
+        <div class="sheet__head">
           <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
-          <p class="kicker"><b>02</b> / Datenblatt</p>
-          <h2>Technische Daten</h2>
+          <h3>Technische Daten</h3>
+          <p class="note">Beispielwerte, nicht verbindlich</p>
         </div>
-        <p class="note">Beispielwerte, nicht verbindlich</p>
-      </div>
-      <div class="tablewrap rv" tabindex="0" role="region" aria-label="Datenblatt, horizontal scrollbar">
-        <table>
-          <thead><tr><th scope="col">Merkmal</th><th scope="col">HW-06</th><th scope="col">HW-09</th><th scope="col">HW-12</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Heizleistung A7/W35</th><td>6,0 kW</td><td>9,0 kW</td><td>12,0 kW</td></tr>
-            <tr><th scope="row">SCOP (W35)</th><td>5,1</td><td>5,0</td><td>4,9</td></tr>
-            <tr><th scope="row">Schallleistung</th><td>35 dB(A)</td><td>37 dB(A)</td><td>40 dB(A)</td></tr>
-            <tr><th scope="row">Kältemittel</th><td>R290</td><td>R290</td><td>R290</td></tr>
-            <tr><th scope="row">Max. Vorlauf</th><td>70 °C</td><td>70 °C</td><td>70 °C</td></tr>
-            <tr><th scope="row">Einsatzgrenze</th><td>−25 °C</td><td>−25 °C</td><td>−25 °C</td></tr>
-            <tr><th scope="row">Maße B × H × T</th><td>1050 × 800 × 400 mm</td><td>1100 × 900 × 430 mm</td><td>1200 × 1000 × 460 mm</td></tr>
-            <tr><th scope="row">Gewicht</th><td>82 kg</td><td>98 kg</td><td>124 kg</td></tr>
-            <tr><th scope="row">Anschluss</th><td>230 V</td><td>230 V</td><td>400 V</td></tr>
-          </tbody>
-        </table>
+        <div class="tablewrap" tabindex="0" role="region" aria-label="Datenblatt, horizontal scrollbar">
+          <table>
+            <thead><tr><th scope="col">Merkmal</th><th scope="col">HW-06</th><th scope="col">HW-09</th><th scope="col">HW-12</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Heizleistung A7/W35</th><td>6,0 kW</td><td>9,0 kW</td><td>12,0 kW</td></tr>
+              <tr><th scope="row">SCOP (W35)</th><td>5,1</td><td>5,0</td><td>4,9</td></tr>
+              <tr><th scope="row">Schallleistung</th><td>35 dB(A)</td><td>37 dB(A)</td><td>40 dB(A)</td></tr>
+              <tr><th scope="row">Kältemittel</th><td>R290</td><td>R290</td><td>R290</td></tr>
+              <tr><th scope="row">Max. Vorlauf</th><td>70 °C</td><td>70 °C</td><td>70 °C</td></tr>
+              <tr><th scope="row">Einsatzgrenze</th><td>−25 °C</td><td>−25 °C</td><td>−25 °C</td></tr>
+              <tr><th scope="row">Maße B × H × T</th><td>1050 × 800 × 400 mm</td><td>1100 × 900 × 430 mm</td><td>1200 × 1000 × 460 mm</td></tr>
+              <tr><th scope="row">Gewicht</th><td>82 kg</td><td>98 kg</td><td>124 kg</td></tr>
+              <tr><th scope="row">Anschluss</th><td>230 V</td><td>230 V</td><td>400 V</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="technik">
-    <div class="wrap">
-      <div class="head rv">
-        <div>
-          <p class="kicker"><b>03</b> / Technik</p>
-          <h2>So arbeitet<br>das Gerät.</h2>
-        </div>
-        <p>Vier Schritte, keine Brennstoffe. Strom treibt den Kreislauf, die Umgebung liefert den Großteil der Wärme.</p>
-      </div>
-      <ol class="steps rv">
-        <li><span class="n">01</span><h3>Luft</h3><p>Der Ventilator führt Außenluft durch den Verdampfer, auch bei Frost.</p></li>
-        <li><span class="n">02</span><h3>Verdampfer</h3><p>Das Kältemittel nimmt die Wärme auf und wird gasförmig.</p></li>
-        <li><span class="n">03</span><h3>Verdichter</h3><p>Der Verdichter erhöht Druck und Temperatur des Gases.</p></li>
-        <li><span class="n">04</span><h3>Heizung</h3><p>Der Kondensator gibt die Wärme an das Heizwasser ab.</p></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="kontakt" class="kontakt">
-    <picture>
-      <source type="image/webp" srcset="bilder/wald-nebel-800w.webp 800w, bilder/wald-nebel-1600w.webp 1600w, bilder/wald-nebel-2400w.webp 2400w" sizes="100vw">
-      <img src="bilder/wald-nebel-1600w.webp" width="1600" height="2400" alt="Nadelwald mit tiefhängenden Wolken" loading="lazy">
-    </picture>
-    <div class="wrap">
+  <section class="chapter chapter--contact" id="kontakt" data-fog="0.3" aria-labelledby="kontakt-title">
+    <div class="wrap contact-grid">
       <div class="rv">
-        <p class="kicker"><b>04</b> / Kontakt</p>
-        <h2>Anfrage</h2>
-        <p class="sub">Kurz beschreiben, was gebraucht wird. Wir melden uns mit einer Empfehlung.</p>
+        <p class="kicker"><b>07</b> / Anfrage</p>
+        <h2 id="kontakt-title">Projekt<br>besprechen.</h2>
+        <p class="sub">Kurz beschreiben, was gebraucht wird. Diese Konzeptseite versendet keine Daten.</p>
+        <p class="mono-note">Antwortzeiten und Kontaktdaten sind bewusst nicht erfunden.</p>
       </div>
-      <form id="anfrage" class="rv" aria-describedby="msg">
+      <form class="glass contact-form rv" id="anfrage" aria-describedby="msg">
         <label>Name<input name="name" autocomplete="name" required></label>
         <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
         <label>Modell
           <select name="modell"><option>HW-06</option><option selected>HW-09</option><option>HW-12</option><option>Noch unklar</option></select>
         </label>
         <label>Nachricht<textarea name="text" rows="4"></textarea></label>
-        <button class="btn" type="submit">Anfrage senden</button>
+        <button class="btn" type="submit">Anfrage vorbereiten</button>
         <p class="msg" id="msg" role="status"></p>
       </form>
     </div>
   </section>
 </main>
 
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="unit" viewBox="0 0 240 170">
+    <g fill="none" stroke="currentColor" stroke-width="1.4">
+      <rect x="24" y="12" width="192" height="140"/>
+      <rect x="32" y="20" width="176" height="124" stroke-opacity=".35"/>
+      <circle cx="100" cy="82" r="50"/>
+      <circle cx="100" cy="82" r="8"/>
+      <circle cx="100" cy="82" r="38" stroke-opacity=".35"/>
+      <path d="M100 82V44M100 82l33-19M100 82l33 19M100 82v38M100 82L67 101M100 82 67 63" stroke-opacity=".6"/>
+      <path d="M176 28v108m8-108v108m8-108v108m8-108v108" stroke-opacity=".5"/>
+      <path d="M8 160h224M42 152v8m156-8v8"/>
+    </g>
+    <rect x="164" y="124" width="36" height="14" fill="#4fe08f"/>
+    <text x="182" y="134" text-anchor="middle" font-family="Cascadia Mono, Consolas, monospace" font-size="8" fill="#07130e">HW</text>
+  </symbol>
+</svg>
+
 <footer>
   <div class="wrap">
-    <p>Konzeptarbeit, kein reales Unternehmen. Alle technischen Werte sind Beispielwerte. Gestaltung: Juno Henseler.</p>
-    <p>Fotos: Unsplash (Lizenz: Unsplash License), Details in <a href="CREDITS.md">CREDITS.md</a>.</p>
+    <p>Konzeptarbeit, kein reales Unternehmen. Technische Werte sind Beispiele. Gestaltung: Juno Henseler.</p>
+    <p><a href="CREDITS.md">Bild-, Video-, Daten- und Bibliotheksnachweise</a></p>
   </div>
 </footer>
 
-<script src="assets/hochwald.js"></script>
+<noscript><style>
+  .fog-layer,.scene-sticky,.scene-label,.scene-count,.cycle,.model-hint { display:none !important; }
+  .scene-scroll { display:block; }
+  .scene-step { min-height:auto; padding:72px 0; }
+  .scene-step__inner { align-items:center; }
+  .hero__video { display:none; }
+  .hero { background:linear-gradient(140deg,#0d2119,#1c2529); }
+  .install-frame { clip-path:none; }
+</style></noscript>
+
+<script src="assets/vendor/gsap.min.js"></script>
+<script src="assets/vendor/ScrollTrigger.min.js"></script>
+<script src="assets/vendor/lenis.min.js"></script>
+<script type="module" src="assets/js/main.js"></script>
 </body>
 </html>
