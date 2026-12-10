@@ -76,7 +76,7 @@ export const assumptions = {
     oil: { value: .266, unit: 'kg/kWh', source: sources.oilCO2, note: 'Direkte CO₂-Emissionen; gerundet' },
     grid: { value: .344, unit: 'kg/kWh', source: sources.gridCO2, note: 'Direkte CO₂-Emissionen des deutschen Strommix 2025' },
   },
-  jaz: { value: 3.0, unit: 'JAZ', model: true, source: sources.jaz, note: 'Konservative Modellannahme für eine Luft-Wasser-Wärmepumpe' },
+  jaz: { value: 3.0, unit: 'JAZ', model: true, source: sources.jaz, note: 'Konservative Modellannahme; bewusst unabhängig von den fiktiven SCOP-Werten im Datenblatt' },
   investment: { value: 25000, unit: 'EUR', model: true, note: 'Beispielhafte System- und Installationskosten, kein Angebot' },
   maintenance: {
     old: { value: 300, unit: 'EUR/a', model: true, note: 'Modellannahme' },
@@ -191,6 +191,7 @@ export function initCalculator() {
   const breakEvenOutput = document.getElementById('break-even');
   let queued = false;
   let first = true;
+  const api = { update, calculate, assumptions, result: null };
 
   function update() {
     queued = false;
@@ -207,6 +208,7 @@ export function initCalculator() {
       : `Schnittpunkt: Jahr ${result.breakEvenYear}`;
     renderCharts(result, { animate: first });
     first = false;
+    api.result = result;
     return result;
   }
 
@@ -219,7 +221,7 @@ export function initCalculator() {
   form.addEventListener('change', queueUpdate);
   form.addEventListener('submit', (event) => event.preventDefault());
   renderAssumptions(assumptions);
-  const initial = update();
-  window.__hochwaldCalculator = { assumptions, calculate, update };
-  return { update, result: initial };
+  update();
+  window.__hochwaldCalculator = api;
+  return api;
 }

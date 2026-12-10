@@ -331,13 +331,15 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
   let visible = true;
   let raf = 0;
   let lastTime = 0;
+  let frameAccumulator = 0;
   let fps = 60;
   let fpsFrames = 0;
   let fpsStart = 0;
-  const fpsWarmupUntil = performance.now() + 4000;
+  const fpsWarmupUntil = performance.now() + 3000;
   let lowWindows = 0;
   let degraded = false;
   const labels = [...root.querySelectorAll('.scene-label')];
+  let renderCost = 0;
 
   function setLabel(index, opacity) {
     const label = labels[index];
@@ -347,6 +349,7 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
   }
 
   function render(time = 0) {
+    const renderStarted = performance.now();
     const p = clamp01(progress);
     const xray = smooth(.47, .66, p);
     const cameraP = smooth(0, .9, p);
@@ -392,6 +395,7 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
     if (composer) composer.render();
     else renderer.render(scene, camera);
 
+    renderCost = renderCost * .94 + (performance.now() - renderStarted) * .06;
     fpsFrames++;
     const now = performance.now();
     if (now < fpsWarmupUntil) return;
@@ -400,12 +404,12 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
       fpsFrames = 0;
     }
     const elapsed = now - fpsStart;
-    if (elapsed > 3000) {
+    if (elapsed > 2500) {
       fps = Math.round(fpsFrames * 1000 / elapsed);
       fpsFrames = 0;
       fpsStart = now;
-      lowWindows = fps < 38 ? lowWindows + 1 : 0;
-      if (!degraded && lowWindows >= 2) {
+      lowWindows = fps < 52 ? lowWindows + 1 : 0;
+      if (!degraded && lowWindows >= 1) {
         degraded = true;
         if (bloom) {
           bloom.enabled = false;
@@ -418,9 +422,15 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
 
   function frame(time) {
     raf = requestAnimationFrame(frame);
-    if (!visible && !reduced) return;
-    if (time - lastTime < 1000 / 60) return;
+    if (!visible && !reduced) {
+      lastTime = time;
+      return;
+    }
+    if (!lastTime) lastTime = time;
+    frameAccumulator += Math.min(100, time - lastTime);
     lastTime = time;
+    if (frameAccumulator < 1000 / 60) return;
+    frameAccumulator %= 1000 / 60;
     render(time);
   }
   if (reduced) render(0);
@@ -456,6 +466,7 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
     },
     get fps() { return fps; },
     get degraded() { return degraded; },
+    get renderMs() { return renderCost; },
     renderOnce() { render(performance.now()); },
     dispose() {
       cancelAnimationFrame(raf);

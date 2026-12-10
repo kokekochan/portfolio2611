@@ -55,6 +55,10 @@ function updateSceneFromScroll(progress) {
 
 function wireSceneScroll() {
   if (!scene) return;
+  if (reduced) {
+    updateSceneFromScroll(1);
+    return;
+  }
   if (hasGsap) {
     ScrollTrigger.create({
       trigger: sceneRoot,
@@ -134,7 +138,15 @@ if (reduced) {
   heroVideo?.removeAttribute('autoplay');
   installVideo?.pause();
 } else {
-  heroVideo?.play().catch(() => {});
+  if (heroVideo) {
+    const heroObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) heroVideo.play().catch(() => {});
+        else heroVideo.pause();
+      });
+    }, { rootMargin: '10% 0px' });
+    heroObserver.observe(document.querySelector('.hero'));
+  }
   if (installVideo) {
     const mediaObserver = new IntersectionObserver((entries) => {
       entries.forEach((entry) => {
@@ -226,7 +238,7 @@ if (hasGsap) {
     });
   }
 
-  if (fog) {
+  if (fog && !reduced) {
     document.querySelectorAll('[data-fog]').forEach((section) => {
       ScrollTrigger.create({
         trigger: section,

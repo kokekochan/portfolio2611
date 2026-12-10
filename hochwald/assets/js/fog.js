@@ -91,6 +91,7 @@ export function initFog({ canvas, mobile = false, reduced = false } = {}) {
   let targetDensity = density;
   let raf = 0;
   let last = 0;
+  let frameAccumulator = 0;
   let pageVisible = true;
   const scale = mobile ? .35 : .5;
 
@@ -115,9 +116,15 @@ export function initFog({ canvas, mobile = false, reduced = false } = {}) {
 
   function frame(time) {
     raf = requestAnimationFrame(frame);
-    if (!pageVisible) return;
-    if (time - last < 1000 / 30) return;
+    if (!pageVisible) {
+      last = time;
+      return;
+    }
+    if (!last) last = time;
+    frameAccumulator += Math.min(100, time - last);
     last = time;
+    if (frameAccumulator < 1000 / 30) return;
+    frameAccumulator %= 1000 / 30;
     draw(time);
   }
 
