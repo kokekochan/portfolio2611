@@ -99,6 +99,23 @@ main, footer { position: relative; z-index: 2; }
 .btn--small { min-height: 40px; padding: 8px 16px; box-shadow: 3px 3px 0 var(--mist); }
 .btn--ghost { background: rgba(7, 19, 14, .28); color: var(--mist); border-color: rgba(243, 245, 242, .7); box-shadow: none; backdrop-filter: blur(6px); }
 .btn--ghost:hover { border-color: var(--signal); color: var(--signal); box-shadow: none; transform: none; }
+.media-toggle {
+  position: absolute;
+  z-index: 5;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid rgba(243,245,242,.45);
+  background: rgba(7,19,14,.72);
+  color: var(--mist);
+  backdrop-filter: blur(8px);
+  font: .67rem var(--font-mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.media-toggle:hover { border-color: var(--signal); color: var(--signal); }
+.media-toggle--hero { right: var(--pad); top: 20px; }
+.media-toggle--install { right: 20px; top: 20px; }
 
 /* 01 · Hero */
 .hero { position: relative; min-height: calc(100svh - var(--header)); display: flex; flex-direction: column; justify-content: flex-end; isolation: isolate; overflow: hidden; background: var(--forest); }

@@ -80,7 +80,7 @@ def prepare(name: str, dry: bool) -> str:
     info = probe(source)
     print(f"\n{name}: {source}\n{json.dumps(info, indent=2)}")
     common = [
-        "-hide_banner", "-loglevel", "warning", "-y" if dry else "-n",
+        "ffmpeg", "-hide_banner", "-loglevel", "warning", "-y" if dry else "-n",
         "-ss", cfg["start"], "-i", str(source), "-t", cfg["duration"],
         "-an", "-sn", "-dn", "-map_metadata", "-1",
     ]

@@ -1,7 +1,5 @@
 import { initFog } from './fog.js';
-import { initHouseScene } from './scene-house.js';
 import { initCalculator } from './calculator.js';
-import { initUnitPreview } from './unit-preview.js';
 
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const mobile = matchMedia('(max-width: 860px)').matches || navigator.connection?.saveData === true;
@@ -24,60 +22,15 @@ if (!reduced && window.Lenis) {
 }
 
 const fog = initFog({ canvas: document.getElementById('fog'), mobile, reduced });
-let scene = null;
-try {
-  scene = initHouseScene({
-    canvas: document.getElementById('house-canvas'),
-    root: document.getElementById('haus-wrap'),
-    mobile,
-    reduced,
-  });
-} catch (error) {
-  console.warn('3D scene could not start:', error);
-}
-if (!scene) document.documentElement.classList.add('no-webgl');
 const calculator = initCalculator();
-const unitPreview = initUnitPreview({ reduced });
-
-// Media behaviour.
-const heroVideo = document.getElementById('hero-video');
-const installVideo = document.getElementById('install-video');
-if (reduced) {
-  heroVideo?.pause();
-  heroVideo?.removeAttribute('autoplay');
-  installVideo?.pause();
-} else {
-  heroVideo?.play().catch(() => {});
-}
-if (installVideo && !reduced) {
-  let loaded = false;
-  const load = () => {
-    if (loaded) return;
-    loaded = true;
-    installVideo.querySelectorAll('source').forEach((source) => {
-      source.src = source.dataset.src;
-    });
-    installVideo.load();
-  };
-  const mediaObserver = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        load();
-        installVideo.play().catch(() => {});
-      } else {
-        installVideo.pause();
-      }
-    });
-  }, { rootMargin: '70% 0px' });
-  mediaObserver.observe(installVideo);
-}
-
-// Scene progress also has a no-GSAP fallback.
 const sceneRoot = document.getElementById('haus-wrap');
 const heatItems = [...document.querySelectorAll('[data-heat-step]')];
 const cycleNodes = [...document.querySelectorAll('[data-cycle-node]')];
 const chapterNumber = document.getElementById('scene-chapter');
+let scene = null;
+let unitPreview = null;
 let lastHeatStep = -1;
+
 function setHeatStep(index) {
   if (index === lastHeatStep) return;
   lastHeatStep = index;
@@ -85,29 +38,153 @@ function setHeatStep(index) {
   cycleNodes.forEach((node, i) => node.classList.toggle('is-active', i === index));
   scene?.setHeatStep(index);
 }
+
 function sceneProgressFromRect() {
   if (!sceneRoot) return 0;
   const rect = sceneRoot.getBoundingClientRect();
   const distance = Math.max(1, sceneRoot.offsetHeight - innerHeight);
   return Math.max(0, Math.min(1, -rect.top / distance));
 }
+
 function updateSceneFromScroll(progress) {
   scene?.setProgress(progress);
   const heat = Math.max(0, Math.min(.999, (progress - .57) / .36));
   setHeatStep(Math.min(3, Math.floor(heat * 4)));
   if (chapterNumber) chapterNumber.textContent = progress > .53 ? '03' : '02';
 }
-if (scene && !hasGsap && !reduced) {
-  let ticking = false;
-  addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      updateSceneFromScroll(sceneProgressFromRect());
-      ticking = false;
+
+function wireSceneScroll() {
+  if (!scene) return;
+  if (hasGsap) {
+    ScrollTrigger.create({
+      trigger: sceneRoot,
+      start: 'top top',
+      end: 'bottom bottom',
+      onUpdate: (self) => updateSceneFromScroll(self.progress),
     });
-  }, { passive: true });
+  } else if (!reduced) {
+    let ticking = false;
+    addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        updateSceneFromScroll(sceneProgressFromRect());
+        ticking = false;
+      });
+    }, { passive: true });
+  }
   updateSceneFromScroll(sceneProgressFromRect());
+  ScrollTrigger?.refresh();
+}
+
+let scenePromise;
+function startScene() {
+  if (scenePromise) return scenePromise;
+  scenePromise = import('./scene-house.js').then(({ initHouseScene }) => {
+    try {
+      scene = initHouseScene({
+        canvas: document.getElementById('house-canvas'),
+        root: sceneRoot,
+        mobile,
+        reduced,
+      });
+      if (scene) {
+        window.__hochwald.scene = scene;
+        wireSceneScroll();
+      } else {
+        document.documentElement.classList.add('no-webgl');
+      }
+    } catch (error) {
+      console.warn('3D scene could not start:', error);
+      document.documentElement.classList.add('no-webgl');
+    }
+  }).catch((error) => {
+    console.warn('3D module could not load:', error);
+    document.documentElement.classList.add('no-webgl');
+  });
+  return scenePromise;
+}
+
+if (sceneRoot && 'IntersectionObserver' in window) {
+  const sceneObserver = new IntersectionObserver((entries) => {
+    if (entries.some((entry) => entry.isIntersecting)) {
+      startScene();
+      sceneObserver.disconnect();
+    }
+  }, { rootMargin: '55% 0px' });
+  sceneObserver.observe(sceneRoot);
+} else {
+  startScene();
+}
+
+// Media loading and controls.
+const heroVideo = document.getElementById('hero-video');
+const installVideo = document.getElementById('install-video');
+let installLoaded = false;
+function loadInstall() {
+  if (installLoaded || !installVideo) return;
+  installLoaded = true;
+  installVideo.querySelectorAll('source').forEach((source) => {
+    source.src = source.dataset.src;
+  });
+  installVideo.load();
+}
+if (reduced) {
+  heroVideo?.pause();
+  heroVideo?.removeAttribute('autoplay');
+  installVideo?.pause();
+} else {
+  heroVideo?.play().catch(() => {});
+  if (installVideo) {
+    const mediaObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          loadInstall();
+          installVideo.play().catch(() => {});
+        } else {
+          installVideo.pause();
+        }
+      });
+    }, { rootMargin: '70% 0px' });
+    mediaObserver.observe(installVideo);
+  }
+}
+
+document.querySelectorAll('[data-video-toggle]').forEach((button) => {
+  const video = document.getElementById(button.dataset.videoToggle);
+  if (!video) return;
+  const update = () => {
+    const paused = video.paused;
+    const label = paused ? 'Video abspielen' : 'Video pausieren';
+    button.textContent = label;
+    button.setAttribute('aria-label', label);
+  };
+  button.addEventListener('click', () => {
+    if (video.paused) {
+      if (video === installVideo) loadInstall();
+      video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+    update();
+  });
+  video.addEventListener('play', update);
+  video.addEventListener('pause', update);
+  update();
+});
+
+// Model previews load only when the model chapter approaches the viewport.
+const models = document.getElementById('modelle');
+if (models) {
+  const previewObserver = new IntersectionObserver((entries) => {
+    if (!entries.some((entry) => entry.isIntersecting)) return;
+    previewObserver.disconnect();
+    import('./unit-preview.js').then(({ initUnitPreview }) => {
+      unitPreview = initUnitPreview({ reduced });
+      window.__hochwald.unitPreview = unitPreview;
+    }).catch((error) => console.warn('Unit preview unavailable:', error));
+  }, { rootMargin: '80% 0px' });
+  previewObserver.observe(models);
 }
 
 // Form and demo message.
@@ -149,15 +226,6 @@ if (hasGsap) {
     });
   }
 
-  if (scene) {
-    ScrollTrigger.create({
-      trigger: sceneRoot,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => updateSceneFromScroll(self.progress),
-    });
-  }
-
   if (fog) {
     document.querySelectorAll('[data-fog]').forEach((section) => {
       ScrollTrigger.create({
@@ -179,6 +247,7 @@ window.__hochwald = {
   fog,
   calculator,
   unitPreview,
+  startScene,
   tier: reduced ? 'reduced' : mobile ? 'mobile' : 'desktop',
   lenis,
 };

@@ -333,7 +333,9 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
   let lastTime = 0;
   let fps = 60;
   let fpsFrames = 0;
-  let fpsStart = performance.now();
+  let fpsStart = 0;
+  const fpsWarmupUntil = performance.now() + 4000;
+  let lowWindows = 0;
   let degraded = false;
   const labels = [...root.querySelectorAll('.scene-label')];
 
@@ -391,12 +393,19 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
     else renderer.render(scene, camera);
 
     fpsFrames++;
-    const elapsed = performance.now() - fpsStart;
-    if (elapsed > 2500) {
+    const now = performance.now();
+    if (now < fpsWarmupUntil) return;
+    if (!fpsStart) {
+      fpsStart = now;
+      fpsFrames = 0;
+    }
+    const elapsed = now - fpsStart;
+    if (elapsed > 3000) {
       fps = Math.round(fpsFrames * 1000 / elapsed);
       fpsFrames = 0;
-      fpsStart = performance.now();
-      if (!degraded && fps < 38) {
+      fpsStart = now;
+      lowWindows = fps < 38 ? lowWindows + 1 : 0;
+      if (!degraded && lowWindows >= 2) {
         degraded = true;
         if (bloom) {
           bloom.enabled = false;

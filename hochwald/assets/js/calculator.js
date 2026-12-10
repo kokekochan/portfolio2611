@@ -2,37 +2,88 @@ import { renderCharts } from './charts.js';
 
 // Every value carries its provenance. Values marked model=true are illustrative
 // inputs, not measured market statistics. Sourced values are checked before release.
-export const assumptions = {
+const sources = {
+  gasPrice: {
+    label: 'BDEW Gaspreisanalyse, EFH-Neukundentarif',
+    url: 'https://www.bdew.de/service/daten-und-grafiken/bdew-gaspreisanalyse/',
+    date: '28.10.2026',
+  },
+  oilPrice: {
+    label: 'Heizspiegel 2026 / co2online, Abrechnungsjahr 2025',
+    url: 'https://www.co2online.de/energie-sparen/heizenergie-sparen/heizkosten-sparen/heizkosten-pro-m2-vergleich/',
+    date: '22.09.2026',
+  },
+  oilEnergy: {
+    label: 'co2online, Heizölverbrauch',
+    url: 'https://www.co2online.de/modernisieren-und-bauen/heizung/verbrauch-einer-oelheizung/',
+    date: '23.10.2024',
+  },
+  hpPrice: {
+    label: 'Heizspiegel 2026 / co2online, Wärmepumpenstrom',
+    url: 'https://www.co2online.de/energie-sparen/heizenergie-sparen/heizkosten-sparen/heizkosten-pro-m2-vergleich/',
+    date: '22.09.2026',
+  },
   demand: {
-    alt: { value: 180, unit: 'kWh/m²a', model: true, note: 'Modellwert innerhalb des gewählten Bedarfsbands' },
-    partial: { value: 120, unit: 'kWh/m²a', model: true, note: 'Modellwert innerhalb des gewählten Bedarfsbands' },
-    new: { value: 50, unit: 'kWh/m²a', model: true, note: 'Modellwert innerhalb des gewählten Bedarfsbands' },
+    label: 'IWU Deutsche Wohngebäudetypologie',
+    url: 'https://www.iwu.de/publikationen/fachinformationen/gebaeudetypologie',
+    date: '10.02.2015',
   },
   efficiency: {
-    gas: { value: .85, unit: 'Nutzungsgrad', model: true },
-    oil: { value: .82, unit: 'Nutzungsgrad', model: true },
+    label: 'Finanztip, alte Öl- und Gasheizungen',
+    url: 'https://www.finanztip.de/presse/zoegern-beim-heizungstausch-kann-tausende-euro-kosten/',
+    date: '25.02.2026',
+  },
+  gasCO2: {
+    label: 'UBA, Emissionsfaktoren v2.1',
+    url: 'https://www.umweltbundesamt.de/themen/wirtschaft-konsum/wirtschaft-umwelt/umwelt-energiemanagement/emissionsfaktoren-zur-treibhausgasbilanzierung-von',
+    date: '20.03.2026',
+  },
+  oilCO2: {
+    label: 'UBA, Emissionsfaktoren v2.1',
+    url: 'https://www.umweltbundesamt.de/themen/wirtschaft-konsum/wirtschaft-umwelt/umwelt-energiemanagement/emissionsfaktoren-zur-treibhausgasbilanzierung-von',
+    date: '20.03.2026',
+  },
+  gridCO2: {
+    label: 'UBA, Strommix 2025 (vorläufig)',
+    url: 'https://www.umweltbundesamt.de/publikationen/entwicklung-der-spezifischen-treibhausgas-0',
+    date: 'März 2026',
+  },
+  jaz: {
+    label: 'Verbraucherzentrale, Wärmepumpen-Ratgeber',
+    url: 'https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/waermepumpe-alles-was-sie-wissen-muessen-5439',
+    date: '14.04.2026',
+  },
+};
+
+export const assumptions = {
+  demand: {
+    alt: { value: 200, unit: 'kWh/m²a', model: true, source: sources.demand, note: 'Modellwert aus der IWU-Spanne 97,7–262,2; kein gewichteter Durchschnitt' },
+    partial: { value: 80, unit: 'kWh/m²a', model: true, source: sources.demand, note: 'Proxy: konventionell sanierte Beispielgebäude; „teilsaniert“ ist nicht normiert' },
+    new: { value: 55, unit: 'kWh/m²a', model: true, source: sources.demand, note: 'Modellwert aus der IWU-Spanne für Neubau ab 2016' },
+  },
+  efficiency: {
+    gas: { value: .70, unit: 'Nutzungsgrad', source: sources.efficiency, note: 'Konservativer Modellwert aus der Spanne 0,70–0,80' },
+    oil: { value: .70, unit: 'Nutzungsgrad', source: sources.efficiency, note: 'Konservativer Modellwert aus der Spanne 0,70–0,80' },
   },
   prices: {
-    gas: { value: .115, unit: 'EUR/kWh', model: true },
-    oil: { value: 1.02, unit: 'EUR/l', model: true },
-    heatPump: { value: .275, unit: 'EUR/kWh', model: true },
-    oilEnergy: { value: 10, unit: 'kWh/l', model: true },
+    gas: { value: .1223, unit: 'EUR/kWh', source: sources.gasPrice, note: 'Neukundentarife, EFH mit 20.000 kWh/Jahr' },
+    oil: { value: .94, unit: 'EUR/l', source: sources.oilPrice, note: '9,4 ct/kWh ÷ 10 kWh/l = 0,94 EUR/l; Abrechnungsmittel, kein Tagespreis' },
+    heatPump: { value: .262, unit: 'EUR/kWh', source: sources.hpPrice, note: 'Abrechnungsmittel 2025; Verfügbarkeit eines Sondertarifs ist nicht garantiert' },
+    oilEnergy: { value: 10, unit: 'kWh/l', source: sources.oilEnergy, note: 'Gerundete Umrechnung' },
   },
   co2: {
-    gas: { value: .201, unit: 'kg/kWh', model: true },
-    oil: { value: .266, unit: 'kg/kWh', model: true },
-    grid: { value: .38, unit: 'kg/kWh', model: true },
+    gas: { value: .202, unit: 'kg/kWh', source: sources.gasCO2, note: 'Direkte CO₂-Emissionen, Heizwertbasis; gerundet' },
+    oil: { value: .266, unit: 'kg/kWh', source: sources.oilCO2, note: 'Direkte CO₂-Emissionen; gerundet' },
+    grid: { value: .344, unit: 'kg/kWh', source: sources.gridCO2, note: 'Direkte CO₂-Emissionen des deutschen Strommix 2025' },
   },
-  scop: { value: 5.0, unit: 'SCOP W35', model: true, note: 'Beispielwert des fiktiven Modells HW-09' },
-  investment: { value: 25000, unit: 'EUR', model: true, note: 'Beispielhafte System- und Installationskosten' },
+  jaz: { value: 3.0, unit: 'JAZ', model: true, source: sources.jaz, note: 'Konservative Modellannahme für eine Luft-Wasser-Wärmepumpe' },
+  investment: { value: 25000, unit: 'EUR', model: true, note: 'Beispielhafte System- und Installationskosten, kein Angebot' },
   maintenance: {
-    old: { value: 300, unit: 'EUR/a', model: true },
-    heatPump: { value: 200, unit: 'EUR/a', model: true },
+    old: { value: 300, unit: 'EUR/a', model: true, note: 'Modellannahme' },
+    heatPump: { value: 200, unit: 'EUR/a', model: true, note: 'Modellannahme' },
   },
   escalation: {
-    energy: { value: .02, unit: 'p. a.', model: true, note: 'Keine Prognose' },
-    co2Price: { value: 55, unit: 'EUR/t', model: true, note: 'Modellstartwert' },
-    co2Step: { value: 5, unit: 'EUR/t pro Jahr', model: true, note: 'Lineare Modellannahme' },
+    energy: { value: .02, unit: 'p. a.', model: true, note: 'Nominale Modellannahme, keine Prognose; enthält pauschal künftige Preis- und CO₂-Effekte' },
   },
 };
 
@@ -42,7 +93,7 @@ const integer = new Intl.NumberFormat('de-DE', { maximumFractionDigits: 0 });
 export function calculate({ area, fuel, insulation }, data = assumptions) {
   const heatDemand = area * data.demand[insulation].value;
   const fuelEnergy = heatDemand / data.efficiency[fuel].value;
-  const hpEnergy = heatDemand / data.scop.value;
+  const hpEnergy = heatDemand / data.jaz.value;
   const fuelPrice = fuel === 'oil'
     ? data.prices.oil.value / data.prices.oilEnergy.value
     : data.prices.gas.value;
@@ -57,10 +108,9 @@ export function calculate({ area, fuel, insulation }, data = assumptions) {
   for (let year = 1; year <= 20; year++) {
     const i = year - 1;
     const energyFactor = (1 + data.escalation.energy.value) ** i;
-    const co2Price = data.escalation.co2Price.value + data.escalation.co2Step.value * i;
-    // Direct CO₂ prices are applied to fossil fuels. Generation costs for grid
-    // electricity are already represented in the heat-pump tariff.
-    const oldYear = costOld * energyFactor + co2Old * co2Price / 1000 + data.maintenance.old.value;
+    // End-customer energy prices already include applicable taxes and CO₂
+    // price components. Do not add a separate CO₂ charge to the curve.
+    const oldYear = costOld * energyFactor + data.maintenance.old.value;
     const hpYear = costHP * energyFactor + data.maintenance.heatPump.value;
     oldSeries.push(oldSeries[year - 1] + oldYear);
     hpSeries.push(hpSeries[year - 1] + hpYear);
@@ -107,12 +157,11 @@ function renderAssumptions(data) {
     ['Emissionsfaktor Gas', data.co2.gas, 'kg/kWh'],
     ['Emissionsfaktor Heizöl', data.co2.oil, 'kg/kWh'],
     ['Emissionsfaktor Strommix', data.co2.grid, 'kg/kWh'],
-    ['Jahresarbeitszahl HW-09', data.scop, 'SCOP'],
+    ['Jahresarbeitszahl', data.jaz, 'JAZ'],
     ['Investition', data.investment, 'EUR'],
     ['Wartung heute', data.maintenance.old, 'EUR/Jahr'],
     ['Wartung Wärmepumpe', data.maintenance.heatPump, 'EUR/Jahr'],
     ['Energiepreisänderung', data.escalation.energy, '% pro Jahr'],
-    ['CO₂-Preis Start / Schritt', data.escalation.co2Price, 'EUR/t'],
   ];
   for (const [label, item, unit] of rows) {
     const tr = document.createElement('tr');
@@ -129,8 +178,6 @@ function renderAssumptions(data) {
     tr.append(th, value, sourceCell(item));
     body.append(tr);
   }
-  const co2Row = body.lastElementChild;
-  if (co2Row) co2Row.querySelector('td').textContent += ` / +${data.escalation.co2Step.value} EUR/t jährlich`;
 }
 
 export function initCalculator() {

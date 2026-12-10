@@ -1,9 +1,50 @@
-# Bildnachweis
+# Nachweise und Lizenzen
 
-| Datei | Quelle | Lizenz | Fotograf/in |
+Stand: 10. Dezember 2026. Die Seite ist eine Konzeptarbeit. Die HW-Geräte, Leistungsdaten und das 3D-Haus sind eigene, fiktive Darstellungen.
+
+## Video und Standbilder
+
+| Datei | Quelle und Urheber/in | Lizenz | Bearbeitung |
 |---|---|---|---|
-| `bilder/wald-morgen-*.webp` | https://images.unsplash.com/photo-1757137911040-c9d81879b212 | Unsplash License (kostenlos, auch kommerziell) | **Nicht verifiziert**, vor Veröffentlichung auf unsplash.com nachtragen |
-| `bilder/wald-nebel-*.webp` | https://images.unsplash.com/photo-1764111812995-b73ff58fc7d7 | Unsplash License | **Nicht verifiziert**, vor Veröffentlichung nachtragen |
+| `media/nebel-*` und `media/nebel-poster.webp` | [Thick Fog Covering a Dense Forest](https://www.pexels.com/video/thick-fog-covering-a-dense-forest-4287973/) von **K** auf Pexels. [Direkte Quelldatei](https://videos.pexels.com/video-files/4287973/4287973-uhd_2560_1440_24fps.mp4), 2560 × 1440, 24 fps, 16,21 s. | [Pexels License](https://www.pexels.com/license/), kommerzielle Nutzung erlaubt, keine Pflicht zur Namensnennung | Ton entfernt, auf 1080p und 720p skaliert, VP9/WebM und H.264/MP4, WebP-Poster. Keine inhaltliche Montage. |
 
-Heruntergeladen am 2026-12-10. Originale liegen in `_quellen/` (nicht in Git). Konvertiert mit `tools/prep_images.py` (WebP, sRGB, 800/1600/2400 px Breite).
-Keine KI-generierten Bilder. Außengeräte sind eigene SVG-Zeichnungen.
+Die Nebelaufnahme stammt aus dem Jahr 2020 und ist auf Pexels nicht als KI-Inhalt gekennzeichnet. Vor der endgültigen Veröffentlichung bleibt eine vollständige Sichtprüfung auf Logos und Bildstörungen erforderlich.
+
+**Installation:** Für Kapitel 05 ist noch kein Clip freigegeben. Die Recherche fand keine eindeutig passende, offen lizenzierte Wärmepumpen-Montage. Es werden keine fremden Clips unter falscher Bezeichnung verwendet.
+
+Die Originaldateien liegen in `hochwald/_quellen/` und sind nicht Teil des Git-Repositorys. Die Website verwendet nur die konvertierten Dateien in `media/`.
+
+## Datenquellen der Beispielrechnung
+
+Die Rechnung kombiniert Quellen mit unterschiedlichen Bezugszeiträumen. Diese sind in der Tabelle „Rechenweg und Quellen“ ausgewiesen. Modellwerte sind dort ausdrücklich als solche gekennzeichnet.
+
+| Thema | Quelle |
+|---|---|
+| Gaspreis, 12,23 ct/kWh | [BDEW Gaspreisanalyse, 28.10.2026](https://www.bdew.de/service/daten-und-grafiken/bdew-gaspreisanalyse/), EFH-Neukundentarif bei 20.000 kWh/Jahr |
+| Heizöl, 9,4 ct/kWh beziehungsweise 0,94 EUR/l | [co2online / Heizspiegel 2026, 22.09.2026](https://www.co2online.de/energie-sparen/heizenergie-sparen/heizkosten-sparen/heizkosten-pro-m2-vergleich/), Abrechnungsjahr 2025 |
+| Wärmepumpentarif, 26,2 ct/kWh | Dieselbe Heizspiegel-Quelle, Abrechnungsjahr 2025; kein allgemein verfügbarer Tarif |
+| Umrechnung Heizöl, rund 10 kWh/l | [co2online, 23.10.2024](https://www.co2online.de/modernisieren-und-bauen/heizung/verbrauch-einer-oelheizung/) |
+| Wärmebedarf der Gebäudetypen | [IWU Deutsche Wohngebäudetypologie](https://www.iwu.de/publikationen/fachinformationen/gebaeudetypologie), 10.02.2015. Beispielgebäude, keine gewichteten Bundesdurchschnitte |
+| Jahresnutzungsgrad alter Öl- und Gasheizungen | [Finanztip, 25.02.2026](https://www.finanztip.de/presse/zoegern-beim-heizungstausch-kann-tausende-euro-kosten/), Spanne 70–80 % |
+| JAZ-Einordnung | [Verbraucherzentrale, 14.04.2026](https://www.verbraucherzentrale.de/wissen/energie/heizen-und-warmwasser/waermepumpe-alles-was-sie-wissen-muessen-5439). Die Rechnung verwendet eine konservative Modell-JAZ von 3,0 |
+| CO₂-Faktoren Gas und Heizöl | [Umweltbundesamt, Emissionsfaktoren v2.1](https://www.umweltbundesamt.de/themen/wirtschaft-konsum/wirtschaft-umwelt/umwelt-energiemanagement/emissionsfaktoren-zur-treibhausgasbilanzierung-von), 20.03.2026, direkte Emissionen |
+| CO₂-Faktor Strommix 2025 | [Umweltbundesamt, März 2026](https://www.umweltbundesamt.de/publikationen/entwicklung-der-spezifischen-treibhausgas-0), direkter Wert, vorläufig |
+
+Hinweise zur Berechnung:
+
+- Gas: 0,202 kg CO₂/kWh, Heizwertbasis, gerundet.
+- Heizöl: 0,266 kg CO₂/kWh, gerundet.
+- Strom: 0,344 kg CO₂/kWh, direkter Wert für den deutschen Strommix 2025.
+- Es werden keine CO₂-Kosten zusätzlich auf die Endkundenpreise aufgeschlagen.
+- Warmwasser, feste Grundpreise, Heizkörperumbau und ein zweiter Stromzähler sind nicht eingerechnet.
+- Die 20-Jahres-Kurve ist ein Szenario mit 2 % nominaler Energiepreisänderung pro Jahr, nicht eine Prognose.
+
+## Bibliotheken
+
+Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.md`](assets/vendor/LICENSES.md):
+
+- Three.js 0.181.0 und Add-ons, MIT.
+- GSAP 3.13.0 und ScrollTrigger, GSAP Standard License.
+- Lenis 1.1.20, MIT.
+
+Keine Webfonts, keine CDN-Aufrufe und kein Tracking. Die Außeneinheit, das Haus, die Nebel-Shader und die Diagramme werden im Browser erzeugt.

@@ -6,6 +6,7 @@
 <title>Hochwald Wärmetechnik – Luft-Wasser-Wärmepumpen (Konzeptarbeit)</title>
 <meta name="description" content="Konzeptarbeit: Sieben Kapitel über Luft-Wasser-Wärmepumpen, ein scrollbares 3D-Haus und eine offene Beispielrechnung.">
 <link rel="icon" href="data:,">
+<link rel="preload" as="image" type="image/webp" href="media/nebel-poster.webp">
 <link rel="stylesheet" href="assets/css/main.css">
 <script>
   document.documentElement.classList.add('js');
@@ -55,6 +56,7 @@
         <a class="btn btn--ghost" href="#modelle">Modelle ansehen</a>
       </div>
     </div>
+    <button class="media-toggle media-toggle--hero" type="button" data-video-toggle="hero-video">Video pausieren</button>
     <div class="strip" aria-label="Eckdaten">
       <ul class="wrap">
         <li><b>R290</b><span>Kältemittel</span></li>
@@ -186,9 +188,10 @@
             <h3>Formel</h3>
             <pre id="formula"><code>Wärmebedarf = Fläche × spezifischer Bedarf
 Altkosten = Wärmebedarf ÷ Nutzungsgrad × Brennstoffpreis
-WP-Kosten = Wärmebedarf ÷ SCOP × Wärmepumpentarif
+WP-Kosten = Wärmebedarf ÷ JAZ × Wärmepumpentarif
 CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
-            <p class="fine">Die 20-Jahres-Kurve enthält die Beispielinvestition, Energiepreisentwicklung, CO₂-Preise und Wartung. Strom- und Brennstoffpreise sind Modellannahmen, keine Prognosen.</p>
+            <p class="fine">Die 20-Jahres-Kurve enthält die Beispielinvestition, Energiepreisänderung und Wartung. CO₂-Preiswirkungen werden nicht separat aufgeschlagen, da sie bereits in Endkundenpreisen enthalten sein können. Alle Zukunftsannahmen sind Modelle, keine Prognosen.</p>
+            <p class="fine">Die Preisquellen haben unterschiedliche Bezugszeiträume: Gas Oktober 2026, Heizöl und Wärmepumpenstrom Abrechnungsjahr 2025. Die Emissionsfaktoren beziehen sich auf 2024 beziehungsweise vorläufig 2025.</p>
           </div>
           <div class="tablewrap">
             <table>
@@ -218,6 +221,7 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
         <source data-src="media/einbau-1080.webm" type="video/webm">
         <source data-src="media/einbau-1080.mp4" type="video/mp4">
       </video>
+      <button class="media-toggle media-toggle--install" type="button" data-video-toggle="install-video">Video pausieren</button>
       <div class="install-frame__shade" aria-hidden="true"></div>
       <ul class="install-facts">
         <li><span>01</span><b>Vor Ort geprüft</b><p>Heizlast, Aufstellort und Heizkreislauf werden vor der Montage geklärt.</p></li>
