@@ -53,8 +53,8 @@ export function initFog({ canvas, mobile = false, reduced = false } = {}) {
       float detail = fbm(uv * aspect * 5.2 + vec2(-t * .7, uScroll * .65));
       float fog = smoothstep(.28, .92, drift * .76 + detail * .24);
       float edge = smoothstep(0.0, .24, uv.y) * smoothstep(0.0, .28, 1.0 - uv.y);
-      float alpha = fog * uDensity * (.66 + edge * .34) * .48;
-      gl_FragColor = vec4(vec3(.88, .94, .89), alpha);
+      float alpha = fog * uDensity * (.66 + edge * .34) * .34;
+      gl_FragColor = vec4(vec3(.94, .96, .93), alpha);
     }
   `;
 
@@ -149,6 +149,7 @@ export function initFog({ canvas, mobile = false, reduced = false } = {}) {
     dispose() {
       cancelAnimationFrame(raf);
       document.removeEventListener('visibilitychange', onVisibility);
+      removeEventListener('resize', resize);
       gl.deleteBuffer(buffer);
       gl.deleteProgram(program);
       gl.deleteShader(vertex);

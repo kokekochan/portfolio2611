@@ -77,8 +77,8 @@ function renderLines(result, animate) {
 
   const defs = node('defs');
   const gradient = node('linearGradient', { id: 'hp-area', x1: 0, y1: 0, x2: 0, y2: 1 });
-  gradient.append(node('stop', { offset: '0%', 'stop-color': '#4fe08f', 'stop-opacity': '.2' }));
-  gradient.append(node('stop', { offset: '100%', 'stop-color': '#4fe08f', 'stop-opacity': '0' }));
+  gradient.append(node('stop', { offset: '0%', 'stop-color': '#f4f5f2', 'stop-opacity': '.12' }));
+  gradient.append(node('stop', { offset: '100%', 'stop-color': '#f4f5f2', 'stop-opacity': '0' }));
   defs.append(gradient);
   svg.append(defs);
 
@@ -92,7 +92,7 @@ function renderLines(result, animate) {
 
   if (result.breakEvenYear !== null) {
     const index = result.breakEvenYear;
-    svg.append(node('circle', { cx: x(index), cy: y(result.hpSeries[index]), r: 6, fill: '#f3f5f2', stroke: '#4fe08f', 'stroke-width': 3 }));
+    svg.append(node('circle', { cx: x(index), cy: y(result.hpSeries[index]), r: 5, fill: '#f4f5f2', stroke: '#dfff4f', 'stroke-width': 2 }));
     svg.append(node('text', { x: Math.min(x(index) + 12, W - 130), y: y(result.hpSeries[index]) - 14, class: 'chart-value-text' }, `Jahr ${index}`));
   }
   svg.append(node('text', { x: x(20), y: y(result.oldSeries[20]) - 12, 'text-anchor': 'end', class: 'chart-axis-text' }, euro.format(result.oldSeries[20])));
@@ -121,9 +121,9 @@ function renderRing(result, animate) {
     transform: `rotate(-90 ${center} ${center})`,
   });
   svg.append(ring);
-  svg.append(node('text', { x: center, y: 126, 'text-anchor': 'middle', class: 'chart-value-text', style: 'font-size:30px;fill:#4fe08f' }, `−${Math.round(reduction * 100)} %`));
-  svg.append(node('text', { x: center, y: 153, 'text-anchor': 'middle', class: 'chart-axis-text' }, 'CO₂ pro Jahr'));
-  svg.append(node('text', { x: center, y: 178, 'text-anchor': 'middle', class: 'chart-axis-text' }, `${number.format(result.co2HP)} kg statt ${number.format(result.co2Old)} kg`));
+  svg.append(node('text', { x: center, y: 141, 'text-anchor': 'middle', class: 'chart-value-text co2-ring__value' }, `−${Math.round(reduction * 100)} %`));
+  const comparison = document.getElementById('co2-comparison');
+  if (comparison) comparison.textContent = `${number.format(result.co2HP)} kg statt ${number.format(result.co2Old)} kg`;
   if (animate && window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
     window.gsap.fromTo(ring, { attr: { 'stroke-dasharray': `0 ${circumference}` } }, { attr: { 'stroke-dasharray': `${circumference * reduction} ${circumference}` }, duration: .8, ease: 'power2.out' });
   }

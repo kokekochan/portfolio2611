@@ -39,6 +39,28 @@ Hinweise zur Berechnung:
 - Warmwasser, feste Grundpreise, Heizkörperumbau und ein zweiter Stromzähler sind nicht eingerechnet.
 - Die 20-Jahres-Kurve ist ein Szenario mit 2 % nominaler Energiepreisänderung pro Jahr, nicht eine Prognose.
 
+## Fotografien
+
+Alle Fotografien stammen aus der Pexels-Bibliothek und stehen unter der [Pexels-Lizenz](https://www.pexels.com/license/). Sie sind für kommerzielle Nutzung frei; eine Namensnennung ist nicht vorgeschrieben, wird hier aber dokumentiert.
+
+| Motiv | Quelle |
+|---|---|
+| Nebelwald | [Yeşim Dereci, Pexels 38118567](https://www.pexels.com/photo/foggy-mountain-forest-scenery-in-mist-38118567/) |
+| Wohnhaus am Tag | [Artbovich, Pexels 7031600](https://www.pexels.com/photo/courtyard-of-modern-residential-house-in-summer-7031600/) |
+| Wohnraum mit Waldblick | [Ron Lach, Pexels 9220877](https://www.pexels.com/photo/brown-padded-armchairs-beside-the-glass-window-9220877/) |
+| Installation | [Introspective Design, Pexels 41253546](https://www.pexels.com/photo/energy-efficient-outdoor-hvac-installation-41253546/) |
+| Wohnhaus bei Dämmerung | [Handan Oviç, Pexels 8925427](https://www.pexels.com/photo/brown-building-under-blue-sky-8925427/) |
+| Hydraulik-Detail | [Pavel Danilyuk, Pexels 7937300](https://www.pexels.com/photo/steel-pipes-with-pressure-gauge-7937300/) |
+
+Die Fotos werden mit einer gemeinsamen Farbfilterung in die Bildsprache der Seite eingebunden. Die interaktive 360-Grad-Produktansicht ist ein originales Echtzeit-3D-Modell und kein Foto eines Drittanbieterprodukts.
+
+## Webfonts
+
+- **Plus Jakarta Sans** von Google Fonts, SIL Open Font License 1.1.
+- **JetBrains Mono** von Google Fonts, SIL Open Font License 1.1.
+
+Die Schriften werden über Google Fonts geladen. Beim Abruf können technisch notwendige Verbindungsdaten durch Google verarbeitet werden; es werden keine eigenen Tracking-Dienste eingesetzt.
+
 ## Bibliotheken
 
 Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.md`](assets/vendor/LICENSES.md):
@@ -47,4 +69,4 @@ Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.m
 - GSAP 3.13.0 und ScrollTrigger, GSAP Standard License.
 - Lenis 1.1.20, MIT.
 
-Keine Webfonts, keine CDN-Aufrufe und kein Tracking. Die Außeneinheit, das Haus, die Nebel-Shader und die Diagramme werden im Browser erzeugt.
+Das interaktive Produktmodell, die Nebel-Shader und die Diagramme werden im Browser erzeugt. Die Hero-Bewegung verwendet die vorhandene Pexels-Nebelaufnahme; die übrigen Fotografien sind reale Stockbilder.

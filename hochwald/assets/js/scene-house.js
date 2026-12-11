@@ -1,252 +1,294 @@
 import * as THREE from 'three';
-import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
-import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
-import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+import {
+  CAD_COLORS,
+  makeCadCircle,
+  makeCadLine,
+  makeCadMesh,
+  tagCadTree,
+} from './cad.js';
 
-const signal = 0x4fe08f;
+const INK = new THREE.Color(CAD_COLORS.ink);
+const NEON = new THREE.Color(CAD_COLORS.neon);
+const clamp01 = (value) => Math.max(0, Math.min(1, value));
 
-function standard(color, options = {}) {
-  return new THREE.MeshStandardMaterial({ color, roughness: .72, metalness: .12, ...options });
-}
-
-function box(parent, size, position, material) {
-  const mesh = new THREE.Mesh(new THREE.BoxGeometry(...size), material);
-  mesh.position.set(...position);
-  parent.add(mesh);
-  return mesh;
-}
-
-/** Reusable conceptual HW outdoor unit. Front faces +Z. */
+/** Reusable CAD outdoor unit. Front faces +Z. */
 export function createHeatPump(label = 'HW') {
   const unit = new THREE.Group();
   unit.name = label;
-  const bodyMat = standard(0x23332c, { metalness: .55, roughness: .4 });
-  const darkMat = standard(0x101713, { metalness: .35, roughness: .6 });
-  const edgeMat = standard(0x60746a, { metalness: .7, roughness: .34 });
-  const greenMat = new THREE.MeshStandardMaterial({
-    color: signal, emissive: signal, emissiveIntensity: .35, metalness: .35, roughness: .45,
-  });
 
-  box(unit, [1.28, 1.76, .74], [0, .96, 0], bodyMat);
-  box(unit, [1.18, .07, .8], [0, 1.82, 0], edgeMat);
-  box(unit, [1.18, .08, .8], [0, .12, 0], darkMat);
+  const body = makeCadMesh(new THREE.BoxGeometry(1.28, 1.76, .74), { opacity: .36 });
+  body.position.y = .96;
+  unit.add(body);
 
-  const fanWell = new THREE.Mesh(new THREE.CylinderGeometry(.46, .46, .055, 48), darkMat);
-  fanWell.rotation.x = Math.PI / 2;
-  fanWell.position.set(0, 1.08, .4);
-  unit.add(fanWell);
+  for (const y of [.12, 1.82]) {
+    const rail = makeCadMesh(new THREE.BoxGeometry(1.18, .07, .8), { opacity: .36 });
+    rail.position.y = y;
+    unit.add(rail);
+  }
 
-  const ring = new THREE.Mesh(new THREE.TorusGeometry(.47, .025, 8, 48), edgeMat);
-  ring.position.set(0, 1.08, .435);
-  unit.add(ring);
+  const fan = new THREE.Group();
+  fan.name = 'fan';
+  fan.position.set(0, 1.08, .43);
+  for (const radius of [.47, .4, .1]) fan.add(makeCadCircle(radius, { opacity: .36 }));
 
+  const rotor = new THREE.Group();
+  rotor.name = 'fanRotor';
   for (let i = 0; i < 5; i++) {
-    const blade = box(unit, [.09, .37, .025], [0, 1.24, .45], edgeMat);
-    blade.geometry.translate(0, -.15, 0);
+    const blade = makeCadLine([
+      new THREE.Vector3(0, 0, .015),
+      new THREE.Vector3(.065, .15, .015),
+      new THREE.Vector3(-.018, .33, .015),
+    ], { opacity: .36 });
     blade.rotation.z = i * Math.PI * 2 / 5;
+    rotor.add(blade);
   }
-  const hub = new THREE.Mesh(new THREE.SphereGeometry(.09, 16, 12), greenMat);
-  hub.position.set(0, 1.08, .48);
-  unit.add(hub);
+  fan.add(rotor);
+  unit.add(fan);
 
-  for (let i = 0; i < 6; i++) {
-    box(unit, [.035, .5, .025], [.34 + i * .065, .77, .405], edgeMat);
+  const evaporator = new THREE.Group();
+  evaporator.name = 'evaporator';
+  for (let i = 0; i < 7; i++) {
+    evaporator.add(makeCadLine([
+      new THREE.Vector3(.28 + i * .072, .55, .405),
+      new THREE.Vector3(.28 + i * .072, 1.02, .405),
+    ], { opacity: .36 }));
   }
+  unit.add(evaporator);
 
-  const canvas = document.createElement('canvas');
-  canvas.width = 256;
-  canvas.height = 96;
-  const ctx = canvas.getContext('2d');
-  ctx.fillStyle = '#173c2b';
-  ctx.fillRect(0, 0, 256, 96);
-  ctx.fillStyle = '#4fe08f';
-  ctx.fillRect(0, 0, 18, 96);
-  ctx.fillStyle = '#eef5ef';
-  ctx.font = '42px Cascadia Mono, Consolas, monospace';
-  ctx.fillText(label, 42, 59);
-  const texture = new THREE.CanvasTexture(canvas);
-  texture.colorSpace = THREE.SRGBColorSpace;
-  const nameplate = new THREE.Mesh(
-    new THREE.PlaneGeometry(.58, .22),
-    new THREE.MeshBasicMaterial({ map: texture }),
-  );
-  nameplate.position.set(.27, .34, .386);
-  unit.add(nameplate);
+  const compressor = makeCadMesh(new THREE.BoxGeometry(.5, .44, .46), { opacity: .36 });
+  compressor.name = 'compressor';
+  compressor.position.set(0, .46, -.05);
+  unit.add(compressor);
+
+  const safetyLoop = makeCadLine([
+    new THREE.Vector3(-.53, .18, .41),
+    new THREE.Vector3(.53, .18, .41),
+    new THREE.Vector3(.53, .72, .41),
+    new THREE.Vector3(-.53, .72, .41),
+  ], { closed: true, opacity: .36 });
+  safetyLoop.name = 'safetyLoop';
+  unit.add(safetyLoop);
+
+  const compressorAnchor = new THREE.Object3D();
+  compressorAnchor.name = 'compressorAnchor';
+  compressorAnchor.position.set(0, .55, .25);
+  unit.add(compressorAnchor);
+  const safetyAnchor = new THREE.Object3D();
+  safetyAnchor.name = 'safetyAnchor';
+  safetyAnchor.position.set(.45, .72, .45);
+  unit.add(safetyAnchor);
+
   return unit;
-}
-
-function makeRoof(width, depth, rise, material) {
-  const group = new THREE.Group();
-  const run = width / 2;
-  const slope = Math.hypot(run, rise);
-  const angle = Math.atan2(rise, run);
-  const left = box(group, [slope + .24, .16, depth + .35], [-run / 2, rise / 2, 0], material);
-  left.rotation.z = angle;
-  const right = box(group, [slope + .24, .16, depth + .35], [run / 2, rise / 2, 0], material);
-  right.rotation.z = -angle;
-  const shape = new THREE.Shape();
-  shape.moveTo(-run, 0);
-  shape.lineTo(run, 0);
-  shape.lineTo(0, rise);
-  shape.closePath();
-  const gable = new THREE.ShapeGeometry(shape);
-  for (const z of [-depth / 2, depth / 2]) {
-    const mesh = new THREE.Mesh(gable, material);
-    mesh.position.set(0, 0, z);
-    if (z > 0) mesh.rotation.y = Math.PI;
-    group.add(mesh);
-  }
-  return group;
 }
 
 function createHouse() {
   const house = new THREE.Group();
-  const shellMaterials = [];
-  const timber = standard(0x1a2821, { roughness: .88 });
-  const darkTimber = standard(0x101a16, { roughness: .9 });
-  const slate = standard(0x263238, { metalness: .28, roughness: .62 });
-  const glass = new THREE.MeshPhysicalMaterial({
-    color: 0x8ea99c, metalness: .1, roughness: .12, transmission: .18,
-    transparent: true, opacity: .36, depthWrite: false,
-  });
-  glass.userData.noDepthWrite = true;
-  glass.userData.noWireframe = true;
-  shellMaterials.push(timber, darkTimber, slate, glass);
 
-  box(house, [7.4, .28, 5.6], [0, .14, 0], slate);
-  box(house, [7, 3.4, 5], [0, 1.95, 0], timber);
-  for (let y = .38; y < 3.55; y += .24) {
-    box(house, [7.06, .025, .045], [0, y, 2.52], darkTimber);
-    box(house, [.045, .025, 5.06], [-3.52, y, 0], darkTimber);
-    box(house, [.045, .025, 5.06], [3.52, y, 0], darkTimber);
+  const floor = makeCadMesh(new THREE.BoxGeometry(7.4, .18, 5.6), { opacity: .15 });
+  floor.position.y = .09;
+  house.add(floor);
+
+  for (const x of [-3.45, 3.45]) {
+    for (const z of [-2.45, 2.45]) {
+      const post = makeCadMesh(new THREE.BoxGeometry(.09, 3.4, .09), { opacity: .15 });
+      post.position.set(x, 1.88, z);
+      house.add(post);
+    }
   }
 
-  const roof = makeRoof(7.7, 5.7, 1.45, darkTimber);
-  roof.position.y = 3.65;
-  house.add(roof);
+  for (const y of [.28, 3.56]) {
+    for (const z of [-2.45, 2.45]) {
+      const beam = makeCadMesh(new THREE.BoxGeometry(7, .08, .08), { opacity: .15 });
+      beam.position.set(0, y, z);
+      house.add(beam);
+    }
+    for (const x of [-3.45, 3.45]) {
+      const beam = makeCadMesh(new THREE.BoxGeometry(.08, .08, 5), { opacity: .15 });
+      beam.position.set(x, y, 0);
+      house.add(beam);
+    }
+  }
 
-  const glassFront = box(house, [3.25, 2.65, .06], [1.25, 1.65, 2.54], glass);
-  const mullionMat = standard(0x33453d, { metalness: .7 });
-  for (const x of [-.4, .42, 1.24, 2.06, 2.88]) box(house, [.055, 2.7, .09], [x, 1.65, 2.59], mullionMat);
-  box(house, [3.3, .06, .09], [1.25, 2.95, 2.59], mullionMat);
+  const run = 3.75;
+  const rise = 1.35;
+  const slope = Math.hypot(run, rise);
+  const angle = Math.atan2(rise, run);
+  for (const side of [-1, 1]) {
+    const panel = makeCadMesh(new THREE.BoxGeometry(slope + .18, .07, 5.7), { opacity: .15 });
+    panel.position.set(side * run / 2, 3.6 + rise / 2, 0);
+    panel.rotation.z = side * -angle;
+    house.add(panel);
+  }
+  for (const z of [-2.82, 2.82]) {
+    house.add(makeCadLine([
+      new THREE.Vector3(-3.84, 3.6, z),
+      new THREE.Vector3(0, 4.98, z),
+      new THREE.Vector3(3.84, 3.6, z),
+    ], { opacity: .15 }));
+  }
 
-  const interior = box(house, [2.9, 2.35, .08], [1.25, 1.55, .3], new THREE.MeshStandardMaterial({
-    color: 0xcad8c9, emissive: 0xa9c8a6, emissiveIntensity: .6,
-  }));
-  const interiorLight = new THREE.PointLight(0xd9ead2, 18, 10, 2);
-  interiorLight.position.set(1.2, 2.2, 1.4);
-  house.add(interiorLight);
+  for (const x of [-.4, .42, 1.24, 2.06, 2.88]) {
+    const mullion = makeCadMesh(new THREE.BoxGeometry(.045, 2.7, .06), { opacity: .15 });
+    mullion.position.set(x, 1.65, 2.52);
+    house.add(mullion);
+  }
+  const transom = makeCadMesh(new THREE.BoxGeometry(3.3, .05, .06), { opacity: .15 });
+  transom.position.set(1.25, 2.95, 2.52);
+  house.add(transom);
 
-  // Technical components, revealed in X-ray mode.
-  const buffer = new THREE.Mesh(new THREE.CylinderGeometry(.48, .48, 1.9, 28), standard(0x9aaca0, { metalness: .55, roughness: .35 }));
+  const buffer = new THREE.Group();
+  buffer.name = 'buffer';
   buffer.position.set(-1.85, 1.25, .15);
-  house.add(buffer);
-  const bufferBand = new THREE.Mesh(new THREE.TorusGeometry(.49, .025, 8, 32), standard(signal));
-  bufferBand.rotation.x = Math.PI / 2;
-  bufferBand.position.copy(buffer.position);
-  buffer.add(bufferBand);
-
-  const loopMaterial = new THREE.MeshStandardMaterial({
-    color: signal, emissive: signal, emissiveIntensity: 2.2,
-    transparent: true, opacity: 0,
-  });
-  const coldMaterial = new THREE.MeshStandardMaterial({
-    color: 0x77b8c6, emissive: 0x4d9aaa, emissiveIntensity: 1.6,
-    transparent: true, opacity: 0,
-  });
-  const loopCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(4, .65, 1), new THREE.Vector3(3.2, .45, .4),
-    new THREE.Vector3(-1.85, .55, .15), new THREE.Vector3(-1.85, 2.1, .15),
-    new THREE.Vector3(-.7, .28, 1.2), new THREE.Vector3(1.8, .28, 1.1),
-  ]);
-  const loop = new THREE.Mesh(new THREE.TubeGeometry(loopCurve, 120, .045, 8, false), loopMaterial);
-  house.add(loop);
-  const coldCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(4, 1.25, .7), new THREE.Vector3(3.3, .9, .2),
-    new THREE.Vector3(-1.85, .85, -.1), new THREE.Vector3(-.8, .25, -.8),
-  ]);
-  house.add(new THREE.Mesh(new THREE.TubeGeometry(coldCurve, 80, .035, 8, false), coldMaterial));
-
-  const floorMaterial = new THREE.MeshStandardMaterial({
-    color: signal, emissive: signal, emissiveIntensity: 1.5,
-    transparent: true, opacity: 0,
-  });
-  for (let z = -1.6; z <= 1.6; z += .4) {
-    const curve = new THREE.CatmullRomCurve3([
-      new THREE.Vector3(-2.8, .34, z), new THREE.Vector3(-1.2, .34, z),
-      new THREE.Vector3(.4, .34, z), new THREE.Vector3(2.7, .34, z),
-    ]);
-    house.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 32, .018, 6, false), floorMaterial));
+  buffer.add(makeCadMesh(new THREE.CylinderGeometry(.48, .48, 1.9, 28), { opacity: .36 }));
+  for (const y of [-.72, .72]) {
+    const band = makeCadCircle(.49, { opacity: .36 });
+    band.rotation.x = Math.PI / 2;
+    band.position.y = y;
+    buffer.add(band);
   }
+  const bufferAnchor = new THREE.Object3D();
+  bufferAnchor.name = 'bufferAnchor';
+  bufferAnchor.position.set(0, 1.05, 0);
+  buffer.add(bufferAnchor);
+  house.add(buffer);
+
+  const hydraulic = new THREE.Group();
+  hydraulic.name = 'hydraulic';
+  hydraulic.position.set(-.95, 1.05, .15);
+  hydraulic.add(makeCadMesh(new THREE.BoxGeometry(.65, .85, .45), { opacity: .36 }));
+  const hydraulicAnchor = new THREE.Object3D();
+  hydraulicAnchor.name = 'hydraulicAnchor';
+  hydraulicAnchor.position.set(.3, .45, .15);
+  hydraulic.add(hydraulicAnchor);
+  house.add(hydraulic);
+
+  const underfloor = new THREE.Group();
+  underfloor.name = 'underfloor';
+  const floorPoints = [];
+  let reverse = false;
+  for (let z = -1.6; z <= 1.61; z += .4) {
+    floorPoints.push(new THREE.Vector3(reverse ? 2.75 : -2.75, .28, z));
+    floorPoints.push(new THREE.Vector3(reverse ? -2.75 : 2.75, .28, z));
+    reverse = !reverse;
+  }
+  const floorCurve = new THREE.CatmullRomCurve3(floorPoints, false, 'centripetal');
+  underfloor.add(makeCadLine(floorCurve.getPoints(260), { opacity: .36 }));
+  const underfloorAnchor = new THREE.Object3D();
+  underfloorAnchor.name = 'underfloorAnchor';
+  underfloorAnchor.position.set(.8, .35, 1.15);
+  underfloor.add(underfloorAnchor);
+  house.add(underfloor);
+
+  const radiators = new THREE.Group();
+  radiators.name = 'radiators';
+  for (const [x, y, z, rotation] of [[-2.35, 1.35, 2.32, 0], [1.75, 1.25, -2.32, Math.PI]]) {
+    const radiator = makeCadMesh(new THREE.BoxGeometry(1.45, .88, .09), { opacity: .36 });
+    radiator.position.set(x, y, z);
+    radiator.rotation.y = rotation;
+    radiators.add(radiator);
+    for (let fin = -.55; fin <= .55; fin += .22) {
+      const line = makeCadLine([
+        new THREE.Vector3(x + fin, y - .34, z + (rotation ? -.06 : .06)),
+        new THREE.Vector3(x + fin, y + .34, z + (rotation ? -.06 : .06)),
+      ], { opacity: .36 });
+      radiators.add(line);
+    }
+  }
+  const radiatorAnchor = new THREE.Object3D();
+  radiatorAnchor.name = 'radiatorAnchor';
+  radiatorAnchor.position.set(-2.35, 1.45, 2.15);
+  radiators.add(radiatorAnchor);
+  radiators.visible = false;
+  house.add(radiators);
 
   const unit = createHeatPump('HW');
+  unit.name = 'outdoorUnit';
   unit.position.set(4.1, 0, 1);
   unit.rotation.y = -.28;
   house.add(unit);
-  box(house, [1.65, .14, 1.05], [4.1, .07, 1], slate);
 
-  return { house, shellMaterials, loopMaterial, coldMaterial, floorMaterial, loopCurve, unit };
+  const plinth = makeCadMesh(new THREE.BoxGeometry(1.65, .12, 1.05), { opacity: .15 });
+  plinth.position.set(4.1, .06, 1);
+  house.add(plinth);
+
+  return {
+    house,
+    unit,
+    underfloor,
+    radiators,
+    underfloorAnchor,
+    radiatorAnchor,
+  };
 }
 
-function createTrees(scene, count) {
-  const trunkGeo = new THREE.CylinderGeometry(.08, .13, 1.3, 6);
-  const crownGeo = new THREE.ConeGeometry(1, 2.7, 7);
-  const trunkMat = standard(0x263229);
-  const crownMat = standard(0x10291d, { roughness: .95 });
-  const trunks = new THREE.InstancedMesh(trunkGeo, trunkMat, count);
-  const crowns = new THREE.InstancedMesh(crownGeo, crownMat, count);
-  const dummy = new THREE.Object3D();
-  let seed = 41;
-  const random = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-  for (let i = 0; i < count; i++) {
-    const angle = random() * Math.PI * 2;
-    const radius = 10 + random() * 23;
-    const x = Math.cos(angle) * radius;
-    const z = Math.sin(angle) * radius;
-    const scale = .7 + random() * 1.35;
-    dummy.position.set(x, .65 * scale, z);
-    dummy.scale.setScalar(scale);
-    dummy.rotation.y = random() * Math.PI;
-    dummy.updateMatrix();
-    trunks.setMatrixAt(i, dummy.matrix);
-    dummy.position.y = (1.3 + 1.15) * scale;
-    dummy.updateMatrix();
-    crowns.setMatrixAt(i, dummy.matrix);
+function createDatumGrid() {
+  const points = [];
+  for (const radius of [4, 7, 10, 14]) {
+    for (let i = 0; i < 72; i++) {
+      const a = i / 72 * Math.PI * 2;
+      const b = (i + 1) / 72 * Math.PI * 2;
+      points.push(
+        new THREE.Vector3(Math.cos(a) * radius, 0, Math.sin(a) * radius),
+        new THREE.Vector3(Math.cos(b) * radius, 0, Math.sin(b) * radius),
+      );
+    }
   }
-  scene.add(trunks, crowns);
+  points.push(
+    new THREE.Vector3(-16, 0, 0), new THREE.Vector3(16, 0, 0),
+    new THREE.Vector3(0, 0, -16), new THREE.Vector3(0, 0, 16),
+  );
+  const geometry = new THREE.BufferGeometry().setFromPoints(points);
+  const material = new THREE.LineBasicMaterial({
+    color: CAD_COLORS.ink,
+    transparent: true,
+    opacity: .08,
+    depthWrite: false,
+    toneMapped: false,
+  });
+  return new THREE.LineSegments(geometry, material);
 }
 
-function createDust(scene, count) {
-  const positions = new Float32Array(count * 3);
-  let seed = 73;
-  for (let i = 0; i < count; i++) {
-    seed = (seed * 16807) % 2147483647;
-    positions[i * 3] = ((seed / 2147483647) - .5) * 34;
-    seed = (seed * 16807) % 2147483647;
-    positions[i * 3 + 1] = (seed / 2147483647) * 10;
-    seed = (seed * 16807) % 2147483647;
-    positions[i * 3 + 2] = ((seed / 2147483647) - .5) * 28;
-  }
-  const geometry = new THREE.BufferGeometry();
-  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-  const points = new THREE.Points(geometry, new THREE.PointsMaterial({
-    color: 0xc8e1d1, size: .025, transparent: true, opacity: .45, depthWrite: false,
-  }));
-  scene.add(points);
+function createGlowTexture() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 32;
+  canvas.height = 32;
+  const context = canvas.getContext('2d');
+  const gradient = context.createRadialGradient(16, 16, 0, 16, 16, 16);
+  gradient.addColorStop(0, 'rgba(255,255,255,1)');
+  gradient.addColorStop(.18, 'rgba(223,255,79,.95)');
+  gradient.addColorStop(1, 'rgba(223,255,79,0)');
+  context.fillStyle = gradient;
+  context.fillRect(0, 0, 32, 32);
+  return new THREE.CanvasTexture(canvas);
 }
 
-const clamp01 = (n) => Math.max(0, Math.min(1, n));
-const smooth = (a, b, n) => {
-  const x = clamp01((n - a) / (b - a));
-  return x * x * (3 - 2 * x);
-};
+const SHOTS = [
+  { position: [9.4, 5.4, 11.4], target: [3.6, 1.15, 1] },
+  { position: [9.1, 5.1, 10.8], target: [3.9, 1.15, 1] },
+  { position: [8.7, 4.8, 10.2], target: [3.8, .85, .8] },
+  { position: [10.2, 5.8, 11.8], target: [-.8, 1.15, .35] },
+  { position: [10.4, 5.8, 11.8], target: [-1.75, 1.25, .15] },
+  { position: [11.2, 7.2, 13.2], target: [.1, .65, .65] },
+  { position: [11.6, 7.6, 13.8], target: [.1, 1.1, .25] },
+];
+const ACTIVE_COMPONENTS = [
+  ['fan', 'refrigerantCircuit'],
+  ['evaporator', 'refrigerantCircuit'],
+  ['compressor', 'refrigerantCircuit'],
+  ['hydraulic', 'refrigerantCircuit'],
+  ['buffer', 'hydronicCircuit'],
+  ['emitter', 'hydronicCircuit'],
+  ['emitter', 'hydronicCircuit'],
+];
 
 export function initHouseScene({ canvas, root, mobile = false, reduced = false }) {
+  if (!canvas || !root) return null;
   let renderer;
   try {
     renderer = new THREE.WebGLRenderer({
-      canvas, antialias: !mobile, alpha: true,
+      canvas,
+      antialias: true,
+      alpha: true,
       powerPreference: mobile ? 'low-power' : 'high-performance',
     });
   } catch (error) {
@@ -254,235 +296,301 @@ export function initHouseScene({ canvas, root, mobile = false, reduced = false }
     return null;
   }
 
-  const scene = new THREE.Scene();
-  scene.fog = new THREE.FogExp2(0x07130e, mobile ? .042 : .032);
-  const camera = new THREE.PerspectiveCamera(39, 1, .1, 110);
-  const maxRatio = mobile ? 1.25 : 1.75;
-  renderer.setPixelRatio(Math.min(devicePixelRatio, maxRatio));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(canvas.clientWidth, canvas.clientHeight, false);
+  renderer.setClearColor(CAD_COLORS.void, 0);
   renderer.outputColorSpace = THREE.SRGBColorSpace;
-  renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.06;
 
-  const hemi = new THREE.HemisphereLight(0xc9ded2, 0x0a1610, 1.65);
-  scene.add(hemi);
-  const sun = new THREE.DirectionalLight(0xe2eee5, 3.1);
-  sun.position.set(-8, 14, 8);
-  scene.add(sun);
-  const rim = new THREE.DirectionalLight(0x6fb693, 1.6);
-  rim.position.set(8, 6, -10);
-  scene.add(rim);
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(CAD_COLORS.void, mobile ? .042 : .032);
+  const camera = new THREE.PerspectiveCamera(30, 1, .1, 120);
+  camera.position.set(14, 9, 18);
 
-  const terrain = new THREE.Mesh(new THREE.CircleGeometry(38, 64), standard(0x0c1d14, { roughness: 1 }));
-  terrain.rotation.x = -Math.PI / 2;
-  scene.add(terrain);
+  const { house, unit, underfloor, radiators, underfloorAnchor, radiatorAnchor } = createHouse();
+  scene.add(house, createDatumGrid());
 
-  const { house, shellMaterials, loopMaterial, coldMaterial, floorMaterial, loopCurve, unit } = createHouse();
-  scene.add(house);
-  createTrees(scene, mobile ? 28 : 62);
-  createDust(scene, mobile ? 80 : 220);
-
-  const shaftMaterial = new THREE.MeshBasicMaterial({
-    color: 0xb8d9c4, transparent: true, opacity: .035,
-    side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending,
-  });
-  for (const [x, z, height] of [[-7, -5, 13], [3, -9, 15], [9, -3, 11]]) {
-    const shaft = new THREE.Mesh(new THREE.ConeGeometry(3.2, height, 28, 1, true), shaftMaterial);
-    shaft.position.set(x, height / 2 - .3, z);
-    shaft.rotation.z = -.18;
-    scene.add(shaft);
+  const materialSet = new Set();
+  function register(rootObject, component, level = 'hardware') {
+    tagCadTree(rootObject, component, level);
+    rootObject.traverse((object) => {
+      if (object.userData.cadLine && object.material) materialSet.add(object.material);
+    });
   }
 
-  const flowCount = mobile ? 32 : 72;
+  register(house, 'house', 'architecture');
+  register(unit, 'body');
+  register(unit.getObjectByName('fan'), 'fan');
+  register(unit.getObjectByName('evaporator'), 'evaporator');
+  register(unit.getObjectByName('compressor'), 'compressor');
+  register(unit.getObjectByName('safetyLoop'), 'safety');
+  register(house.getObjectByName('buffer'), 'buffer');
+  register(house.getObjectByName('hydraulic'), 'hydraulic');
+  register(underfloor, 'emitter');
+  register(radiators, 'emitter');
+
+  function setModeGroup(rootObject, modeGroup) {
+    rootObject.traverse((object) => {
+      if (object.userData.cadLine && object.material) object.material.userData.modeGroup = modeGroup;
+    });
+  }
+  setModeGroup(underfloor, 'underfloor');
+  setModeGroup(radiators, 'radiator');
+
+  const modeOccluders = [];
+  for (const [group, name] of [[underfloor, 'underfloor'], [radiators, 'radiator']]) {
+    group.traverse((object) => {
+      if (object.isMesh && object.material?.transparent) {
+        object.material.userData.modeGroup = name;
+        object.material.userData.restOpacity = object.material.opacity;
+        modeOccluders.push(object.material);
+      }
+    });
+  }
+
+  const refrigerantCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(4.1, 1.35, 1),
+    new THREE.Vector3(3.4, 1.1, .5),
+    new THREE.Vector3(2.1, .48, .15),
+    new THREE.Vector3(-.95, 1.1, .15),
+    new THREE.Vector3(2.2, .65, .6),
+    new THREE.Vector3(4.1, .65, 1),
+  ], true, 'centripetal');
+  const hydronicCurve = new THREE.CatmullRomCurve3([
+    new THREE.Vector3(-.95, 1.1, .15),
+    new THREE.Vector3(-1.85, 1.25, .15),
+    new THREE.Vector3(-1.85, .55, .15),
+    new THREE.Vector3(-.55, .28, 1.2),
+    new THREE.Vector3(1.8, .28, 1.1),
+    new THREE.Vector3(1.8, .75, -.8),
+    new THREE.Vector3(-.95, .72, .15),
+  ], true, 'centripetal');
+
+  const circuitMaterials = [];
+  for (const [curve, component] of [[refrigerantCurve, 'refrigerantCircuit'], [hydronicCurve, 'hydronicCircuit']]) {
+    const line = makeCadLine(curve.getPoints(160), { opacity: .24 });
+    line.userData.cadLine = true;
+    line.material.userData.component = component;
+    line.material.userData.level = 'hardware';
+    scene.add(line);
+    circuitMaterials.push(line.material);
+    materialSet.add(line.material);
+  }
+
+  const flowCount = mobile ? 6 : 8;
   const flowGeometry = new THREE.BufferGeometry();
   const flowPositions = new Float32Array(flowCount * 3);
   flowGeometry.setAttribute('position', new THREE.BufferAttribute(flowPositions, 3));
   const flowMaterial = new THREE.PointsMaterial({
-    color: 0xb7ffd8, size: mobile ? .08 : .06,
-    transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending,
+    color: CAD_COLORS.neon,
+    size: mobile ? .12 : .1,
+    map: createGlowTexture(),
+    transparent: true,
+    opacity: .88,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    toneMapped: false,
   });
-  const flow = new THREE.Points(flowGeometry, flowMaterial);
-  scene.add(flow);
+  scene.add(new THREE.Points(flowGeometry, flowMaterial));
 
-  let composer = null;
-  let bloom = null;
-  if (!mobile && !reduced) {
-    composer = new EffectComposer(renderer);
-    composer.addPass(new RenderPass(scene, camera));
-    bloom = new UnrealBloomPass(new THREE.Vector2(canvas.clientWidth, canvas.clientHeight), .58, .62, .78);
-    composer.addPass(bloom);
-    composer.addPass(new OutputPass());
-  }
+  const anchors = {
+    compressor: unit.getObjectByName('compressorAnchor'),
+    safety: unit.getObjectByName('safetyAnchor'),
+    hydraulic: house.getObjectByName('hydraulicAnchor'),
+    buffer: house.getObjectByName('bufferAnchor'),
+    emitter: underfloorAnchor,
+  };
+  const callouts = [...root.querySelectorAll('.scene-callout')];
+  const calloutSteps = {
+    compressor: [2, 3],
+    safety: [0, 1, 2, 3],
+    hydraulic: [3, 4, 5, 6],
+    buffer: [4, 5, 6],
+    emitter: [5, 6],
+  };
 
-  const cameraCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(15, 9.2, 19),
-    new THREE.Vector3(10.5, 6.3, 13.5),
-    new THREE.Vector3(7.4, 4.3, 9.2),
-    new THREE.Vector3(6.2, 3.4, 7.6),
-  ]);
-  const targetCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 1.7, 0),
-    new THREE.Vector3(.3, 1.6, .2),
-    new THREE.Vector3(.8, 1.4, .4),
-    new THREE.Vector3(1.0, 1.2, .2),
-  ]);
   let progress = reduced ? 1 : 0;
   let heatStep = 0;
+  let buildingMode = 'neubau';
+  let modeMix = 1;
   let visible = true;
   let raf = 0;
-  let lastTime = 0;
-  let frameAccumulator = 0;
-  let fps = 60;
-  let fpsFrames = 0;
-  let fpsStart = 0;
-  const fpsWarmupUntil = performance.now() + 3000;
-  let lowWindows = 0;
-  let degraded = false;
-  const labels = [...root.querySelectorAll('.scene-label')];
-  let renderCost = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  const target = new THREE.Vector3(.4, 1.4, .2);
+  const desiredPosition = new THREE.Vector3();
+  const desiredTarget = new THREE.Vector3();
+  const projected = new THREE.Vector3();
+  const anchorPosition = new THREE.Vector3();
+  const fanRotor = unit.getObjectByName('fanRotor');
 
-  function setLabel(index, opacity) {
-    const label = labels[index];
-    if (!label) return;
-    label.style.opacity = String(opacity);
-    label.style.transform = `translateY(${(1 - opacity) * 8}px)`;
+  function updateCallouts() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    for (const element of callouts) {
+      const name = element.dataset.callout;
+      const anchor = name === 'emitter' && buildingMode === 'altbau' ? radiatorAnchor : anchors[name];
+      if (!anchor || !calloutSteps[name]?.includes(heatStep)) {
+        element.style.opacity = '0';
+        continue;
+      }
+      anchor.getWorldPosition(anchorPosition);
+      projected.copy(anchorPosition).project(camera);
+      const x = (projected.x * .5 + .5) * width;
+      const y = (-projected.y * .5 + .5) * height;
+      const onScreen = projected.z > -1 && projected.z < 1 && x > 8 && x < width - 8 && y > 8 && y < height - 8;
+      element.style.opacity = onScreen ? '1' : '0';
+      element.style.transform = `translate3d(${x}px, ${y}px, 0)`;
+      element.classList.toggle('is-flipped', x > width * .64);
+    }
+  }
+
+  function updateVisuals(instant = false) {
+    const activeComponents = ACTIVE_COMPONENTS[heatStep] || [];
+    for (const material of materialSet) {
+      const level = material.userData.level || 'hardware';
+      const component = material.userData.component;
+      const active = activeComponents.includes(component);
+      let opacity = level === 'architecture' ? .15 : (material.userData.baseOpacity ?? .36);
+      if (level !== 'architecture' && !active) opacity = Math.min(opacity, .18);
+      if (active) opacity = .95;
+      if (material.userData.modeGroup === 'underfloor') opacity *= modeMix;
+      if (material.userData.modeGroup === 'radiator') opacity *= 1 - modeMix;
+      const color = active ? NEON : INK;
+      if (instant) {
+        material.opacity = opacity;
+        material.color.copy(color);
+      } else {
+        material.opacity += (opacity - material.opacity) * .06;
+        material.color.lerp(color, .06);
+      }
+    }
+    for (const material of modeOccluders) {
+      const factor = material.userData.modeGroup === 'underfloor' ? modeMix : 1 - modeMix;
+      material.opacity = material.userData.restOpacity * factor;
+    }
   }
 
   function render(time = 0) {
-    const renderStarted = performance.now();
-    const p = clamp01(progress);
-    const xray = smooth(.47, .66, p);
-    const cameraP = smooth(0, .9, p);
-    camera.position.copy(cameraCurve.getPoint(cameraP));
-    const target = targetCurve.getPoint(cameraP);
-    if (xray > .5 && heatStep === 0) target.lerp(new THREE.Vector3(4, 1, 1), .35 * xray);
-    if (xray > .5 && heatStep === 1) target.lerp(new THREE.Vector3(-1.8, 1.2, .2), .45 * xray);
-    if (xray > .5 && heatStep === 2) target.lerp(new THREE.Vector3(4, 1.1, .8), .5 * xray);
-    if (xray > .5 && heatStep === 3) target.lerp(new THREE.Vector3(0, .6, .7), .4 * xray);
+    const targetMode = buildingMode === 'neubau' ? 1 : 0;
+    modeMix = reduced ? targetMode : modeMix + (targetMode - modeMix) * .06;
+    underfloor.visible = modeMix > .015;
+    radiators.visible = modeMix < .985;
+
+    const shot = SHOTS[heatStep] || SHOTS[0];
+    desiredPosition.fromArray(shot.position);
+    desiredTarget.fromArray(shot.target);
+    desiredPosition.x += pointerX * .34;
+    desiredPosition.y += pointerY * .2 + (progress - .5) * .25;
+    if (reduced) {
+      camera.position.copy(desiredPosition);
+      target.copy(desiredTarget);
+    } else {
+      camera.position.lerp(desiredPosition, .05);
+      target.lerp(desiredTarget, .05);
+    }
     camera.lookAt(target);
+    camera.updateMatrixWorld();
 
-    for (const material of shellMaterials) {
-      material.transparent = true;
-      material.opacity = 1 - xray * .9;
-      material.depthWrite = material.userData.noDepthWrite ? false : xray < .35;
-      const nextWireframe = material.userData.noWireframe ? false : xray > .72;
-      if (material.wireframe !== nextWireframe) {
-        material.wireframe = nextWireframe;
-        material.needsUpdate = true;
-      }
-    }
-    loopMaterial.opacity = xray;
-    coldMaterial.opacity = xray * .88;
-    floorMaterial.opacity = xray * .9;
-    flowMaterial.opacity = xray * .95;
-    flowMaterial.size = .045 + xray * .035;
+    if (fanRotor) fanRotor.rotation.z = reduced ? 0 : time * .00016;
+    updateVisuals(reduced);
 
-    if (xray > .01) {
-      for (let i = 0; i < flowCount; i++) {
-        const t = (i / flowCount + time * .00007) % 1;
-        const point = loopCurve.getPoint(t);
-        flowPositions[i * 3] = point.x;
-        flowPositions[i * 3 + 1] = point.y;
-        flowPositions[i * 3 + 2] = point.z;
-      }
-      flowGeometry.attributes.position.needsUpdate = true;
+    const curve = heatStep <= 3 ? refrigerantCurve : hydronicCurve;
+    for (let i = 0; i < flowCount; i++) {
+      const t = (i / flowCount + time * .000026) % 1;
+      const point = curve.getPoint(t);
+      flowPositions[i * 3] = point.x;
+      flowPositions[i * 3 + 1] = point.y;
+      flowPositions[i * 3 + 2] = point.z;
     }
-    unit.rotation.y = -.28 + Math.sin(time * .00025) * .025;
-    setLabel(0, smooth(.12, .22, p) * (1 - smooth(.52, .62, p)));
-    setLabel(1, smooth(.56, .66, p));
-    setLabel(2, smooth(.62, .72, p));
-
-    if (composer) composer.render();
-    else renderer.render(scene, camera);
-
-    renderCost = renderCost * .94 + (performance.now() - renderStarted) * .06;
-    fpsFrames++;
-    const now = performance.now();
-    if (now < fpsWarmupUntil) return;
-    if (!fpsStart) {
-      fpsStart = now;
-      fpsFrames = 0;
-    }
-    const elapsed = now - fpsStart;
-    if (elapsed > 2500) {
-      fps = Math.round(fpsFrames * 1000 / elapsed);
-      fpsFrames = 0;
-      fpsStart = now;
-      lowWindows = fps < 52 ? lowWindows + 1 : 0;
-      if (!degraded && lowWindows >= 1) {
-        degraded = true;
-        if (bloom) {
-          bloom.enabled = false;
-          composer.removePass(bloom);
-        }
-        renderer.setPixelRatio(Math.min(devicePixelRatio, 1));
-      }
-    }
+    flowGeometry.attributes.position.needsUpdate = true;
+    updateCallouts();
+    renderer.render(scene, camera);
   }
 
   function frame(time) {
-    raf = requestAnimationFrame(frame);
-    if (!visible && !reduced) {
-      lastTime = time;
-      return;
-    }
-    if (!lastTime) lastTime = time;
-    frameAccumulator += Math.min(100, time - lastTime);
-    lastTime = time;
-    if (frameAccumulator < 1000 / 60) return;
-    frameAccumulator %= 1000 / 60;
+    raf = 0;
+    if (!visible || reduced) return;
     render(time);
+    raf = requestAnimationFrame(frame);
   }
-  if (reduced) render(0);
-  else raf = requestAnimationFrame(frame);
+
+  function syncPlayback() {
+    cancelAnimationFrame(raf);
+    raf = 0;
+    if (visible && !reduced) raf = requestAnimationFrame(frame);
+    else render(performance.now());
+  }
 
   function resize() {
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(width, height, false);
     camera.aspect = width / height;
     camera.updateProjectionMatrix();
-    renderer.setSize(width, height, false);
-    if (composer) composer.setSize(width, height);
+    render(performance.now());
   }
-  const observer = new ResizeObserver(resize);
-  observer.observe(canvas);
-  resize();
 
+  function onPointerMove(event) {
+    if (reduced || event.pointerType === 'touch') return;
+    const rect = canvas.getBoundingClientRect();
+    pointerX = ((event.clientX - rect.left) / rect.width - .5) * 2;
+    pointerY = -((event.clientY - rect.top) / rect.height - .5) * 2;
+  }
+  function onPointerLeave() {
+    pointerX = 0;
+    pointerY = 0;
+  }
+
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvas);
   const visibility = new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
-    if (visible) render(performance.now());
+    syncPlayback();
   }, { rootMargin: '100% 0px' });
   visibility.observe(root);
+  canvas.addEventListener('pointermove', onPointerMove, { passive: true });
+  canvas.addEventListener('pointerleave', onPointerLeave, { passive: true });
+  resize();
+  syncPlayback();
 
   return {
     setProgress(value) {
-      progress = value;
+      progress = clamp01(value);
       if (reduced) render(0);
     },
     setHeatStep(value) {
-      heatStep = value;
+      heatStep = Math.max(0, Math.min(6, value));
       if (reduced) render(0);
     },
-    get fps() { return fps; },
-    get degraded() { return degraded; },
-    get renderMs() { return renderCost; },
+    setBuildingMode(value) {
+      buildingMode = value === 'altbau' ? 'altbau' : 'neubau';
+      if (reduced) render(0);
+    },
     renderOnce() { render(performance.now()); },
     dispose() {
       cancelAnimationFrame(raf);
-      observer.disconnect();
+      resizeObserver.disconnect();
       visibility.disconnect();
+      canvas.removeEventListener('pointermove', onPointerMove);
+      canvas.removeEventListener('pointerleave', onPointerLeave);
+      const geometries = new Set();
+      const materials = new Set();
+      const textures = new Set();
       scene.traverse((object) => {
-        if (object.geometry) object.geometry.dispose();
+        if (object.geometry) geometries.add(object.geometry);
         if (object.material) {
-          const materials = Array.isArray(object.material) ? object.material : [object.material];
-          materials.forEach((material) => {
-            if (material.map) material.map.dispose();
-            material.dispose();
+          const list = Array.isArray(object.material) ? object.material : [object.material];
+          list.forEach((material) => {
+            materials.add(material);
+            if (material.map) textures.add(material.map);
           });
         }
       });
-      if (composer) composer.dispose();
+      geometries.forEach((geometry) => geometry.dispose());
+      textures.forEach((texture) => texture.dispose());
+      materials.forEach((material) => material.dispose());
       renderer.dispose();
     },
   };
