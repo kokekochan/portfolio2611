@@ -124,7 +124,7 @@ main, footer { position: relative; z-index: 2; }
 .hero__in { padding-block: clamp(80px, 13vh, 150px) clamp(56px, 9vh, 100px); }
 .hero__tag { display: flex; align-items: center; gap: 14px; color: var(--mist); }
 .hero__tag::before { content: ""; width: 46px; height: 2px; background: var(--signal); box-shadow: var(--glow); }
-.hero h1 { max-width: 9ch; text-shadow: 0 2px 28px rgba(0, 0, 0, .45); }
+.hero h1 { max-width: none; text-shadow: 0 2px 28px rgba(0, 0, 0, .45); }
 .hero .lead { max-width: 35ch; margin: 26px 0 34px; font-size: clamp(1.1rem, 2vw, 1.4rem); color: #e4ebe6; }
 .hero__cta { display: flex; flex-wrap: wrap; gap: 18px; }
 .strip { border-top: 1px solid rgba(243, 245, 242, .24); background: rgba(7, 19, 14, .88); backdrop-filter: blur(10px); }
@@ -216,6 +216,7 @@ textarea { resize: vertical; }
 .savings > span { color: var(--sage); font-family: var(--font-mono); font-size: .73rem; letter-spacing: .09em; text-transform: uppercase; }
 .savings strong { grid-row: span 2; color: var(--signal); font: 400 clamp(2rem, 4.4vw, 3.8rem) var(--font-mono); letter-spacing: -.06em; text-shadow: var(--glow); }
 .savings small { color: var(--sage); }
+.chart-assumptions { margin-top: 12px; }
 .chart-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .65fr); gap: 20px; }
 .chart-card { min-width: 0; padding: 24px; background: rgba(28, 37, 41, .8); border: var(--stroke); }
 .chart-card--wide { grid-column: 1 / -1; }
@@ -290,6 +291,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .sheet thead th { background: var(--paper-ink); color: var(--bone); }
 .sheet tbody th { font-size: .75rem; letter-spacing: .06em; text-transform: uppercase; }
 .sheet tbody tr:nth-child(even) { background: rgba(21,32,25,.045); }
+.sheet__note { max-width: 74ch; margin-top: 16px; font-size: .9rem; }
 
 /* 07 · Contact */
 .chapter--contact { min-height: 92svh; display: flex; align-items: center; background: radial-gradient(ellipse at 15% 70%, rgba(79,224,143,.1), transparent 45%), rgba(7,19,14,.88); }
@@ -314,6 +316,7 @@ footer a { color: var(--mist); }
   .rechenweg__body { grid-template-columns: 1fr; }
 }
 @media (max-width: 860px) {
+  .hero h1 { max-width: 9ch; }
   .calculator { grid-template-columns: 1fr; }
   .calc-controls { position: static; grid-template-columns: 1fr 1fr; }
   .calc-controls .field:first-child, .calc-controls .fine { grid-column: 1 / -1; }

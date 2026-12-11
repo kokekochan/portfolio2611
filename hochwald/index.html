@@ -48,12 +48,12 @@
     </video>
     <div class="hero__shade" aria-hidden="true"></div>
     <div class="wrap hero__in">
-      <p class="eyebrow hero__tag">HW-Serie / Luft-Wasser</p>
+      <p class="eyebrow hero__tag">Konzeptstudie · Luft-Wasser-Wärmepumpe</p>
       <h1 id="hero-title">Wärme aus<br>der Umgebung.</h1>
-      <p class="lead">Wärmepumpen für Haus und Hof. Leise, robust, für jedes Wetter gebaut.</p>
+      <p class="lead">Ein Beispielhaus zeigt, wie eine Wärmepumpe heizt und was die Energie im Vergleich zu Gas oder Öl kostet.</p>
       <div class="hero__cta">
         <a class="btn" href="#haus">Das Haus entdecken</a>
-        <a class="btn btn--ghost" href="#modelle">Modelle ansehen</a>
+        <a class="btn btn--ghost" href="#ersparnis">Energiekosten vergleichen</a>
       </div>
     </div>
     <button class="media-toggle media-toggle--hero" type="button" data-video-toggle="hero-video">Video pausieren</button>
@@ -128,7 +128,7 @@
           <p class="kicker"><b>04</b> / Ersparnis</p>
           <h2 id="ersparnis-title">Rechnen statt<br>versprechen.</h2>
         </div>
-        <p>Die Beispielrechnung vergleicht Heizkosten und CO₂ über 20 Jahre. Alle Annahmen und Quellen stehen unter den Diagrammen.</p>
+        <p>Vergleichen Sie die jährlichen Energiekosten und CO₂-Emissionen. Das Liniendiagramm zeigt, wie sich die Ausgaben über 20 Jahre entwickeln.</p>
       </div>
 
       <div class="calculator rv">
@@ -158,14 +158,15 @@
 
         <div class="calc-results">
           <div class="savings" aria-live="polite" aria-atomic="true">
-            <span>Mögliche Ersparnis im ersten Jahr</span>
+            <span>Ersparnis bei den Energiekosten im ersten Jahr</span>
             <strong id="savings-year">—</strong>
             <small id="savings-note">Berechnung wird geladen …</small>
           </div>
+          <p class="fine">Das Beispiel rechnet mit 70 % Nutzungsgrad für die alte Heizung. Die Wärmepumpe liefert im Jahresmittel 3 kWh Wärme je kWh Strom. Warmwasser und feste Grundpreise sind ausgenommen.</p>
           <div class="chart-grid">
             <article class="chart-card">
-              <h3>Jährliche Heizkosten</h3>
-              <svg id="cost-bars" viewBox="0 0 440 260" role="img" aria-label="Vergleich der jährlichen Heizkosten"></svg>
+              <h3>Jährliche Energiekosten</h3>
+              <svg id="cost-bars" viewBox="0 0 440 260" role="img" aria-label="Vergleich der jährlichen Energiekosten"></svg>
               <div class="chart-legend"><span><i class="old"></i>Heute</span><span><i class="new"></i>HW-Wärmepumpe</span></div>
             </article>
             <article class="chart-card">
@@ -176,6 +177,7 @@
               <div class="chart-card__head"><h3>Kosten über 20 Jahre</h3><span id="break-even" class="mono-note">—</span></div>
               <svg id="cost-lines" viewBox="0 0 880 330" role="img" aria-label="Kumulierte Heizkosten über zwanzig Jahre"></svg>
               <div class="chart-legend"><span><i class="old"></i>Heute</span><span><i class="new"></i>HW-Wärmepumpe inklusive Beispielinvestition</span></div>
+              <p class="fine chart-assumptions">Startwert für Gerät und Einbau: 25.000 €, ohne Förderabzug. Die vorhandene Heizung läuft ohne Ersatzinvestition weiter. Beide Kurven enthalten Wartung und rechnen mit jährlich 2 % steigenden Energiepreisen.</p>
             </article>
           </div>
         </div>
@@ -230,7 +232,7 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
           <p class="kicker"><b>06</b> / Modelle</p>
           <h2 id="modelle-title">Drei Größen.<br>Ein Prinzip.</h2>
         </div>
-        <p>Alle Geräte teilen Gehäuse, Regelung und Anschlüsse. Die Werte sind Beispielwerte für diese Konzeptarbeit.</p>
+        <p>Die drei Geräte sind fiktiv. Die Leistung ist für 7 °C Außenluft und 35 °C Vorlauf angegeben. Welche Größe passt, hängt von der Heizlast am Auslegungstag und der benötigten Vorlauftemperatur ab.</p>
       </div>
 
       <div class="models">
@@ -240,8 +242,8 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
             <svg viewBox="0 0 240 170" role="img" aria-label="Technische Zeichnung der Außeneinheit HW-06"><use href="#unit"/></svg>
           </div>
           <div class="card__body">
-            <h3>HW-06</h3><p>Für Neubau und gut gedämmte Häuser.</p>
-            <dl><div><dt>Leistung</dt><dd>6 kW</dd></div><div><dt>SCOP</dt><dd>5,1</dd></div></dl>
+            <h3>HW-06</h3><p>Kleinste Variante der Beispielreihe.</p>
+            <dl><div><dt>Leistung A7/W35</dt><dd>6 kW</dd></div><div><dt>SCOP bei 35 °C</dt><dd>5,1</dd></div></dl>
           </div>
         </article>
         <article class="model-card rv" data-model="HW-09">
@@ -250,8 +252,8 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
             <svg viewBox="0 0 240 170" role="img" aria-label="Technische Zeichnung der Außeneinheit HW-09"><use href="#unit"/></svg>
           </div>
           <div class="card__body">
-            <h3>HW-09</h3><p>Die Mitte der Reihe, auch für Bestandsbauten.</p>
-            <dl><div><dt>Leistung</dt><dd>9 kW</dd></div><div><dt>SCOP</dt><dd>5,0</dd></div></dl>
+            <h3>HW-09</h3><p>Mittlere Variante der Beispielreihe.</p>
+            <dl><div><dt>Leistung A7/W35</dt><dd>9 kW</dd></div><div><dt>SCOP bei 35 °C</dt><dd>5,0</dd></div></dl>
           </div>
         </article>
         <article class="model-card rv" data-model="HW-12">
@@ -260,8 +262,8 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
             <svg viewBox="0 0 240 170" role="img" aria-label="Technische Zeichnung der Außeneinheit HW-12"><use href="#unit"/></svg>
           </div>
           <div class="card__body">
-            <h3>HW-12</h3><p>Für große Häuser und Nebengebäude.</p>
-            <dl><div><dt>Leistung</dt><dd>12 kW</dd></div><div><dt>SCOP</dt><dd>4,9</dd></div></dl>
+            <h3>HW-12</h3><p>Größte Variante der Beispielreihe.</p>
+            <dl><div><dt>Leistung A7/W35</dt><dd>12 kW</dd></div><div><dt>SCOP bei 35 °C</dt><dd>4,9</dd></div></dl>
           </div>
         </article>
       </div>
@@ -271,14 +273,13 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
         <div class="sheet__head">
           <div class="stripe" aria-hidden="true"><i></i><i></i><i></i></div>
           <h3>Technische Daten</h3>
-          <p class="note">Beispielwerte, nicht verbindlich</p>
         </div>
         <div class="tablewrap" tabindex="0" role="region" aria-label="Datenblatt, horizontal scrollbar">
           <table>
             <thead><tr><th scope="col">Merkmal</th><th scope="col">HW-06</th><th scope="col">HW-09</th><th scope="col">HW-12</th></tr></thead>
             <tbody>
-              <tr><th scope="row">Heizleistung A7/W35</th><td>6,0 kW</td><td>9,0 kW</td><td>12,0 kW</td></tr>
-              <tr><th scope="row">SCOP (W35)</th><td>5,1</td><td>5,0</td><td>4,9</td></tr>
+              <tr><th scope="row">Leistung A7/W35</th><td>6,0 kW</td><td>9,0 kW</td><td>12,0 kW</td></tr>
+              <tr><th scope="row">SCOP bei 35 °C</th><td>5,1</td><td>5,0</td><td>4,9</td></tr>
               <tr><th scope="row">Schallleistung</th><td>35 dB(A)</td><td>37 dB(A)</td><td>40 dB(A)</td></tr>
               <tr><th scope="row">Kältemittel</th><td>R290</td><td>R290</td><td>R290</td></tr>
               <tr><th scope="row">Max. Vorlauf</th><td>70 °C</td><td>70 °C</td><td>70 °C</td></tr>
@@ -289,6 +290,7 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
             </tbody>
           </table>
         </div>
+        <p class="sheet__note">Fiktive Beispieldaten. Die Einsatzgrenze sagt nichts über die verfügbare Heizleistung bei Frost aus. Die Schallleistung beschreibt die Quelle; der Pegel am Nachbarfenster hängt vom Aufstellort ab.</p>
       </div>
     </div>
   </section>

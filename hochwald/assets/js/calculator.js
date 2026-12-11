@@ -67,7 +67,7 @@ export const assumptions = {
   },
   prices: {
     gas: { value: .1223, unit: 'EUR/kWh', source: sources.gasPrice, note: 'Neukundentarife, EFH mit 20.000 kWh/Jahr' },
-    oil: { value: .94, unit: 'EUR/l', source: sources.oilPrice, note: '9,4 ct/kWh ÷ 10 kWh/l = 0,94 EUR/l; Abrechnungsmittel, kein Tagespreis' },
+    oil: { value: .94, unit: 'EUR/l', source: sources.oilPrice, note: '0,094 €/kWh × 10 kWh/l = 0,94 €/l; Abrechnungsmittel, kein Tagespreis' },
     heatPump: { value: .262, unit: 'EUR/kWh', source: sources.hpPrice, note: 'Abrechnungsmittel 2025; Verfügbarkeit eines Sondertarifs ist nicht garantiert' },
     oilEnergy: { value: 10, unit: 'kWh/l', source: sources.oilEnergy, note: 'Gerundete Umrechnung' },
   },

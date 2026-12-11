@@ -59,7 +59,7 @@ function renderBars(result, animate) {
       window.gsap.fromTo(rect, { attr: { height: 0, y: base } }, { attr: { height, y }, duration: .6, ease: 'power2.out' });
     }
   });
-  svg.setAttribute('aria-label', `Jährliche Heizkosten: heute ${euro.format(result.costOld)}, Wärmepumpe ${euro.format(result.costHP)}.`);
+  svg.setAttribute('aria-label', `Jährliche Energiekosten: heute ${euro.format(result.costOld)}, Wärmepumpe ${euro.format(result.costHP)}.`);
 }
 
 function renderLines(result, animate) {
