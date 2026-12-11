@@ -123,43 +123,17 @@ if (sceneRoot && 'IntersectionObserver' in window) {
 
 // Media loading and controls.
 const heroVideo = document.getElementById('hero-video');
-const installVideo = document.getElementById('install-video');
-let installLoaded = false;
-function loadInstall() {
-  if (installLoaded || !installVideo) return;
-  installLoaded = true;
-  installVideo.querySelectorAll('source').forEach((source) => {
-    source.src = source.dataset.src;
-  });
-  installVideo.load();
-}
 if (reduced) {
   heroVideo?.pause();
   heroVideo?.removeAttribute('autoplay');
-  installVideo?.pause();
-} else {
-  if (heroVideo) {
-    const heroObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) heroVideo.play().catch(() => {});
-        else heroVideo.pause();
-      });
-    }, { rootMargin: '10% 0px' });
-    heroObserver.observe(document.querySelector('.hero'));
-  }
-  if (installVideo) {
-    const mediaObserver = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          loadInstall();
-          installVideo.play().catch(() => {});
-        } else {
-          installVideo.pause();
-        }
-      });
-    }, { rootMargin: '70% 0px' });
-    mediaObserver.observe(installVideo);
-  }
+} else if (heroVideo) {
+  const heroObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) heroVideo.play().catch(() => {});
+      else heroVideo.pause();
+    });
+  }, { rootMargin: '10% 0px' });
+  heroObserver.observe(document.querySelector('.hero'));
 }
 
 document.querySelectorAll('[data-video-toggle]').forEach((button) => {
@@ -173,7 +147,6 @@ document.querySelectorAll('[data-video-toggle]').forEach((button) => {
   };
   button.addEventListener('click', () => {
     if (video.paused) {
-      if (video === installVideo) loadInstall();
       video.play().catch(() => {});
     } else {
       video.pause();
@@ -202,11 +175,15 @@ if (models) {
 // Form and demo message.
 const form = document.getElementById('anfrage');
 const msg = document.getElementById('msg');
-form?.addEventListener('submit', (event) => {
-  event.preventDefault();
-  if (!form.reportValidity()) return;
-  msg.textContent = 'Demo: Das Formular ist nicht verbunden. Es wurden keine Daten gesendet.';
-});
+if (form && msg) {
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    msg.textContent = 'Demo abgeschlossen. Es wurden keine Daten versendet.';
+  });
+  for (const control of form.elements) control.disabled = false;
+  msg.textContent = '';
+}
 
 if (hasGsap) {
   if (!reduced) {
@@ -226,16 +203,6 @@ if (hasGsap) {
       scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
     });
 
-    gsap.fromTo('#install-frame', {
-      clipPath: 'inset(12% 9% 12% 9%)',
-    }, {
-      clipPath: 'inset(0% 0% 0% 0%)', ease: 'none',
-      scrollTrigger: { trigger: '#install-frame', start: 'top 90%', end: 'top 20%', scrub: true },
-    });
-    gsap.fromTo(installVideo, { scale: 1.13 }, {
-      scale: 1, ease: 'none',
-      scrollTrigger: { trigger: '#install-frame', start: 'top 90%', end: 'top 20%', scrub: true },
-    });
   }
 
   if (fog && !reduced) {

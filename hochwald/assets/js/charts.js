@@ -21,13 +21,15 @@ function linePath(points) {
 }
 
 function grid(svg, { left, right, top, bottom, width, height, yMax, yTicks = 4, xTicks = [] }) {
+  const baseline = height - bottom;
+  const plotHeight = baseline - top;
   for (let i = 0; i <= yTicks; i++) {
-    const y = top + height - height * i / yTicks;
+    const y = baseline - plotHeight * i / yTicks;
     svg.append(node('line', { x1: left, x2: width - right, y1: y, y2: y, class: 'chart-grid-line' }));
     svg.append(node('text', { x: left - 10, y: y + 4, 'text-anchor': 'end', class: 'chart-axis-text' }, number.format(yMax * i / yTicks)));
   }
   for (const tick of xTicks) {
-    svg.append(node('text', { x: tick.x, y: height - bottom + 26, 'text-anchor': 'middle', class: 'chart-axis-text' }, tick.label));
+    svg.append(node('text', { x: tick.x, y: baseline + 26, 'text-anchor': 'middle', class: 'chart-axis-text' }, tick.label));
   }
 }
 

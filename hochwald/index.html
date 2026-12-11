@@ -209,24 +209,16 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
       <div class="head rv">
         <div>
           <p class="kicker"><b>05</b> / Installation</p>
-          <h2 id="installation-title">Einbau ohne<br>Rätselraten.</h2>
+          <h2 id="installation-title">Was vor dem Einbau geklärt wird</h2>
         </div>
-        <p>Die Montage wird als zusammenhängende Arbeit gezeigt: prüfen, aufstellen, anschließen und in Betrieb nehmen.</p>
+        <p>Beim Ortstermin prüft der Fachbetrieb das Gebäude, die vorhandene Heizung und den Platz für die Außeneinheit.</p>
       </div>
     </div>
-    <div class="install-frame" id="install-frame">
-      <video id="install-video" muted loop playsinline preload="none" poster="media/einbau-poster.webp">
-        <source data-src="media/einbau-720.webm" type="video/webm" media="(max-width: 700px)">
-        <source data-src="media/einbau-720.mp4" type="video/mp4" media="(max-width: 700px)">
-        <source data-src="media/einbau-1080.webm" type="video/webm">
-        <source data-src="media/einbau-1080.mp4" type="video/mp4">
-      </video>
-      <button class="media-toggle media-toggle--install" type="button" data-video-toggle="install-video">Video pausieren</button>
-      <div class="install-frame__shade" aria-hidden="true"></div>
+    <div class="wrap install-frame" id="install-frame">
       <ul class="install-facts">
-        <li><span>01</span><b>Vor Ort geprüft</b><p>Heizlast, Aufstellort und Heizkreislauf werden vor der Montage geklärt.</p></li>
-        <li><span>02</span><b>Bestehende Heizkörper</b><p>Ob sie ausreichen, hängt von Vorlauftemperatur und Auslegung ab.</p></li>
-        <li><span>03</span><b>Förderung möglich</b><p>Voraussetzungen und aktuelle Programme müssen vor Auftrag geprüft werden.</p></li>
+        <li><h3>Wird jeder Raum warm?</h3><p>Der Betrieb prüft die Heizlast und ob die vorhandenen Heizkörper bei der benötigten Vorlauftemperatur genug Wärme abgeben.</p></li>
+        <li><h3>Wo kann die Außeneinheit stehen?</h3><p>Geprüft werden der Abstand zu Fenstern und Nachbarn, der Schutzbereich für R290 und der Ablauf für Kondenswasser.</p></li>
+        <li><h3>Passt der Stromanschluss?</h3><p>Die Elektrofachkraft prüft Anschlussleistung und Absicherung. Der Fachbetrieb klärt, welche Arbeiten ins Angebot gehören.</p></li>
       </ul>
     </div>
   </section>
@@ -306,18 +298,18 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
       <div class="rv">
         <p class="kicker"><b>07</b> / Anfrage</p>
         <h2 id="kontakt-title">Projekt<br>besprechen.</h2>
-        <p class="sub">Kurz beschreiben, was gebraucht wird. Diese Konzeptseite versendet keine Daten.</p>
-        <p class="mono-note">Antwortzeiten und Kontaktdaten sind bewusst nicht erfunden.</p>
+        <p class="sub">Testen Sie das Formular mit Beispieldaten. Es wird keine Anfrage an einen Betrieb geschickt.</p>
+        <p class="mono-note">Beispiel: Mustername und demo@example.invalid</p>
       </div>
       <form class="glass contact-form rv" id="anfrage" aria-describedby="msg">
-        <label>Name<input name="name" autocomplete="name" required></label>
-        <label>E-Mail<input name="email" type="email" autocomplete="email" required></label>
+        <label>Name<input autocomplete="name" required disabled></label>
+        <label>E-Mail<input type="email" autocomplete="email" required disabled></label>
         <label>Modell
-          <select name="modell"><option>HW-06</option><option selected>HW-09</option><option>HW-12</option><option>Noch unklar</option></select>
+          <select disabled><option>HW-06</option><option>HW-09</option><option>HW-12</option><option selected>Noch unklar</option></select>
         </label>
-        <label>Nachricht<textarea name="text" rows="4"></textarea></label>
-        <button class="btn" type="submit">Anfrage vorbereiten</button>
-        <p class="msg" id="msg" role="status"></p>
+        <label>Nachricht<textarea rows="4" disabled></textarea></label>
+        <button class="btn" type="submit" disabled>Beispielanfrage testen</button>
+        <p class="msg" id="msg" role="status">Die Formulardemo benötigt JavaScript.</p>
       </form>
     </div>
   </section>
@@ -354,7 +346,6 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
   .scene-step__inner { align-items:center; }
   .hero__video { display:none; }
   .hero { background:linear-gradient(140deg,#0d2119,#1c2529); }
-  .install-frame { clip-path:none; }
 </style></noscript>
 
 <script src="assets/vendor/gsap.min.js"></script>
