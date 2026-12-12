@@ -2,7 +2,7 @@
   const $ = sel => document.querySelector(sel);
   const slider = $('#stitch'), play = $('#play'), canvas = $('.motif canvas');
   const ctx = canvas.getContext('2d'), data = window.HEINE_SNAKE;
-  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  if (!data || !ctx) return;
   const total = data.counts.sew;
   let timer;
   ctx.scale(canvas.width/data.w, canvas.height/data.h);
@@ -47,65 +47,19 @@
       if(+slider.value===total)stop();
     },80);
   };
-  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&timer)stop()}).observe($('.cover'));
-  const zoom=$('#zoom');
-  document.querySelectorAll('.scheda-shot img,.rozen-shot img').forEach(img=>{
-    img.tabIndex=0;
-    img.setAttribute('role','button');
-    img.setAttribute('aria-label','Vergrößern: '+img.alt);
-    img.onclick=()=>{
-      zoom.querySelector('img').src=img.src;
-      zoom.querySelector('img').alt=img.alt;
-      zoom.showModal();
-      zoom.scrollTo(0,0);
-    };
-    img.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();img.click()}};
-  });
-  zoom.onclick=()=>zoom.close();
-  const bar=$('.pb-tabs');
-  new MutationObserver(()=>{
-    const active=bar.querySelector('[aria-current]');
-    if(active)bar.scrollLeft+=active.getBoundingClientRect().left-bar.getBoundingClientRect().left-14;
-  }).observe(bar,{attributes:true,subtree:true,attributeFilter:['aria-current']});
-  const shop=$('.tl-frame iframe');
-  new IntersectionObserver(([e])=>shop.contentWindow.postMessage({type:'tl-vis',on:e.isIntersecting&&!still.matches},location.origin)).observe(shop);
+  new IntersectionObserver(([entry])=>{if(!entry.isIntersecting&&timer)stop()}).observe($('.proof'));
 })();
-
+// Keep the active tab visible on narrow screens without moving the document.
 (() => {
-  const menu = document.getElementById('menu');
-  const projects = document.getElementById('projects');
-  document.body.classList.add('js-nav');
-  const close = () => menu.setAttribute('aria-expanded','false');
-  menu.onclick = () => menu.setAttribute('aria-expanded',menu.getAttribute('aria-expanded')!=='true');
-  document.addEventListener('click', e => {
-    if (!menu.contains(e.target)) close();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key==='Escape' && menu.getAttribute('aria-expanded')==='true') {
-      close();
-      menu.focus();
-    }
-  });
-  projects.addEventListener('click', e => {
-    const link=e.target.closest('a');
-    if(link && menu.offsetWidth){
-      const section=document.querySelector(link.hash);
-      section.tabIndex=-1;
-      section.focus({preventScroll:true});
-    }
-  });
-  const diagram = document.querySelectorAll('[data-step]');
-  const stages = document.querySelectorAll('[data-lore-stage]');
-  function sync(){
-    diagram.forEach((b,i)=>b.setAttribute('aria-pressed', stages[i].getAttribute('aria-pressed')));
-  }
-  stages.forEach((b,i)=>{
-    diagram[i].onclick=()=>{
-      b.click();
-      document.getElementById('loreley-ui').scrollIntoView({block:'nearest'});
-    };
-    b.addEventListener('click',sync);
-  });
-  document.querySelector('[data-lore-split]').addEventListener('click',sync);
-  sync();
+  const tabs = document.querySelector('.pb-tabs');
+  new MutationObserver(() => {
+    const link=tabs.querySelector('[aria-current]');
+    if (!link || tabs.scrollWidth<=tabs.clientWidth) return;
+    const rect=link.getBoundingClientRect(), box=tabs.getBoundingClientRect();
+    if(rect.left<box.left || rect.right>box.right)
+      tabs.scrollLeft+=rect.left-box.left-(box.width-rect.width)/2;
+  }).observe(tabs,{subtree:true,attributes:true,attributeFilter:['aria-current']});
+  document.querySelector('a[href="#scheda-demo"]').addEventListener('click',()=>{
+    document.querySelector('.scheda-fold').open=true;
+  },true);
 })();
