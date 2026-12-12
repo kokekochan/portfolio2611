@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Karaya — Dossier</title>
+  <title>Juno Henseler · Gestaltung</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components/bundle.css">
@@ -477,87 +477,70 @@
       .lead-credit { font-size: 10.5px; line-height: 14px; padding: 3px 6px; }
     }
   </style>
-</head>
-<body class="pb-page">
-  <header class="pb-toolbar" data-accent="turbo">
-    <a class="pb-wordmark" href="#turbo" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></a>
-    <nav class="pb-tabs" aria-label="Bereiche">
-      <a href="#turbo" data-tab-accent="turbo" aria-current="page">love.rs</a>
-      <a href="#reverse" data-tab-accent="slate">Heine</a>
-      <a href="#scheda" data-tab-accent="emerald">SCHEDA</a>
-      <a href="#loreley" data-tab-accent="forest">LORE-LEY</a>
-      <a href="#rozenregen" data-tab-accent="rosewood">Rozenregen</a>
-      <a href="#akte666" data-tab-accent="red">Akte 666</a>
-      <a href="#about" data-tab-accent="red">Über</a>
-    </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 06</span> · Dossiers</span>
-    <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
-    <span class="pb-toolbar__progress" aria-hidden="true"></span>
-  </header>
+<link rel="stylesheet" href="gestaltung.css">
+</head><body class="pb-page">
+<header class="pb-toolbar" data-accent="purple">
+<a href="#reverse" class="pb-wordmark">Karaya</a>
+<button id="menu" aria-controls="projects" aria-expanded="false">Projekte</button>
+<nav id="projects" class="pb-tabs" aria-label="Projekte">
+<a href="#reverse" aria-current="page">Heine</a><a href="#turbo">love.rs</a><a href="#scheda">Scheda</a><a href="#rozenregen">Rozenregen</a><a href="#loreley">Lore-Ley</a><a href="#akte666">Akte 666</a><a href="#about">Über</a>
+</nav><a class="mail" href="#kontakt">Kontakt</a>
+<span class="pb-toolbar__progress"></span></header>
+<main><section class="pb-sheet pb-sheet--stack" id="reverse" data-accent="purple" data-log="Heine" data-folio="01 / 06" style="--sheet-z:1"><div class="wrap exhibition">
 
-  <main>
-    <!-- ═══════════ SHEET 1: LOVE.RS (INK · LIVE THEME) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="01 / 06" style="--sheet-z:1">
-      <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 25%;--focus-sm:45% 28%">
-        <div class="lead-veil">
-          <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="" decoding="async">
-        </div>
-        <p class="lead-credit">John William Waterhouse, Consulting the Oracle, 1884 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Consulting_the_Oracle_-_Tate_Britain.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-      <div class="wrap dossier-stack">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 01 · Website / Shop <span class="pb-cursor" aria-hidden="true"></span></p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 7h5v2h4V7h5v5l-7 7-7-7z" fill="#ece6da"/><rect x="10" y="10" width="4" height="4" fill="var(--signal)"/></svg>
-              <h1 class="pb-h1">love.rs</h1>
+<div class="cover">
+<div class="copy">
+<div class="kicker"><b>01 / 06</b> Textil &amp; Software</div>
+<h1 class="pb-h1">Heine</h1>
+<p>Wie wird aus einer Zeichnung eine Stickdatei? Ich habe das Motiv in Inkscape digitalisiert. Mein Decoder liest die Bewegungen der Nadel aus der Datei.</p>
+<div class="player">
+<div class="count"><output aria-live="off" for="stitch">45.148</output> Stiche</div>
+<input type="range" min="0" max="45148" value="45148" id="stitch" aria-label="Position in der Stichfolge">
+<div class="buttons"><button id="play" type="button">Stichfolge abspielen</button><a href="#heine-ui-mockup">Werkbank</a></div>
+</div></div>
+<figure class="specimen">
+<div class="motif"><i></i><i></i><i></i><i></i>
+<img src="assets/heine-schlange.png" width="1400" height="1898" fetchpriority="high" alt="Weiße Schlange mit drei Köpfen um eine rote Rose mit grünen Blättern">
+<canvas width="1245" height="1688" hidden></canvas></div>
+<figcaption>Schlangenfrist.dst <span>207,5 × 281,3 mm</span></figcaption></figure>
+</div>
+<div class="caption"><div class="detail"><img loading="lazy" src="assets/heine-schlange-detail.png" alt="Detail des Schlangenkopfs"></div><div><span class="kicker">Ink/Stitch &nbsp; / &nbsp; Füllstich</span>
+<h2>Drei Farben.<br>238 Sprünge.</h2><p>Ich habe die Flächen mit einer Unterlage angelegt. Die Stichreihen liegen meist 0,35 mm auseinander. Bei einem Sprung bewegt sich die Maschine, ohne einen Stich zu setzen.</p></div></div>
+        <figure class="shot" id="heine-ui-mockup">
+          <span class="pb-label">Werkbank · Interaktiver Entwurf</span>
+          <div class="pb-reg" data-register>
+            <div class="heine-ui">
+              <div class="heine-ui__bar">
+                <span>HEINE · DIGITIZING WORKBENCH</span>
+              </div>
+              <div class="heine-ui__tools">
+                <div class="heine-ui__group" role="group" aria-label="Testmotive">
+                  <button type="button" data-heine-obj="snake" class="is-on" aria-pressed="true">SCHLANGENFRIST.dst</button>
+                  <button type="button" data-heine-obj="tatami" aria-pressed="false">Tatami + Loch</button>
+                  <button type="button" data-heine-obj="satin" aria-pressed="false">Satinsäule</button>
+                  <button type="button" data-heine-obj="elbow" aria-pressed="false">elbow.dst</button>
+                  <button type="button" data-heine-replay hidden aria-label="Stichfolge noch einmal abspielen">↻ Nochmal</button>
+                </div>
+                <div class="heine-ui__group" role="group" aria-label="Ansichts-Schalter">
+                  <button type="button" data-heine-toggle="points" class="is-on" aria-pressed="true">Stichpunkte</button>
+                  <button type="button" data-heine-toggle="guides" class="is-on" aria-pressed="true">Winkel</button>
+                  <button type="button" data-heine-toggle="travel" class="is-on" aria-pressed="true">Sprünge</button>
+                  <button type="button" data-heine-toggle="thread" aria-pressed="false">Faden-Vorschau</button>
+                </div>
+              </div>
+              <div class="heine-ui__body">
+                <div class="heine-ui__stage" data-heine-canvas></div>
+                <div class="heine-ui__insp">
+                  <h4>Objekt-Inspektor</h4>
+                  <dl class="heine-ui__dl" data-heine-inspector></dl>
+                </div>
+              </div>
+              <div class="heine-ui__status" data-heine-status></div>
             </div>
-            <p class="pb-lede">Ein Shop für ein einziges Produkt. Ein Herz aus Lichtpunkten auf einer Weltkarte aus Punkten, in Rosa auf Pflaume, gesetzt in Monospace. Unten läuft der echte Shop.</p>
           </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>love.rs · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-                <dt>Typ</dt><dd>Ein-Produkt-Shop</dd>
-                <dt>Bild</dt><dd class="is-hl">Herz aus Punkten, Punktkarte</dd>
-                <dt>Farben</dt><dd data-tl-colors>Himbeergeist · #741022 · #F5EEE4</dd>
-                <dt>Schrift</dt><dd>Monospace</dd>
-            </dl>
-          </figure>
-        </div>
-        <figure class="shot">
-          <div class="pb-window">
-            <div class="pb-window__bar"><code>turbo-lovers/index.html · live</code><span class="win-bar-right"><a class="win-launch" href="turbo-lovers/index.html" target="_blank" rel="noopener">Vollbild öffnen ↗</a><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></span></div>
-            <div class="tl-frame"><iframe src="turbo-lovers/index.html" title="love.rs, der Shop live"></iframe></div>
-          </div>
-          <figcaption>Der echte Shop, live im Portfolio. Klicken, scrollen und durch den Shop gehen.</figcaption>
+          <figcaption>So soll Heine aussehen. Die Schalter funktionieren: Motiv wählen, Stichpunkte, Winkel, Sprünge und Faden-Vorschau ein- oder ausblenden. Das erste Motiv ist meine Stickdatei SCHLANGENFRIST.dst, gelesen mit Heines eigenem DST-Decoder. Die Animation zeigt die decodierte Stichfolge. Die anderen Motive und Objektfelder stammen aus der Heine-Spezifikation. Die Software selbst ist noch nicht gebaut.</figcaption>
         </figure>
-        <div class="links pb-label">
-          <a href="turbo-lovers/index.html" target="_blank" rel="noopener">love.rs im Vollbild öffnen ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="slate" data-log="heine" data-folio="02 / 06" style="--sheet-z:2">
-      <div class="pb-band pb-band--alt" aria-hidden="true">
-        <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
-      </div>
-      <div class="paint-head" data-collage="assets/collagen/heine.jpg" style="--focus:50% 36%;--focus-sm:50% 38%">
-        <div class="lead-veil">
-          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 800w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
-        </div>
-        <p class="lead-credit">Adolph Menzel, Das Eisenwalzwerk, 1875 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Analyse</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="3" height="14" fill="#ece6da"/><rect x="16" y="5" width="3" height="14" fill="#ece6da"/><polygon points="8,14 16,8 16,12 8,18" fill="var(--signal)"/></svg>
-              <h2 class="pb-h2">Heine</h2>
-            </div>
-            <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
+<details class="notes"><summary>Projektnotizen</summary><div class="spec">          <figure class="lead-status pb-window pb-crt">
             <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
               <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
@@ -566,25 +549,24 @@
               <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
             </dl>
           </figure>
+</div>        <div class="pb-notes">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
+            <p>Eine Stick-Software, die sich für Profis vertraut anfühlt, aber unabhängig geschrieben ist und offline läuft. Dafür muss ich zuerst genau verstehen, wie Stickmaschinen-Dateien aufgebaut sind und wie die vorhandene Software arbeitet.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
+            <p>Ich habe die Spezifikation geschrieben: wie man auf der Zeichenfläche arbeitet, die Architektur und die Meilensteine. Ich habe die Regeln festgelegt: kein dekompilierter Code, nur öffentliche Dokumentation und eigene Beobachtung. Fünf Testmotive legen fest, was richtig ist, bevor die Software existiert: Ellbogen, zwei Farben, Linie, Satinsäule, Fenster.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h3>
+            <p>Prüfwerkzeuge und eine durchsuchbare Wissensbasis aus dem öffentlichen Handbuch aufgebaut: 557 Begriffe, 603 Bedienschritte und 630 Aussagen aus den ersten 85 Seiten, jeweils mit Seitenverweis. Die Genauigkeit der Einträge wird als Nächstes stichprobenartig geprüft.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
+            <p>Fertig und reproduzierbar: die Testdateien, ihre Prüfung und das Verzeichnis der Begriffe und Bedienschritte. Offen: rund 1.150 weitere Handbuchseiten, die Suchqualität und die eigentliche Software in Rust. Heine ist ein internes Projekt; über eine Veröffentlichung ist noch nicht entschieden.</p>
+          </div>
         </div>
-
-        <div class="heine-case">
-          <figure class="shot pb-plate heine-case__main">
-            <span class="pb-label">Artwork · Stickmotiv</span>
-            <div class="heine-case__img">
-              <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy" decoding="async">
-            </div>
-            <figcaption>„Dieses Schlangenmotiv habe ich in Inkscape mit Ink/Stitch für die Stickmaschine digitalisiert.“</figcaption>
-          </figure>
-          <figure class="shot pb-plate heine-case__detail">
-            <span class="pb-label">Artwork · Detail</span>
-            <div class="heine-case__img">
-              <img src="assets/heine-schlange-detail.png" alt="Ausschnitt: Kopf der Schlange mit offenem Maul und roter Zunge" width="1200" height="1200" loading="lazy" decoding="async">
-            </div>
-            <figcaption>Kopf der Schlange. Die Flächen sind als Füllstich mit Unterlage angelegt, meist mit 0,35 mm Reihenabstand. Die Stickdatei hat 45.148 Stiche und 238 Sprünge in drei Farben.</figcaption>
-          </figure>
-        </div>
-
         <div class="pb-pair" aria-label="Ausgangsmaterial und Befund">
           <figure class="pb-plate">
             <span class="pb-label">Ausgangsmaterial</span>
@@ -625,104 +607,20 @@ sew  (70,40)   end
             <figcaption>Mein Decoder liest die Datensätze ohne fremde Bibliothek: drei Stiche, ein Sprung ohne Faden, ein Stich, Ende. Raster 0,1 mm. Jede Koordinate und die Reihenfolge stimmen mit der Vorgabe überein.</figcaption>
           </figure>
         </div>
-
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
-            <p>Eine Stick-Software, die sich für Profis vertraut anfühlt, aber unabhängig geschrieben ist und offline läuft. Dafür muss ich zuerst genau verstehen, wie Stickmaschinen-Dateien aufgebaut sind und wie die vorhandene Software arbeitet.</p>
+</details></div></section>
+<section class="pb-sheet pb-sheet--stack" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="02 / 06" style="--sheet-z:2"><div class="wrap exhibition">
+<div class="intro"><span class="kicker"><svg aria-hidden="true" width="21" height="18" viewBox="0 0 7 6" fill="currentColor"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/></svg>02 / 06 &nbsp; Webdesign</span><h2>love.rs</h2><p>Ein Shop für ein einziges Produkt. Auf einer Weltkarte aus Punkten schlägt ein Herz. Es öffnet das Menü.</p></div>        <figure class="shot">
+          <div class="pb-window">
+            <div class="pb-window__bar"><code>turbo-lovers/index.html · live</code><span class="win-bar-right"><a class="win-launch" href="turbo-lovers/index.html" target="_blank" rel="noopener">Vollbild öffnen</a><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></span></div>
+            <div class="tl-frame"><iframe loading="lazy" src="turbo-lovers/index.html" title="love.rs, der Shop live"></iframe></div>
           </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Ich habe die Spezifikation geschrieben: wie man auf der Zeichenfläche arbeitet, die Architektur und die Meilensteine. Ich habe die Regeln festgelegt: kein dekompilierter Code, nur öffentliche Dokumentation und eigene Beobachtung. Fünf Testmotive legen fest, was richtig ist, bevor die Software existiert: Ellbogen, zwei Farben, Linie, Satinsäule, Fenster.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h3>
-            <p>Prüfwerkzeuge und eine durchsuchbare Wissensbasis aus dem öffentlichen Handbuch aufgebaut: 557 Begriffe, 603 Bedienschritte und 630 Aussagen aus den ersten 85 Seiten, jeweils mit Seitenverweis. Die Genauigkeit der Einträge wird als Nächstes stichprobenartig geprüft.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
-            <p>Fertig und reproduzierbar: die Testdateien, ihre Prüfung und das Verzeichnis der Begriffe und Bedienschritte. Offen: rund 1.150 weitere Handbuchseiten, die Suchqualität und die eigentliche Software in Rust. Heine ist ein internes Projekt; über eine Veröffentlichung ist noch nicht entschieden.</p>
-          </div>
-        </div>
-
-        <figure class="shot" id="heine-ui-mockup">
-          <span class="pb-label">Software-Vorschau · Heine</span>
-          <div class="pb-reg" data-register>
-            <div class="heine-ui">
-              <div class="heine-ui__bar">
-                <span>HEINE · DIGITIZING WORKBENCH</span>
-              </div>
-              <div class="heine-ui__tools">
-                <div class="heine-ui__group" role="group" aria-label="Testmotive">
-                  <button type="button" data-heine-obj="snake" class="is-on" aria-pressed="true">SCHLANGENFRIST.dst</button>
-                  <button type="button" data-heine-obj="tatami" aria-pressed="false">Tatami + Loch</button>
-                  <button type="button" data-heine-obj="satin" aria-pressed="false">Satinsäule</button>
-                  <button type="button" data-heine-obj="elbow" aria-pressed="false">elbow.dst</button>
-                  <button type="button" data-heine-replay hidden aria-label="Stichfolge noch einmal abspielen">↻ Nochmal</button>
-                </div>
-                <div class="heine-ui__group" role="group" aria-label="Ansichts-Schalter">
-                  <button type="button" data-heine-toggle="points" class="is-on" aria-pressed="true">Stichpunkte</button>
-                  <button type="button" data-heine-toggle="guides" class="is-on" aria-pressed="true">Winkel</button>
-                  <button type="button" data-heine-toggle="travel" class="is-on" aria-pressed="true">Sprünge</button>
-                  <button type="button" data-heine-toggle="thread" aria-pressed="false">Faden-Vorschau</button>
-                </div>
-              </div>
-              <div class="heine-ui__body">
-                <div class="heine-ui__stage" data-heine-canvas></div>
-                <div class="heine-ui__insp">
-                  <h4>Objekt-Inspektor</h4>
-                  <dl class="heine-ui__dl" data-heine-inspector></dl>
-                </div>
-              </div>
-              <div class="heine-ui__status" data-heine-status></div>
-            </div>
-          </div>
-          <figcaption>So soll Heine aussehen. Die Schalter funktionieren: Motiv wählen, Stichpunkte, Winkel, Sprünge und Faden-Vorschau ein- oder ausblenden. Das erste Motiv ist meine Stickdatei SCHLANGENFRIST.dst, gelesen mit Heines eigenem DST-Decoder. Die Animation zeigt die decodierte Stichfolge. Die anderen Motive und Objektfelder stammen aus der Heine-Spezifikation. Die Software selbst ist noch nicht gebaut.</figcaption>
+          <figcaption>Live-Shop · Herz und Karte sind interaktiv. Keine Testumgebung.</figcaption>
         </figure>
-
-        <div class="links pb-label">
-          <span>Dokumentation intern · nicht öffentlich</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 3: SCHEDA (INK · EMERALD) ═══════════ -->
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 06" style="--sheet-z:3">
-      <div class="pb-band pb-band--alt" aria-hidden="true">
-        <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
-      </div>
-
-      <div class="paint-head" data-collage="assets/collagen/scheda.jpg" style="--focus:50% 42%;--focus-sm:50% 45%">
-        <div class="lead-veil">
-          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
-        </div>
-        <p class="lead-credit">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 03 · Werkzeug / Software</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="7" height="2" fill="var(--signal)"/><rect x="5" y="7" width="14" height="12" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="8" y="11" width="8" height="2" fill="var(--signal)"/><rect x="8" y="14" width="5" height="2" fill="#ece6da"/></svg>
-              <h2 class="pb-h2">SCHEDA</h2>
-            </div>
-            <p class="pb-lede">SCHEDA sucht Kunstwerke in offenen Museumsarchiven, zeigt zu jedem Bild Herkunft und Rechte und lädt die Originaldateien gesammelt herunter.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>scheda · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-              <dt>Version</dt><dd class="is-hl">v0.8 · Prototyp</dd>
-              <dt>Quellen</dt><dd>rund 20 offene Museumsarchive</dd>
-              <dt>Läuft</dt><dd>Suche, Galerie, Download, ZIP mit Quellenliste</dd>
-              <dt>Technik</dt><dd>JavaScript · Node.js · Rust/Tauri</dd>
-              <dt>Offen</dt><dd>Desktop-App in Rust/Tauri</dd>
-            </dl>
-          </figure>
-        </div>
-
-        <figure class="shot pb-plate">
+</div></section>
+<section class="pb-sheet pb-sheet--stack" id="scheda" data-accent="emerald" data-log="Scheda" data-folio="03 / 06" style="--sheet-z:3"><div class="wrap exhibition">
+<div class="gallery"><div class="intro"><span class="kicker">03 / 06 &nbsp; Bildarchiv</span><h2>Scheda</h2><p>Ich suche in rund 20 Museumsarchiven gleichzeitig. Scheda speichert die Originalbilder zusammen mit ihrer Herkunft und den Bildrechten.</p></div><figure>          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+<figcaption>        <p class="credit">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+</figcaption></figure></div>        <figure class="shot pb-plate">
           <div class="pb-reg" data-register>
             <div class="pb-window">
               <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
@@ -733,31 +631,11 @@ sew  (70,40)   end
           </div>
           <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
         </figure>
-
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h2>
-            <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h2>
-            <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h2>
-            <p>Umsetzung als lokales Werkzeug mit eigener Galerie, Rechte-Anzeige und ZIP-Export. Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
-            <p>Läuft: Suche über rund 20 offene Quellen, Galerie, Einzel-Download und ZIP-Export mit Quellenliste. Dazu der „Librarian“, der zu einem Künstler oder einer Bewegung Werk für Werk nach Bildern sucht. Offen: Die Desktop-App in Rust/Tauri ist im Aufbau. Artnet bleibt eine Zusatzquelle und hält oft an einer Sicherheitsabfrage an.</p>
-          </div>
-        </div>
-
         <div class="pb-demo" id="scheda-demo" style="padding:14px 16px;gap:8px">
           <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
-          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen.</p>
+          <p>Die lokale Suche zeigt Titel, Sammlung und Rechte von 47 Werken. Bilder und Downloads gibt es in der Vollversion.</p>
           <details class="scheda-fold">
-            <summary>Offline-Demo öffnen · 47 echte Datensätze</summary>
+            <summary>Offline-Demo · 47 echte Datensätze</summary>
             <div class="pb-window pb-term scheda-demo">
               <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <form class="scheda-demo__form" role="search">
@@ -778,157 +656,39 @@ sew  (70,40)   end
             </div>
           </details>
         </div>
-
-        <div class="links pb-label">
-          <span>Quellcode privat</span>
-          <span>JavaScript · Node.js · Rust/Tauri · Prototyp v0.8</span>
-          <a href="#scheda-demo">Demo öffnen</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 4: LORE-LEY (INK · FOREST) ═══════════ -->
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="loreley" data-accent="forest" data-log="lore-ley" data-folio="04 / 06" style="--sheet-z:4">
-      <div class="pb-band pb-band--alt" aria-hidden="true">
-        <div class="pb-band__run" data-words="HOW, NOT IF|8 GB VRAM|ABLATION|LORE-LEY"></div>
-      </div>
-
-      <div class="paint-head" data-collage="assets/collagen/loreley.jpg" style="--focus:50% 62%;--focus-sm:46% 66%">
-        <div class="lead-veil">
-          <img src="assets/boecklin-heiliger-hain-1882-1600.jpg" srcset="assets/boecklin-heiliger-hain-1882-800.jpg 800w, assets/boecklin-heiliger-hain-1882-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
-        </div>
-        <p class="lead-credit">Arnold Böcklin, Der heilige Hain, 1882 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:B%C3%B6cklin_-_Der_heilige_Hain,_1882,_110.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 04 · Experiment / Architektur</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="10.5" y="5" width="3" height="14" fill="#ece6da"/><polygon points="10.5,12.5 5,7 5,4.5 10.5,10" fill="var(--signal-text)"/><polygon points="13.5,12.5 19,7 19,4.5 13.5,10" fill="var(--signal-text)"/></svg>
-              <h2 class="pb-h2">LORE-LEY</h2>
-            </div>
-            <p class="pb-lede">Wie viel nutzbare Intelligenz lässt sich aus fester Verbraucher-Hardware holen, ohne ein riesiges Cloud-Modell? LORE-LEY zerlegt lokale Agentenarbeit in Datenbank-Speicher, deterministische Werkzeuge und messbare Ablationsstufen auf 8 GB VRAM.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>lore-ley · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+<details class="notes"><summary>Projektnotizen</summary><div class="spec">          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>scheda · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
-              <dt>Hardware</dt><dd>RTX 2070 SUPER (8 GB) · Ryzen 5 3600X · 32 GB RAM</dd>
-              <dt>Ziel</dt><dd>Lokaler Coding-Agent &amp; Linux-Umgebung (CachyOS)</dd>
-              <dt>Prinzip</dt><dd class="is-hl">HOW, NOT IF · keine Hardware-Upgrades</dd>
-              <dt>Evidenz</dt><dd>E1–E4 · Klassen T / M-eq / M-ref</dd>
-              <dt>Stand</dt><dd>Forschungsdirektive Rev. 2 · Mess-Harness offen</dd>
+              <dt>Version</dt><dd class="is-hl">v0.8 · Prototyp</dd>
+              <dt>Quellen</dt><dd>rund 20 offene Museumsarchive</dd>
+              <dt>Läuft</dt><dd>Suche, Galerie, Download, ZIP mit Quellenliste</dd>
+              <dt>Technik</dt><dd>JavaScript · Node.js · Rust/Tauri</dd>
+              <dt>Offen</dt><dd>Desktop-App in Rust/Tauri</dd>
             </dl>
           </figure>
-        </div>
-
-        <figure class="shot">
-          <span class="pb-label">Experiment-Inspektor · Ablation &amp; Funktions-Split</span>
-          <div class="pb-reg" data-register>
-            <div class="lore-ui" id="loreley-ui">
-              <div class="lore-ui__bar">
-                <span>LORE-LEY · REFERENZSYSTEM RTX 2070 SUPER (8 GB VRAM · SM_75)</span>
-                <span>CACHYOS · ARCH</span>
-              </div>
-              <div class="lore-ui__tools">
-                <div class="lore-ui__group" role="group" aria-label="Ablationsstufen">
-                  <button type="button" data-lore-stage="1" class="is-on" aria-pressed="true">01 Basis</button>
-                  <button type="button" data-lore-stage="2" aria-pressed="false">02 + Speicher</button>
-                  <button type="button" data-lore-stage="3" aria-pressed="false">03 + Deterministik</button>
-                  <button type="button" data-lore-stage="4" aria-pressed="false">04 + Test-Time</button>
-                  <button type="button" data-lore-stage="5" aria-pressed="false">05 + Fire Teams</button>
-                  <button type="button" data-lore-stage="6" aria-pressed="false">06 Voll</button>
-                </div>
-                <div class="lore-ui__group" role="group" aria-label="Ansicht">
-                  <button type="button" data-lore-split aria-pressed="false">Funktions-Split</button>
-                </div>
-              </div>
-              <div class="lore-ui__body">
-                <div class="lore-ui__stage">
-                  <div class="lore-vram" data-lore-vram>
-                    <h4 class="lore-ui__h">VRAM-Aufteilung (8 GB GDDR6 · 448 GB/s)</h4>
-                    <div class="lore-vram__track" data-lore-bar></div>
-                    <div class="lore-vram__legend" data-lore-legend></div>
-                  </div>
-                  <h4 class="lore-ui__h" data-lore-list-title>Aktive Mechanismen</h4>
-                  <ul class="lore-list" data-lore-list></ul>
-                </div>
-                <div class="lore-ui__insp">
-                  <h4 class="lore-ui__h">Messrahmen</h4>
-                  <dl class="lore-ui__dl" data-lore-dl></dl>
-                </div>
-              </div>
-              <div class="lore-ui__status" data-lore-status></div>
-            </div>
-          </div>
-          <figcaption>Interaktives Schema aus der LORE-LEY-Forschungsdirektive (Rev. 2): Jede der 6 Ablationsstufen wird bei gleichem Zeit-, Token- und Energiebudget gegen eine feste Basis verglichen; alle Benchmark-Läufe auf der Ziel-GPU sind als offen (M-ref) markiert.</figcaption>
-        </figure>
-
-        <div class="pb-notes pb-feed">
+</div>        <div class="pb-notes">
           <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich untersuchen will</h3>
-            <p>Welche Teile eines Coding-Agents wirklich neuronale Rechenleistung brauchen — und welche sich schneller und verlässlicher an Datenbanken, Compiler, LSP und deterministische Werkzeuge abgeben lassen.</p>
+            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h2>
+            <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
           </div>
           <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Die Forschungsdirektive (Rev. 2) mit fester Referenzhardware, 10 Untersuchungsfeldern (Tier 1–3), Evidenzklassen (E1–E4), Nachweiskarten und einem additiven wie Leave-one-out-Ablationsplan formuliert.</p>
+            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h2>
+            <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
           </div>
           <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Methodik &amp; Prüfung</h3>
-            <p>Keine Behauptungen ohne Primärquelle, keine verschwiegenen Negativergebnisse, Pflicht zu gleichen Compute-Budgets (Wall-Clock, Tokens, Energie) und mindestens 3 Seeds plus eigene Held-out-Aufgaben.</p>
+            <h2 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h2>
+            <p>Umsetzung als lokales Werkzeug mit eigener Galerie, Rechte-Anzeige und ZIP-Export. Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
           </div>
           <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Stand heute</h3>
-            <p>Direktive vollständig festgelegt (Anwendung 1: lokaler Coding-Agent für 10k–100k LOC; Anwendung 2: persistente Linux-Umgebung Lore-Ley auf CachyOS). Offen: Benchmark-Läufe auf der Zielhardware und der erste Mess-Harness.</p>
+            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
+            <p>Läuft: Suche über rund 20 offene Quellen, Galerie, Einzel-Download und ZIP-Export mit Quellenliste. Dazu der „Librarian“, der zu einem Künstler oder einer Bewegung Werk für Werk nach Bildern sucht. Offen: Die Desktop-App in Rust/Tauri ist im Aufbau. Artnet bleibt eine Zusatzquelle und hält oft an einer Sicherheitsabfrage an.</p>
           </div>
         </div>
-
-        <div class="links pb-label">
-          <span>Forschungsdirektive Rev. 2 · intern</span>
-          <span>RTX 2070 SUPER · CachyOS · SQLite / FTS5 / LSP</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 5: ROZENREGEN (INK · CRIMSON ROSE) ═══════════ -->
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="rozenregen" data-accent="rosewood" data-log="rozenregen" data-folio="05 / 06" style="--sheet-z:5">
-      <div class="pb-band" aria-hidden="true">
-        <div class="pb-band__run" data-words="ORCHESTRIERUNG|MULTI-EXECUTOR|SQLITE|ROZENREGEN"></div>
-      </div>
-
-      <div class="paint-head" style="--focus:50% 24%;--focus-sm:44% 24%">
-        <div class="lead-veil">
-          <img src="assets/waterhouse-soul-of-the-rose-1908-1600.jpg" srcset="assets/waterhouse-soul-of-the-rose-1908-800.jpg 800w, assets/waterhouse-soul-of-the-rose-1908-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
-        </div>
-        <p class="lead-credit">John William Waterhouse, The Soul of the Rose, 1908 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 05 · Werkzeug / Orchestrierung</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5 17,9 15.5,15.5 8.5,15.5 7,9" fill="var(--signal)"/><polygon points="12,8 14.5,10.5 13.5,14 10.5,14 9.5,10.5" fill="#0d0c0b"/><rect x="11" y="15.5" width="2" height="4" fill="#ece6da"/></svg>
-              <h2 class="pb-h2">Rozenregen</h2>
-            </div>
-            <p class="pb-lede">Ein lokaler Multi-Executor-Arbeitsplatz für KI-gestützte Softwarearbeit: Browser-Oberfläche, Antigravity-Sidecar und Rust/Tauri-Desktop-Shell auf einem gemeinsamen Node.js- und SQLite-Dienst — mit Diff-Prüfung, Ausgaben-Deckeln und acht Rozen-Maiden-Farbwelten.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>rozenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-              <dt>Typ</dt><dd>Multi-Executor Harness</dd>
-              <dt>Stand</dt><dd>In Entwicklung</dd>
-              <dt>Oberflächen</dt><dd class="is-hl">Browser · Sidecar · Tauri</dd>
-              <dt>Laufzeiten</dt><dd>Gemini · Ergo · Codex · Claude</dd>
-              <dt>Speicher</dt><dd>Node.js &ge;22 · SQLite</dd>
-              <dt>Themes</dt><dd>8 Puppen-Paletten (Shinku)</dd>
-            </dl>
-          </figure>
-        </div>
-
-        <figure class="shot" id="rozenregen-mindmap">
+</details></div></section>
+<section class="pb-sheet pb-sheet--stack" id="rozenregen" data-accent="rosewood" data-log="Rozenregen" data-folio="04 / 06" style="--sheet-z:4"><div class="wrap exhibition">
+<div class="rose"><figure>          <img src="assets/waterhouse-soul-of-the-rose-1908-1600.jpg" srcset="assets/waterhouse-soul-of-the-rose-1908-800.jpg 800w, assets/waterhouse-soul-of-the-rose-1908-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+<figcaption>        <p class="credit">John William Waterhouse, The Soul of the Rose, 1908 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg" target="_blank" rel="noopener">Wikimedia Commons</a></p>
+</figcaption></figure><div class="intro"><span class="kicker">04 / 06 &nbsp; Softwaregestaltung</span><h2>Rozen<wbr>regen</h2><p>In Rozenregen plane ich Softwareprojekte, verteile Aufgaben an KI-Assistenten und prüfe ihre Änderungen. Die Ansicht zeigt meine Mindmap im Testlauf.</p></div></div>        <figure class="shot" id="rozenregen-mindmap">
           <div class="pb-reg" data-register>
             <div class="pb-window">
               <div class="pb-window__bar"><code>rozenregen · mindmap</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
@@ -979,15 +739,25 @@ sew  (70,40)   end
           </div>
           <figcaption>Die acht echten Farbpaletten aus <code>ui/color.mjs</code> (alle kontrastgeprüft &ge; 4,5:1) und die drei Betriebsmodi des lokalen Dienstes.</figcaption>
         </figure>
-
-        <div class="pb-notes pb-feed">
+<details class="notes"><summary>Projektnotizen</summary><div class="spec">          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>rozenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Typ</dt><dd>Multi-Executor Harness</dd>
+              <dt>Stand</dt><dd>In Entwicklung</dd>
+              <dt>Oberflächen</dt><dd class="is-hl">Browser · Sidecar · Tauri</dd>
+              <dt>Laufzeiten</dt><dd>Gemini · Ergo · Codex · Claude</dd>
+              <dt>Speicher</dt><dd>Node.js &ge;22 · SQLite</dd>
+              <dt>Themes</dt><dd>8 Puppen-Paletten (Shinku)</dd>
+            </dl>
+          </figure>
+</div>        <div class="pb-notes">
           <div class="pb-note">
             <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
             <p>Ein einziges lokales Cockpit für mehrere KI-Coding-Laufzeiten mit nachvollziehbaren Workspace-Diffs, harten Ausgaben-Deckeln und wiederaufnehmbaren SQLite-Läufen statt verstreuter Terminal-Sitzungen.</p>
           </div>
           <div class="pb-note">
             <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Gestaltung, Informationsarchitektur und Abnahme: acht kontrastgeprüfte Rozen-Maiden-Paletten, heraldische Rosen-Ornamente, Typografie (Cinzel, Oswald, Jost, JetBrains Mono), Onboarding-Presets (Heine, Lore-Ley, Ryoku) sowie Missions-, Inspector- und Workbench-Ansichten.</p>
+            <p>Gestaltung, Informationsarchitektur und Abnahme: acht kontrastgeprüfte Farbpaletten, heraldische Rosen-Ornamente, Typografie (Cinzel, Oswald, Jost, JetBrains Mono), Onboarding-Presets (Heine, Lore-Ley, Ryoku) sowie Missions-, Inspector- und Workbench-Ansichten.</p>
           </div>
           <div class="pb-note">
             <h3 class="pb-h3"><span class="pb-note__key">C</span>Architektur &amp; Grenzen</h3>
@@ -998,55 +768,85 @@ sew  (70,40)   end
             <p>Lokal lauffähig über <code>127.0.0.1:17642</code>, Antigravity-Sidecar, Rust/Tauri-Build und Offline-Testsuite (<code>node --test</code>); privates Arbeits-Repository ohne öffentliche Demo-Instanz.</p>
           </div>
         </div>
-
-        <div class="links pb-label">
-          <span>Lokaler Dienst · 127.0.0.1:17642</span>
-          <span>Node.js · SQLite · Rust / Tauri · Multi-Executor</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 6: AKTE 666 (INK · RED) ═══════════ -->
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="akte666" data-accent="red" data-log="akte 666" data-folio="06 / 06" style="--sheet-z:6">
-      <div class="pb-band" aria-hidden="true">
-        <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
-      </div>
-
-      <div class="paint-head" data-collage="assets/collagen/akte.jpg" data-loop="assets/collagen/akte-loop.mp4" style="--focus:50% 34%;--focus-sm:50% 34%">
-        <div class="lead-veil">
-          <img src="akte-666/bilder/katia-06.jpg" alt="" loading="lazy" decoding="async">
-        </div>
-        <p class="lead-credit">Schwarzesmarken (2016) · Szenenbild · Katia Waldheim</p>
-      </div>
-
-      <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 06 · Anime-Adaption (Schwarzesmarken)</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5.5 13.7,10.1 18.6,10.1 14.6,12.9 16.1,17.5 12,14.7 7.9,17.5 9.4,12.9 5.4,10.1 10.3,10.1" fill="var(--signal)"/></svg>
-              <h2 class="pb-h2">Akte 666</h2>
+</details></div></section>
+<section class="pb-sheet pb-sheet--stack" id="loreley" data-accent="forest" data-log="Lore-Ley" data-folio="05 / 06" style="--sheet-z:5"><div class="wrap exhibition">
+<div class="intro"><span class="kicker">05 / 06 &nbsp; Versuchsaufbau</span><h2>Lore-Ley</h2><p>Was schafft ein lokaler KI-Assistent mit 8 GB Grafikspeicher? Ich untersuche, welche Aufgaben eine Datenbank oder ein Compiler übernehmen kann.</p></div><div class="diagram" role="group" aria-label="Versuchsstufe im Inspektor auswählen"><button style="--i:1" data-step="1" aria-label="Stufe 1 · Basis"><span>01</span></button><button style="--i:2" data-step="2" aria-label="Stufe 2 · Speicher"><span>02</span></button><button style="--i:3" data-step="3" aria-label="Stufe 3 · Deterministik"><span>03</span></button><button style="--i:4" data-step="4" aria-label="Stufe 4 · Test-Time"><span>04</span></button><button style="--i:5" data-step="5" aria-label="Stufe 5 · Fire Teams"><span>05</span></button><button style="--i:6" data-step="6" aria-label="Stufe 6 · Voll"><span>06</span></button></div>        <figure class="shot">
+          <span class="pb-label">Experiment-Inspektor · Ablation &amp; Funktions-Split</span>
+          <div class="pb-reg" data-register>
+            <div class="lore-ui" id="loreley-ui">
+              <div class="lore-ui__bar">
+                <span>LORE-LEY · REFERENZSYSTEM RTX 2070 SUPER (8 GB VRAM · SM_75)</span>
+                <span>CACHYOS · ARCH</span>
+              </div>
+              <div class="lore-ui__tools">
+                <div class="lore-ui__group" role="group" aria-label="Ablationsstufen">
+                  <button type="button" data-lore-stage="1" class="is-on" aria-pressed="true">01 Basis</button>
+                  <button type="button" data-lore-stage="2" aria-pressed="false">02 + Speicher</button>
+                  <button type="button" data-lore-stage="3" aria-pressed="false">03 + Deterministik</button>
+                  <button type="button" data-lore-stage="4" aria-pressed="false">04 + Test-Time</button>
+                  <button type="button" data-lore-stage="5" aria-pressed="false">05 + Fire Teams</button>
+                  <button type="button" data-lore-stage="6" aria-pressed="false">06 Voll</button>
+                </div>
+                <div class="lore-ui__group" role="group" aria-label="Ansicht">
+                  <button type="button" data-lore-split aria-pressed="false">Funktions-Split</button>
+                </div>
+              </div>
+              <div class="lore-ui__body">
+                <div class="lore-ui__stage">
+                  <div class="lore-vram" data-lore-vram>
+                    <h4 class="lore-ui__h">VRAM-Aufteilung (8 GB GDDR6 · 448 GB/s)</h4>
+                    <div class="lore-vram__track" data-lore-bar></div>
+                    <div class="lore-vram__legend" data-lore-legend></div>
+                  </div>
+                  <h4 class="lore-ui__h" data-lore-list-title>Aktive Mechanismen</h4>
+                  <ul class="lore-list" data-lore-list></ul>
+                </div>
+                <div class="lore-ui__insp">
+                  <h4 class="lore-ui__h">Messrahmen</h4>
+                  <dl class="lore-ui__dl" data-lore-dl></dl>
+                </div>
+              </div>
+              <div class="lore-ui__status" data-lore-status></div>
             </div>
-            <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
           </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>akte 666 · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+          <figcaption>Interaktives Schema aus der LORE-LEY-Forschungsdirektive (Rev. 2): Jede der 6 Ablationsstufen wird bei gleichem Zeit-, Token- und Energiebudget gegen eine feste Basis verglichen; alle Benchmark-Läufe auf der Ziel-GPU sind als offen (M-ref) markiert.</figcaption>
+        </figure>
+<details class="notes"><summary>Projektnotizen</summary><div class="spec">          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>lore-ley · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
-              <dt>Vorlage</dt><dd>Schwarzesmarken (2016)</dd>
-              <dt>Format</dt><dd class="is-hl">Robotron FFV-67 · 1360×880</dd>
-              <dt>Ansichten</dt><dd>9 Akten · Live-Ortung</dd>
-              <dt>Technik</dt><dd>HTML · CSS · Bayer-Canvas</dd>
+              <dt>Hardware</dt><dd>RTX 2070 SUPER (8 GB) · Ryzen 5 3600X · 32 GB RAM</dd>
+              <dt>Ziel</dt><dd>Lokaler Coding-Agent &amp; Linux-Umgebung (CachyOS)</dd>
+              <dt>Prinzip</dt><dd class="is-hl">HOW, NOT IF · keine Hardware-Upgrades</dd>
+              <dt>Evidenz</dt><dd>E1–E4 · Klassen T / M-eq / M-ref</dd>
+              <dt>Stand</dt><dd>Forschungsdirektive Rev. 2 · Mess-Harness offen</dd>
             </dl>
           </figure>
+</div>        <div class="pb-notes">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich untersuchen will</h3>
+            <p>Welche Teile eines Coding-Agents wirklich neuronale Rechenleistung brauchen — und welche sich schneller und verlässlicher an Datenbanken, Compiler, LSP und deterministische Werkzeuge abgeben lassen.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
+            <p>Die Forschungsdirektive (Rev. 2) mit fester Referenzhardware, 10 Untersuchungsfeldern (Tier 1–3), Evidenzklassen (E1–E4), Nachweiskarten und einem additiven wie Leave-one-out-Ablationsplan formuliert.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Methodik &amp; Prüfung</h3>
+            <p>Keine Behauptungen ohne Primärquelle, keine verschwiegenen Negativergebnisse, Pflicht zu gleichen Compute-Budgets (Wall-Clock, Tokens, Energie) und mindestens 3 Seeds plus eigene Held-out-Aufgaben.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Stand heute</h3>
+            <p>Direktive vollständig festgelegt (Anwendung 1: lokaler Coding-Agent für 10k–100k LOC; Anwendung 2: persistente Linux-Umgebung Lore-Ley auf CachyOS). Offen: Benchmark-Läufe auf der Zielhardware und der erste Mess-Harness.</p>
+          </div>
         </div>
-
-        <figure class="shot">
+</details></div></section>
+<section class="pb-sheet pb-sheet--stack" id="akte666" data-accent="red" data-log="Akte 666" data-folio="06 / 06" style="--sheet-z:6"><div class="wrap exhibition">
+<div class="archive"><div class="intro"><span class="kicker">06 / 06 &nbsp; Interface-Studie</span><h2>Akte 666</h2><p>Eine fiktive Datenstation aus dem Jahr 1983. Ich habe die Geschichte von Katia Waldheim aus der Anime-Serie „Schwarzesmarken“ in neun bedienbare Akten übertragen.</p></div><figure><video muted playsinline loop preload="none" poster="akte-666/bilder/katia-06.jpg" src="assets/collagen/akte-loop.mp4" controls></video><figcaption>Schwarzesmarken (2016) · Katia Waldheim</figcaption></figure></div>        <figure class="shot">
           <div class="akte-stage">
           <p class="akte-spine" lang="ja" title="Schwarzesmarken (Shuvarutsesumāken)">シュヴァルツェスマーケン</p>
           <div class="pb-reg" data-register>
             <div class="pb-window">
-              <div class="pb-window__bar"><code>ffv-67 · anime-adaption · akte-666/index.html</code><span class="win-bar-right"><a class="win-launch" href="akte-666/index.html" target="_blank" rel="noopener">Vollbild öffnen ↗</a><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></span></div>
+              <div class="pb-window__bar"><code>ffv-67 · anime-adaption · akte-666/index.html</code><span class="win-bar-right"><a class="win-launch" href="akte-666/index.html" target="_blank" rel="noopener">Vollbild öffnen</a><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></span></div>
               <div class="akte-frame">
                 <iframe src="akte-666/index.html" title="FFV-67 · Akte 666 Anime-Adaption (interaktiv)" loading="lazy"></iframe>
               </div>
@@ -1055,8 +855,16 @@ sew  (70,40)   end
           </div>
           <figcaption>Vorlage ist die Light-Novel-Reihe „Schwarzesmarken“, 2016 als Anime in 12 Folgen verfilmt. Interaktive Anime-Adaption live im Portfolio: Klick oder Eingabetaste überspringt den Systemstart, Tasten 1–9 oder das Menü wechseln zwischen den neun fiktiven Akten-Ansichten der Figur (Stammdaten, Dienstausweis, Kontaktbogen, Fernschreiben, Ortung, TSF-Ausrüstung).</figcaption>
         </figure>
-
-        <div class="pb-notes pb-feed">
+<details class="notes"><summary>Projektnotizen</summary><div class="spec">          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>akte 666 · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Vorlage</dt><dd>Schwarzesmarken (2016)</dd>
+              <dt>Format</dt><dd class="is-hl">Robotron FFV-67 · 1360×880</dd>
+              <dt>Ansichten</dt><dd>9 Akten · Live-Ortung</dd>
+              <dt>Technik</dt><dd>HTML · CSS · Bayer-Canvas</dd>
+            </dl>
+          </figure>
+</div>        <div class="pb-notes">
           <div class="pb-note">
             <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
             <p>Eine gestalterische Interface-Übung auf Basis des Animes „Schwarzesmarken“: Wie würde eine interne 1983er-Überwachungsakte aus der Welt der Serie als echte, bedienbare CRT-Datenstation aussehen?</p>
@@ -1074,61 +882,25 @@ sew  (70,40)   end
             <p>Alle 9 fiktiven Berichtsteile der Anime-Adaption, 13 geditherte Standbilder, Echtzeit-Ortung, Tastatursteuerung (0–9) und automatische Skalierung im eingebetteten Fenster oder Vollbild.</p>
           </div>
         </div>
-
-        <div class="links pb-label">
-          <a href="akte-666/index.html" target="_blank" rel="noopener">Akte 666 (Anime-Adaption) im Vollbild öffnen ↗</a>
-          <a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener" lang="de">Schwarzesmarken auf Wikipedia ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ═══════════ SHEET 6: ÜBER & FOOTER (INK · RED) ═══════════ -->
+</details></div></section>
     <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:7">
-      <section class="wrap dossier-stack sheet-pad">
-        <div class="pb-sectionhead">
-          <h2 class="pb-h2">Über</h2>
-          <div class="pb-sectionhead__tools">
-            <span class="pb-icon-stamp" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></span>
-          </div>
-        </div>
-
-        <div class="about">
-          <div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div>
-          <div class="about-text">
-            <p class="pb-lede">Ich komme aus dem Grafikdesign und baue Werkzeuge, die ich selbst brauche: für Bildarchive, Experimente und Handwerk. Für die Softwareentwicklung nutze ich KI; Gestaltung, Konzeption und Prüfung liegen bei mir.</p>
-
-            <div class="pb-window pb-crt" style="max-width:440px">
-              <div class="pb-window__bar"><code>status</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-              <dl class="pb-readout" style="padding:16px 18px 18px">
-                <dt>Fach</dt><dd>Grafikdesign</dd>
-                <dt>Sprachen</dt><dd>Deutsch, Englisch, Spanisch</dd>
-                <dt>Werkzeuge</dt><dd>Alle Adobe Programme, Inkscape / Ink/Stitch, KI-Werkzeuge (Softwareentwicklung)</dd>
-                <dt>Ortszeit</dt><dd data-clock>--:--:--</dd>
-              </dl>
-            </div>
-
-            <hr class="dots">
-
-            <div class="contact">
+<div class="wrap exhibition"><div class="person"><div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div><div><span class="kicker">Über mich</span><h2>Juno Henseler</h2>            <p class="pb-lede">Ich komme aus dem Grafikdesign und baue Werkzeuge, die ich selbst brauche: für Bildarchive, Experimente und Handwerk. Für die Softwareentwicklung nutze ich KI; Gestaltung, Konzeption und Prüfung liegen bei mir.</p>
+<p>Deutsch, Englisch, Spanisch<br>Adobe, Inkscape, Ink/Stitch</p></div></div>            <div class="contact" id="kontakt">
               <span class="pb-label">Kontakt &amp; Links</span>
               <span><a href="mailto:juno_henseler@outlook.com">juno_henseler@outlook.com</a></span>
               <span><a href="https://github.com/kokekochan">github.com/kokekochan</a></span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <footer class="foot">
+</div>      <footer class="foot">
         <div class="wrap pb-label">
           <span>© 2026 · Dossier</span>
-          <a href="#turbo">Nach oben</a>
+          <a href="#reverse">Nach oben</a>
         </div>
       </footer>
     </div>
   </main>
 
-  <details class="pb-console" data-accent="turbo">
-    <summary>Index · <span data-log-now>start</span></summary>
+  <details class="pb-console" data-accent="purple">
+    <summary>Protokoll · <span data-log-now>start</span></summary>
     <div class="pb-console__body">
       <ul class="pb-console__log"><li class="is-dim"><b>open</b>start</li></ul>
     </div>
@@ -1139,57 +911,6 @@ sew  (70,40)   end
   <script src="assets/dossier-demos.js"></script>
   <script>
     window.PB && PB.init();
-
-    /* Sync #turbo accent & readout live with Turbo Lovers random/picked theme */
-    (function () {
-      function parseHex(h) {
-        if (!/^#[0-9a-f]{6}$/i.test(String(h || ''))) return null;
-        return [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
-      }
-      function relLum(rgb) {
-        var c = rgb.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
-        return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-      }
-      function liftToInk(rgb) {
-        var inkLum = 0.0056;
-        var out = rgb.slice();
-        for (var step = 0; step < 12; step++) {
-          if ((relLum(out) + 0.05) / (inkLum + 0.05) >= 4.5) break;
-          out = out.map(function (v) { return Math.min(255, Math.round(v + (255 - v) * 0.22)); });
-        }
-        return '#' + out.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase();
-      }
-      function applyTurboTheme(msg) {
-        var bg = parseHex(msg.bg), fg = parseHex(msg.fg);
-        if (!bg || !fg) return;
-        var lumBg = relLum(bg), lumFg = relLum(fg);
-        var bright = lumFg >= lumBg ? fg : bg;
-        var dark = lumFg >= lumBg ? bg : fg;
-        var sig = liftToInk(bright);
-        var sigRgb = parseHex(sig);
-        var onSig = relLum(sigRgb) > 0.34 ? '#0d0c0b' : '#ece6da';
-        var secHex = '#' + dark.map(function (v) { return ('0' + v.toString(16)).slice(-2); }).join('').toUpperCase();
-        var root = document.documentElement.style;
-        root.setProperty('--tl-signal', sig);
-        root.setProperty('--tl-signal-text', sig);
-        root.setProperty('--tl-on-signal', onSig);
-        root.setProperty('--tl-second-ink', secHex);
-        root.setProperty('--tl-phosphor', 'rgba(' + sigRgb[0] + ',' + sigRgb[1] + ',' + sigRgb[2] + ',0.45)');
-        root.setProperty('--tl-frame-bg', msg.bg);
-        var dd = document.querySelector('[data-tl-colors]');
-        if (dd) dd.textContent = (msg.name ? msg.name + ' \u00b7 ' : '') + msg.bg.toUpperCase() + ' \u00b7 ' + msg.fg.toUpperCase();
-      }
-      window.addEventListener('message', function (ev) {
-        if (ev.data && ev.data.type === 'tl-theme') applyTurboTheme(ev.data);
-      });
-      var tlFrame = document.querySelector('.tl-frame iframe');
-      if (tlFrame) {
-        var ping = function () { try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-get-theme' }, '*'); } catch (e) {} };
-        tlFrame.addEventListener('load', ping);
-        ping();
-      }
-    })();
-
     /* Interactive LORE-LEY ablation & function-split inspector */
     (function () {
       var ui = document.getElementById('loreley-ui');
@@ -1487,79 +1208,6 @@ sew  (70,40)   end
       });
       render();
     })();
-
-    /* Auto-swap interim headers when looping video or collages exist in assets/collagen/ */
-    (function () {
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var heads = document.querySelectorAll('.paint-head[data-collage], .paint-head[data-loop]');
-      function swapCollage(head, url) {
-        if (!url || !window.fetch) return;
-        fetch(url, { method: 'HEAD' }).then(function (res) {
-          if (!res.ok) return;
-          var img = head.querySelector('img');
-          if (!img) return;
-          img.removeAttribute('srcset');
-          img.removeAttribute('sizes');
-          img.removeAttribute('width');
-          img.removeAttribute('height');
-          img.src = url;
-          head.style.setProperty('--focus', '50% 0%');
-          head.style.setProperty('--focus-sm', '50% 0%');
-          head.hidden = false;
-          var sheet = head.closest('.pb-sheet');
-          if (sheet) sheet.classList.add('sheet--paint');
-          var credit = head.querySelector('.lead-credit');
-          if (credit) credit.textContent = 'Collage \u00b7 Juno Henseler';
-        }).catch(function () {});
-      }
-      for (var i = 0; i < heads.length; i++) (function (head) {
-        var loopUrl = !reduceMotion && head.getAttribute('data-loop');
-        var colUrl = head.getAttribute('data-collage');
-        if (loopUrl && window.fetch) {
-          fetch(loopUrl, { method: 'HEAD' }).then(function (res) {
-            if (res.ok) {
-              var veil = head.querySelector('.lead-veil');
-              var img = veil && veil.querySelector('img');
-              if (veil && img) {
-                var vid = document.createElement('video');
-                vid.autoplay = true;
-                vid.muted = true;
-                vid.loop = true;
-                vid.playsInline = true;
-                if (img.src) vid.poster = img.src;
-                vid.src = loopUrl;
-                veil.replaceChild(vid, img);
-                if ('IntersectionObserver' in window) {
-                  new IntersectionObserver(function (es) {
-                    es.forEach(function (e) {
-                      if (e.isIntersecting) vid.play().catch(function () {});
-                      else vid.pause();
-                    });
-                  }, { rootMargin: '200px' }).observe(vid);
-                }
-                head.hidden = false;
-                var sheet = head.closest('.pb-sheet');
-                if (sheet) sheet.classList.add('sheet--paint');
-                return;
-              }
-            }
-            swapCollage(head, colUrl);
-          }).catch(function () { swapCollage(head, colUrl); });
-        } else {
-          swapCollage(head, colUrl);
-        }
-      })(heads[i]);
-
-      /* Pause embedded turbo-lovers heart animation when #turbo is scrolled off-screen */
-      var tlFrame = document.querySelector('#turbo .tl-frame iframe');
-      if (tlFrame && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-vis', on: e.isIntersecting }, '*'); } catch (_) {}
-          });
-        }, { rootMargin: '200px' }).observe(tlFrame);
-      }
-    })();
-  </script>
-</body>
-</html>
+</script>
+<dialog id="zoom"><button>Schließen</button><img alt=""></dialog>
+<script src="gestaltung.js"></script></body></html>
