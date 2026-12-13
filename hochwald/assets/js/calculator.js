@@ -191,6 +191,7 @@ export function initCalculator() {
   const breakEvenOutput = document.getElementById('break-even');
   let queued = false;
   let first = true;
+  let animation;
   const api = { update, calculate, assumptions, result: null };
 
   function update() {
@@ -201,7 +202,27 @@ export function initCalculator() {
     const result = calculate({ area, fuel, insulation });
     areaOutput.value = `${area} m²`;
     areaOutput.textContent = `${area} m²`;
-    yearOutput.textContent = `${result.yearlySaving < 0 ? '−' : ''}${currency.format(Math.abs(result.yearlySaving))}`;
+    const difference = result.yearlySaving;
+    const previous = api.result?.yearlySaving ?? difference;
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    cancelAnimationFrame(animation);
+    const start = performance.now();
+    function count(now) {
+      const t = reduced || previous === difference ? 1 : Math.min(1, Math.max(0, now-start)/320);
+      const value = difference + (previous - difference) * (1-t)**3;
+      yearOutput.textContent = currency.format(Math.abs(value));
+      if (t < 1) animation = requestAnimationFrame(count);
+    }
+    count(start);
+    document.getElementById('result-label').textContent = difference < 0 ? 'Mögliche Mehrkosten pro Jahr' : 'Mögliche Ersparnis pro Jahr';
+    document.getElementById('monthly').textContent = 'Im Schnitt '+currency.format(Math.abs(difference)/12)+' pro Monat';
+    document.getElementById('current-fuel').textContent = fuel === 'gas' ? 'Gas' : 'Heizöl';
+    document.getElementById('cost-before').textContent = currency.format(result.costOld);
+    document.getElementById('cost-after').textContent = currency.format(result.costHP);
+    document.querySelectorAll('.meter span').forEach((bar,i) => {
+      bar.style.width = 100 * (i ? result.costHP : result.costOld) / Math.max(result.costOld,result.costHP)+'%';
+    });
+    document.getElementById('co2-comparison').textContent = 'CO₂ im Modelljahr mit Wärmepumpe: '+integer.format(result.co2HP)+' kg statt '+integer.format(result.co2Old)+' kg.';
     noteOutput.textContent = `${integer.format(result.heatDemand)} kWh Wärmebedarf · ${integer.format(result.hpEnergy)} kWh Strom im Modelljahr`;
     breakEvenOutput.textContent = result.breakEvenYear === null
       ? 'Kein Schnittpunkt in 20 Jahren'

@@ -12,7 +12,7 @@ async function walk(directory) {
   const files = [];
   for (const entry of entries) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory()) files.push(...await walk(path));
+    if (entry.isDirectory()) files.push(...(await walk(path)));
     else files.push(path);
   }
   return files;
@@ -25,8 +25,8 @@ function fail(message) {
 const sourceFiles = [
   join(root, 'index.html'),
   join(root, 'CREDITS.md'),
-  ...await walk(join(root, 'assets', 'css')),
-  ...await walk(join(root, 'assets', 'js')),
+  ...(await walk(join(root, 'assets', 'css'))),
+  ...(await walk(join(root, 'assets', 'js'))),
 ];
 
 const forbidden = [
@@ -82,6 +82,15 @@ try {
   fail(`Calculator smoke test failed: ${error.message}`);
 }
 
+const ids = new Set([...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]));
+for (const [, anchor] of html.matchAll(/href="#([^"]+)"/g)) {
+  if (!ids.has(anchor)) fail('Missing anchor: #' + anchor);
+}
+for (const step of [0, 1, 2, 3, 4]) {
+  const name = 'assets/product/step-' + step + '.webp';
+  if (!(await stat(join(root, name)).catch(() => null))) fail('Missing fallback: ' + name);
+}
+
 if (failures.length) {
   console.error(failures.join('\n'));
   process.exit(1);
@@ -89,7 +98,35 @@ if (failures.length) {
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
-for (const entry of ['index.html', 'CREDITS.md', 'assets', 'media']) {
+// Keep legacy experiments and unused video sources out of the static build.
+const runtime = [
+  'index.html',
+  'CREDITS.md',
+  'assets/brand',
+  'assets/fonts',
+  'assets/css',
+  'assets/vendor/three.core.js',
+  'assets/vendor/three.module.js',
+  'assets/vendor/three-MIT.txt',
+  'assets/vendor/LICENSES.md',
+  'assets/vendor/lenis-MIT.txt',
+  ...['main', 'calculator', 'charts', 'teardown', 'studio', 'lighting', 'aquarea'].map(
+    (name) => 'assets/js/' + name + '.js',
+  ),
+  ...[
+    'waldhaus-760',
+    'waldhaus-1100',
+    'waldhaus-1860',
+    'standort',
+    'house-interior-1216',
+    'house-day-768',
+    'house-dusk-768',
+    'house-dusk-1216',
+  ].map((name) => 'assets/stock/' + name + '.webp'),
+  ...['06', '09', '12'].map((id) => 'assets/product/hw-' + id + '-poster-768.webp'),
+  ...[0, 1, 2, 3, 4].map((step) => 'assets/product/step-' + step + '.webp'),
+];
+for (const entry of runtime) {
   await cp(join(root, entry), join(dist, entry), { recursive: true });
 }
 console.log('Hochwald static build verified and written to dist/.');

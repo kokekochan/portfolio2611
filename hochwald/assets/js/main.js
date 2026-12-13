@@ -1,339 +1,226 @@
-import { initFog } from './fog.js';
-import { initCalculator } from './calculator.js';
-import { initHeroMedia } from './hero-media.js';
-import { initCinematics } from './cinematics.js';
-import { initFireflies } from './fireflies.js';
+import { initCalculator, calculate } from './calculator.js';
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile = matchMedia('(max-width: 860px)').matches || navigator.connection?.saveData === true;
-const gsap = window.gsap;
-const ScrollTrigger = window.ScrollTrigger;
-const hasGsap = Boolean(gsap && ScrollTrigger);
-if (hasGsap) gsap.registerPlugin(ScrollTrigger);
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const euro = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+const money = (value) => euro.format(value);
 
-let lenis = null;
-if (!reduced && window.Lenis) {
-  lenis = hasGsap
-    ? new window.Lenis({ duration: 1.05, smoothWheel: true, autoRaf: false })
-    : new window.Lenis({ duration: 1.05, smoothWheel: true });
-  document.documentElement.classList.add('has-lenis');
-  if (hasGsap) {
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((time) => lenis.raf(time * 1000));
-    gsap.ticker.lagSmoothing(0);
+for (const icon of $$('[data-icon]')) {
+  const name = icon.dataset.icon;
+  const symbol = ['ne', 'down', 'left'].includes(name) ? 'arrow' : name;
+  icon.setAttribute('aria-hidden', 'true');
+  icon.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + symbol + '"/></svg>';
+}
+
+// Fixed navigation and keyboard-accessible drawer
+const menu = $('.menu');
+const header = $('#site-header');
+function setMenu(open) {
+  document.body.classList.toggle('menu-open', open);
+  menu.setAttribute('aria-expanded', String(open));
+  menu.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+  if (open) $('#site-nav a').focus();
+}
+menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', (event) => {
+  if (!menu.contains(event.target) && document.body.classList.contains('menu-open')) setMenu(false);
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && document.body.classList.contains('menu-open')) {
+    setMenu(false);
+    menu.focus();
   }
-}
-
-// Header chrome and accessible mobile drawer.
-const header = document.getElementById('site-header');
-let headerQueued = false;
-function updateHeader() {
-  headerQueued = false;
-  header?.classList.toggle('is-scrolled', scrollY > 60);
-}
-addEventListener('scroll', () => {
-  if (headerQueued) return;
-  headerQueued = true;
-  requestAnimationFrame(updateHeader);
-}, { passive: true });
+});
+header.addEventListener('focusout', (event) => {
+  if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+});
+matchMedia('(max-width:900px)').addEventListener('change', () => setMenu(false));
+const updateHeader = () => header.classList.toggle('scrolled', scrollY > 24);
+addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
-const menuToggle = document.querySelector('.menu-toggle');
-const navigation = document.getElementById('site-nav');
-const mobileNavigation = matchMedia('(max-width: 940px)');
-let navigationOpen = false;
-
-function setNavigation(open) {
-  navigationOpen = Boolean(open) && mobileNavigation.matches;
-  navigation?.classList.toggle('is-open', navigationOpen);
-  menuToggle?.setAttribute('aria-expanded', String(navigationOpen));
-  if (menuToggle) menuToggle.textContent = navigationOpen ? 'Schließen' : 'Menü';
-  document.body.classList.toggle('nav-open', navigationOpen);
-  if (navigation) navigation.inert = mobileNavigation.matches && !navigationOpen;
-}
-menuToggle?.addEventListener('click', () => setNavigation(!navigationOpen));
-navigation?.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setNavigation(false)));
-document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && navigationOpen) setNavigation(false);
-});
-mobileNavigation.addEventListener('change', () => setNavigation(false));
-setNavigation(false);
-
-const fog = initFog({ canvas: document.getElementById('fog'), mobile, reduced });
-const calculator = initCalculator();
-const fireflies = initFireflies({ canvas: document.getElementById('site-fireflies'), reduced });
-const heroMedia = initHeroMedia({
-  root: document.querySelector('.hero'),
-  videos: [...document.querySelectorAll('[data-hero-video]')],
-  toggle: document.querySelector('[data-motion-toggle]'),
-  reduced,
-  onToggle: (paused) => fireflies.setPaused(paused),
-});
-const cinematics = initCinematics({ reduced, gsap, ScrollTrigger });
-
-// Seven-step thermal state and Altbau/Neubau mode.
-const sceneRoot = document.getElementById('haus-wrap');
-const heatItems = [...document.querySelectorAll('[data-heat-step]')];
-const modeButtons = [...document.querySelectorAll('[data-building-mode]')];
-const stepCounter = document.querySelector('[data-step-counter]');
-const rulerProgress = document.querySelector('[data-ruler-progress]');
-const rulerMarker = document.querySelector('[data-ruler-marker]');
-const rulerTarget = document.querySelector('[data-ruler-target]');
-const rulerFlow = document.querySelector('[data-ruler-flow]');
-const emitterTitle = document.querySelector('[data-emitter-title]');
-const emitterDescription = document.querySelector('[data-emitter-description]');
-const calloutEmitterTitle = document.querySelector('[data-callout-emitter-title]');
-const temperatures = {
-  neubau: [-5, -8, 65, 35, 35, 32, 28],
-  altbau: [-5, -8, 80, 70, 70, 65, 55],
-};
-let scene = null;
-let unitPreview = null;
-let blueprint = null;
-
-let heatStep = 0;
-let buildingMode = 'neubau';
-let sceneScrollProgress = 0;
-let scenePromise;
-
-function formatTemperature(value) {
-  return `${String(value).replace('-', '−')} °C`;
-}
-
-function updateCycleUI() {
-  const values = temperatures[buildingMode];
-  heatItems.forEach((item, index) => {
-    const output = item.querySelector('[data-step-temp]');
-    if (output) output.textContent = formatTemperature(values[index]);
-  });
-  const flowTarget = buildingMode === 'altbau' ? 70 : 35;
-  const progress = Math.max(0, Math.min(1, (values[heatStep] + 25) / 100));
-  if (rulerProgress) rulerProgress.style.width = `${progress * 100}%`;
-  if (rulerMarker) rulerMarker.style.left = `${progress * 100}%`;
-  if (rulerTarget) rulerTarget.textContent = `+${flowTarget} °C Vorlauf · max. 75 °C`;
-  if (rulerFlow) rulerFlow.textContent = `VORLAUF ${flowTarget} °C`;
-  if (stepCounter) stepCounter.textContent = String(heatStep + 1).padStart(2, '0');
-  if (emitterTitle) emitterTitle.textContent = buildingMode === 'altbau' ? 'Heizkörper' : 'Fußbodenheizung';
-  if (calloutEmitterTitle) calloutEmitterTitle.textContent = buildingMode === 'altbau' ? 'Heizkörper' : 'Fußbodenheizung';
-  if (emitterDescription) {
-    emitterDescription.textContent = buildingMode === 'altbau'
-      ? 'Vorhandene Heizkörper geben die Wärme an die Räume ab.'
-      : 'Die Flächenheizung verteilt die Wärme mit niedriger Vorlauftemperatur.';
-  }
-}
-
-function setHeatStep(index) {
-  const next = Math.max(0, Math.min(heatItems.length - 1, index));
-  heatStep = next;
-  heatItems.forEach((item, itemIndex) => {
-    const active = itemIndex === next;
-    item.classList.toggle('is-active', active);
-    const button = item.querySelector('button');
-    if (button) button.setAttribute('aria-pressed', String(active));
-  });
-  scene?.setHeatStep(next);
-  updateCycleUI();
-}
-
-function setBuildingMode(mode) {
-  buildingMode = mode === 'altbau' ? 'altbau' : 'neubau';
-  modeButtons.forEach((button) => {
-    button.setAttribute('aria-pressed', String(button.dataset.buildingMode === buildingMode));
-  });
-  scene?.setBuildingMode(buildingMode);
-  updateCycleUI();
-}
-
-heatItems.forEach((item, index) => {
-  item.querySelector('button')?.addEventListener('click', () => setHeatStep(index));
-});
-modeButtons.forEach((button) => {
-  button.addEventListener('click', () => setBuildingMode(button.dataset.buildingMode));
-});
-setHeatStep(0);
-setBuildingMode('neubau');
-
-function sceneProgressFromRect() {
-  if (!sceneRoot) return 0;
-  const rect = sceneRoot.getBoundingClientRect();
-  const distance = Math.max(1, sceneRoot.offsetHeight - innerHeight);
-  return Math.max(0, Math.min(1, -rect.top / distance));
-}
-
-function updateSceneFromScroll(progress) {
-  sceneScrollProgress = progress;
-  scene?.setProgress(progress);
-  const cycle = Math.max(0, Math.min(.999, (progress - .43) / .52));
-  setHeatStep(Math.min(heatItems.length - 1, Math.floor(cycle * heatItems.length)));
-}
-
-function wireSceneScroll() {
-  if (!scene) return;
-  if (reduced) {
-    scene.setProgress(0);
-    setHeatStep(0);
+// The first image is the only one needed for first paint.
+const hero = $('.cover-image');
+const photos = [
+  ['Haus am Wald', hero.src, hero.alt],
+  ['Wohnraum', 'assets/stock/house-interior-1216.webp', 'Sessel vor einem großen Fenster mit Waldblick'],
+  ['Holzfassade', 'assets/stock/house-dusk-1216.webp', 'Abendlicht auf der Holzfassade eines Hauses'],
+];
+let active = 0;
+async function changePhoto(delta) {
+  const next = (active = (active + delta + photos.length) % photos.length);
+  const [title, path, alt] = photos[next];
+  const image = new Image();
+  image.src = path;
+  try {
+    await image.decode();
+  } catch {
     return;
   }
-  if (hasGsap) {
-    ScrollTrigger.create({
-      trigger: sceneRoot,
-      start: 'top top',
-      end: 'bottom bottom',
-      onUpdate: (self) => updateSceneFromScroll(self.progress),
-    });
-  } else {
-    let ticking = false;
-    addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        updateSceneFromScroll(sceneProgressFromRect());
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-  updateSceneFromScroll(sceneProgressFromRect());
-  ScrollTrigger?.refresh();
+  if (active !== next) return;
+  hero.removeAttribute('srcset');
+  hero.src = path;
+  hero.alt = alt;
+  if (!reduced.matches) hero.animate([{ opacity: 0.42 }, { opacity: 1 }], { duration: 480 });
+  $('#slide-title').textContent = title;
+  $('.slide-count').textContent = '0' + (next + 1);
+  $('.rail').style.setProperty('--pct', ((next + 1) * 100) / photos.length + '%');
+}
+$$('.slides button').forEach((btn, i) => btn.addEventListener('click', () => changePhoto(i ? 1 : -1)));
+
+const calculator = initCalculator();
+const grant = $('#funding');
+grant.addEventListener('input', () => {
+  $('#grant').value = money(+grant.value);
+  $('#balance').textContent = money(calculator.assumptions.investment.value - grant.value);
+});
+
+for (const example of $$('.example')) {
+  const { area, fuel, insulation } = example.dataset;
+  const amount = calculate({ area: +area, fuel, insulation }).yearlySaving;
+  example.querySelector('.outcome').textContent =
+    money(Math.abs(amount)) + (amount < 0 ? ' mehr' : ' weniger') + ' pro Jahr im Modell';
+  example.addEventListener('click', () => {
+    $('#area').value = area;
+    $('#calc-form').elements.fuel.value = fuel;
+    $('#insulation').value = insulation;
+    calculator.update();
+  });
 }
 
-function startScene() {
-  if (scenePromise) return scenePromise;
-  scenePromise = import('./scene-house.js').then(({ initHouseScene }) => {
-    try {
-      scene = initHouseScene({
-        canvas: document.getElementById('house-canvas'),
-        root: sceneRoot,
-        mobile,
-        reduced,
-      });
-      if (scene) {
-        scene.setProgress(sceneScrollProgress);
-        scene.setHeatStep(heatStep);
-        scene.setBuildingMode(buildingMode);
-        window.__hochwald.scene = scene;
-        wireSceneScroll();
-      } else {
-        document.documentElement.classList.add('no-webgl');
+const locations = [
+  [
+    'Hauswand',
+    3,
+    'Kurze Leitungswege. Die Fassade kann den Schall zurückwerfen.',
+    'Prüfen Sie die Geräuschbelastung am Fenster direkt über der Anlage.',
+  ],
+  [
+    'Hausseite',
+    7,
+    'Seitlich bleibt die Terrasse frei. Auch Fenster auf dem Nachbargrundstück zählen.',
+    'In engen Durchgängen können gegenüberliegende Wände den Schall reflektieren.',
+  ],
+  [
+    'Garten',
+    9,
+    'Mehr Abstand zum Haus. Dafür wird der Leitungsweg länger.',
+    'Abstand kann helfen. Prüfen Sie auch die Lage der benachbarten Schlafräume.',
+  ],
+];
+let position = 0;
+let night = false;
+function showPlacement() {
+  const plan = $('.site-plan');
+  const [place, distance, dayText, nightText] = locations[position];
+  plan.dataset.position = position;
+  plan.classList.toggle('night', night);
+  plan.setAttribute(
+    'aria-label',
+    'Hausmodell bei ' + (night ? 'Nacht' : 'Tag') + ' mit Wärmepumpe am Standort ' + place,
+  );
+  $$('.positions button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === position)));
+  $$('.day-switch button').forEach((button, i) => button.setAttribute('aria-pressed', String(i === +night)));
+  $('.position-note strong').textContent = 'Ca. ' + distance + ' m zum Schlafzimmerfenster';
+  $('.position-note p').textContent = night ? nightText : dayText;
+}
+$$('.positions button').forEach((button, i) =>
+  button.addEventListener('click', () => {
+    position = i;
+    showPlacement();
+  }),
+);
+$$('.day-switch button').forEach((button, i) =>
+  button.addEventListener('click', () => {
+    night = Boolean(i);
+    showPlacement();
+  }),
+);
+showPlacement();
+
+// Anonymous three-step consultation
+const consultation = $('#consultation');
+const questions = [
+  ['Wie wohnen Sie?', ['Einfamilienhaus', 'Reihenhaus', 'Mehrfamilienhaus']],
+  ['Wie heizen Sie heute?', ['Gas', 'Heizöl', 'Andere Heizung']],
+  ['Ihr nächster Schritt', []],
+];
+let answers = [];
+function showQuestion() {
+  const step = answers.length;
+  const [title, options] = questions[step];
+  $('#step').textContent = '0' + (step + 1) + ' / 03';
+  $('#question').textContent = title;
+  $('#back').hidden = !step;
+  const box = $('#responses');
+  box.replaceChildren();
+  for (const option of options) {
+    const button = document.createElement('button');
+    button.textContent = option;
+    button.addEventListener('click', () => {
+      answers.push(option);
+      showQuestion();
+      (box.querySelector('button') || $('#back')).focus({ preventScroll: true });
+    });
+    box.append(button);
+  }
+  if (step === 2) {
+    const text = document.createElement('p');
+    text.textContent =
+      answers.join(' · ') +
+      '. Halten Sie Ihre letzte Heizkostenabrechnung und Angaben zu Ihren Heizkörpern bereit. ' +
+      [
+        'Für Ihr Haus ist eine raumweise Heizlastberechnung der nächste Schritt.',
+        'Beim Reihenhaus lohnt sich zuerst ein Blick auf Fenster und Abstände zu den Nachbarn.',
+        'Klären Sie zuerst, wie die Wohnungen mit Heizung und Warmwasser versorgt werden.',
+      ][questions[0][1].indexOf(answers[0])];
+    const finish = document.createElement('button');
+    finish.textContent = 'Demo abschließen ✓';
+    finish.addEventListener('click', () => consultation.close());
+    box.append(text, finish);
+  }
+}
+$('#consult').addEventListener('click', () => {
+  answers = [];
+  showQuestion();
+  consultation.showModal();
+});
+$('#back').addEventListener('click', () => {
+  answers.pop();
+  showQuestion();
+  $('#responses button').focus();
+});
+$$('dialog .close').forEach((button) =>
+  button.addEventListener('click', () => button.closest('dialog').close()),
+);
+for (const dialog of $$('dialog')) {
+  dialog.addEventListener('click', (event) => {
+    if (event.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    if (
+      event.clientX < rect.left ||
+      event.clientX > rect.right ||
+      event.clientY < rect.top ||
+      event.clientY > rect.bottom
+    )
+      dialog.close();
+  });
+}
+if (!reduced.matches && 'IntersectionObserver' in window) {
+  const reveal = new IntersectionObserver((entries) => {
+    for (const entry of entries)
+      if (entry.isIntersecting) {
+        reveal.unobserve(entry.target);
+        entry.target.animate(
+          [
+            { transform: 'translateY(12px)', opacity: 0.5 },
+            { transform: 'none', opacity: 1 },
+          ],
+          { duration: 460, easing: 'cubic-bezier(.22,1,.36,1)' },
+        );
       }
-    } catch (error) {
-      console.warn('3D scene could not start:', error);
-      document.documentElement.classList.add('no-webgl');
-    }
-  }).catch((error) => {
-    console.warn('3D module could not load:', error);
-    document.documentElement.classList.add('no-webgl');
   });
-  return scenePromise;
+  $$('.chapter h2,.process li,.example').forEach((el) => reveal.observe(el));
 }
-
-if (sceneRoot && 'IntersectionObserver' in window) {
-  const sceneObserver = new IntersectionObserver((entries) => {
-    if (entries.some((entry) => entry.isIntersecting)) {
-      startScene();
-      sceneObserver.disconnect();
-    }
-  }, { rootMargin: '55% 0px' });
-  sceneObserver.observe(sceneRoot);
-} else {
-  startScene();
-}
-
-// Keep the documented reference separate from the fictional product cards.
-function whenNear(element, load) {
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    load().catch(error => console.warn('Product visualization unavailable:', error));
-  }, { rootMargin: '55% 0px' });
-  observer.observe(element);
-}
-whenNear(document.getElementById('modelle'), async () => {
-  const { initProductStudio } = await import('./unit-preview.js');
-  unitPreview = initProductStudio({ reduced });
-  window.__hochwald.unitPreview = unitPreview;
-});
-whenNear(document.getElementById('blaupause'), async () => {
-  const { initBlueprint } = await import('./blueprint.js');
-  blueprint = initBlueprint({
-    canvas: document.getElementById('blueprint-canvas'),
-    shell: document.querySelector('[data-blueprint]'),
-    reduced,
-  });
-  if (!blueprint) {
-    const fallback = new Image();
-    fallback.src = 'assets/product/step-4.webp';
-    fallback.alt = 'Explosionsansicht mit Gitter, Ventilatoren, Hydraulik, Anschlusskasten und Frontplatte';
-    document.querySelector('[data-blueprint]').replaceChildren(fallback);
-  }
-  window.__hochwald.blueprint = blueprint;
-});
-
-// Form demo.
-const form = document.getElementById('anfrage');
-const msg = document.getElementById('msg');
-if (form && msg) {
-  form.addEventListener('submit', (event) => {
-    event.preventDefault();
-    if (!form.reportValidity()) return;
-    msg.textContent = 'Demo abgeschlossen. Es wurden keine Daten versendet.';
-  });
-  for (const control of form.elements) control.disabled = false;
-  msg.textContent = '';
-}
-
-if (hasGsap) {
-  if (!reduced) {
-    document.documentElement.classList.add('reveal-ready');
-    gsap.utils.toArray('.rv').forEach((element) => {
-      gsap.to(element, {
-        opacity: 1,
-        y: 0,
-        duration: .65,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: element, start: 'top 88%', once: true },
-      });
-    });
-  }
-
-  if (fog && !reduced) {
-    document.querySelectorAll('[data-fog]').forEach((section) => {
-      ScrollTrigger.create({
-        trigger: section,
-        start: 'top 65%',
-        end: 'bottom 35%',
-        onEnter: () => fog.setDensity(Number(section.dataset.fog)),
-        onEnterBack: () => fog.setDensity(Number(section.dataset.fog)),
-      });
-    });
-  }
-
-  addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-  document.fonts?.ready.then(() => ScrollTrigger.refresh());
-}
-
-window.__hochwald = {
-  scene,
-  fog,
-  calculator,
-  unitPreview,
-  blueprint,
-  heroMedia,
-  fireflies,
-  cinematics,
-  startScene,
-  setHeatStep,
-  setBuildingMode,
-  tier: reduced ? 'reduced' : mobile ? 'mobile' : 'desktop',
-  lenis,
-};
-
-addEventListener('pagehide', () => {
-  heroMedia.dispose();
-  fireflies.dispose();
-  cinematics.dispose();
-  fog?.dispose();
-  scene?.dispose();
-  unitPreview?.dispose();
-  blueprint?.dispose();
-  lenis?.destroy();
-}, { once: true });
+import('./teardown.js');

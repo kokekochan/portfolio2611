@@ -1,103 +1,193 @@
-import * as T from 'three';
-import { createReference, scale, travel } from './aquarea.js';
-import { createStudioEnvironment } from './product-model.js';
-
-const track = document.querySelector('.teardown');
-const stage = track.querySelector('.assembly');
-const canvas = stage.querySelector('canvas');
-const still = stage.querySelector('.assembly-view img');
+const $ = (selector) => document.querySelector(selector);
+const track = $('.teardown');
+const stage = $('.assembly');
+const view = $('.assembly-view');
+const canvas = view.querySelector('canvas');
+const still = view.querySelector('img');
+const pin = view.querySelector('.pin');
 const steps = [...stage.querySelectorAll('.step-nav button')];
+const viewer = $('#viewer');
+const spread = $('#spread');
+const orbit = $('#orbit');
+const wire = $('#wire');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-const captions = [
-  ['Luft-Wasser-Wärmepumpe','Wärme in','Einzelteilen.', 'Zerlegen Sie die Außeneinheit beim Scrollen. Scrollen Sie zurück, um sie wieder zusammenzusetzen.'],
-  ['Ausblasgitter · S. 11','Zwei Wege','für Luft.', 'Hinter den beiden Gittersegmenten sitzen zwei Axialventilatoren. Sie bewegen Außenluft durch die Einheit.'],
-  ['Frontplatte 01 · S. 8','Unter der','Verkleidung.', 'Die abgewinkelte Frontplatte umschließt den rechten Bereich. Dahinter liegen Elektrik und Wasserkreislauf.'],
-  ['Abdeckung 03 · S. 8','Die Elektrik','im Blick.', 'Unter der oberen Platte sitzt der Anschlusskasten. Hinter seiner Abdeckung sind die Klemmen zu sehen.'],
-  ['Pumpe 07 · Filter 08 · S. 8','Wasser in','Bewegung.', 'Rechts unten liegen Pumpe und Magnetfilter. Die Pumpe hält das Heizwasser im Umlauf. Die Leitungswege sind vereinfacht.'],
+const compact = matchMedia('(max-height:535px)');
+const discrete = () => reduced.matches || compact.matches;
+const chapters = [
+  [
+    0,
+    'Luft-Wasser-Wärmepumpe',
+    'Wärme in',
+    'Einzelteilen.',
+    'Scrollen Sie durch die Baugruppen. Beim Zurückscrollen setzt sich die Wärmepumpe wieder zusammen.',
+  ],
+  [
+    0.3,
+    'Luftstrom',
+    'Zwei Wege',
+    'für Luft.',
+    'Hinter den beiden Gittersegmenten sitzen zwei Axialventilatoren. Sie bewegen Außenluft durch die Einheit.',
+  ],
+  [
+    0.5,
+    'Gehäuse',
+    'Unter der',
+    'Verkleidung.',
+    'Die abgewinkelte Frontplatte umschließt den rechten Bereich. Dahinter liegen Elektrik und Wasserkreislauf.',
+  ],
+  [
+    0.7,
+    'Anschlusskasten',
+    'Die Elektrik',
+    'im Blick.',
+    'Unter der oberen Platte sitzt der Anschlusskasten. Hinter seiner Abdeckung sind die Klemmen zu sehen.',
+  ],
+  [
+    1,
+    'Wasserkreislauf',
+    'Wasser in',
+    'Bewegung.',
+    'Rechts unten liegen Pumpe und Magnetfilter. Die Pumpe hält das Heizwasser im Umlauf. Die Leitungswege sind vereinfacht.',
+  ],
 ];
-const sequence = { grille:[0,1], panel:[1,2], lid:[1.65,2.7], terminal:[2.4,3], fan:[3,4], water:[3,4] };
-let draw;
-function setup() {
-  const renderer = new T.WebGLRenderer({canvas,alpha:true,antialias:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,1.8));
-  renderer.toneMapping = T.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.24;
-  const scene = new T.Scene();
-  scene.environment = createStudioEnvironment(renderer);
-  scene.add(new T.HemisphereLight(0xeeffff,0x69716a,1.9));
-  for (const [x,y,z,color,intensity] of [[-4,5,4,0xffffff,3.8],[5,3,-4,0xdfff94,4],[4,2,3,0xdceaff,1.6]]) {
-    const lamp = new T.DirectionalLight(color,intensity);
-    lamp.position.set(x,y,z);
-    scene.add(lamp);
-  }
-  const camera = new T.OrthographicCamera(-1,1,1,-1,.1,60);
-  const model = createReference();
-  scene.add(model);
-  let w,h;
-  return progress => {
-    if (canvas.clientWidth !== w || canvas.clientHeight !== h) {
-      w = canvas.clientWidth;
-      h = canvas.clientHeight;
-      renderer.setSize(w,h,false);
-    }
-    const ease = (a,b) => T.MathUtils.smoothstep(progress,a,b);
-    for (const [key,[a,b]] of Object.entries(sequence)) {
-      model.userData.parts[key].position.fromArray(travel[key]).multiplyScalar(scale*ease(a,b));
-    }
-    const spread = ease(0,2);
-    const height = Math.max(3.43+ease(1.6,3)*1.02, (2.96+2.35*ease(0,1)+1.65*ease(1,2))*h/w);
-    camera.top = height/2;
-    camera.bottom = -camera.top;
-    camera.right = camera.top*w/h;
-    camera.left = -camera.right;
-    camera.updateProjectionMatrix();
-    const cx = -.96*ease(0,1)+.9*ease(1,2);
-    const cy = 1.36+.32*ease(1.65,2.7);
-    camera.position.set(cx+5-2.6*spread,cy+2.55,9);
-    camera.lookAt(cx,cy,0);
-    renderer.render(scene,camera);
-    still.hidden = true;
-  };
-}
-if (canvas.getContext('webgl2',{alpha:true,antialias:true})) {
-  try { draw = setup(); } catch { still.hidden = false; }
-}
-canvas.addEventListener('webglcontextlost', () => {
+const clamp = (value) => Math.max(0, Math.min(1, value));
+let draw,
+  queued = false,
+  previous = -1,
+  selected = 0,
+  scrollProgress = 0;
+function fallback() {
   draw = null;
-  still.src = 'assets/product/step-'+Math.max(0,current)+'.webp';
+  $('#inspect').firstChild.textContent = 'Ansichten öffnen ';
+  pin.hidden = true;
   still.hidden = false;
-});
-let current = -1;
-let queued = false;
+  canvas.hidden = true;
+  orbit.parentElement.hidden = wire.hidden = true;
+  $('.fallback').hidden = false;
+  schedule();
+}
+
 function update() {
   queued = false;
   const rect = track.getBoundingClientRect();
-  if (rect.bottom < 0 || rect.top > innerHeight) return;
-  const fraction = T.MathUtils.clamp(-rect.top / Math.max(1,rect.height-stage.offsetHeight),0,1);
-  const progress = Math.min(4,fraction*4.25);
-  const index = Math.round(progress);
-  if (current !== index) {
-    current = index;
-    const [label,first,second,description] = captions[index];
-    stage.querySelector('.assembly-number').textContent = '0'+(index+1)+' / 05   ·   '+label;
-    stage.querySelector('h1').replaceChildren(first,document.createElement('br'),second);
-    stage.querySelector('.assembly-text').textContent = description;
-    steps.forEach((button,i) => i===index ? button.setAttribute('aria-current','step') : button.removeAttribute('aria-current'));
-    if (!draw) still.src = 'assets/product/step-'+index+'.webp';
-    still.alt = canvas.ariaLabel = label+' – '+description;
+  if (!viewer.open && (rect.bottom < 0 || rect.top > innerHeight)) return;
+  if (!viewer.open) {
+    const top = parseFloat(getComputedStyle(stage).top);
+    scrollProgress = discrete()
+      ? chapters[selected][0]
+      : clamp((top - rect.top) / Math.max(1, rect.height - stage.offsetHeight));
   }
-  stage.style.setProperty('--progress', progress*25+'%');
-  draw?.(reduced.matches ? index : progress);
+  const progress = viewer.open ? spread.valueAsNumber / 100 : scrollProgress;
+  const index = Math.min(4, Math.floor(progress * 5));
+  const [offset, label, first, second, body] = chapters[index];
+  const description =
+    index === 0 && discrete()
+      ? 'Wählen Sie unten eine Baugruppe aus, um die Wärmepumpe schrittweise zu öffnen.'
+      : body;
+  if (!viewer.open && previous !== index) {
+    previous = selected = index;
+    stage.querySelector('.assembly-number').textContent = '0' + (index + 1) + ' / 05   ·   ' + label;
+    stage.querySelector('h2').replaceChildren(first + ' ', document.createElement('br'), second);
+    stage.querySelector('.assembly-text').textContent = description;
+    steps.forEach((button, i) =>
+      i === index ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'),
+    );
+  }
+  stage.style.setProperty('--progress', scrollProgress * 100 + '%');
+  still.alt = canvas.ariaLabel = label + ' – ' + description;
+  if (!draw) {
+    const src = 'assets/product/step-' + index + '.webp';
+    if (still.getAttribute('src') !== src) still.src = src;
+    return;
+  }
+  draw(
+    discrete() && !viewer.open ? offset : progress,
+    index,
+    viewer.open ? orbit.valueAsNumber : 0,
+    viewer.open && wire.getAttribute('aria-pressed') === 'true',
+    viewer.open,
+  );
+  still.hidden = true;
 }
 function schedule() {
   if (!queued) requestAnimationFrame(update);
   queued = true;
 }
-steps.forEach((button,i) => button.addEventListener('click', () => {
-  const top = scrollY+track.getBoundingClientRect().top+(track.offsetHeight-stage.offsetHeight)*i/4.25;
-  scrollTo({top,behavior:reduced.matches?'instant':'smooth'});
-}));
-addEventListener('scroll',schedule,{passive:true});
+
+async function startRenderer() {
+  try {
+    const { createStudio } = await import('./studio.js');
+    if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return fallback();
+    draw = createStudio(canvas, pin);
+    update();
+  } catch (error) {
+    console.warn('Statische Darstellung aktiv', error);
+    fallback();
+  }
+}
+const near = new IntersectionObserver(
+  (entries) => {
+    if (entries.some((item) => item.isIntersecting)) {
+      near.disconnect();
+      startRenderer();
+    }
+  },
+  { rootMargin: '500px 0px' },
+);
+near.observe(track);
+canvas.addEventListener('webglcontextlost', fallback);
+steps.forEach((button, i) =>
+  button.addEventListener('click', () => {
+    selected = i;
+    if (discrete()) return schedule();
+    const top = scrollY + track.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top);
+    scrollTo({ top: top + (track.offsetHeight - stage.offsetHeight) * chapters[i][0], behavior: 'smooth' });
+  }),
+);
+
+// Move the same canvas to the inspector so the GPU only owns one scene.
+function reset() {
+  spread.value = Math.round(scrollProgress * 100);
+  orbit.value = 0;
+  wire.setAttribute('aria-pressed', 'false');
+  schedule();
+}
+$('#inspect').addEventListener('click', () => {
+  $('#mount').append(view);
+  viewer.showModal();
+  reset();
+});
+viewer.addEventListener('close', () => {
+  $('.studio-foot').before(view);
+  previous = -1;
+  schedule();
+});
+$('#reset').addEventListener('click', reset);
+wire.addEventListener('click', () => {
+  wire.setAttribute('aria-pressed', String(wire.getAttribute('aria-pressed') !== 'true'));
+  schedule();
+});
+spread.addEventListener('input', schedule);
+orbit.addEventListener('input', schedule);
+let startX, startAngle;
+canvas.addEventListener('pointerdown', (event) => {
+  if (!viewer.open) return;
+  canvas.setPointerCapture(event.pointerId);
+  startX = event.clientX;
+  startAngle = orbit.valueAsNumber;
+});
+canvas.addEventListener('pointermove', (event) => {
+  if (!viewer.open || !canvas.hasPointerCapture(event.pointerId)) return;
+  orbit.value = ((startAngle + ((event.clientX - startX) * 300) / canvas.clientWidth + 540) % 360) - 180;
+  schedule();
+});
+addEventListener('scroll', schedule, { passive: true });
 new ResizeObserver(schedule).observe(stage);
-reduced.addEventListener('change',schedule);
+new ResizeObserver(schedule).observe(view);
+for (const query of [reduced, compact]) {
+  query.addEventListener('change', () => {
+    previous = -1;
+    schedule();
+  });
+}
 update();

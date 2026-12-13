@@ -1,6 +1,6 @@
 # Bibliotheken und Lizenzen
 
-Alle Laufzeitdateien liegen lokal in diesem Ordner. Es gibt keine CDN-Aufrufe.
+Die Website lädt Three.js lokal. Die Quellen der früheren Version sind zu Dokumentationszwecken aufgeführt.
 
 ## Three.js 0.181.0
 
@@ -9,7 +9,7 @@ Alle Laufzeitdateien liegen lokal in diesem Ordner. Es gibt keine CDN-Aufrufe.
 - Betrifft `three.module.js`, `three.core.js` und die mitgelieferten Add-ons unter `addons/`.
 - Vollständiger Lizenztext: [`three-MIT.txt`](three-MIT.txt)
 
-## GSAP 3.13.0 und ScrollTrigger
+## GSAP 3.13.0 und ScrollTrigger (Archiv)
 
 - Quelle: <https://gsap.com/>
 - Paket: <https://www.npmjs.com/package/gsap/v/3.13.0>
@@ -17,7 +17,7 @@ Alle Laufzeitdateien liegen lokal in diesem Ordner. Es gibt keine CDN-Aufrufe.
 - Lizenzbedingungen: <https://gsap.com/standard-license/>
 - Betrifft `gsap.min.js` und `ScrollTrigger.min.js`.
 
-## Lenis 1.1.20
+## Lenis 1.1.20 (Archiv)
 
 - Quelle: <https://github.com/darkroomengineering/lenis>
 - Lizenz: MIT, Copyright 2024 darkroom.engineering
@@ -25,4 +25,4 @@ Alle Laufzeitdateien liegen lokal in diesem Ordner. Es gibt keine CDN-Aufrufe.
 
 ## Schriften
 
-Keine Webfonts. Verwendet werden Bahnschrift sowie Cascadia Mono / Consolas aus dem jeweiligen Betriebssystem.
+Plus Jakarta Sans und JetBrains Mono, SIL Open Font License 1.1. Lizenztexte unter ../fonts/.

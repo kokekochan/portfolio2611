@@ -1,8 +1,8 @@
 # Nachweise und Lizenzen
 
-Stand: 10. Dezember 2026. Die Seite ist eine Konzeptarbeit. Die HW-Geräte, Leistungsdaten und das 3D-Haus sind eigene, fiktive Darstellungen.
+Stand: 13. Dezember 2026. Die Seite ist eine Konzeptarbeit. Die HW-Geräte, Leistungsdaten und das 3D-Haus sind eigene, fiktive Darstellungen.
 
-## Video und Standbilder
+## Video und Standbilder der früheren Fassung (Archiv)
 
 | Datei | Quelle und Urheber/in | Lizenz | Bearbeitung |
 |---|---|---|---|
@@ -12,7 +12,7 @@ Die Nebelaufnahme stammt aus dem Jahr 2020 und ist auf Pexels nicht als KI-Inhal
 
 **Installation:** Für Kapitel 05 ist noch kein Clip freigegeben. Die Recherche fand keine eindeutig passende, offen lizenzierte Wärmepumpen-Montage. Es werden keine fremden Clips unter falscher Bezeichnung verwendet.
 
-Die Originaldateien liegen in `hochwald/_quellen/` und sind nicht Teil des Git-Repositorys. Die Website verwendet nur die konvertierten Dateien in `media/`.
+Die Originaldateien liegen in `hochwald/_quellen/` und sind nicht Teil des Git-Repositorys. Die aktuelle Startseite nutzt kein Video.
 
 ## Datenquellen der Beispielrechnung
 
@@ -41,7 +41,7 @@ Hinweise zur Berechnung:
 
 ## Fotografien
 
-Alle Fotografien stammen aus der Pexels-Bibliothek und stehen unter der [Pexels-Lizenz](https://www.pexels.com/license/). Sie sind für kommerzielle Nutzung frei; eine Namensnennung ist nicht vorgeschrieben, wird hier aber dokumentiert.
+Die folgenden Fotografien stammen aus der Pexels-Bibliothek und stehen unter der [Pexels-Lizenz](https://www.pexels.com/license/). Sie sind für kommerzielle Nutzung frei; eine Namensnennung ist nicht vorgeschrieben, wird hier aber dokumentiert.
 
 | Motiv | Quelle |
 |---|---|
@@ -65,16 +65,19 @@ Die lateinischen variablen Schriften werden lokal geladen (Fontsource 5.3.1). Li
 
 Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.md`](assets/vendor/LICENSES.md):
 
-- Three.js 0.181.0 und Add-ons, MIT.
-- GSAP 3.13.0 und ScrollTrigger, GSAP Standard License.
-- Lenis 1.1.20, MIT.
+- Three.js 0.181.0, MIT.
+- GSAP, ScrollTrigger und Lenis wurden nur in der früheren Fassung verwendet.
 
-Das interaktive Produktmodell, die Nebel-Shader und die Diagramme werden im Browser erzeugt. Die Hero-Bewegung verwendet die vorhandene Pexels-Nebelaufnahme; die übrigen Fotografien sind reale Stockbilder.
-
-## Explosionsstudie am Seitenanfang
+## Explosionsstudie im Technikkapitel
 
 [Panasonic Aquarea, Manuale d’installazione, WH-WXG09ME8 / WH-WXG12ME8 / WH-WXG16ME8, italienische Ausgabe, öffentliche PDF-Kopie](https://raw.githubusercontent.com/fedepasi/aquarea-assistant/519a6cd5b15044d3d93be80afdad903bc96170f7/tmp/7e0ff8df_it.pdf#page=8)
 
 - S. 8, Maßzeichnung und Hauptkomponenten. B × H × T 1200 × 1520 × 430 mm ohne Anschlussüberstand, Fußabstand 829 mm, Anschlusshöhen 159 und 451 mm.
 - S. 11 und 17, geteilte Ausblasgitter und Frontplatte.
 - Eigene 3D-Illustration in assets/js/aquarea.js. Nicht bemaßte Details, Leitungen, Farben und Bewegungswege sind schematisch. Die Abfolge dient der Darstellung, nicht der Wartung. Die Hochwald-Modelle sind unabhängige fiktive Entwürfe.
+
+## Bildgestaltung und Interaktion
+
+Das Waldhaus im Abendlicht (waldhaus) und die Architekturminiatur (standort) wurden für diese Konzeptstudie mit OpenAI-Bildgenerierung erstellt. Sie zeigen keine Kundenprojekte. Fensterpositionen, Abstände und Beleuchtung dienen der Veranschaulichung. Die fünf Ersatzansichten stammen aus dem eigenen Three.js-Modell.
+
+Die aktuelle Seite verwendet native Scrollereignisse und lädt Three.js erst in der Nähe der Technikansicht. Die früheren Nebelvideos und Animationsbibliotheken gehören zum Archiv der Studie.
