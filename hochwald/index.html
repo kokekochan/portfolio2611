@@ -111,20 +111,16 @@
       </section>
 
       <section class="cover" id="wohnen" aria-labelledby="headline">
-        <img
+        <video
           class="cover-image"
-          src="assets/stock/waldhaus-1860.webp"
-          srcset="
-            assets/stock/waldhaus-760.webp   760w,
-            assets/stock/waldhaus-1100.webp 1100w,
-            assets/stock/waldhaus-1860.webp 1860w
-          "
-          sizes="(max-width: 700px) 1100px, 100vw"
-          width="1860"
-          height="846"
-          loading="lazy"
-          alt="Warm beleuchtetes Holzhaus am Waldrand in der Dämmerung"
-        />
+          poster="assets/stock/waldhaus-film.webp"
+          data-film="media/waldhaus.mp4"
+          preload="none"
+          muted
+          playsinline
+          loop
+          aria-hidden="true"
+        ></video>
         <div class="wrap cover-copy">
           <p class="eyebrow"><span class="dot"></span>Luft-Wasser-Wärmepumpen</p>
           <h2 id="headline">Wärme für<br />Ihr Zuhause<span>.</span></h2>
@@ -137,12 +133,27 @@
           </div>
         </div>
         <div class="wrap gallery">
-          <a class="eyebrow scroll-link" href="#ersparnis"><i data-icon="down"></i> Weiter scrollen</a>
-          <div class="slides" aria-label="Architekturbilder">
-            <span class="eyebrow" aria-live="polite" id="slide-title">Haus am Wald</span>
+          <div class="film-playback">
+            <button type="button" class="circle" id="film-toggle" aria-label="Film abspielen">
+              <span></span>
+            </button>
+            <span class="film-time">00:00</span>
+            <input
+              id="film-time"
+              type="range"
+              min="0"
+              max="18"
+              value="0"
+              step=".01"
+              aria-label="Filmposition in Sekunden"
+            />
+            <span class="film-length">00:18</span>
+          </div>
+          <div class="slides" aria-label="Filmszenen">
+            <span class="eyebrow" id="slide-title">Am Waldrand</span>
             <span class="slide-count">01</span><span class="rail"></span>03
-            <button class="circle" aria-label="Vorheriges Bild"><i data-icon="left"></i></button>
-            <button class="circle" aria-label="Nächstes Bild"><i data-icon="arrow"></i></button>
+            <button class="circle" aria-label="Vorherige Szene"><i data-icon="left"></i></button>
+            <button class="circle" aria-label="Nächste Szene"><i data-icon="arrow"></i></button>
           </div>
         </div>
       </section>
@@ -347,14 +358,26 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
           </li>
         </ol>
         <div class="placement" id="aufstellung">
-          <div
-            class="site-plan"
-            role="img"
-            aria-label="Hausmodell mit Wärmepumpe und markiertem Schlafzimmer"
-          >
-            <img src="assets/stock/standort.webp" alt="" width="1260" height="840" loading="lazy" />
-            <div class="window-label">Schlafzimmer</div>
-            <div class="outdoor"><img src="assets/product/step-0.webp" alt="" loading="lazy" /></div>
+          <div class="model-frame">
+            <div
+              class="site-plan"
+              role="img"
+              aria-label="Hausmodell mit Wärmepumpe und markiertem Schlafzimmer"
+            >
+              <img src="assets/stock/standort.webp" alt="" width="1260" height="840" loading="lazy" />
+              <div class="window-label">Schlafzimmer</div>
+              <div class="outdoor"><img src="assets/product/step-0.webp" alt="" loading="lazy" /></div>
+              <svg class="sightline" aria-hidden="true" hidden>
+                <line />
+                <circle r="4" />
+                <circle r="4" />
+              </svg>
+            </div>
+            <div class="orbit-controls" hidden>
+              <button class="circle" aria-label="Haus nach links drehen"><i data-icon="left"></i></button>
+              <span>3D · Drehen</span>
+              <button class="circle" aria-label="Haus nach rechts drehen"><i data-icon="arrow"></i></button>
+            </div>
           </div>
           <div class="placement-copy">
             <div class="day-switch">
@@ -452,13 +475,23 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
         </div>
       </section>
       <section class="closing" id="kontakt">
+        <div
+          class="night-view"
+          role="img"
+          aria-label="Beleuchtetes Holzhaus am Wald in der Abenddämmerung"
+        ></div>
         <div class="wrap chapter">
           <p class="eyebrow"><span class="dot"></span> Ihr nächster Schritt</p>
           <h2>Und wie heizen<br />Sie morgen?</h2>
           <div class="actions">
             <button class="btn lime" id="consult">Beratung simulieren <i data-icon="ne"></i></button
-            ><a href="#ersparnis">Heizkosten vergleichen ↗</a>
+            ><a href="#ersparnis">Heizkosten vergleichen <i data-icon="ne"></i></a>
           </div>
+        </div>
+        <div class="orbit-controls" hidden>
+          <button class="circle" aria-label="Blick nach links"><i data-icon="left"></i></button>
+          <span>3D · Rundblick</span>
+          <button class="circle" aria-label="Blick nach rechts"><i data-icon="arrow"></i></button>
         </div>
       </section>
     </main>
@@ -467,7 +500,8 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
         <div class="bar">
           <a href="#start" class="brand"
             ><img src="assets/brand/hochwald-mark.svg" width="46" height="46" alt="" />HOCHWALD</a
-          ><a href="CREDITS.md">Quellen ↗</a><a href="#start">Nach oben ↑</a>
+          ><a href="CREDITS.md">Quellen <i data-icon="ne"></i></a
+          ><a href="#start">Nach oben <i data-icon="up"></i></a>
         </div>
         <details id="modelle">
           <summary>Hochwald HW-Serie · fiktive Konzeptdaten</summary>

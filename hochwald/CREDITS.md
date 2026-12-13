@@ -81,3 +81,10 @@ Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.m
 Die Waldkulisse am Felsvorsprung (hochnebel), das Waldhaus im Abendlicht (waldhaus) und die Architekturminiatur (standort) wurden für diese Konzeptstudie mit OpenAI-Bildgenerierung erstellt. Sie zeigen keine Kundenprojekte. Fensterpositionen, Abstände und Beleuchtung dienen der Veranschaulichung. Die fünf Ersatzansichten stammen aus dem eigenen Three.js-Modell.
 
 Die aktuelle Seite verwendet native Scrollereignisse und lädt Three.js für die erste Ansicht. Luftlinien und die Überblendung zur technischen Zeichnung sind Gestaltungselemente. Sie zeigen keine Strömungssimulation. Die früheren Nebelvideos und Animationsbibliotheken gehören zum Archiv der Studie.
+
+
+## Architekturfilm und Hausmodell
+
+Der 18-sekündige Film im Abschnitt „Wärme für Ihr Zuhause“ wurde aus der eigenen 3D-Szene in assets/js/house.js und assets/js/landscape.js gerendert. Das Skript scripts/film.py beschreibt die drei Kamerafahrten. Die 3D-Ansichten zur Aufstellung und im Abschluss verwenden dieselbe Architektur. Das Haus, die Lichtstimmungen und die Vegetation sind frei gestaltet.
+
+Die ungefähren Entfernungen beziehen sich auf die Verbindung zwischen Gerätemarkierung und Schlafzimmerfenster im Modell. Die Linie ist keine Schallausbreitung und keine Rohrführung. Ohne WebGL zeigt die Seite für die Aufstellung eine vereinfachte Ersatzansicht.

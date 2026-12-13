@@ -60,7 +60,7 @@ for (const file of await walk(join(root, 'assets', 'js'))) {
 }
 
 const html = await readFile(join(root, 'index.html'), 'utf8');
-for (const match of html.matchAll(/(?:src|href|poster)="([^"]+)"/g)) {
+for (const match of html.matchAll(/(?:src|href|poster|data-film)="([^"]+)"/g)) {
   const reference = match[1];
   if (/^(?:https?:|data:|mailto:|#)/.test(reference)) continue;
   const target = resolve(root, reference.split('#')[0]);
@@ -103,6 +103,7 @@ const runtime = [
   'index.html',
   'CREDITS.md',
   'assets/brand',
+  'media/waldhaus.mp4',
   'assets/fonts',
   'assets/css',
   'assets/vendor/three.core.js',
@@ -110,20 +111,22 @@ const runtime = [
   'assets/vendor/three-MIT.txt',
   'assets/vendor/LICENSES.md',
   'assets/vendor/lenis-MIT.txt',
-  ...['main', 'calculator', 'charts', 'teardown', 'studio', 'lighting', 'aquarea', 'airflow'].map(
-    (name) => 'assets/js/' + name + '.js',
-  ),
   ...[
-    'hochnebel',
-    'waldhaus-760',
-    'waldhaus-1100',
-    'waldhaus-1860',
-    'standort',
-    'house-interior-1216',
-    'house-day-768',
-    'house-dusk-768',
-    'house-dusk-1216',
-  ].map((name) => 'assets/stock/' + name + '.webp'),
+    'main',
+    'calculator',
+    'charts',
+    'teardown',
+    'studio',
+    'lighting',
+    'aquarea',
+    'airflow',
+    'home',
+    'house',
+    'landscape',
+  ].map((name) => 'assets/js/' + name + '.js'),
+  ...['hochnebel', 'waldhaus-film', 'waldhaus-1100', 'standort', 'house-day-768', 'house-dusk-768'].map(
+    (name) => 'assets/stock/' + name + '.webp',
+  ),
   ...['06', '09', '12'].map((id) => 'assets/product/hw-' + id + '-poster-768.webp'),
   ...[0, 1, 2, 3, 4].map((step) => 'assets/product/step-' + step + '.webp'),
 ];

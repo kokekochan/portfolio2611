@@ -1,3 +1,4 @@
+import { initHome } from './home.js';
 import { initCalculator, calculate } from './calculator.js';
 
 const $ = (selector) => document.querySelector(selector);
@@ -40,34 +41,7 @@ const updateHeader = () => header.classList.toggle('scrolled', scrollY > 24);
 addEventListener('scroll', updateHeader, { passive: true });
 updateHeader();
 
-// The first image is the only one needed for first paint.
-const hero = $('.cover-image');
-const photos = [
-  ['Haus am Wald', hero.src, hero.alt],
-  ['Wohnraum', 'assets/stock/house-interior-1216.webp', 'Sessel vor einem großen Fenster mit Waldblick'],
-  ['Holzfassade', 'assets/stock/house-dusk-1216.webp', 'Abendlicht auf der Holzfassade eines Hauses'],
-];
-let active = 0;
-async function changePhoto(delta) {
-  const next = (active = (active + delta + photos.length) % photos.length);
-  const [title, path, alt] = photos[next];
-  const image = new Image();
-  image.src = path;
-  try {
-    await image.decode();
-  } catch {
-    return;
-  }
-  if (active !== next) return;
-  hero.removeAttribute('srcset');
-  hero.src = path;
-  hero.alt = alt;
-  if (!reduced.matches) hero.animate([{ opacity: 0.42 }, { opacity: 1 }], { duration: 480 });
-  $('#slide-title').textContent = title;
-  $('.slide-count').textContent = '0' + (next + 1);
-  $('.rail').style.setProperty('--pct', ((next + 1) * 100) / photos.length + '%');
-}
-$$('.slides button').forEach((btn, i) => btn.addEventListener('click', () => changePhoto(i ? 1 : -1)));
+const updateHouse = initHome();
 
 const calculator = initCalculator();
 const grant = $('#funding');
@@ -98,13 +72,13 @@ const locations = [
   ],
   [
     'Hausseite',
-    7,
+    11,
     'Seitlich bleibt die Terrasse frei. Auch Fenster auf dem Nachbargrundstück zählen.',
     'In engen Durchgängen können gegenüberliegende Wände den Schall reflektieren.',
   ],
   [
     'Garten',
-    9,
+    8,
     'Mehr Abstand zum Haus. Dafür wird der Leitungsweg länger.',
     'Abstand kann helfen. Prüfen Sie auch die Lage der benachbarten Schlafräume.',
   ],
@@ -115,6 +89,7 @@ function showPlacement() {
   const plan = $('.site-plan');
   const [place, distance, dayText, nightText] = locations[position];
   plan.dataset.position = position;
+  updateHouse(position, night);
   plan.classList.toggle('night', night);
   plan.setAttribute(
     'aria-label',
