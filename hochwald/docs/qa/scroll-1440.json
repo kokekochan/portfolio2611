@@ -1,0 +1,415 @@
+{
+  "width": 1440,
+  "height": 900,
+  "console": [],
+  "network": [
+    [
+      200,
+      "http://127.0.0.1:3000/",
+      "28448"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/css/main.css",
+      "38574"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/stock/waldhaus-film.webp",
+      "93042"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/fonts/plus-jakarta-sans.woff2",
+      "27348"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/product/step-0.webp",
+      "75906"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/brand/hochwald-mark.svg",
+      "420"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/main.js",
+      "7321"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/home.js",
+      "9615"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/calculator.js",
+      "11980"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/charts.js",
+      "7817"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/stock/hochnebel.webp",
+      "118620"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/fonts/jetbrains-mono.woff2",
+      "40404"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/teardown.js",
+      "11709"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/airflow.js",
+      "2240"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/brand/hochwald-mark-dark.svg",
+      "401"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/studio.js",
+      "11610"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/aquarea.js",
+      "10056"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/lighting.js",
+      "1053"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/vendor/three.module.js",
+      "626071"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/vendor/three.core.js",
+      "1405971"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/media/waldhaus.mp4",
+      "6802165"
+    ],
+    [
+      206,
+      "blob:local-playback",
+      "6802165"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/stock/standort.webp",
+      "158708"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/stock/waldhaus-1100.webp",
+      "108850"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/stock/house-dusk-768.webp",
+      "55712"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/stock/house-day-768.webp",
+      "111592"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/landscape.js",
+      "11830"
+    ],
+    [
+      200,
+      "http://127.0.0.1:3000/assets/js/house.js",
+      "11448"
+    ]
+  ],
+  "screens": [
+    {
+      "y": 0,
+      "overflow": 0,
+      "heading": "Wärme in Einzelteilen.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 810,
+      "overflow": 0,
+      "heading": "Luft wird Wärme.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 1620,
+      "overflow": 0,
+      "heading": "Unter der Verkleidung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 2430,
+      "overflow": 0,
+      "heading": "Die Elektrik im Blick.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 3240,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 4050,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 4860,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 5670,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 6480,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 7290,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 8100,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 8910,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    },
+    {
+      "y": 9403,
+      "overflow": 0,
+      "heading": "Wasser in Bewegung.",
+      "color": "rgb(255, 255, 255)",
+      "fontSize": "9px"
+    }
+  ],
+  "tasks": [
+    [
+      88.29999999998836,
+      126
+    ],
+    [
+      497,
+      1094
+    ],
+    [
+      1591.1999999999825,
+      416
+    ],
+    [
+      10047.099999999977,
+      1558
+    ],
+    [
+      13949.399999999994,
+      2665
+    ],
+    [
+      31751.699999999983,
+      162
+    ],
+    [
+      31914.599999999977,
+      242
+    ],
+    [
+      37073.399999999965,
+      180
+    ],
+    [
+      37254.5,
+      391
+    ]
+  ],
+  "transfer": [
+    [
+      "http://127.0.0.1:3000/assets/fonts/plus-jakarta-sans.woff2",
+      27648,
+      27348
+    ],
+    [
+      "http://127.0.0.1:3000/assets/css/main.css",
+      38874,
+      38574
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/main.js",
+      7621,
+      7321
+    ],
+    [
+      "http://127.0.0.1:3000/assets/brand/hochwald-mark.svg",
+      720,
+      420
+    ],
+    [
+      "http://127.0.0.1:3000/assets/product/step-0.webp",
+      76206,
+      75906
+    ],
+    [
+      "http://127.0.0.1:3000/assets/stock/waldhaus-film.webp",
+      93342,
+      93042
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/home.js",
+      9915,
+      9615
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/calculator.js",
+      12280,
+      11980
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/charts.js",
+      8117,
+      7817
+    ],
+    [
+      "http://127.0.0.1:3000/assets/stock/hochnebel.webp",
+      118920,
+      118620
+    ],
+    [
+      "http://127.0.0.1:3000/assets/fonts/jetbrains-mono.woff2",
+      40704,
+      40404
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/teardown.js",
+      12009,
+      11709
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/airflow.js",
+      2540,
+      2240
+    ],
+    [
+      "http://127.0.0.1:3000/assets/brand/hochwald-mark-dark.svg",
+      701,
+      401
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/studio.js",
+      11910,
+      11610
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/aquarea.js",
+      10356,
+      10056
+    ],
+    [
+      "http://127.0.0.1:3000/assets/vendor/three.module.js",
+      626371,
+      626071
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/lighting.js",
+      1353,
+      1053
+    ],
+    [
+      "http://127.0.0.1:3000/assets/vendor/three.core.js",
+      1406271,
+      1405971
+    ],
+    [
+      "http://127.0.0.1:3000/media/waldhaus.mp4",
+      6802465,
+      6802165
+    ],
+    [
+      "http://127.0.0.1:3000/assets/stock/standort.webp",
+      159008,
+      158708
+    ],
+    [
+      "http://127.0.0.1:3000/assets/stock/waldhaus-1100.webp",
+      109150,
+      108850
+    ],
+    [
+      "http://127.0.0.1:3000/assets/stock/house-dusk-768.webp",
+      56012,
+      55712
+    ],
+    [
+      "http://127.0.0.1:3000/assets/stock/house-day-768.webp",
+      111892,
+      111592
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/landscape.js",
+      12130,
+      11830
+    ],
+    [
+      "http://127.0.0.1:3000/assets/js/house.js",
+      11748,
+      11448
+    ],
+    [
+      "http://127.0.0.1:3000/",
+      28748,
+      28448
+    ]
+  ]
+}
