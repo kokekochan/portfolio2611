@@ -1,0 +1,39 @@
+part,dimension,value,unit,source,status
+Gehäuse,Breite,1100,mm,8000041775_04 S. 21 und 47,gemessen
+Gehäuse,Höhe mit Schienen,965,mm,8000041775_04 S. 21 und 47,gemessen
+Gehäuse,Tiefe,450,mm,8000041775_04 S. 21 und 47,gemessen
+Abdeckung der elektrischen Anschlüsse,Überstand hinten,41,mm,8000041775_04 S. 21,gemessen
+Montageschienen,Abstand Außenkante zur Achse je Seite,180,mm,8000041775_04 S. 22,gemessen
+Montageschienen,Achsabstand quer,740,mm,8000041775_04 S. 22,gemessen
+Große Dämpfungsfüße,Lochabstand längs,477,mm,8000041775_04 S. 22 und 26,gemessen
+Kleine Dämpfungsfüße,Lochabstand längs,360,mm,8000041775_04 S. 26,gemessen
+Kondensatablauf,Abstand von der linken Schienenachse,270,mm,8000041775_04 S. 22,gemessen
+Kondensatablauf,Abstand von hinterer Befestigungsachse,106,mm,8000041775_04 S. 22,gemessen
+Anschluss für Heizungsvorlauf,Höhe Achse,122,mm,8000041775_04 S. 22,gemessen
+Anschluss für Heizungsrücklauf,Höhe Achse,122,mm,8000041775_04 S. 22,gemessen
+Anschluss für Heizungsvorlauf,Versatz zur rechten Schienenachse,26,mm,8000041775_04 S. 22,gemessen
+Anschlüsse Heizkreis,Achsabstand quer,90,mm,8000041775_04 S. 22,gemessen
+Anschlüsse Heizkreis,Gewinde G,1.25,Zoll,8000041775_04 S. 9 und 47,gemessen
+Verkleidungsdeckel,Höhe des Randes,22,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Gehäuse,Blechstärke,1,mm,8000041775_04 S. 28-29 Darstellung der Falze,geschätzt
+Seitenverkleidung,Breite des Rücksprungs,42,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Seitenverkleidung,Außenradius,23,mm,8000041775_04 S. 22 Unteransicht,geschätzt
+Montageschienen,Breite,74,mm,8000041775_04 S. 22 Unteransicht,geschätzt
+Montageschienen,Höhe,42,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Luftaustrittsgitter,Breite,615,mm,8000041775_04 S. 21 und Produktbild HP24-913913_01,geschätzt
+Luftaustrittsgitter,Außendurchmesser Ring,526,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Luftaustrittsgitter,Achse ab linker Kante,346,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Luftaustrittsgitter,Achshöhe,505,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Luftaustrittsgitter,Horizontalprofil Raster,37.5,mm,8000041775_04 S. 21 Vorderansicht,geschätzt
+Luftaustrittsgitter,Durchmesser Mittelfeld,144,mm,8000041775_04 S. 21 und Produktbild HP24-913913_01,geschätzt
+Ventilator,Rotordurchmesser,468,mm,8000041775_04 S. 9 und 21,geschätzt
+Verdampfer,Lamellenabstand,1.8,mm,8000041775_04 S. 9 Funktionsmodell,geschätzt
+Verdampfer,Breite,692,mm,8000041775_04 S. 22 Rückansicht,geschätzt
+Kompressor,Durchmesser Mantel,184,mm,8000041775_04 S. 9-10 Baugruppenansicht,geschätzt
+Kompressor,Achse X ab Gehäusemitte,242,mm,8000041775_04 S. 9-10 Baugruppenansicht,geschätzt
+Verflüssiger,Breite,96,mm,8000041775_04 S. 9-10 Baugruppenansicht,geschätzt
+Verflüssiger,Höhe,446,mm,8000041775_04 S. 9-10 Baugruppenansicht,geschätzt
+Heizungspumpe,Durchmesser Motorkopf,114,mm,8000041775_04 S. 9 Baugruppenansicht,geschätzt
+Kältekreis,Rohrdurchmesser Beispiel,16,mm,8000041775_04 S. 9-10 Funktionsmodell,geschätzt
+Blechschrauben,Kopfdurchmesser,11,mm,8000041775_04 S. 28-29 Detail,geschätzt
+Leiterplatte HMU,Einbauhöhe Mitte,770,mm,8000041775_04 S. 9 Gerät,geschätzt

@@ -1,0 +1,41 @@
+{
+  "product": "Vaillant aroTHERM plus VWL 75/8.1 A 230V",
+  "manual": {
+    "id": "8000041775_04",
+    "date": "2026-09-22",
+    "url": "https://www.vaillant.de/api/download/document/de/1522029.pdf",
+    "sha256": "ce1071d16255e8ecfae22e9de9a0a93d013aa0578f406dcdce08d3cd666aa146"
+  },
+  "productUrl": "https://www.vaillant.de/produkte/arotherm-plus-8-1/",
+  "envelope": {"page": 21, "widthMm": 1100, "heightMm": 965, "depthMm": 450, "rearProjectionMm": 41},
+  "mounts": {"pages": [22,26], "spanMm": 740, "outerOffsetMm": 180, "largePitchMm": 477, "smallPitchMm": 360, "drainFromLeftMm": 270, "drainFromRearMm": 106},
+  "ports": {"pages": [9,22,30], "zMm": 122, "spacingMm": 90, "offsetMm": 26, "thread": "G 1 1/4″"},
+  "general": {"page": 47, "operatingKg": 132, "packedKg": 148, "ral": "7021", "fans": 1, "fanW": 40, "maxRpm": 620, "maxAirM3h": 2300, "waterC": [20,75], "waterLh": [605,1205]},
+  "refrigerant": {"page": 48, "name": "R290", "kg": 0.9, "compressor": "Rollkolbenkompressor", "oil": "Spezifisches Polyalkylenglykol (PAG)", "maxBar": 31.5},
+  "heating": {"page": 48, "norm": "EN 14511", "A7W35": {"cop": 4.94, "kW": 2.67}, "A2W35": {"cop": 4.1, "kW": 4.2}},
+  "limits": {"page": 10, "heatingAirC": [-25,43]},
+  "defrost": {"page": 11, "section": "3.11 Enteisungsbetrieb", "mechanism": "Kältekreisumkehr", "heatSource": "Heizungsanlage"},
+  "sound": {"page": 49, "heatingErpDbA": 46.8, "maxHeatingDbA": 57.4, "quietAminus7W35DbA": {"40": 49.4, "50": 47.6, "60": 46.2}},
+  "driver": {"page": 28, "profile": "T20"},
+  "covers": [
+    {"id":"lid","label":"Verkleidungsdeckel","page":28,"screws":[2],"move":[0,0,1]},
+    {"id":"right","label":"Rechte Seitenverkleidung","page":28,"screws":[2],"move":[1,0,0]},
+    {"id":"front","label":"Frontverkleidung","page":29,"screws":[2],"move":[0,-1,0]},
+    {"id":"grille","label":"Luftaustrittsgitter","page":29,"screws":[5,3],"move":[0,-1,0]},
+    {"id":"left","label":"Linke Seitenverkleidung","page":29,"screws":[2],"move":[-1,0,0]}
+  ],
+  "device": {
+    "page": 9,
+    "front":["Luftaustrittsgitter"],
+    "inside":["Verdampfer","Leiterplatte INSTALLER BOARD","Leiterplatte HMU","Kompressorbaugruppe","Baugruppe INVERTER","Ventilator"],
+    "rear":["Temperatursensor am Lufteintritt","Abdeckung der elektrischen Anschlüsse","Anschluss für Heizungsrücklauf, G 1 1/4″","Anschluss für Heizungsvorlauf, G 1 1/4″"]
+  },
+  "compressorFront": {
+    "page":9,
+    "parts":["Schnellentlüfter","Sicherheitsventil","Drucksensor im Heizkreis","Ablaufschlauch Sicherheitsventil","Filter","Verflüssiger","Heizungspumpe","Durchflusssensor","Druckwächter im Hochdruckbereich","Wartungsanschluss im Hochdruckbereich","Kompressor","Drucksensor im Hochdruckbereich","Wartungsanschluss im Niederdruckbereich","Elektronisches Expansionsventil","4-Wege-Umschaltventil"]
+  },
+  "compressorRear": {
+    "page":10,
+    "parts":["Filter","Drucksensor im Niederdruckbereich","Kältemittelabscheider","Kältemittelsammler","Anschluss für Heizungsvorlauf","Anschluss für Heizungsrücklauf","Temperatursensor am Verdampfer"]
+  }
+}
