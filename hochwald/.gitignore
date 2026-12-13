@@ -1,2 +1,5 @@
 dist/
 node_modules/
+_quellen/
+_work/
+__pycache__/
