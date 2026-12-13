@@ -1,0 +1,20 @@
+{
+  "size": [
+    940,
+    810
+  ],
+  "pixels": 456614,
+  "unit": "sRGB 8-bit, product interior",
+  "webglToCycles": {
+    "meanAbsoluteError": 11.78,
+    "rmse": 21.48
+  },
+  "webgpuToCycles": {
+    "meanAbsoluteError": 11.59,
+    "rmse": 21.05
+  },
+  "webglToWebgpu": {
+    "meanAbsoluteError": 1.23,
+    "rmse": 5.02
+  }
+}

@@ -1,0 +1,78 @@
+[
+  {
+    "file": "unit-lod0.glb",
+    "bytes": 1756664,
+    "assemblyBytes": 23953,
+    "sha256": "e25a8732d5ad4e31156f35a65bc24da64df38d9dbca185c619335f09d545f079",
+    "textures": {
+      "albedo": {
+        "codec": "ETC1S",
+        "w": 128,
+        "h": 1024,
+        "mips": 11
+      },
+      "orm": {
+        "codec": "ETC1S",
+        "w": 128,
+        "h": 1024,
+        "mips": 11
+      },
+      "powder": {
+        "codec": "UASTC",
+        "w": 512,
+        "h": 512,
+        "mips": 10
+      },
+      "fins": {
+        "codec": "UASTC",
+        "w": 512,
+        "h": 512,
+        "mips": 10
+      },
+      "circuit": {
+        "codec": "UASTC",
+        "w": 512,
+        "h": 512,
+        "mips": 10
+      }
+    }
+  },
+  {
+    "file": "unit-lod1.glb",
+    "bytes": 738368,
+    "assemblyBytes": 23953,
+    "sha256": "1c083e3995759cb40675ede8b670bfe55e10e66894a58ef1fd4df3d3961ae250",
+    "textures": {
+      "albedo": {
+        "codec": "ETC1S",
+        "w": 128,
+        "h": 512,
+        "mips": 10
+      },
+      "orm": {
+        "codec": "ETC1S",
+        "w": 128,
+        "h": 512,
+        "mips": 10
+      },
+      "powder": {
+        "codec": "UASTC",
+        "w": 256,
+        "h": 256,
+        "mips": 9
+      },
+      "fins": {
+        "codec": "UASTC",
+        "w": 256,
+        "h": 256,
+        "mips": 9
+      },
+      "circuit": {
+        "codec": "UASTC",
+        "w": 256,
+        "h": 256,
+        "mips": 9
+      }
+    }
+  }
+]

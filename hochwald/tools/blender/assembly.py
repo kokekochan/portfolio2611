@@ -140,6 +140,13 @@ def proofs():
         bpy.ops.render.render(write_still=True)
 
 
+def calibration():
+    studio.neutral()
+    studio.camera((-1470,-2800,1150),(0,0,490),78)
+    studio.render_settings(940,810,16,True,WORK/'render/calibrate.png')
+    bpy.ops.render.render(write_still=True)
+
+
 def preview():
     studio.neutral()
     spread()
@@ -156,3 +163,4 @@ if __name__=='__main__':
         bpy.ops.wm.save_as_mainfile(filepath=str(WORK/'hochwald.blend'),compress=True)
     if 'proofs' in sys.argv:proofs()
     if 'preview' in sys.argv:preview()
+    if 'calibrate' in sys.argv:calibration()

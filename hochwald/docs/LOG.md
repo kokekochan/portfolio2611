@@ -15,3 +15,9 @@
 
 - Saved the procedural assembly locally in `_work/hochwald.blend`. The Cycles model has 460,214 triangles, including the corrugated fin array. Measured 14 lengths on the evaluated geometry. The worst difference was 0.5 mm at the hub.
 - Checked all five orthographic silhouettes. Separate public dimension overlays from the private manual comparisons. Pulled the front panel farther along the removal axis to reveal the impeller in the spread view.
+
+## 13 December 2026 · Browser model check
+
+- A first software WebGPU test returned a backend name but blank pixels. Dropped the Vulkan surface override, waited for the queue and added image checks. Tested both compressed GLBs in the closed and separated poses on both backends. All eight captures passed. This is Chromium on SwiftShader, with no physical GPU or phone.
+- The model initially looked too bright inside the grille. Added a second Cycles visibility bake for the closed case and calibrated three area lights against a matched 78 mm Cycles view. The mean RGB difference between WebGL 2 and WebGPU is 1.23 levels out of 255. Reflections, especially on the lid, still differ from the offline reference.
+- Added a parent around the fan pivot so mesh quantization cannot move the axis. Checked 16 instanced fixings, overall bounds, both geometry budgets, five embedded KTX2 textures per file and the decoded pixels. See docs/qa/ and tools/blender/README.md. No production page code changed.
