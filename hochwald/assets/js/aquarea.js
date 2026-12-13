@@ -7,12 +7,13 @@ import * as T from 'three';
 export const scale = 1 / 560;
 export const travel = {
   casing: [0, 0, 0],
-  grille: [-1000, 0, 680],
-  panel: [1250, 0, 280],
+  grille: [-1020, -55, 680],
+  topGrille: [-1020, 80, 680],
+  panel: [1270, 0, 310],
   lid: [0, 470, 0],
   terminal: [580, 370, 530],
-  fan: [-240, 0, 310],
-  water: [255, 0, 15],
+  fan: [-230, 0, 470],
+  water: [395, -25, 115],
 };
 
 export function createReference() {
@@ -24,13 +25,13 @@ export function createReference() {
     group.scale.setScalar(scale);
     root.add(group);
   }
-  const { casing, grille, panel, lid, terminal, fan, water } = parts;
+  const { casing, panel, lid, terminal, fan, water } = parts;
   const metal = (color, metalness = 0.55, roughness = 0.35) =>
     new T.MeshStandardMaterial({ color, metalness, roughness });
-  const shell = metal(0x52605f, 0.56, 0.34),
+  const shell = metal(0x46534f, 0.61, 0.35),
     edge = metal(0xa6b2b5, 0.86, 0.27),
-    dark = metal(0x1e292a, 0.41, 0.42);
-  const blade = metal(0x687777),
+    dark = metal(0x273234, 0.39, 0.42);
+  const blade = metal(0x879a97),
     brass = metal(0xcd7845),
     pipe = metal(0xd0d8d1);
   const ice = metal(0xc5d0cf, 0.18),
@@ -80,6 +81,16 @@ export function createReference() {
   for (const y of [159, 204, 249])
     for (const x of [503, 550]) cylinder(casing, edge, x, y, -216, 14, 4, true);
   for (const y of [58, 745, 1478]) box(casing, dark, -266, y, -215, 640, 8, 1);
+  // Schematic fin bank, revealed as the rotor carriage clears the frame.
+  const fin = metal(0x687a79, 0.52, 0.48);
+  for (let j = 0; j < 39; j++) box(casing, fin, -540 + j * 14, 760, -129, 5, 1310, 85);
+  for (let j = 0; j < 11; j++) {
+    const y = 144 + j * 119;
+    for (const dy of [0, 54]) box(casing, dark, -275, y + dy, -94, 542, 11, 16);
+    const bend = new T.TorusGeometry(27, 8, 7, 12, Math.PI);
+    mesh(casing, bend, brass, -9, y + 27, -95).rotation.z = -Math.PI / 2;
+  }
+  for (const y of [95, 1426]) box(casing, edge, -267, y, -122, 593, 22, 90);
   // The left grille is in two sections. The two fan apertures are cut through
   // a single sheet, so the rotors stay visible from either side.
   const sheet = new T.Shape();
@@ -114,8 +125,12 @@ export function createReference() {
     mesh(fan, new T.TorusGeometry(298, 8, 8, 64), edge, -267, y, 166);
     box(casing, black, -267, y, -145, 615, 660, 30);
     box(fan, edge, -267, y, 2, 47, 621, 35);
+    const rotor = new T.Group();
+    rotor.position.set(-267, y, 95);
+    rotor.name = 'rotor' + y;
+    fan.add(rotor);
     for (let i = 0; i < 4; i++) {
-      const vane = mesh(fan, wingGeo, blade, -267, y, 95);
+      const vane = mesh(rotor, wingGeo, blade, 0, 0, 0);
       vane.rotation.order = 'ZXY';
       vane.rotation.z = (i * Math.PI) / 2 + 0.24;
       vane.rotation.x = 0.045;
@@ -140,6 +155,7 @@ export function createReference() {
     154,
   );
   for (const y of [400, 1120]) {
+    const grille = y === 400 ? parts.grille : parts.topGrille;
     for (const x of [-583, 49]) box(grille, dark, x, y, 198, 16, 714, 34);
     for (const dy of [-350, 350]) box(grille, shell, -267, y + dy, 198, 623, 14, 34);
     for (let j = -16; j <= 16; j++) box(grille, dark, -267, y + j * 21, 207, 620, 7, 13).rotation.x = 0.32;
@@ -152,7 +168,7 @@ export function createReference() {
   for (const x of [133, 340]) box(panel, dark, x, 506, 214, 11, 804, 2);
   for (const y of [104, 908]) box(panel, dark, 236, y, 214, 211, 8, 2);
   box(panel, dark, 504, 606, 214, 98, 42, 2);
-  box(panel, edge, 504, 614, 215, 82, 6, 1);
+  box(panel, new T.MeshBasicMaterial({ color: 0xd6ff67 }), 504, 614, 215, 82, 6, 1);
   for (const x of [82, 563]) for (const y of [70, 1450, 760]) fastener(panel, x, y, 214);
   for (const z of [-170, 8, 165]) box(panel, dark, 600, 760, z, 1, 1420, 3);
   for (const y of [68, 763, 1450])
@@ -160,6 +176,11 @@ export function createReference() {
       const rivet = cylinder(panel, edge, 600, y, z, 6, 2);
       rivet.rotation.z = Math.PI / 2;
     }
+  // Folded seams pick up a rim of light as the front rotates away.
+  box(panel, edge, 598, 762, 202, 3, 1428, 6);
+  box(panel, dark, 326, 1477, 214, 532, 5, 1);
+  box(panel, edge, 326, 49, 213, 532, 3, 1);
+  box(lid, dark, 0, 1486, 214, 1198, 5, 1);
   box(casing, edge, 323, 1290, -42, 479, 310, 244);
   box(casing, dark, 336, 1260, 89, 372, 162, 20);
   for (let i = 0; i < 8; i++) {
