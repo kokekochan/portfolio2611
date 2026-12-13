@@ -95,7 +95,7 @@ function nameplateTexture(model) {
   return texture;
 }
 
-export function createProductModel(model = 'HW-09') {
+export function createProductModel(model = 'HW-09', { internals = false } = {}) {
   const product = new THREE.Group();
   product.name = `Hochwald ${model}`;
   const paint = new THREE.MeshPhysicalMaterial({
@@ -148,16 +148,17 @@ export function createProductModel(model = 'HW-09') {
   });
   for (let i = 0; i < 7; i++) {
     const blade = addMesh(rotor, bladeGeometry, machined);
+    blade.scale.set(1.32, 1.32, 1);
     blade.rotation.z = i * Math.PI * 2 / 7;
   }
   addMesh(rotor, new THREE.CylinderGeometry(.115, .115, .09, 40), steel, [0, 0, .035], [Math.PI / 2, 0, 0]);
   product.add(rotor);
 
   // Fine ventilation louvers and recessed shadow gaps.
-  addMesh(product, roundedBox(.76, 1.55, .035, .025), black, [.61, 1.53, .6]);
+  addMesh(product, roundedBox(.76, 1.55, .035, .025), black, [.67, 1.53, .6]);
   for (let i = 0; i < 13; i++) {
     const y = .84 + i * .112;
-    const slat = addMesh(product, roundedBox(.7, .035, .055, .012), i % 2 ? machined : steel, [.61, y, .64]);
+    const slat = addMesh(product, roundedBox(.7, .035, .055, .012), i % 2 ? machined : steel, [.67, y, .64]);
     slat.rotation.x = -.16;
   }
 
@@ -201,6 +202,77 @@ export function createProductModel(model = 'HW-09') {
     return 'sensor';
   };
   directChildren.forEach((child, index) => parts[partForIndex(index)].attach(child));
+  // Guard stays fixed while the rotor spins. Keep each subassembly with its exploded part.
+  const guard = new THREE.Group();
+  guard.position.set(-.4, 1.67, .78);
+  parts.fan.add(guard);
+  const graphite = new THREE.MeshStandardMaterial({ color: 0x45534e, roughness: .42, metalness: .65 });
+  for (let i = 0; i < 10; i++) {
+    addMesh(guard, new THREE.TorusGeometry(.165 + .051*i, .006, 5, 64), graphite);
+  }
+  for (let i = 0; i < 6; i++) {
+    const spoke = addMesh(guard, new THREE.BoxGeometry(1.24, .012, .012), graphite, [0,0,-.013]);
+    spoke.rotation.z = Math.PI*i/6;
+  }
+  addMesh(guard, new THREE.CylinderGeometry(.13,.14,.045,48), paintDark, [0,0,.012], [Math.PI/2,0,0]);
+  addMesh(guard, new THREE.TorusGeometry(.115,.004,6,48), steel, [0,0,.036]);
+  const signal = new THREE.MeshBasicMaterial({color:0xdfff4f});
+  addMesh(guard, new THREE.BoxGeometry(.091,.012,.01), signal, [0,0,.037]);
+  addMesh(parts.fan, new THREE.CylinderGeometry(.63,.63,.13,64,1,true), graphite,
+    [-.4,1.67,.702], [Math.PI/2,0,0]);
+
+  // Recessed fin banks on both sides, with bracing and a rear service manifold.
+  for (const side of [-1,1]) {
+    addMesh(parts.casing, roundedBox(.03,1.94,.83,.01), black, [side*1.12,1.47,0]);
+    for (let i=0; i<21; i++) {
+      addMesh(parts.casing, new THREE.BoxGeometry(.05,1.87,.014), machined,
+        [side*1.14,1.47,(i-10)*.038], [0,.38,0]);
+    }
+    for (const y of [.51,1.47,2.43]) {
+      addMesh(parts.casing, new THREE.BoxGeometry(.046,.032,.88), machined, [side*1.15,y,0]);
+    }
+  }
+  const copper = new THREE.MeshStandardMaterial({color:0xcf8351,metalness:.78,roughness:.32});
+  for (const x of [-.67,-.32]) {
+    const pipe = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(x,1.97,-.51), new THREE.Vector3(x,1.91,-.64),
+      new THREE.Vector3(x,.79,-.64), new THREE.Vector3(x,.73,-.84)
+    ]);
+    addMesh(parts.casing, new THREE.TubeGeometry(pipe,32,.039,12), copper);
+    addMesh(parts.casing, new THREE.CylinderGeometry(.08,.08,.105,6), steel,[x,.73,-.83],[Math.PI/2,0,0]);
+    addMesh(parts.casing, new THREE.CircleGeometry(.046,24), black,[x,.73,-.884],[0,Math.PI,0]);
+  }
+  addMesh(parts.service, roundedBox(1.05,.48,.04,.025), paint, [-.39,.67,.67]);
+  for (let i=0; i<5; i++) {
+    addMesh(parts.service, new THREE.BoxGeometry(.76,.022,.018), black, [-.39,.55+i*.06,.71]);
+  }
+  for (const x of [-.62,.62]) {
+    addMesh(parts.mounting, roundedBox(.56,.042,.98,.014), graphite,[x,.023,0]);
+  }
+  // Only inspection views need hidden geometry. The casing moves back to expose it.
+  if (internals) {
+    const core = new THREE.Group();
+    parts.core = core;
+    product.add(core);
+    addMesh(core, new THREE.CylinderGeometry(.235,.235,.89,32), graphite, [-.42,.97,.26]);
+    addMesh(core, new THREE.SphereGeometry(.235,32,12,0,Math.PI*2,0,Math.PI/2), graphite, [-.42,1.415,.26]);
+    for (const y of [.53,.65,1.4]) {
+      addMesh(core, new THREE.CylinderGeometry(.248,.248,.041,32), steel, [-.42,y,.26]);
+    }
+    for (let i=0; i<12; i++) {
+      addMesh(core, new THREE.BoxGeometry(.49,.044,.32), machined, [.5,.63+i*.075,.25]);
+    }
+    for (const [x,y] of [[-.42,2.14],[-.17,1.9]]) {
+      const end = x + .8;
+      const path = new THREE.CatmullRomCurve3([
+        new THREE.Vector3(-.42,1.28,.26), new THREE.Vector3(x,1.62,.26),
+        new THREE.Vector3(x,y-.13,.26), new THREE.Vector3(x+.13,y,.26),
+        new THREE.Vector3(end-.13,y,.26), new THREE.Vector3(end,y-.13,.26),
+        new THREE.Vector3(end,1.44,.26)
+      ]);
+      addMesh(core, new THREE.TubeGeometry(path,40,.036,10), copper);
+    }
+  }
   product.userData.parts = parts;
   product.userData.fanRotor = rotor;
   return product;

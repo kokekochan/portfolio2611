@@ -40,7 +40,7 @@ updateHeader();
 
 const menuToggle = document.querySelector('.menu-toggle');
 const navigation = document.getElementById('site-nav');
-const mobileNavigation = matchMedia('(max-width: 767px)');
+const mobileNavigation = matchMedia('(max-width: 940px)');
 let navigationOpen = false;
 
 function setNavigation(open) {

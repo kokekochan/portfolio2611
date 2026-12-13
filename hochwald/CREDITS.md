@@ -59,7 +59,7 @@ Die Fotos werden mit einer gemeinsamen Farbfilterung in die Bildsprache der Seit
 - **Plus Jakarta Sans** von Google Fonts, SIL Open Font License 1.1.
 - **JetBrains Mono** von Google Fonts, SIL Open Font License 1.1.
 
-Die Schriften werden über Google Fonts geladen. Beim Abruf können technisch notwendige Verbindungsdaten durch Google verarbeitet werden; es werden keine eigenen Tracking-Dienste eingesetzt.
+Die lateinischen variablen Schriften werden lokal geladen (Fontsource 5.3.1). Lizenztexte liegen in assets/fonts/.
 
 ## Bibliotheken
 

@@ -201,7 +201,7 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
     if (solidRoot) disposeTree(solidRoot);
     if (blueprintRoot) disposeTree(blueprintRoot);
 
-    const source = createProductModel(name);
+    const source = createProductModel(name, { internals: true });
     solidRoot = source;
     solidParts = source.userData.parts || {};
     scene.add(solidRoot);
@@ -260,6 +260,7 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
     }
     const slider = shell.querySelector('[data-blueprint-explode-range]');
     if (slider) slider.value = String(Math.round(explodeTarget * 100));
+    if (reduced) render();
   }
 
   function applyExplosion() {
@@ -397,18 +398,14 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
   shell.querySelectorAll('[data-blueprint-model]').forEach((button) => {
     button.addEventListener('click', () => {
       if (MODEL_NAMES.includes(button.dataset.blueprintModel)) buildModel(button.dataset.blueprintModel);
+      if (reduced) render();
     });
   });
   shell.querySelector('[data-blueprint-explode]')?.addEventListener('click', () => {
     setExplode(explodeTarget > .5 ? 0 : .9);
   });
   shell.querySelector('[data-blueprint-explode-range]')?.addEventListener('input', (event) => {
-    explodeTarget = Number(event.target.value) / 100;
-    const button = shell.querySelector('[data-blueprint-explode]');
-    if (button) {
-      button.setAttribute('aria-pressed', String(explodeTarget > .5));
-      button.textContent = explodeTarget > .5 ? 'Zusammenbau' : 'Explosionsansicht';
-    }
+    setExplode(Number(event.target.value) / 100);
   });
   canvas.addEventListener('pointermove', pointerMove, { passive: true });
   canvas.addEventListener('pointerleave', pointerLeave, { passive: true });

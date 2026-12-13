@@ -7,9 +7,6 @@
 <meta name="description" content="Hochwald Wärmetechnik: Luft-Wasser-Wärmepumpen für Sanierung und Neubau. Technische Konzeptstudie mit interaktivem CAD-Kreislauf und offener Kostenrechnung.">
 <link rel="icon" type="image/svg+xml" href="assets/brand/hochwald-mark-dark.svg">
 <link rel="icon" type="image/svg+xml" href="assets/brand/hochwald-mark.svg" media="(prefers-color-scheme: dark)">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400&family=Plus+Jakarta+Sans:wght@200;300;400;500&display=swap" rel="stylesheet">
 <link rel="preload" as="image" type="image/webp" href="assets/stock/forest-hero-1216.webp" imagesrcset="assets/stock/forest-hero-768.webp 768w, assets/stock/forest-hero-1216.webp 1216w" imagesizes="100vw">
 <link rel="stylesheet" href="assets/css/main.css">
 <script>
@@ -44,7 +41,7 @@
       <a href="#ersparnis">Ersparnis</a>
       <a href="#modelle">Modelle</a>
       <a href="#fachpartner">Für Fachpartner</a>
-      <a class="nav__cta" href="#kontakt"><i class="signal-dot" aria-hidden="true"></i>Anfrage</a>
+      <a class="nav__cta" href="#kontakt"><i class="signal-dot" aria-hidden="true"></i>Demo-Anfrage</a>
     </nav>
   </div>
 </header>
@@ -68,28 +65,27 @@
     </div>
     <div class="hero__scrim" aria-hidden="true"></div>
     <div class="hero__mist" aria-hidden="true"></div>
-    <svg class="hero__branches" data-cinema-foreground viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-      <g fill="#06110c">
-        <path d="M0 0h212c-24 84-30 162-20 248-42-26-89-37-142-30 33 16 59 39 80 70-47-18-96-20-149-3l104 53c-47-4-93 5-139 28l97 8c-43 14-76 37-101 70l90-28c-34 23-53 54-57 94l76-67c-20 34-24 72-14 112l45-96c-7 42-2 84 17 126l8-142c23 56 56 97 99 126l-56-111c22 25 49 38 80 42l-72-30c25 5 50 2 75-10l-76-8c21-10 41-25 59-45l-71 4c14-16 23-34 27-54l-51 29c-1-24 3-47 13-69Z"/>
-        <path d="M1600 0h-156c18 82 22 158 10 238 40-28 86-41 139-37-33 16-59 40-78 72 45-17 93-18 144-2l-99 54c46-4 89 6 131 30l-91 8c40 16 69 40 90 72l-83-29c31 25 48 58 50 99l-72-68c18 35 21 73 10 113l-41-95c5 43 0 84-15 125l-9-141c-21 55-52 96-93 124l52-110c-20 24-45 37-75 40l68-31c-24 4-47 1-70-11l71-8c-19-10-38-25-55-45l66 4c-13-16-21-34-25-54l47 29c0-24-4-47-14-69Z"/>
-      </g>
-    </svg>
-
+    <a class="showpiece" href="#blaupause" aria-label="HW-09 in der interaktiven Blaupause ansehen">
+      <img src="assets/product/hw-09-studio.webp" width="1500" height="1600" fetchpriority="high" alt="Graphitgrüne Hochwald HW-09 mit Axialventilator">
+      <span>HW-09 <b>↗</b> Blaupause</span>
+    </a>
+    <div class="hero-copy">
     <div class="hero__content" data-cinema-content>
-      <p class="hero__eyebrow"><span class="signal-dot" aria-hidden="true"></span>HW-Serie · R290 Monoblock · Bis 75 °C Vorlauf</p>
+      <p class="hero__eyebrow"><span class="signal-dot" aria-hidden="true"></span>Luft-Wasser-Wärmepumpe · Konzept</p>
       <h1 id="hero-title"><span>Wärme aus</span><span>der Umgebung.</span></h1>
-      <p class="hero__lead">Entwickelt für Sanierung und Neubau. Flüsterleiser Betrieb bis −25 °C Außentemperatur – förderfähig nach BEG.</p>
+      <p class="hero__lead">Die HW-Serie nutzt Außenluft zum Heizen. Vergleichen Sie die laufenden Kosten mit Ihrer Gas- oder Ölheizung.</p>
     </div>
 
     <div class="hero__ctas">
-      <a class="button button--primary" href="#kontakt">
+      <a class="button button--primary" href="#rechner">
         <span class="button__flag" aria-hidden="true"><i></i><i></i><i></i></span>
         <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><circle cx="7" cy="7" r="5.75" stroke="currentColor"></circle><path d="M5.5 4.5 9 7l-3.5 2.5" stroke="currentColor" stroke-width="1"></path></svg>
-        Heizlast &amp; Förderung prüfen
+        Ersparnis berechnen
       </a>
-      <a class="text-link" href="#technik">Technik entdecken →</a>
+      <a class="text-link" href="#modelle">Modelle in 3D →</a>
     </div>
 
+    </div>
     <div class="hero__controls">
       <button class="motion-toggle" type="button" data-motion-toggle data-paused="false">
         <svg class="motion-toggle__pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 1v8M8 1v8" stroke="currentColor"></path></svg>
@@ -270,7 +266,7 @@
         </div>
       </div>
 
-      <div class="calculator rv">
+      <div class="calculator rv" id="rechner">
         <form class="calc-controls" id="calc-form">
           <div class="field">
             <div class="field__top"><label for="area">Wohnfläche</label><output id="area-output" for="area">160 m²</output></div>
@@ -281,7 +277,7 @@
             <legend>Heizung heute</legend>
             <div class="segmented">
               <label><input type="radio" name="fuel" value="gas" checked><span>Gas</span></label>
-              <label><input type="radio" name="fuel" value="oil"><span>Öl</span></label></label>
+              <label><input type="radio" name="fuel" value="oil"><span>Öl</span></label>
             </div>
           </fieldset>
           <div class="field">
@@ -372,11 +368,11 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
     <div class="wrap partner-strip rv">
       <div>
         <p class="kicker">Für Fachpartner</p>
-        <h2 id="partner-title">Planung trifft auf Werkskundendienst.</h2>
+        <h2 id="partner-title">Die HW-Serie im Detail.</h2>
       </div>
       <div>
-        <p>Hydraulikschemata, Planungsunterlagen &amp; Werkskundendienst</p>
-        <a class="text-link" href="#kontakt">Unterlagen anfragen →</a>
+        <p>Vergleichen Sie die Leistung bei A7/W35 und prüfen Sie die Baugruppen in der Explosionsansicht. Die Konzeptdaten sind keine Auslegungsgrundlage.</p>
+        <div class="partner-links"><a class="text-link" href="#daten">Daten vergleichen →</a><a class="text-link" href="#blaupause">Blaupause öffnen →</a></div>
       </div>
     </div>
   </section>
@@ -456,7 +452,7 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
           <div class="blueprint-viewport blueprint-only" data-viewport="side"><span>SEITENANSICHT</span></div>
           <div class="blueprint-viewport blueprint-only" data-viewport="top"><span>DRAUFSICHT</span></div>
 
-          <div class="blueprint-controls blueprint-only">
+          <div class="blueprint-controls">
             <button type="button" data-blueprint-explode aria-pressed="false">Explosionsansicht</button>
             <label>Explosionsgrad <input type="range" min="0" max="100" value="0" data-blueprint-explode-range></label>
           </div>
@@ -466,14 +462,14 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
             <div><span>MODELL</span><strong data-blueprint-title>HW-09</strong></div>
             <div><span>DARSTELLUNG</span><strong>SCHEMA</strong></div>
             <div><span>BLATT</span><strong>01 / 03</strong></div>
-            <p>Technische Illustration · keine Fertigungszeichnung</p>
+            <p>Schematisch · nicht maßstabsgetreu</p>
           </div>
         </div>
       </div>
 
       <p class="fine model-hint">Produktkarten: 360° drehen. Blaupause: Explosionsansicht und technische Projektionen.</p>
 
-      <div class="sheet rv">
+      <div class="sheet rv" id="daten">
         <div class="sheet__head"><h3>Technische Daten</h3><span class="mono-note">HW-SERIE · KONZEPTDATEN</span></div>
         <div class="tablewrap" tabindex="0" role="region" aria-label="Datenblatt, horizontal scrollbar">
           <table>
