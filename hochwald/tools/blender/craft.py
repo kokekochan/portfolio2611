@@ -225,14 +225,14 @@ def lathe(g,n,m,p,profile,axis='z',k=None,b=0,hollow=False,fine=False):
 
 
 def cyl(g,n,m,p,r,h,axis='z',b=.6,k=None,fine=True):
-    k=k or (detail(64,36,20) if r>=45 else detail(32,16,10))
-    return lathe(g,n,m,p,[(-h/2,r),(h/2,r)],axis,k,b,False,fine)
+    k=k or (detail(64,48,28) if r>=45 else detail(32,20,12))
+    return lathe(g,n,m,p,[(-h/2,r),(h/2,r)],axis,k,b,False,fine and (r<9 or MOBILE))
 
 
 def ring(g,n,m,p,r,thick,depth,axis='y',b=.5,k=None,fine=True):
-    k=k or (detail(160,84,54) if r>100 else detail(50,22,12))
+    k=k or (detail(160,112,72) if r>100 else detail(50,32,16))
     h=depth/2
-    return lathe(g,n,m,p,[(-h,r),(h,r),(h,r-thick),(-h,r-thick)],axis,k,b,True,fine)
+    return lathe(g,n,m,p,[(-h,r),(h,r),(h,r-thick),(-h,r-thick)],axis,k,b,True,fine and (r<25 or MOBILE))
 
 
 def segment(g,n,m,a,z,r,k=None):

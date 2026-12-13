@@ -45,7 +45,7 @@ def front():
     for x in (144,471):
         fastener(g,(x,-213,942),'z',0)
     # A blank, unprinted area in place of any trademark or data plate.
-    rounded(g,'Neutrale Fläche','coat',(428,-225.5,887),(90,21,1.25),3,'-y',.45)
+    rounded(g,'Neutrale Fläche','coat',(428,-224.9,887),(90,21,.55),3,'-y',.45)
     for x in (107,507):
         box('frame','Schattenfuge','gasket',(x,-218,492.5),(5,5,898),.8,fine=True)
 
@@ -55,8 +55,8 @@ def outlet():
     x0,z0=FAN_X,FAN_Z
     # Open a circular field through the horizontal ribs. Preserve the island at the hub.
     x1,x2=-506.5,107
-    box(g,'Rücklage','gasket',(-200,-194,135),(611,2,172),1, fine=True)
-    box(g,'Rücklage','gasket',(-200,-194,858),(611,2,161),1, fine=True)
+    box(g,'Rücklage','gasket',(-200,-194,146),(611,2,205),1, fine=True)
+    box(g,'Rücklage','gasket',(-200,-194,855),(611,2,176),1, fine=True)
     for i in range(24):
         lo,hi=45.4+37.5*i,45.4+37.5*i+32
         hi=min(hi,941)

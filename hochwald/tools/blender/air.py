@@ -85,7 +85,10 @@ def evaporator():
     anchor(g,(-168,142,454))
     # 384 repeats at 1.8 mm. Linked foil geometry in Cycles, a normal tile for GL.
     if STUDIO:
-        foil=box(g,'Lamellenpaket · 1,8 mm','fins',(-510,174,457),(.32,79,813),0)
+        # A corrugated foil blocks straight sight lines while preserving the air channels.
+        wave=[(1.6*sin(i*pi/2),-39.5+79*i/12) for i in range(13)]
+        poly=wave+[(x+.23,y) for x,y in reversed(wave)]
+        foil=extrude(g,'Lamellenpaket · 1,8 mm','fins',(-509,174,457),poly,813)
         mod=foil.modifiers.new('Lamellenraster','ARRAY')
         mod.count=384
         mod.use_relative_offset=False

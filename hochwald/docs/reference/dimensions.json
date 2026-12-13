@@ -1,0 +1,145 @@
+{
+  "level": "studio",
+  "axes": "x right, y rear, z up, mm",
+  "housing": [
+    [
+      -550.0,
+      -225.5,
+      43.5
+    ],
+    [
+      550.0,
+      225.0,
+      965.0001
+    ]
+  ],
+  "overall": [
+    [
+      -553.25,
+      -261.0,
+      0.0
+    ],
+    [
+      553.25,
+      266.0,
+      965.0001
+    ]
+  ],
+  "measurements": {
+    "width": {
+      "expected": 1100,
+      "mm": 1100.0,
+      "deviationPct": 0.0
+    },
+    "height": {
+      "expected": 965,
+      "mm": 965.0,
+      "deviationPct": 1e-05
+    },
+    "depth": {
+      "expected": 450,
+      "mm": 450.5,
+      "deviationPct": 0.11111
+    },
+    "rear_extension": {
+      "expected": 41,
+      "mm": 41.0,
+      "deviationPct": 8e-05
+    },
+    "rail_pitch": {
+      "expected": 740,
+      "mm": 740.0,
+      "deviationPct": 0.0
+    },
+    "edge_to_rail": {
+      "expected": 180,
+      "mm": 180.0,
+      "deviationPct": 0.0
+    },
+    "large_mount_pitch": {
+      "expected": 477,
+      "mm": 477.0,
+      "deviationPct": 1e-05
+    },
+    "small_mount_pitch": {
+      "expected": 360,
+      "mm": 360.0,
+      "deviationPct": 0.0
+    },
+    "drain_offset_x": {
+      "expected": 270,
+      "mm": 270.0,
+      "deviationPct": 0.0
+    },
+    "drain_offset_y": {
+      "expected": 106,
+      "mm": 106.0,
+      "deviationPct": 1e-05
+    },
+    "pipe_height": {
+      "expected": 122,
+      "mm": 122.0,
+      "deviationPct": 1e-05
+    },
+    "return_height": {
+      "expected": 122,
+      "mm": 122.0,
+      "deviationPct": 1e-05
+    },
+    "pipe_offset": {
+      "expected": 26,
+      "mm": 26.0,
+      "deviationPct": 9e-05
+    },
+    "pipe_pitch": {
+      "expected": 90,
+      "mm": 90.0,
+      "deviationPct": 0.0
+    }
+  },
+  "triangles": 460214,
+  "groups": {
+    "frame": 39640,
+    "lid": 2512,
+    "fix01": 1912,
+    "fix02": 1912,
+    "right": 1068,
+    "fix03": 1912,
+    "fix04": 1912,
+    "front": 968,
+    "fix05": 1912,
+    "fix06": 1912,
+    "grille": 74152,
+    "fix07": 1912,
+    "fix08": 1912,
+    "fix09": 1912,
+    "fix10": 1912,
+    "fix11": 1912,
+    "fix12": 1912,
+    "fix13": 1912,
+    "fix14": 1912,
+    "left": 1068,
+    "fix15": 1912,
+    "fix16": 1912,
+    "evap": 60032,
+    "shroud": 18168,
+    "fan": 11754,
+    "motor": 12056,
+    "compressor": 16072,
+    "jacket": 3356,
+    "collector": 6916,
+    "separator": 6916,
+    "exchanger": 30172,
+    "reverse": 9708,
+    "expansion": 6288,
+    "pipes": 38600,
+    "sensors": 9344,
+    "pump": 7336,
+    "water": 9364,
+    "electronics": 3532,
+    "hmu": 20992,
+    "installer": 16032,
+    "inverter": 14560,
+    "loom": 9016
+  }
+}

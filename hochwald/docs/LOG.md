@@ -10,3 +10,8 @@
 
 - The current manual and family photos are private. The old March URL is unavailable. Corrected the Annex E pages, casing finish and rear port geometry in docs/reference/. No true top drawing exists in section 5.3. Check plan dimensions against the underside.
 - Reviewed timestamped frame samples from the seven starting references and eleven further product sites. See docs/BENCHMARK.md, including access limits. While the browser ran, built the casing and measured air path, then the compressor, water and control assemblies.
+
+## 13 December 2026 · Assembly
+
+- Saved the procedural assembly locally in `_work/hochwald.blend`. The Cycles model has 460,214 triangles, including the corrugated fin array. Measured 14 lengths on the evaluated geometry. The worst difference was 0.5 mm at the hub.
+- Checked all five orthographic silhouettes. Separate public dimension overlays from the private manual comparisons. Pulled the front panel farther along the removal axis to reveal the impeller in the spread view.
