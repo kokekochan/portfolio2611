@@ -70,3 +70,11 @@ Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.m
 - Lenis 1.1.20, MIT.
 
 Das interaktive Produktmodell, die Nebel-Shader und die Diagramme werden im Browser erzeugt. Die Hero-Bewegung verwendet die vorhandene Pexels-Nebelaufnahme; die übrigen Fotografien sind reale Stockbilder.
+
+## Explosionsstudie am Seitenanfang
+
+[Panasonic Aquarea, Manuale d’installazione, WH-WXG09ME8 / WH-WXG12ME8 / WH-WXG16ME8, italienische Ausgabe, öffentliche PDF-Kopie](https://raw.githubusercontent.com/fedepasi/aquarea-assistant/519a6cd5b15044d3d93be80afdad903bc96170f7/tmp/7e0ff8df_it.pdf#page=8)
+
+- S. 8, Maßzeichnung und Hauptkomponenten. B × H × T 1200 × 1520 × 430 mm ohne Anschlussüberstand, Fußabstand 829 mm, Anschlusshöhen 159 und 451 mm.
+- S. 11 und 17, geteilte Ausblasgitter und Frontplatte.
+- Eigene 3D-Illustration in assets/js/aquarea.js. Nicht bemaßte Details, Leitungen, Farben und Bewegungswege sind schematisch. Die Abfolge dient der Darstellung, nicht der Wartung. Die Hochwald-Modelle sind unabhängige fiktive Entwürfe.

@@ -1,16 +1,7 @@
 import * as THREE from 'three';
-import { createProductModel, createStudioEnvironment } from './product-model.js';
+import { createStudioEnvironment } from './product-model.js';
 
-const PART_DIRECTIONS = {
-  casing: [0, 0, -.72],
-  frame: [0, 0, .42],
-  fan: [-1.05, 0, .82],
-  louvers: [1.05, 0, .58],
-  service: [.85, -.18, .82],
-  mounting: [0, -.34, .15],
-  sensor: [.35, .18, 1],
-};
-const MODEL_NAMES = ['HW-06', 'HW-09', 'HW-12'];
+import { createReference, scale, travel } from './aquarea.js';
 
 function createBlueprintModel(source) {
   const root = new THREE.Group();
@@ -107,9 +98,9 @@ function dimension(a, b, label, offset = new THREE.Vector3()) {
 
 function createDimensionGroup() {
   const group = new THREE.Group();
-  group.add(dimension(new THREE.Vector3(-1.55, 0, 0), new THREE.Vector3(-1.55, 2.7, 0), 'H', new THREE.Vector3(-.32, 0, 0)));
-  group.add(dimension(new THREE.Vector3(-1.18, -.28, 0), new THREE.Vector3(1.18, -.28, 0), 'B', new THREE.Vector3(0, -.24, 0)));
-  group.add(dimension(new THREE.Vector3(1.45, 0, -.62), new THREE.Vector3(1.45, 0, .62), 'T', new THREE.Vector3(.3, 0, 0)));
+  group.add(dimension(new THREE.Vector3(-1.55, 0, 0), new THREE.Vector3(-1.55, 1520 * scale, 0), 'H', new THREE.Vector3(-.32, 0, 0)));
+  group.add(dimension(new THREE.Vector3(-600 * scale, -.28, 0), new THREE.Vector3(600 * scale, -.28, 0), 'B', new THREE.Vector3(0, -.24, 0)));
+  group.add(dimension(new THREE.Vector3(1.45, 0, -215 * scale), new THREE.Vector3(1.45, 0, 215 * scale), 'T', new THREE.Vector3(.3, 0, 0)));
   return group;
 }
 
@@ -186,7 +177,7 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
   let blueprintParts = {};
   let lineMaterials = [];
   let lineGeometries = [];
-  let modelName = 'HW-09';
+  const modelName = 'WH-WXG09ME8';
   let view = 'blueprint';
   let explodeTarget = 0;
   let explodeCurrent = 0;
@@ -195,13 +186,8 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
   let visible = true;
   let raf = 0;
 
-  function buildModel(name) {
-    if (solidRoot) scene.remove(solidRoot);
-    if (blueprintRoot) scene.remove(blueprintRoot);
-    if (solidRoot) disposeTree(solidRoot);
-    if (blueprintRoot) disposeTree(blueprintRoot);
-
-    const source = createProductModel(name, { internals: true });
+  function buildModel() {
+    const source = createReference();
     solidRoot = source;
     solidParts = source.userData.parts || {};
     scene.add(solidRoot);
@@ -211,11 +197,11 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
     lineMaterials = blueprint.lineMaterials;
     lineGeometries = blueprint.lineGeometries;
     scene.add(blueprintRoot);
-    modelName = name;
+
     reveal = 0;
     revealTarget = 1;
     applyVisibility();
-    updateModelButtons();
+
   }
 
   function applyVisibility() {
@@ -228,14 +214,6 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
     shell.querySelectorAll('.blueprint-only').forEach((element) => {
       element.hidden = !blueprintOnly;
     });
-  }
-
-  function updateModelButtons() {
-    shell.querySelectorAll('[data-blueprint-model]').forEach((button) => {
-      button.setAttribute('aria-pressed', String(button.dataset.blueprintModel === modelName));
-    });
-    const title = shell.querySelector('[data-blueprint-title]');
-    if (title) title.textContent = modelName;
   }
 
   function setView(next) {
@@ -266,11 +244,11 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
   function applyExplosion() {
     for (const parts of [solidParts, blueprintParts]) {
       for (const [name, group] of Object.entries(parts)) {
-        const direction = PART_DIRECTIONS[name] || [0, 0, 0];
+        const direction = travel[name];
         group.position.set(
-          direction[0] * explodeCurrent,
-          direction[1] * explodeCurrent,
-          direction[2] * explodeCurrent,
+          direction[0] * scale * explodeCurrent,
+          direction[1] * scale * explodeCurrent,
+          direction[2] * scale * explodeCurrent,
         );
       }
     }
@@ -329,7 +307,7 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
     }
 
     const aspect = width / height;
-    const frustum = 4.6 + explodeCurrent * 1.3;
+    const frustum = Math.max(4.4 + explodeCurrent, (3.4 + 3.55 * explodeCurrent) / aspect);
     mainCamera.position.set(
       mainBase.x + pointerX * .24,
       mainBase.y + pointerY * .16,
@@ -395,12 +373,6 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
   shell.querySelectorAll('[data-blueprint-view]').forEach((button) => {
     button.addEventListener('click', () => setView(button.dataset.blueprintView));
   });
-  shell.querySelectorAll('[data-blueprint-model]').forEach((button) => {
-    button.addEventListener('click', () => {
-      if (MODEL_NAMES.includes(button.dataset.blueprintModel)) buildModel(button.dataset.blueprintModel);
-      if (reduced) render();
-    });
-  });
   shell.querySelector('[data-blueprint-explode]')?.addEventListener('click', () => {
     setExplode(explodeTarget > .5 ? 0 : .9);
   });
@@ -418,17 +390,12 @@ export function initBlueprint({ canvas, shell, reduced = false } = {}) {
     sync();
   }, { rootMargin: '30% 0px' });
   visibility.observe(shell);
-  buildModel('HW-09');
+  buildModel();
   setView('blueprint');
   resize();
   sync();
 
   return {
-    setModel(name) {
-      if (!MODEL_NAMES.includes(name) || name === modelName) return;
-      buildModel(name);
-      if (reduced) render();
-    },
     setView(mode) {
       setView(mode);
     },

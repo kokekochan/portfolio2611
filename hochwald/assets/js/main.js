@@ -90,7 +90,7 @@ const temperatures = {
 let scene = null;
 let unitPreview = null;
 let blueprint = null;
-let pendingBlueprintModel = null;
+
 let heatStep = 0;
 let buildingMode = 'neubau';
 let sceneScrollProgress = 0;
@@ -238,44 +238,34 @@ if (sceneRoot && 'IntersectionObserver' in window) {
   startScene();
 }
 
-// Model previews load only when the model chapter approaches the viewport.
-const models = document.getElementById('modelle');
-if (models) {
-  const previewObserver = new IntersectionObserver((entries) => {
-    if (!entries.some((entry) => entry.isIntersecting)) return;
-    previewObserver.disconnect();
-    Promise.all([
-      import('./unit-preview.js').then(({ initProductStudio }) => {
-        unitPreview = initProductStudio({ reduced });
-        window.__hochwald.unitPreview = unitPreview;
-      }),
-      import('./blueprint.js').then(({ initBlueprint }) => {
-        blueprint = initBlueprint({
-          canvas: document.getElementById('blueprint-canvas'),
-          shell: document.querySelector('[data-blueprint]'),
-          reduced,
-        });
-        if (blueprint) {
-          if (pendingBlueprintModel) blueprint.setModel(pendingBlueprintModel);
-          blueprint.setView('blueprint');
-          window.__hochwald.blueprint = blueprint;
-        }
-      }),
-    ]).catch((error) => console.warn('Product visualization unavailable:', error));
-  }, { rootMargin: '80% 0px' });
-  previewObserver.observe(models);
+// Keep the documented reference separate from the fictional product cards.
+function whenNear(element, load) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    load().catch(error => console.warn('Product visualization unavailable:', error));
+  }, { rootMargin: '55% 0px' });
+  observer.observe(element);
 }
-
-document.querySelectorAll('[data-blueprint-open]').forEach((button) => {
-  button.addEventListener('click', () => {
-    const model = button.dataset.blueprintOpen;
-    pendingBlueprintModel = model;
-    if (blueprint) {
-      blueprint.setModel(model);
-      blueprint.setView('blueprint');
-    }
-    document.getElementById('blaupause')?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' });
+whenNear(document.getElementById('modelle'), async () => {
+  const { initProductStudio } = await import('./unit-preview.js');
+  unitPreview = initProductStudio({ reduced });
+  window.__hochwald.unitPreview = unitPreview;
+});
+whenNear(document.getElementById('blaupause'), async () => {
+  const { initBlueprint } = await import('./blueprint.js');
+  blueprint = initBlueprint({
+    canvas: document.getElementById('blueprint-canvas'),
+    shell: document.querySelector('[data-blueprint]'),
+    reduced,
   });
+  if (!blueprint) {
+    const fallback = new Image();
+    fallback.src = 'assets/product/step-4.webp';
+    fallback.alt = 'Explosionsansicht mit Gitter, Ventilatoren, Hydraulik, Anschlusskasten und Frontplatte';
+    document.querySelector('[data-blueprint]').replaceChildren(fallback);
+  }
+  window.__hochwald.blueprint = blueprint;
 });
 
 // Form demo.
