@@ -110,10 +110,11 @@ const runtime = [
   'assets/vendor/three-MIT.txt',
   'assets/vendor/LICENSES.md',
   'assets/vendor/lenis-MIT.txt',
-  ...['main', 'calculator', 'charts', 'teardown', 'studio', 'lighting', 'aquarea'].map(
+  ...['main', 'calculator', 'charts', 'teardown', 'studio', 'lighting', 'aquarea', 'airflow'].map(
     (name) => 'assets/js/' + name + '.js',
   ),
   ...[
+    'hochnebel',
     'waldhaus-760',
     'waldhaus-1100',
     'waldhaus-1860',

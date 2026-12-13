@@ -8,7 +8,7 @@ const money = (value) => euro.format(value);
 
 for (const icon of $$('[data-icon]')) {
   const name = icon.dataset.icon;
-  const symbol = ['ne', 'down', 'left'].includes(name) ? 'arrow' : name;
+  const symbol = ['ne', 'up', 'down', 'left'].includes(name) ? 'arrow' : name;
   icon.setAttribute('aria-hidden', 'true');
   icon.innerHTML = '<svg viewBox="0 0 24 24"><use href="#' + symbol + '"/></svg>';
 }

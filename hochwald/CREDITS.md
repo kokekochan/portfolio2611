@@ -78,6 +78,6 @@ Die vollständigen Hinweise und Lizenztexte stehen in [`assets/vendor/LICENSES.m
 
 ## Bildgestaltung und Interaktion
 
-Das Waldhaus im Abendlicht (waldhaus) und die Architekturminiatur (standort) wurden für diese Konzeptstudie mit OpenAI-Bildgenerierung erstellt. Sie zeigen keine Kundenprojekte. Fensterpositionen, Abstände und Beleuchtung dienen der Veranschaulichung. Die fünf Ersatzansichten stammen aus dem eigenen Three.js-Modell.
+Die Waldkulisse am Felsvorsprung (hochnebel), das Waldhaus im Abendlicht (waldhaus) und die Architekturminiatur (standort) wurden für diese Konzeptstudie mit OpenAI-Bildgenerierung erstellt. Sie zeigen keine Kundenprojekte. Fensterpositionen, Abstände und Beleuchtung dienen der Veranschaulichung. Die fünf Ersatzansichten stammen aus dem eigenen Three.js-Modell.
 
-Die aktuelle Seite verwendet native Scrollereignisse und lädt Three.js erst in der Nähe der Technikansicht. Die früheren Nebelvideos und Animationsbibliotheken gehören zum Archiv der Studie.
+Die aktuelle Seite verwendet native Scrollereignisse und lädt Three.js für die erste Ansicht. Luftlinien und die Überblendung zur technischen Zeichnung sind Gestaltungselemente. Sie zeigen keine Strömungssimulation. Die früheren Nebelvideos und Animationsbibliotheken gehören zum Archiv der Studie.

@@ -1,3 +1,4 @@
+import { airflow } from './airflow.js';
 const $ = (selector) => document.querySelector(selector);
 const track = $('.teardown');
 const stage = $('.assembly');
@@ -19,14 +20,14 @@ const chapters = [
     'Luft-Wasser-Wärmepumpe',
     'Wärme in',
     'Einzelteilen.',
-    'Scrollen Sie durch die Baugruppen. Beim Zurückscrollen setzt sich die Wärmepumpe wieder zusammen.',
+    'Scrollen Sie durch die Wärmepumpe. Entdecken Sie, wie aus Außenluft Heizwärme wird.',
   ],
   [
     0.3,
     'Luftstrom',
-    'Zwei Wege',
-    'für Luft.',
-    'Hinter den beiden Gittersegmenten sitzen zwei Axialventilatoren. Sie bewegen Außenluft durch die Einheit.',
+    'Luft wird',
+    'Wärme.',
+    'Zwei Ventilatoren ziehen die Außenluft durch den Wärmetauscher. Das Kältemittel nimmt ihre Wärme auf.',
   ],
   [
     0.5,
@@ -47,7 +48,7 @@ const chapters = [
     'Wasserkreislauf',
     'Wasser in',
     'Bewegung.',
-    'Rechts unten liegen Pumpe und Magnetfilter. Die Pumpe hält das Heizwasser im Umlauf. Die Leitungswege sind vereinfacht.',
+    'Die Pumpe rechts unten hält das Heizwasser im Umlauf. So gelangt die Wärme vom Außengerät ins Haus.',
   ],
 ];
 const clamp = (value) => Math.max(0, Math.min(1, value));
@@ -58,7 +59,9 @@ let draw,
   scrollProgress = 0;
 function fallback() {
   draw = null;
-  $('#inspect').firstChild.textContent = 'Ansichten öffnen ';
+  ambient.hidden = true;
+  $('.wind').hidden = true;
+  $('#inspect span').textContent = 'Ansichten';
   pin.hidden = true;
   still.hidden = false;
   canvas.hidden = true;
@@ -67,59 +70,220 @@ function fallback() {
   schedule();
 }
 
-function update() {
+const play = $('#play');
+const ambient = $('#ambient');
+const paint = airflow($('.wind'));
+const header = $('#site-header');
+let running = false,
+  paused = false,
+  clock = 0,
+  entered = 0,
+  stamp = 0,
+  prevTime = 0;
+let hand = 0,
+  tilt = 0,
+  playbackStart = 0;
+function setPlaying(value) {
+  running = value;
+  play.querySelector('path').setAttribute('d', value ? 'M4 3H8V17H4ZM12 3H16V17H12Z' : 'M5 3 17 10 5 17Z');
+  play.querySelector('span').textContent = value
+    ? 'Anhalten'
+    : scrollProgress > 0.99
+      ? 'Von vorn'
+      : scrollProgress > 0
+        ? 'Abspielen'
+        : 'Animation starten';
+  schedule();
+}
+function pause(value) {
+  paused = value;
+  ambient.setAttribute('aria-pressed', String(value));
+  ambient.setAttribute('aria-label', value ? 'Bewegung fortsetzen' : 'Bewegung pausieren');
+  track.toggleAttribute('data-paused', value);
+  if (value) setPlaying(false);
+  schedule();
+}
+function stop() {
+  if (running) setPlaying(false);
+}
+ambient.addEventListener('click', () => pause(!paused));
+play.addEventListener('click', () => {
+  if (running) {
+    pause(true);
+    return;
+  }
+  if (scrollProgress >= 0.99) scrollTo({ top: 0, behavior: 'instant' });
+  pause(false);
+  playbackStart = performance.now() - (scrollProgress >= 0.99 ? 0 : scrollProgress * 14000);
+  setPlaying(true);
+});
+for (const name of ['wheel', 'touchstart', 'keydown', 'pointerdown']) {
+  addEventListener(
+    name,
+    (e) => {
+      if (name === 'wheel' || !play.contains(e.target)) stop();
+    },
+    { passive: true },
+  );
+}
+stage.addEventListener(
+  'pointermove',
+  (e) => {
+    if (e.pointerType === 'mouse') hand = (2 * e.clientX) / innerWidth - 1;
+  },
+  { passive: true },
+);
+stage.addEventListener('pointerleave', () => {
+  hand = 0;
+});
+function setChapter(index, label, first, second, description) {
+  const was = previous;
+  previous = selected = index;
+  track.toggleAttribute('data-detail', index !== 0);
+  $('.assembly-number').textContent = index === 0 ? label : '0' + (index + 1) + ' / 05   ·   ' + label;
+  const point = document.createElement('span');
+  point.textContent = '.';
+  $('h1').replaceChildren(first + ' ', document.createElement('br'), second.replace(/\.$/, ''), point);
+  $('.assembly-text').textContent = description;
+  steps.forEach((button, i) =>
+    i === index ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'),
+  );
+  if (!discrete() && !paused) {
+    const shift = was > index ? -1 : 1;
+    ['.assembly-number', 'h1', '.assembly-text'].forEach((selector, i) => {
+      const el = $(selector);
+      el.getAnimations().forEach((m) => m.cancel());
+      el.animate(
+        [
+          {
+            opacity: 0,
+            transform: 'translateY(' + shift * (16 + i * 7) + 'px)',
+            clipPath: 'inset(0 0 42% 0)',
+          },
+          { opacity: 1, transform: 'none', clipPath: 'inset(0 0 0% 0)' },
+        ],
+        {
+          duration: was < 0 ? 850 : 560,
+          delay: i * 55,
+          easing: 'cubic-bezier(.18,.84,.21,1)',
+          fill: 'backwards',
+        },
+      );
+    });
+  }
+}
+function update(now = performance.now()) {
   queued = false;
   const rect = track.getBoundingClientRect();
-  if (!viewer.open && (rect.bottom < 0 || rect.top > innerHeight)) return;
+  const past = rect.bottom <= stage.offsetHeight - 0.5;
+  header.classList.toggle('past-studio', past);
+  if (document.hidden || (!viewer.open && rect.bottom < 0)) {
+    stop();
+    stamp = 0;
+    return;
+  }
+  const elapsed = stamp ? Math.max(0, (now - stamp) / 1000) : 0;
+  stamp = now;
+  const stillMode = discrete();
+  const auto = !viewer.open && !stillMode && !paused && !past;
+  if (auto) {
+    clock += Math.min(0.18, elapsed);
+    tilt += (hand - tilt) * (1 - Math.exp(-elapsed * 6));
+    if (draw) entered = Math.min(1, entered + elapsed / 1.65);
+  }
   if (!viewer.open) {
-    const top = parseFloat(getComputedStyle(stage).top);
-    scrollProgress = discrete()
-      ? chapters[selected][0]
-      : clamp((top - rect.top) / Math.max(1, rect.height - stage.offsetHeight));
+    const length = Math.max(1, rect.height - stage.offsetHeight);
+    scrollProgress = stillMode ? chapters[selected][0] : clamp(-rect.top / length);
+    if (running) {
+      if (!auto) stop();
+      else {
+        scrollProgress = clamp((now - playbackStart) / 14000);
+        scrollTo({ top: scrollProgress * length, behavior: 'instant' });
+        if (scrollProgress >= 0.9999) stop();
+      }
+    }
   }
   const progress = viewer.open ? spread.valueAsNumber / 100 : scrollProgress;
   const index = Math.min(4, Math.floor(progress * 5));
   const [offset, label, first, second, body] = chapters[index];
   const description =
-    index === 0 && discrete()
+    index === 0 && stillMode
       ? 'Wählen Sie unten eine Baugruppe aus, um die Wärmepumpe schrittweise zu öffnen.'
       : body;
-  if (!viewer.open && previous !== index) {
-    previous = selected = index;
-    stage.querySelector('.assembly-number').textContent = '0' + (index + 1) + ' / 05   ·   ' + label;
-    stage.querySelector('h2').replaceChildren(first + ' ', document.createElement('br'), second);
-    stage.querySelector('.assembly-text').textContent = description;
-    steps.forEach((button, i) =>
-      i === index ? button.setAttribute('aria-current', 'step') : button.removeAttribute('aria-current'),
-    );
+  if (!viewer.open && previous !== index) setChapter(index, label, first, second, description);
+  if (!running) {
+    const text =
+      scrollProgress >= 0.99 ? 'Von vorn' : scrollProgress > 0.005 ? 'Abspielen' : 'Animation starten';
+    if (play.querySelector('span').textContent !== text) play.querySelector('span').textContent = text;
   }
-  stage.style.setProperty('--progress', scrollProgress * 100 + '%');
-  still.alt = canvas.ariaLabel = label + ' – ' + description;
+  if (auto && (draw || running)) schedule();
+  if (!viewer.open && lastProgress !== scrollProgress) {
+    lastProgress = scrollProgress;
+    const t = scrollProgress;
+    const transform = clamp(t / 0.32);
+    stage.style.setProperty('--landscape', String(1 - transform));
+    stage.style.setProperty('--depth', String(1 + transform * 0.24));
+    stage.style.setProperty('--drawing', String(transform));
+    stage.style.setProperty('--grid-zoom', String(1.25 - t * 0.25));
+    stage.style.setProperty('--widen', clamp((t - 0.155) * 9) * 17 + '%');
+    stage.style.setProperty('--pin', String(clamp((t - 0.15) * 14)));
+    const meter = String(Math.round(t * 100)).padStart(2, '0') + ' %';
+    if ($('.meter-label').textContent !== meter) $('.meter-label').textContent = meter;
+    steps.forEach((button, i) => button.style.setProperty('--part', String(clamp(t * 5 - i))));
+  }
+  if (index !== +canvas.dataset.frame || !canvas.dataset.frame) {
+    canvas.dataset.frame = index;
+    still.alt = canvas.ariaLabel = label + ' – ' + description;
+  }
   if (!draw) {
     const src = 'assets/product/step-' + index + '.webp';
     if (still.getAttribute('src') !== src) still.src = src;
     return;
   }
-  draw(
-    discrete() && !viewer.open ? offset : progress,
+  const idle = auto && !running && progress === prevTime;
+  if (idle && now - lastPaint < 40) return;
+  lastPaint = now;
+  prevTime = progress;
+  const pose = stillMode && !viewer.open ? offset : progress;
+  if (progress > 0.03 || stillMode) entered = 1;
+  const entrance = viewer.open ? 1 : 1 - (1 - entered) ** 4;
+  const hubs = draw(
+    pose,
     index,
     viewer.open ? orbit.valueAsNumber : 0,
     viewer.open && wire.getAttribute('aria-pressed') === 'true',
     viewer.open,
+    stillMode || viewer.open ? 0 : clock,
+    stillMode || viewer.open ? 0 : tilt,
+    entrance,
   );
   still.hidden = true;
+  if (!viewer.open && hubs) {
+    const box = view.getBoundingClientRect();
+    const top = stage.getBoundingClientRect().top;
+    paint(
+      clock,
+      pose,
+      hubs.map((p) => [box.left + ((1 + p.x) * box.width) / 2, box.top - top + ((1 - p.y) * box.height) / 2]),
+    );
+  }
 }
+let lastPaint = 0,
+  lastProgress = -1;
 function schedule() {
   if (!queued) requestAnimationFrame(update);
   queued = true;
 }
-
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) stop();
+  schedule();
+});
 async function startRenderer() {
   try {
     const { createStudio } = await import('./studio.js');
     if (!canvas.getContext('webgl2', { alpha: true, antialias: true })) return fallback();
     draw = createStudio(canvas, pin);
-    update();
+    schedule();
   } catch (error) {
     console.warn('Statische Darstellung aktiv', error);
     fallback();
@@ -138,6 +302,7 @@ near.observe(track);
 canvas.addEventListener('webglcontextlost', fallback);
 steps.forEach((button, i) =>
   button.addEventListener('click', () => {
+    stop();
     selected = i;
     if (discrete()) return schedule();
     const top = scrollY + track.getBoundingClientRect().top - parseFloat(getComputedStyle(stage).top);
@@ -159,7 +324,6 @@ $('#inspect').addEventListener('click', () => {
 });
 viewer.addEventListener('close', () => {
   $('.studio-foot').before(view);
-  previous = -1;
   schedule();
 });
 $('#reset').addEventListener('click', reset);
@@ -190,4 +354,4 @@ for (const query of [reduced, compact]) {
     schedule();
   });
 }
-update();
+schedule();

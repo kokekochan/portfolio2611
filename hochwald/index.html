@@ -22,7 +22,7 @@
     </script>
     <script type="module" src="assets/js/main.js"></script>
   </head>
-  <body>
+  <body id="start">
     <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7" /></symbol>
       <symbol id="cross" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16" /></symbol>
@@ -40,7 +40,7 @@
           <span>HOCHWALD<small>WÄRMETECHNIK</small></span>
         </a>
         <nav id="site-nav" aria-label="Hauptnavigation">
-          <a href="#ersparnis">Heizkosten</a><a href="#technik">Technik</a><a href="#installation">Einbau</a
+          <a href="#technik">Technik</a><a href="#ersparnis">Heizkosten</a><a href="#installation">Einbau</a
           ><a href="#projekte">Projekte</a><a href="#fragen">FAQ</a>
         </nav>
         <a class="header-cta" href="#kontakt">Beratung <i data-icon="ne"></i></a>
@@ -50,7 +50,67 @@
       </div>
     </header>
     <main id="inhalt">
-      <section class="cover" id="start" aria-labelledby="headline">
+      <section class="teardown" id="technik" aria-label="Explosionsansicht der Wärmepumpe">
+        <div class="assembly">
+          <div class="mist" aria-hidden="true"></div>
+          <div class="draft" aria-hidden="true"></div>
+          <canvas class="wind" aria-hidden="true"></canvas>
+          <div class="wrap stage">
+            <div class="assembly-copy">
+              <p class="assembly-number eyebrow">Luft-Wasser-Wärmepumpe</p>
+              <h1>Wärme in<br />Einzelteilen<span>.</span></h1>
+              <p class="assembly-text">
+                Scrollen Sie durch die Wärmepumpe. Entdecken Sie, wie aus Außenluft Heizwärme wird.
+              </p>
+              <div class="motion-controls">
+                <button id="play" class="btn lime">
+                  <svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true">
+                    <path d="M5 3 17 10 5 17Z" /></svg
+                  ><span>Animation starten</span>
+                </button>
+                <button class="inspect" id="inspect">
+                  <svg
+                    width="21"
+                    height="21"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 2 22 7.5V17L12 22 2 17V7.5L12 2ZM2 7.5 12 13 22 7.5M12 13V22" /></svg
+                  ><span>3D-Ansicht</span>
+                </button>
+              </div>
+            </div>
+            <div class="assembly-view">
+              <img fetchpriority="high" src="assets/product/step-0.webp" alt="Panasonic Außeneinheit" />
+              <canvas role="img" aria-label="Explosionsansicht der WH-WXG09ME8"></canvas>
+              <div class="pin" hidden aria-hidden="true"><span></span></div>
+            </div>
+            <div class="studio-foot">
+              <div class="sequence-controls">
+                <button id="ambient" aria-pressed="false" aria-label="Bewegung pausieren">
+                  <span></span>
+                </button>
+                <span class="meter-label">00 %</span>
+                <span class="eyebrow status">Explosionsansicht</span>
+                <a href="#wohnen">Überspringen <i data-icon="down"></i></a>
+              </div>
+              <nav class="step-nav" aria-label="Baugruppen direkt ansehen">
+                <button aria-current="step">01 <span>Gerät</span></button>
+                <button>02 <span>Gitter</span></button>
+                <button>03 <span>Gehäuse</span></button>
+                <button>04 <span>Elektrik</span></button>
+                <button>05 <span>Hydraulik</span></button>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="cover" id="wohnen" aria-labelledby="headline">
         <img
           class="cover-image"
           src="assets/stock/waldhaus-1860.webp"
@@ -62,18 +122,18 @@
           sizes="(max-width: 700px) 1100px, 100vw"
           width="1860"
           height="846"
-          fetchpriority="high"
+          loading="lazy"
           alt="Warm beleuchtetes Holzhaus am Waldrand in der Dämmerung"
         />
         <div class="wrap cover-copy">
           <p class="eyebrow"><span class="dot"></span>Luft-Wasser-Wärmepumpen</p>
-          <h1 id="headline">Wärme für<br />Ihr Zuhause<span>.</span></h1>
+          <h2 id="headline">Wärme für<br />Ihr Zuhause<span>.</span></h2>
           <p class="intro">
             Wie viel können Sie beim Heizen sparen? Entdecken Sie, wie eine Wärmepumpe zu Ihrem Haus passt.
           </p>
           <div class="actions">
             <a class="btn lime" href="#ersparnis">Heizkosten vergleichen <i data-icon="ne"></i></a>
-            <a class="more" href="#technik"><i data-icon="down"></i>Technik entdecken</a>
+            <a class="more" href="#technik"><i data-icon="up"></i>Zur Technik</a>
           </div>
         </div>
         <div class="wrap gallery">
@@ -90,7 +150,7 @@
       <section class="wrap chapter" id="ersparnis">
         <div class="split">
           <div>
-            <p class="kicker">01 / Heizkostenrechner</p>
+            <p class="kicker">02 / Heizkostenrechner</p>
             <h2>Was kostet Wärme<br />in Ihrem Haus?</h2>
             <p class="lead">
               Vergleichen Sie die laufenden Energiekosten Ihrer Heizung mit denen einer Wärmepumpe. Ohne
@@ -230,50 +290,6 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
         </details>
       </section>
 
-      <section class="teardown" id="technik" aria-label="Explosionsansicht der Wärmepumpe">
-        <div class="assembly">
-          <div class="wrap stage">
-            <div class="studio-top">
-              <p class="kicker">02 / Technik</p>
-              <a href="#installation">Kapitel überspringen <i data-icon="down"></i></a>
-            </div>
-            <div class="assembly-copy">
-              <p class="assembly-number eyebrow">01 / 05 · Luft-Wasser-Wärmepumpe</p>
-              <h2>Wärme in<br />Einzelteilen.</h2>
-              <p class="assembly-text">
-                Scrollen Sie durch die Baugruppen. Beim Zurückscrollen setzt sich die Wärmepumpe wieder
-                zusammen.
-              </p>
-              <button class="inspect" id="inspect">3D-Ansicht öffnen <i data-icon="ne"></i></button>
-            </div>
-            <div class="assembly-view">
-              <img loading="lazy" src="assets/product/step-0.webp" alt="Panasonic Außeneinheit" />
-              <canvas role="img" aria-label="Explosionsansicht der WH-WXG09ME8"></canvas>
-              <div class="pin" hidden aria-hidden="true"><span></span></div>
-            </div>
-            <div class="studio-foot">
-              <nav class="step-nav" aria-label="Baugruppen direkt ansehen">
-                <button aria-current="step">01 <span>Gerät</span></button>
-                <button>02 <span>Gitter</span></button>
-                <button>03 <span>Gehäuse</span></button>
-                <button>04 <span>Elektrik</span></button>
-                <button>05 <span>Hydraulik</span></button>
-              </nav>
-              <div class="notes">
-                <a
-                  class="manual"
-                  href="https://raw.githubusercontent.com/fedepasi/aquarea-assistant/519a6cd5b15044d3d93be80afdad903bc96170f7/tmp/7e0ff8df_it.pdf#page=8"
-                  target="_blank"
-                  rel="noopener"
-                  >Panasonic Aquarea · WH-WXG09ME8 · Zeichnung S. 8 ↗</a
-                >
-
-                <span>1.200 × 1.520 × 430 mm · Innenaufbau schematisch</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
       <section class="wrap chapter" id="installation">
         <p class="kicker">03 / Installation</p>
         <h2>Vom Hausbesuch<br />bis zum ersten Winter.</h2>
@@ -557,6 +573,17 @@ CO₂ = Energieeinsatz × Emissionsfaktor</code></pre>
         ><button aria-label="Ansicht schließen" class="circle close"><i data-icon="cross"></i></button>
       </div>
       <div id="mount"></div>
+      <div class="notes">
+        <a
+          class="manual"
+          href="https://raw.githubusercontent.com/fedepasi/aquarea-assistant/519a6cd5b15044d3d93be80afdad903bc96170f7/tmp/7e0ff8df_it.pdf#page=8"
+          target="_blank"
+          rel="noopener"
+          >Panasonic Aquarea · WH-WXG09ME8 · Zeichnung S. 8 ↗</a
+        >
+
+        <span>1.200 × 1.520 × 430 mm · Innenaufbau schematisch</span>
+      </div>
       <div class="tools">
         <button id="wire" aria-pressed="false">Blaupause</button>
         <label>Explosionsgrad<input type="range" min="0" max="100" step="1" value="100" id="spread" /></label>
