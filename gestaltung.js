@@ -295,9 +295,40 @@ for (const frame of document.querySelectorAll('.tl-frame iframe, .akte-frame ifr
   if (frame.contentDocument?.readyState === 'complete') markFrame();
 }
 
-// 02 · Four words for the exhibition. The images are desktop captures.
+// 02 · Four words for the exhibition; archive images are separate.
 (() => {
   const room = document.getElementById('dazibao');
+  const title = room.querySelector('.ax-bao-toggle');
+  const [hanziTitle, pinyinTitle] = title.querySelectorAll('span');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  let titleChangedByUser = false;
+  function flipTitle() {
+    const pinyin = title.getAttribute('aria-pressed') !== 'true';
+    title.setAttribute('aria-pressed', String(pinyin));
+    hanziTitle.hidden = pinyin;
+    pinyinTitle.hidden = !pinyin;
+    title.classList.remove('ax-title-flip');
+    if (!motion.matches) {
+      void title.offsetWidth;
+      title.classList.add('ax-title-flip');
+    }
+  }
+  title.addEventListener('click', () => { titleChangedByUser = true; flipTitle(); });
+  if ('IntersectionObserver' in window && !motion.matches) {
+    const observeTitle = new IntersectionObserver(entries => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      observeTitle.disconnect();
+      setTimeout(() => { if (!titleChangedByUser && !motion.matches) flipTitle(); }, 950);
+    }, { threshold: .6 });
+    observeTitle.observe(title);
+  }
+  const glyphs = [...room.querySelectorAll('.ax-bao-characters button')];
+  const readingLine = room.querySelector('.ax-bao-reading');
+  for (const glyph of glyphs) glyph.addEventListener('click', () => {
+    glyphs.forEach(button => button.setAttribute('aria-pressed', String(button === glyph)));
+    readingLine.children[0].textContent = glyph.dataset.reading;
+    readingLine.children[1].textContent = glyph.dataset.word;
+  });
   const locale = room.querySelector('#ax-locale');
   const photos = room.querySelectorAll('[data-locale]');
   function chooseLanguage() {
@@ -319,6 +350,25 @@ for (const frame of document.querySelectorAll('.tl-frame iframe, .akte-frame ifr
   const panda = lesson.querySelector('img');
   const reading = panda.alt;
   let index = 0;
+  if ('speechSynthesis' in window && 'SpeechSynthesisUtterance' in window) {
+    const controls = [...lesson.querySelectorAll('.ax-bao-audio')];
+    const synth = window.speechSynthesis;
+    const voice = () => synth.getVoices().find(v => v.localService &&
+      /^(cmn|zh(?:[-_](?:CN|SG|Hans|TW))?)$/i.test(v.lang));
+    function reflectVoice() { for (const control of controls) control.hidden = !voice(); }
+    synth.addEventListener('voiceschanged', reflectVoice);
+    reflectVoice();
+    for (const control of controls) control.addEventListener('click', () => {
+      const currentVoice = voice();
+      if (!currentVoice) return;
+      const utterance = new SpeechSynthesisUtterance(words[index][0]);
+      utterance.voice = currentVoice;
+      utterance.lang = currentVoice.lang;
+      utterance.rate = 'slow' in control.dataset ? .7 : 1;
+      synth.cancel();
+      synth.speak(utterance);
+    });
+  }
   reveal.addEventListener('click', () => {
     const solved = lesson.classList.toggle('ax-solved');
     if (!solved) {
@@ -554,3 +604,57 @@ for (const group of document.querySelectorAll('.ax-selector')) {
     });
   }
 }
+
+// Live activity for public sources only. Never fetch private repos or send credentials.
+(() => {
+  const sources = {
+    love: { repo: 'turbo-lovers', ref: 'main' },
+    hochwald: { repo: 'portfolio2611', ref: 'codex/hochwald-presentation', path: 'hochwald' },
+  };
+  const maxAge = 30 * 60 * 1000;
+  const formatter = new Intl.DateTimeFormat('de-DE', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'Europe/Berlin' });
+  function render(row, item, source) {
+    if (!item || !/^[0-9a-f]{40}$/i.test(item.sha) || typeof item.commit?.message !== 'string') return false;
+    const when = new Date(item.commit.committer?.date);
+    if (!Number.isFinite(when.getTime())) return false;
+    const subject = item.commit.message.split(/\r?\n/, 1)[0].trim();
+    if (!subject) return false;
+    const link = row.querySelector('a');
+    link.href = 'https://github.com/kokekochan/' + source.repo + '/commit/' + item.sha;
+    link.textContent = item.sha.slice(0, 7) + ' · ' + (subject.length > 100 ? subject.slice(0, 97) + '…' : subject);
+    const date = row.querySelector('time') || row.appendChild(document.createElement('time'));
+    date.dateTime = when.toISOString();
+    date.textContent = formatter.format(when);
+    return true;
+  }
+  async function load(row) {
+    const source = sources[row.dataset.commitFeed];
+    if (!source) return;
+    const key = 'ax-public-commit-v1:' + row.dataset.commitFeed;
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(key) || 'null');
+      if (cached && Date.now() - cached.checked < maxAge && render(row, cached.item, source)) return;
+    } catch { /* No storage is required. */ }
+    const query = new URLSearchParams({ sha: source.ref, per_page: '1' });
+    if (source.path) query.set('path', source.path);
+    try {
+      const response = await fetch('https://api.github.com/repos/kokekochan/' + source.repo + '/commits?' + query, {
+        credentials: 'omit', headers: { Accept: 'application/vnd.github+json' },
+      });
+      if (!response.ok) return;
+      const [item] = await response.json();
+      if (render(row, item, source)) {
+        try { sessionStorage.setItem(key, JSON.stringify({ checked: Date.now(), item })); } catch {}
+      }
+    } catch { /* The normal GitHub history link stays visible offline or if rate limited. */ }
+  }
+  const rows = document.querySelectorAll('[data-commit-feed]');
+  if (!('IntersectionObserver' in window)) { rows.forEach(load); return; }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) if (entry.isIntersecting) {
+      observer.unobserve(entry.target);
+      load(entry.target);
+    }
+  }, { rootMargin: '250px 0px' });
+  rows.forEach(row => observer.observe(row));
+})();

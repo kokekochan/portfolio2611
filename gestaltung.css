@@ -889,3 +889,55 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
   #akte666 .akte-spine { font-size: clamp(16px,5.8vw,26px); }
   .ax-page .pb-window__bar { letter-spacing: .04em; }
 }
+
+/* Exhibition revision: the word cards are the exhibit; screenshots are archival. */
+#dazibao .ax-paper {
+  grid-template-areas: "head status" "note status" "view status";
+  grid-template-rows: auto auto 1fr;
+}
+#dazibao .ax-lesson { width: 100%; align-self: start; margin: 0; }
+#dazibao .ax-bao-archive { align-self: start; }
+#dazibao .ax-bao-title button {
+  appearance: none; border: 0; padding: 0; color: inherit; background: transparent;
+  cursor: pointer; font: inherit; line-height: inherit; text-transform: none; text-align: start;
+}
+#dazibao .ax-bao-title button span:not([hidden]) { display: inline-block; }
+#dazibao .ax-bao-title button.ax-title-flip span:not([hidden]) { animation: ax-title-flip .23s steps(3, end) both; }
+@keyframes ax-title-flip { from { opacity: .35; transform: translateY(3px); } to { opacity: 1; transform: none; } }
+#dazibao .ax-bao-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+#dazibao .ax-bao-audio:not([hidden]) {
+  border: 1px solid currentColor; padding: 6px 8px; background: transparent; color: inherit;
+  font: 700 14px var(--font-mono); cursor: pointer; min-height: 34px;
+}
+#peacepipe [data-enlarge]::before { aspect-ratio: 745 / 459; }
+@media (max-width: 900px) {
+  #dazibao .ax-paper { grid-template-areas: "head" "status" "note" "view"; grid-template-rows: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dazibao .ax-bao-title button.ax-title-flip span:not([hidden]) { animation: none; }
+}
+
+.ax-commit {
+  display: flex; align-items: baseline; flex-wrap: wrap; gap: .28rem .7rem;
+  padding-block: .4rem; margin-block: .6rem 0; max-width: 100%;
+  border-block: 1px solid var(--rule); font: 600 .85rem/1.35 var(--font-mono);
+}
+.ax-commit-label { flex: 0 0 auto; color: var(--text-muted); }
+.ax-commit a { color: inherit; overflow-wrap: anywhere; min-width: 0; }
+.ax-commit time { white-space: nowrap; color: var(--text-muted); }
+#dazibao .ax-paper {
+  grid-template-areas: "head status" "sentence status" "note status" "view status";
+  grid-template-rows: auto auto auto 1fr;
+}
+#dazibao .ax-bao-sentence { grid-area: sentence; border-block: 1px solid var(--rule); padding: 10px 0; }
+#dazibao .ax-bao-sentence p { margin: 3px 0; }
+#dazibao .ax-bao-characters { display: flex; flex-wrap: wrap; gap: 5px; padding-block: 7px; }
+#dazibao .ax-bao-characters button {
+  min-inline-size: 41px; min-block-size: 44px; border: 1px solid currentColor;
+  color: inherit; background: transparent; font: 600 clamp(21px, 3vw, 29px)/1.2 sans-serif; cursor: pointer;
+}
+#dazibao .ax-bao-characters button[aria-pressed="true"] { background: var(--signal); color: var(--ground); }
+#dazibao .ax-bao-reading { font: 700 16px var(--font-mono); }
+@media (max-width: 900px) {
+  #dazibao .ax-paper { grid-template-areas: "head" "sentence" "status" "note" "view"; grid-template-rows: auto; }
+}

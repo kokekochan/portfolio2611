@@ -410,7 +410,7 @@
       <a href="#turbo" data-tab-accent="turbo">love.rs</a>
       <a href="#peacepipe" data-tab-accent="prussian">Peacepipe</a>
       <a href="#rozenregen" data-tab-accent="rosewood">Rozenregen</a>
-      <a href="#yy" data-tab-accent="yy" class="ax-lower">ylva</a>
+      <a href="#yy" data-tab-accent="yy" class="ax-lower">yylva_</a>
       <a href="#hochwald" data-tab-accent="wald">Hochwald</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
@@ -596,42 +596,45 @@ sew  (70,40)   end
             <p class="pb-label">Fig. 02 · Chinesisch lernen</p>
             <div class="title-row">
               <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M12 7 4 5v12l8 2 8-2V5z" fill="var(--signal)"/><path d="M12 8v11M6 4l6 1.5L18 4" fill="none" stroke="var(--ground)"/></svg>
-              <h2 class="pb-h2">dazibao</h2>
+              <h2 class="pb-h2 ax-bao-title"><button type="button" aria-label="Titel: Chinesisch oder Pinyin" aria-pressed="false" class="ax-bao-toggle"><span lang="zh-Hans">大字报</span><span lang="zh-Latn-pinyin" hidden>dàzìbào</span></button></h2>
             </div>
-            <p class="pb-lede">Mit dazibao lerne ich Chinesisch. Während Bao den Satz des Tages vorliest, leuchten die Zeichen der Reihe nach auf.</p>
+            <p class="pb-lede">Mit dazibao lerne ich Chinesisch. Probier vier Wörter mit Bao direkt hier aus.</p>
           </div>
 
-          <div class="ax-designs pb-reg" data-register>
-            <div class="pb-window">
-              <div class="ax-selector pb-window__bar" role="group" aria-label="Ansicht von dazibao wählen">
-                <button type="button" aria-controls="bao-lektion" aria-pressed="true">Lektion</button>
-                <button type="button" aria-controls="bao-zeichen" aria-pressed="false">Zeichen</button>
-                <button type="button" aria-controls="bao-schreiben" aria-pressed="false">Schreiben</button>
-                <button type="button" aria-controls="bao-archiv" aria-pressed="false">Archiv</button>
-              </div>
+          <div class="ax-lesson" aria-label="Interaktive Wortkarten">
+            <div class="ax-panda">
+              <img src="assets/ausstellung/dazibao-bao-800w.avif" width="800" height="400" loading="lazy" decoding="async" alt="Bao, das Pandamädchen mit der grünen Mütze, liest in einem roten Buch.">
+            </div>
+            <div class="ax-flashcard">
               <div aria-live="polite" aria-atomic="true">
-                <figure class="ax-screen" id="bao-lektion">
-                  <button type="button" data-enlarge="dazibao · Lektion" aria-haspopup="dialog">
-                    <img src="assets/ausstellung/dazibao-lektion-760w.avif" width="760" height="660" loading="lazy" decoding="async" alt="Bao steht neben den Tasten zum Vorlesen. Über jedem Zeichen von 我用心学习 steht die Aussprache in Pinyin.">
-                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
-                  </button>
-                  <figcaption>App-Entwurf · Zum Nachsprechen liest Bao meinen Übungssatz mit 70 % Tempo vor.</figcaption>
-                </figure>
-                <figure class="ax-screen" id="bao-zeichen" hidden>
-                  <button type="button" data-enlarge="dazibao · Zeichen" aria-haspopup="dialog">
-                    <img src="assets/ausstellung/dazibao-zeichen-760w.avif" width="760" height="660" loading="lazy" decoding="async" alt="Die Zeichenkarte zeigt 心, die Aussprache xīn und die vier Striche für „Herz“.">
-                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
-                  </button>
-                  <figcaption>Zeichenkarte · Ich tippe auf <span lang="zh-Hans">心</span> und höre <i lang="zh-Latn-pinyin">xīn</i>, das Wort für Herz.</figcaption>
-                </figure>
-                <figure class="ax-screen" id="bao-schreiben" hidden>
-                  <button type="button" data-enlarge="dazibao · Schreiben" aria-haspopup="dialog">
-                    <img src="assets/ausstellung/dazibao-schreiben-760w.avif" width="760" height="660" loading="lazy" decoding="async" alt="Die ersten beiden Striche von 心 sind rot nachgezogen. Die App zeigt zwei von vier Strichen und null Fehler.">
-                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
-                  </button>
-                  <figcaption>Schreibübung · Ich ziehe die vier Striche von <span lang="zh-Hans">心</span> nach. Die App zählt meine Fehler.</figcaption>
-                </figure>
-                <figure class="ax-captures" id="bao-archiv" hidden>
+                <p class="pb-label">Wort <span id="ax-word-n">1</span> / 4</p>
+                <p class="ax-hanzi" lang="zh-Hans">熊猫</p>
+                <p class="ax-pinyin" lang="zh-Latn-pinyin">xióngmāo</p>
+                <p class="ax-answer"></p>
+              </div>
+              <div class="ax-bao-actions">
+                <button type="button" class="ax-reveal">Auflösen</button>
+                <button type="button" class="ax-bao-audio" hidden>Vorlesen</button>
+                <button type="button" class="ax-bao-audio" data-slow hidden>Langsam</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="ax-bao-sentence" aria-label="Übungssatz">
+            <p class="pb-label">Ein Satz · Zeichen antippen</p>
+            <div class="ax-bao-characters" role="group" aria-label="Zeichen im Übungssatz">
+              <button type="button" lang="zh-Hans" aria-pressed="true" data-reading="wǒ" data-word="ich">我</button>
+              <button type="button" lang="zh-Hans" aria-pressed="false" data-reading="yòng" data-word="verwenden">用</button>
+              <button type="button" lang="zh-Hans" aria-pressed="false" data-reading="xīn" data-word="Herz">心</button>
+              <button type="button" lang="zh-Hans" aria-pressed="false" data-reading="xué" data-word="lernen">学</button>
+              <button type="button" lang="zh-Hans" aria-pressed="false" data-reading="xí" data-word="üben">习</button>
+            </div>
+            <output class="ax-bao-reading" aria-live="polite"><span lang="zh-Latn-pinyin">wǒ</span> · <span lang="de">ich</span></output>
+            <p>Ich lerne mit Hingabe.</p>
+          </div>
+          <details class="ax-fold ax-designs ax-bao-archive">
+            <summary>Frühere Desktop-App</summary>
+                <figure class="ax-captures" id="bao-archiv">
                   <div class="ax-language">
                     <label for="ax-locale">App-Sprache</label>
                     <select id="ax-locale">
@@ -668,26 +671,8 @@ sew  (70,40)   end
                   </div>
                   <figcaption>Frühere Desktop-App · mein Beispielsatz in zwölf Sprachen</figcaption>
                 </figure>
-              </div>
-            </div>
-          </div>
-
-          <div class="ax-lesson">
-            <div class="ax-panda">
-              <img src="assets/ausstellung/dazibao-bao-800w.avif" width="800" height="400" loading="lazy" decoding="async" alt="Bao, das Pandamädchen mit der grünen Mütze, liest in einem roten Buch.">
-            </div>
-            <div class="ax-flashcard">
-              <div aria-live="polite" aria-atomic="true">
-                <p class="pb-label">Wort <span id="ax-word-n">1</span> / 4</p>
-                <p class="ax-hanzi" lang="zh-Hans">熊猫</p>
-                <p class="ax-pinyin" lang="zh-Latn-pinyin">xióngmāo</p>
-                <p class="ax-answer"></p>
-              </div>
-              <button type="button" class="ax-reveal">Auflösen</button>
-            </div>
-          </div>
-
-          <p class="ax-check"><strong>25 Lektionen getestet</strong> Für 173 Zeichen gibt es 174 Lesungen. Je nach Satz spricht Bao <span lang="zh-Hans">得</span> als <i lang="zh-Latn-pinyin">dé</i> oder <i lang="zh-Latn-pinyin">děi</i> aus.</p>
+          </details>
+          <p class="ax-check">Die Wortkarten verwenden nur lokale Mandarin-Stimmen, sofern dein Gerät eine hat.</p>
         </div>
       </div>
     </section>
@@ -792,6 +777,7 @@ sew  (70,40)   end
               <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 7h5v2h4V7h5v5l-7 7-7-7z" fill="#ece6da"/><rect x="10" y="10" width="4" height="4" fill="var(--signal)"/></svg>
               <h2 class="pb-h2">love.rs</h2>
             </div>
+            <aside class="ax-commit" data-commit-feed="love" aria-label="Letzter öffentlicher Commit für love.rs"><span class="ax-commit-label">Letzter Commit</span><a href="https://github.com/kokekochan/turbo-lovers/commits/main/">GitHub-Verlauf ↗</a></aside>
             <p class="pb-lede">Ein Shop für ein einziges Produkt. Für love.rs habe ich ein Herz und eine Weltkarte aus Lichtpunkten zusammengesetzt.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
@@ -841,26 +827,13 @@ sew  (70,40)   end
           </div>
           <div class="ax-designs pb-reg" data-register>
             <div class="pb-window">
-              <div class="ax-selector pb-window__bar" role="group" aria-label="Peacepipe-Ansicht auswählen">
-                <button type="button" aria-controls="pp-advanced" aria-pressed="true">Detailansicht</button>
-                <button type="button" aria-controls="pp-normal" aria-pressed="false">Kompaktansicht</button>
-              </div>
-              <div aria-live="polite" aria-atomic="true">
-                <figure class="ax-screen" id="pp-advanced">
-                  <button type="button" data-enlarge="Peacepipe · Detailansicht" aria-haspopup="dialog">
-                    <img src="assets/ausstellung/peacepipe-linux-1200w.webp" srcset="assets/ausstellung/peacepipe-linux-600w.webp 600w, assets/ausstellung/peacepipe-linux-1200w.webp 1200w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1200" height="810" loading="lazy" decoding="async" alt="Peacepipe unter Linux mit zehn Frequenzreglern und der Kurve des Presets Custom">
-                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
-                  </button>
-                  <figcaption>Linux-App · Wenn ich an der Kurve ziehe, folgen die Regler.</figcaption>
-                </figure>
-                <figure class="ax-screen" id="pp-normal" hidden>
-                  <button type="button" data-enlarge="Peacepipe · Kompaktansicht" aria-haspopup="dialog">
-                    <img src="assets/ausstellung/peacepipe-normal-1080w.webp" srcset="assets/ausstellung/peacepipe-normal-540w.webp 540w, assets/ausstellung/peacepipe-normal-1080w.webp 1080w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1080" height="620" loading="lazy" decoding="async" alt="Kompaktansicht unter Linux mit denselben zehn Reglern für das Preset Custom">
-                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
-                  </button>
-                  <figcaption>Linux-App · Dieselbe Kurve kann ich auch in der Kompaktansicht bearbeiten.</figcaption>
-                </figure>
-              </div>
+              <figure class="ax-screen" id="pp-advanced">
+                <button type="button" data-enlarge="Peacepipe · Linux-App" aria-haspopup="dialog">
+                  <img src="assets/ausstellung/peacepipe-owner-equalizer.png" width="745" height="459" loading="lazy" decoding="async" alt="Peacepipe unter Linux: blauer Frequenzgang, zehn vertikale Frequenzregler und die Reiter Equalizer, Effects, Mixer, Routing sowie Presets &amp; IO.">
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Screenshot der Linux-App · Equalizer mit zehn Frequenzbändern.</figcaption>
+              </figure>
             </div>
           </div>
           <figure class="lead-status pb-window pb-crt">
@@ -868,13 +841,12 @@ sew  (70,40)   end
             <dl class="pb-readout">
               <dt>Import</dt><dd>Peace · Equalizer APO</dd>
               <dt>Aufnahme</dt><dd>Stereo-WAV · 24 Bit</dd>
-              <dt>Tests</dt><dd class="ax-check is-hl">91 bestanden</dd>
             </dl>
-            <figcaption>Beim Wechsel der Ansicht läuft die Aufnahme weiter. Sie endet, sobald ich den Audioausgang wechsle.</figcaption>
+            <figcaption>Der Screenshot zeigt die Linux-App. Die Regler unten sind eine separate Browser-Demo ohne Audio.</figcaption>
           </figure>
         </div>
         <details class="ax-fold">
-          <summary>Equalizer ausprobieren</summary>
+          <summary>Browser-Demo: Equalizer ausprobieren</summary>
           <figure class="ax-eq">
             <div class="ax-panel" role="group" aria-label="Equalizer">
               <div class="ax-panel-bar">
@@ -969,7 +941,7 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="yy" data-accent="yy" data-log="ylva" data-folio="Raum 07 / 09" style="--sheet-z:7" tabindex="-1">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="yy" data-accent="yy" data-log="yylva_" data-folio="Raum 07 / 09" style="--sheet-z:7" tabindex="-1">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Terminal|Plan|Arbeitskopie|Codeprüfung"></div>
       </div>
@@ -986,23 +958,19 @@ sew  (70,40)   end
           <p class="pb-label">Fig. 07 · Entwicklung / Terminal</p>
           <div class="title-row">
             <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M12 4v16M5 6l7 7 7-7" fill="none" stroke="var(--signal)" stroke-width="2.2"/></svg>
-            <h2 class="pb-h2 ax-lower">ylva</h2>
+            <h2 class="pb-h2 ax-lower">yylva_</h2>
           </div>
-          <p class="pb-lede">ylva ist meine CLI. Ich gebe den Plan frei, prüfe die Änderungen und entscheide, welche ich übernehme.</p>
+          <p class="pb-lede">yylva_ ist meine CLI. Ich gebe den Plan frei, prüfe die Änderungen und entscheide, welche ich übernehme.</p>
           <p class="ax-detail">Im Entwurf füge ich mit <kbd>Strg + V</kbd> Screenshots ein. <kbd>F6</kbd> öffnet die durchsuchbare Liste geänderter Dateien.</p>
         </div>
         <div class="ax-commands pb-window pb-crt">
-          <div class="pb-window__bar"><code>ylva · Befehle</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+          <div class="pb-window__bar"><code>yylva_ · Befehle</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
           <div role="group" aria-label="Befehl auswählen">
             <button type="button" lang="en" aria-pressed="true" data-command="Ich starte eine Aufgabe in einer eigenen Arbeitskopie und sehe, wie weit sie ist.">run</button>
             <button type="button" lang="en" aria-pressed="false" data-command="Ich vergleiche die Änderungen am Code, übernehme sie oder mache sie rückgängig.">review</button>
             <button type="button" lang="en" aria-pressed="false" data-command="Ich prüfe, ob der lokale Dienst antwortet und seine Datenbank erreicht.">status</button>
           </div>
           <output>Ich starte eine Aufgabe in einer eigenen Arbeitskopie und sehe, wie weit sie ist.</output>
-          <dl class="pb-readout ax-check">
-            <dt>Hauptzweig</dt><dd>170 Tests bestanden</dd>
-            <dt>Entwurf</dt><dd class="is-hl">335 Tests bestanden</dd>
-          </dl>
         </div>
       </div>
     </section>
@@ -1026,6 +994,7 @@ sew  (70,40)   end
             <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M4 17 10 6l3 5 2-3 5 9H4Zm5 0 4-6" fill="none" stroke="var(--signal)" stroke-width="1.6"/></svg>
             <h2 class="pb-h2">Hochwald</h2>
           </div>
+            <aside class="ax-commit" data-commit-feed="hochwald" aria-label="Letzter öffentlicher Commit für HOCHWALD"><span class="ax-commit-label">Letzter Commit</span><a href="https://github.com/kokekochan/portfolio2611/commits/codex/hochwald-presentation/hochwald/">GitHub-Verlauf ↗</a></aside>
           <p class="pb-lede">Für den fiktiven Betrieb Hochwald Wärmetechnik habe ich drei Websites entworfen.</p>
           <p class="ax-detail">In zehn Schritten zeige ich, wie eine Wärmepumpe Wärme aus der Luft ins Heizwasser überträgt.</p>
         </div>
@@ -1193,7 +1162,7 @@ sew  (70,40)   end
       <a href="#turbo"><b>04</b><strong>love.rs</strong><i></i><span>Ein Herz, zwölf Farbwelten</span></a>
       <a href="#peacepipe"><b>05</b><strong>Peacepipe</strong><i></i><span>Peace für Linux mit Tonaufnahme</span></a>
       <a href="#rozenregen"><b>06</b><strong>Rozenregen</strong><i></i><span>Meine Entwicklungssuite</span></a>
-      <a href="#yy"><b>07</b><strong class="ax-lower">ylva</strong><i></i><span>Meine CLI für Aufgaben und Codeprüfung</span></a>
+      <a href="#yy"><b>07</b><strong class="ax-lower">yylva_</strong><i></i><span>Meine CLI für Aufgaben und Codeprüfung</span></a>
       <a href="#hochwald"><b>08</b><strong>Hochwald</strong><i></i><span>Drei Websites für eine Wärmepumpe</span></a>
       <a href="#akte666"><b>09</b><strong>Akte 666</strong><i></i><span>Eine Welt als bedienbare Station</span></a>
       <a href="#about"><b>–</b><strong>Über</strong><i></i><span>Wer das gebaut hat</span></a>
