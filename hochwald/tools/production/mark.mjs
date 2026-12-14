@@ -65,9 +65,9 @@ function jpeg(data){
 }
 
 let n=0,changed=0;
-for(const group of ['models','images','units','plans','inspection']){
+for(const group of ['models','images','units','plans','inspection','cards']){
   if(process.argv[2]&&process.argv[2]!==group)continue;
-  const dir='assets/'+group;
+  const dir=group==='cards'?'heatpump/profiles/vwl75/cards':'assets/'+group;
   for(const name of (await readdir(dir)).sort()){
     const mark=name.endsWith('.glb')?glb:name.endsWith('.webp')?webp:name.endsWith('.jpg')?jpeg:null;
     if(!mark)continue;
