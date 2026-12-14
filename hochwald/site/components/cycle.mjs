@@ -19,6 +19,7 @@ export function cycle(c) {
       <div class="switch level" role="group" aria-label="Erklärung">
         ${press('basic','Einfach erklärt',!pro)}${press('pro','Fachansicht',pro)}
       </div>
+      <button id="short-play" type="button">${icon('play')}${icon('pause')}<span>Start</span></button>
     </div>
     <div class="cycle-stage">
       <div class="station-copy">

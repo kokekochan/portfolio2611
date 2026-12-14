@@ -1,5 +1,5 @@
 import './navigation.js';
-import { pageData } from './shared.js';
+import { pageData, observe } from './shared.js';
 import { front } from './front.js';
 import { install } from './home.js';
 import { rig } from './rig.js';
@@ -12,7 +12,6 @@ front(page);
 const selection=disassemble(page,viewer);
 inspect(page,viewer,selection);
 install(page);
-import { observe } from './shared.js';
 const preloadCycle=observe(document.getElementById('funktion'),value=>{
   if(!value)return;
   preloadCycle.disconnect();

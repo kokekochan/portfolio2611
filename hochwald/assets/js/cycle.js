@@ -73,7 +73,7 @@ function photographs(root) {
 }
 
 export async function cycle(page,viewer) {
-  const section=box('funktion'),controls=one('.station-nav'),play=box('play'),bar=box('scrub');
+  const section=box('funktion'),short=box('short-play'),controls=one('.station-nav'),play=box('play'),bar=box('scrub');
   const air=box('air'),flows=one('.flow-control'),level=one('.level'),modes=one('.subviews');
   const articles=all('[data-station]'),now=one('.time'),fields=all('[data-state]');
   const views={diagram:box('sketch'),route:one('.route-shot'),photo:one('.editorial-plate'),thermal:one('.thermal-display')};
@@ -90,7 +90,7 @@ export async function cycle(page,viewer) {
   try{table=await read('data/r290.json')}
   catch{
     value('passage','Das Modell konnte nicht geladen werden. Die Erklärung bleibt verfügbar.');
-    one('.cycle-controls').hidden=true;level.hidden=true;modes.hidden=true;
+    one('.cycle-controls').hidden=true;short.hidden=true;level.hidden=true;modes.hidden=true;
     for(const a of articles)a.hidden=false;
     section.dataset.reading='basic';one('.station-art').hidden=true;
     return;
@@ -192,6 +192,8 @@ export async function cycle(page,viewer) {
   }
   function updateButton() {
     play.classList.toggle('playing',playing);
+    short.classList.toggle('playing',playing);
+    set(one('span',short),playing?'Pause':t>0&&t<1?'Weiter':'Start');
     set(one('span',play),playing?'Pause':t>0&&t<1?'Fortsetzen':'Abspielen');
   }
   function stop(){
@@ -255,7 +257,7 @@ export async function cycle(page,viewer) {
   air.oninput=()=>{changeState();announce()};
   bar.oninput=()=>{stop();seek(Number(bar.value)/1000);updateButton()};
   bar.onchange=announce;
-  play.onclick=()=>playing?stop():playRange();
+  play.onclick=short.onclick=()=>playing?stop():playRange();
   box('prev-process').onclick=()=>go(station-1);
   box('next-process').onclick=()=>go(station+1);
   const buttons=all('button',controls);

@@ -650,3 +650,13 @@
   #funktion .subviews{gap:.3em}
   #funktion .subviews button{font-size:12px;padding-inline:.62em}
 }
+#short-play{display:none}
+@media(max-width:1000px){
+  #short-play{display:inline-flex;align-items:center;gap:.45em;font-size:14px;min-height:40px;padding-inline:.46em}
+  #short-play .icon{color:var(--hot)}
+  #short-play:not(.playing) .icon:nth-child(2),#short-play.playing .icon:first-child{display:none}
+  #funktion .cycle-head .level{margin-top:0}
+}
+@media(max-width:355px){
+  #short-play{font-size:13px;padding:0;gap:.22em}
+}

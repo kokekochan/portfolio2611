@@ -96,18 +96,19 @@ function compression(row) {
     ${label(626,65,'Einlass','end','hot')}${label(626,95,temp(row.states[0].T),'end')}
     ${line('M623 109h-84l-91 -19','signal light')}
     ${label(321,26,'Trennschieber','middle') }${line('M320 35v28','fine')}
-    ${label(11,477,'Exzenter')}${line('M12 489h74l219 -188','fine')}
+    ${label(11,477,'Exzenter')}${line('M12 489h74l219 -188','fine','data-cam-line=""')}
     ${label(628,477,'Rollkolben','end')}${line('M627 489H536L455 388','fine','data-roll-line=""')}
   `;
   return [g,root=>{
     const roll=one('.rolling',root),vane=one('.vane',root),pocket=one('.pocket',root);
-    const contact=one('.contact',root),leader=one('[data-roll-line]',root);
+    const contact=one('.contact',root),leader=one('[data-roll-line]',root),eccentric=one('[data-cam-line]',root);
     return t=>{
       const angle=(247+720*t)%360;
       const {x,y,tx,ty,tip,pocket:d}=rolling(angle||.001);
       tick(roll,x,y);tick(contact,tx,ty);
       pocket.setAttribute('d',d);
       vane.setAttribute('height',227+tip);
+      eccentric.setAttribute('d',`M12 489H86L${320+x-35} ${290+y+36}`);
       leader.setAttribute('d',`M627 489H536L${320+x+78} ${290+y+73}`);
     };
   }];
