@@ -1,0 +1,42 @@
+.reading{padding-top:calc(var(--top) + clamp(58px,7vw,145px))}
+.leaf-head{padding-bottom:clamp(50px,7.5vw,150px)}
+.leaf-head h1{font-size:clamp(64px,8.35vw,169px);letter-spacing:-.054em;max-width:16ch;margin:.34em 0;line-height:.98}
+.leaf-head>p:last-child{font-size:clamp(19px,1.52vw,31px);max-width:47ch;line-height:1.45}
+.record{display:grid;grid-template-columns:31% 1fr;gap:6.5%;border-top:1px solid var(--quiet-line);padding-block:clamp(48px,5.3vw,107px);scroll-margin-top:0}
+.record h2{font-size:clamp(36px,3.55vw,73px);max-width:14ch;hyphens:auto}
+.record h2>span{display:block;color:var(--hot);font:510 var(--small) var(--code);letter-spacing:.03em;margin-bottom:1.4em}
+.record h3{margin:2em 0 .58em}
+.record h3:first-child{margin-top:0}
+.record-body{max-width:69ch}
+.record-body>p+p,.record-body ul+p,.record-body .assumptions+p{margin-top:1.2em}
+.record-body ul{padding-left:1.3em;margin-top:1.25em}
+.record-body li+li{margin-top:.7em}
+.record-body li::marker{color:var(--hot)}
+.record-body strong,.record-body h3{font-weight:550}
+.facts{margin:2.1em 0}
+.facts div{display:grid;grid-template-columns:36% 61%;gap:3%;font-size:clamp(14px,1vw,19px);border-bottom:1px solid var(--quiet-line);padding:.84em 0}
+.facts dt{color:var(--quiet)}
+.facts dd{font-variant-numeric:tabular-nums}
+.formula{padding:1em 1.4em;background:var(--wash);font-size:var(--text);color:var(--ink)}
+.swatch{display:flex;align-items:center;gap:1em;margin-bottom:2em;font:510 var(--small) var(--code)}
+.swatch i{height:12px;flex:1;background:linear-gradient(to right in srgb-linear,var(--ramp))}
+.wide-shot,.evidence{margin:1em 0 2em}
+.wide-shot{margin:0 auto 6em;background:radial-gradient(closest-side,var(--wash),transparent)}
+.wide-shot img,.evidence img{width:100%;height:auto}
+.wide-shot img{max-height:80svh;object-fit:contain}
+figcaption{font-size:var(--small);color:var(--quiet);margin-top:1em}
+.leaf-end{border-top:1px solid var(--quiet-line);padding-block:clamp(48px,7vw,160px)}
+@media(max-width:850px){
+  .record{grid-template-columns:1fr;gap:1.8em}
+  .record h2{max-width:none;display:flex;align-items:baseline;gap:.55em}
+  .record h2 span{margin-bottom:0}
+  .record-body{max-width:100%}
+  .wide-shot{margin-bottom:3em}
+}
+@media(max-width:550px){
+  .leaf-head h1{font-size:clamp(48px,12.95vw,78px)}
+  .record h2{font-size:34px}
+  .record h3{font-size:24px}
+  .facts div{display:block}
+  .facts dt{margin-bottom:.28em}
+}

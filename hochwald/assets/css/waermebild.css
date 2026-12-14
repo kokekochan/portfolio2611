@@ -1,0 +1,72 @@
+.A{color-scheme:dark;--wash:#0e241f}
+.A .hero-photo{--u:79.0625%;--v:50.925926%;--d:23.020833%;--ratio:1.42;--x:0px;--y:0px;--r:100%;isolation:isolate}
+.A .grade{background:linear-gradient(90deg,rgba(5,19,15,.97) 0%,rgba(5,19,15,.85) 27%,rgba(5,19,15,.6) 38%,transparent 53%),linear-gradient(180deg,var(--base),transparent 16%,transparent 74%,rgba(5,19,15,.14) 83%,rgba(5,19,15,.96) 97%,var(--base) 100%),linear-gradient(270deg,rgba(6,23,17,.32),transparent 19%)}
+.A .legend,.A .probe-value,.A #nav{text-shadow:0 1px 5px #05150f,0 1px 18px #041710}
+.A .aperture{position:absolute;inset:0;pointer-events:none}
+.A .ir{clip-path:circle(calc(var(--r) / 2) at var(--x) var(--y));background:radial-gradient(#0b081c,#100a21 85%)}
+.A .ir img{transform-origin:var(--u) var(--v);transform:scale(var(--ratio))}
+.A .dial{position:absolute;top:var(--v);left:var(--u);width:calc(var(--d) * 1.086);transform:translate(-50%,-50%);border-radius:100%}
+.A .hero-photo:not(.calibrated) .ir{clip-path:circle(14.188% at 79.0625% 50.925926%)}
+.A .lens-target{position:absolute;inset:12% 4% 14% 40%;cursor:crosshair}
+.A .probe{position:absolute;width:100%;height:100%;inset:0;pointer-events:none}
+.A .probe-value{position:absolute;right:11.5%;bottom:74.9%;display:flex;flex-direction:column;gap:.22em;text-align:right;font-size:clamp(14px,1vw,20px);pointer-events:none;font-variant-numeric:tabular-nums}
+.A .cold .probe-value{left:49%;right:auto;text-align:left}
+.A .probe-value strong{font:550 clamp(26px,2.4vw,48px)/1 var(--display);letter-spacing:-.04em}
+.A .visible-case .aperture,.A .visible-case .probe,.A .visible-case .probe-value{visibility:hidden}
+.A .whole .ir{clip-path:none;background:#0716129c;mask-image:linear-gradient(90deg,transparent 32%,#000 46%,#000 91%,transparent)}
+.A .whole .ir img{transform:none}
+.A .whole .dial{display:none}
+.A .story:before,.A .cycle-stage:before{content:"";position:absolute;inset:-14% -4% -8% 16%;background:radial-gradient(closest-side,#204639 0%,#132f26 49%,transparent);pointer-events:none;z-index:-1}
+.A .cycle-stage:before{inset:-7% 26% -5% 14%}
+.A .cycle{overflow:visible}
+.A .plot-box .still{filter:drop-shadow(0 25px 20px #0001)}
+.A .pin{background:#071612db}
+.A .house{background:radial-gradient(ellipse at 68% 42%,#204c3e,#0b201a 60%,var(--base))}
+.A .contact{background:radial-gradient(closest-side,#163b2d,transparent)}
+.A .hot-label{color:var(--quiet)}
+.A #explorer{background:radial-gradient(ellipse at 32% 42%,#183b31,var(--base) 67%)}
+.A #sketch{filter:drop-shadow(0 4px 12px #0003)}
+.A .house h2 i,.A .questions h2 i{color:var(--hot)}
+.A .level button{border:0;border-bottom:1px solid transparent;border-radius:0;padding-inline:.18em;background:none;color:var(--quiet)}
+.A .level{gap:1.32em}
+.A .level button[aria-pressed=true]{color:var(--ink);border-color:var(--hot)}
+@media(min-width:2021px){.A .hero-photo{mask-image:linear-gradient(90deg,transparent,#000 5%,#000 90%,transparent)}}
+@media(min-width:821px) and (max-width:1050px){
+  .A .hero h1{font-size:8.6vw}
+  .A .hero .intro{font-size:1.76vw}
+  .A .reference span{display:none}
+  .A .legend{font-size:12px}
+}
+@media(max-width:820px) and (orientation:portrait),(max-width:720px){
+  .A .hero h1 br:last-of-type{display:none}
+  .A .grade{background:linear-gradient(180deg,var(--base),transparent 17%,transparent 75%,var(--base) 100%)}
+  .A .probe-value{bottom:76%;right:13.7%;font-size:clamp(12px,3vw,16px);text-align:right}
+  .A .probe-value strong{font-size:clamp(20px,5.3vw,34px)}
+  .A .cold .probe-value{left:47%}
+  .A .lens-target{cursor:default}
+  .A .legend{background:var(--base)}
+  .A .story:before{inset:-8% -10% 27%}
+  .A .cycle-stage:before{inset:18% -3% 28% -3%}
+  .A .whole .ir{mask-image:linear-gradient(180deg,transparent,#000 15%,#000 78%,transparent)}
+}
+@media(max-width:720px){
+  .A .level button{padding-block:.42em}
+  .A .level{gap:1em}
+}
+@media(max-height:700px) and (max-width:460px){
+  .A .hero-photo{bottom:85px}
+}
+@media (max-width:820px) and (orientation:landscape) and (min-width:721px){
+  .A .hero h1{font-size:65px}
+  .A .hero .intro{font-size:14px}
+  .A .legend .reference span{display:none}
+  .A .legend{font-size:12px}
+  .A .hero{height:560px}
+}
+.A .step-copy h3{text-wrap:initial}
+@media(max-width:820px) and (orientation:portrait),(max-width:720px){
+  .A .legend{grid-template-columns:100%;background:none}
+  .A .scale{justify-content:center}
+  .A .scale i{max-width:none}
+  .A .grade{background:linear-gradient(180deg,var(--base),transparent 16%,transparent 73%,var(--base) 97%)}
+}

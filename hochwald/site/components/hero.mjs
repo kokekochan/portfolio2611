@@ -77,7 +77,7 @@ export function hero(c) {
   if(c.keyName==='B')return bench(c);
   const thermalMode=c.keyName==='A';
   return `<section class="hero" aria-labelledby="headline">
-    ${thermalMode?thermal(c):`<div class="hero-photo">${photo(c,'c-hero','Außeneinheit auf einem hellen Podest im Streiflicht.','key-plate')}<div class="studio-passes"></div><div class="grade"></div></div>`}
+    <div class="art-fit">${thermalMode?thermal(c):`<div class="hero-photo">${photo(c,'c-hero','Außeneinheit auf einem hellen Podest im Streiflicht.','key-plate')}<div class="studio-passes"></div><div class="grade"></div></div>`}</div>
     <div class="hero-copy wrap">
       <h1 id="headline">${thermalMode?'Wärme<br> sichtbar<br> machen<em>.</em>':'Wärme<br> <i>aus Luft.</i>'}</h1>
       <p class="intro">${esc(c.client.intro)}<br> ${config.editions[c.keyName].lead}</p>

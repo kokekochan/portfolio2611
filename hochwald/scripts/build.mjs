@@ -122,7 +122,7 @@ export async function build(key='hochwald',privateCopy=false) {
     await copy('assets/brand/'+ctx.client.mark);
     await copy('RIGHTS.txt');
     const proof=dirname(ctx.p.geometry);
-    for(const face of ['front','side','rear','top','bottom'])await copy(proof+'/overlay-'+face+'.png','assets/proof/'+face+'.png');
+    for(const face of ['front','right','rear','top','bottom'])await copy(proof+'/overlay-'+face+'.png','assets/proof/'+face+'.png');
     await copy(proof+'/calibration.jpg','assets/proof/calibration.jpg');
     for(const shot of ctx.model.poses)for(const dir of ['plans','units']) {
       const file=join(dest,'assets',dir,shot.id+'.webp');
