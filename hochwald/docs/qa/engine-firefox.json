@@ -1,0 +1,66 @@
+{
+  "engine": "firefox",
+  "version": "153.0",
+  "views": [
+    {
+      "site": "A",
+      "width": 375,
+      "errors": []
+    },
+    {
+      "site": "A",
+      "width": 768,
+      "errors": []
+    },
+    {
+      "site": "A",
+      "width": 1280,
+      "errors": []
+    },
+    {
+      "site": "A",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "site": "B",
+      "width": 375,
+      "errors": []
+    },
+    {
+      "site": "B",
+      "width": 768,
+      "errors": []
+    },
+    {
+      "site": "B",
+      "width": 1280,
+      "errors": []
+    },
+    {
+      "site": "B",
+      "width": 1440,
+      "errors": []
+    },
+    {
+      "site": "C",
+      "width": 375,
+      "errors": []
+    },
+    {
+      "site": "C",
+      "width": 768,
+      "errors": []
+    },
+    {
+      "site": "C",
+      "width": 1280,
+      "errors": []
+    },
+    {
+      "site": "C",
+      "width": 1440,
+      "errors": []
+    }
+  ]
+}
