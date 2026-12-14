@@ -10,7 +10,7 @@ from filming import SIZE
 
 SCENES={
     # fixed daylight, travelling strip, point spread along the rig
-    'c-hero':(.76,.52,.62),
+    'c-hero':(.91,.18,.62),
     'c-ring':(.90,.38,.56),
     'c-macro':(.61,.47,.68)
 }
@@ -67,7 +67,8 @@ class Studio:
     def render(self,position):
         assert 0<=position<=6
         weights=np.exp(-.5*((np.arange(7)-position)/self.sigma)**2)
-        weights*=self.power/weights.sum()
+        dimmer=.27+.73*np.sin(np.pi*position/6) if self.name=='c-hero' else 1.
+        weights*=dimmer*self.power/weights.sum()
         linear=self.base*self.gain
         for weight,layer in zip(weights,self.passes):
             if weight>1e-6:cv2.scaleAdd(layer,float(weight),linear,dst=linear)
