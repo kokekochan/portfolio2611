@@ -1,0 +1,49 @@
+{
+  "method": "Read EXIF, validate the H.264 stream, MP4 tags, 60 Hz timestamps and first metadata position. Compare the top-left credit against the matching design screenshot by normalized grayscale correlation for each decoded frame. This tests that the same visible label is present. It cannot stop copying.",
+  "photos": {
+    "01-waermebild.jpg": "46a18a078ecefac93f7a7237485058261bbac769efee4436c5a344b5729643f1",
+    "02-zerlegung.jpg": "8e4230c181db6faf64bf1fed0cdb6aa668907b711461a8de22e8ee6a31decc08",
+    "03-verdichten.jpg": "f01fb3b654cab55b129144407c256002b1b7debf310cdeb20588d4c738d7c262",
+    "04-pruefstand.jpg": "6bbed03d32555b4ac8845a30eb83fba93f41cbf9e7305b8955fb19f3fbe4fd84",
+    "05-atelier.jpg": "8f88d586ed40dad034b0c187dbb4395578237647e9e759a0a4f69f0ed7a263ae",
+    "06-standort.jpg": "fbb47fda3fd358a887efc2a1b8441cc21ef87bc6619e31d21ef7afa9b0d0cf6f"
+  },
+  "movies": [
+    {
+      "name": "Hochwald-P01.mp4",
+      "sha256": "4711594cb836ce26e01e6def7f8344b4a8b2a54a136721d9f418629664f9cc02",
+      "frames": 1800,
+      "fps": 60,
+      "seconds": 30,
+      "checkedLabels": 1800,
+      "lowestCorrelation": 0.99947
+    },
+    {
+      "name": "A-Waermebild-P01.mp4",
+      "sha256": "2e55ceed6569b4bba77eacaf3aaeda0aa56a4d0997eb79233c6fba70c3fd043b",
+      "frames": 1800,
+      "fps": 60,
+      "seconds": 30,
+      "checkedLabels": 1800,
+      "lowestCorrelation": 0.99947
+    },
+    {
+      "name": "B-Pruefstand-P01.mp4",
+      "sha256": "9dadbbf3c6b6d4c1d9ddf33a395f57fae65cb8984d7988462614dc4428523566",
+      "frames": 1800,
+      "fps": 60,
+      "seconds": 30,
+      "checkedLabels": 1800,
+      "lowestCorrelation": 0.99955
+    },
+    {
+      "name": "C-Atelier-P01.mp4",
+      "sha256": "a7a9fd2cd26328de940a252fd88d55a89e3917324ce06942c998d2d700500ee1",
+      "frames": 1800,
+      "fps": 60,
+      "seconds": 30,
+      "checkedLabels": 1800,
+      "lowestCorrelation": 0.99932
+    }
+  ]
+}
