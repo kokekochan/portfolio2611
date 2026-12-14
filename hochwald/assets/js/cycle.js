@@ -163,7 +163,7 @@ export async function cycle(page,viewer) {
       `Die Luft kühlt von ${temp(row.air,0)} auf ${leaving} ab.`,
       'Der Strom für den Antrieb wird als Wärme mitgenutzt.',
       `Das Heizwasser erwärmt sich von ${temp(row.returnC,0)} auf ${temp(row.flow,0)}.`,
-      `Das Gemisch ist kälter als die Außenluft mit ${temp(row.air,0)}.`
+      `Am Austritt ist das Gemisch kälter als die Außenluft mit ${temp(row.air,0)}.`
     ];
     const extra=[
       'Verdampfung bei '+temp(row.evap)+'.',
@@ -221,9 +221,18 @@ export async function cycle(page,viewer) {
     if(start>=limit){stop();announce();return}
     frame=requestAnimationFrame(run);
   }
+  function revealShot(){
+    if(innerWidth>720)return;
+    const rect=onScreen.getBoundingClientRect();
+    const top=one('#head').offsetHeight;
+    if(rect.top<top||rect.bottom>innerHeight){
+      onScreen.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
+  }
   function playRange(single=false) {
     stop();
     if(mode==='photo'){preferred='diagram';switchView()}
+    if(!single)revealShot();
     playing=true;
     if(t>=1)t=0;
     start=station-1+t;
@@ -237,6 +246,7 @@ export async function cycle(page,viewer) {
   function go(number) {
     stop();station=(number+3)%4+1;t=1;
     draw();
+    revealShot();
     if(!reduced()&&visible&&mode!=='photo')playRange(true);
     else announce();
   }

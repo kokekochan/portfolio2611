@@ -31,7 +31,7 @@ export function atStep(meta,position) {
   const i=Math.min(8,Math.floor(position));
   const a=meta.poses[i],b=meta.poses[i+1];
   const t=position-i, f=ease(t);
-  const camera=interpolate(a,b,f);
+  const camera=interpolate(a,b,i===8?ease(t/.84):f);
   const from=assembled(meta,a),to=assembled(meta,b);
   const amounts={},opacity={},screws={};
   const turn=release*(i===3?1.32:1);
@@ -39,7 +39,11 @@ export function atStep(meta,position) {
   for (const key of Object.keys(meta.anchors).concat(Object.keys(from),'frame')) {
     if (key in from)amounts[key]=mix(from[key],to[key],i<5?slide:f);
     const v1=visible(meta,a,key),v2=visible(meta,b,key);
-    opacity[key]=v1===v2?v1:v1?1-ease(t/.44):ease((t-.53)/.47);
+    // Clear the long cover panels before the camera moves inside. On the way
+    // out wait for room around the grille, also during reverse scrolling.
+    const outer=meta.covers.some(cover=>cover.id===key);
+    const duration=outer?.32:.44;
+    opacity[key]=v1===v2?v1:v1?1-ease(t/duration):ease((t-1+duration)/duration);
   }
   for(const [id,s] of Object.entries(meta.fasteners)){
     const banks=meta.covers.find(p=>p.id===s.belongs).screws.length;
@@ -64,9 +68,11 @@ export function inspectScene(meta,cam,amount,mode,part,slice,focus) {
   for (const key in frame.amounts)frame.amounts[key]=amount;
   // Free spread is an inspection state. Keep all screws clear of their panels.
   for (const key in frame.screws)frame.screws[key]=Math.min(1,amount*5);
-  frame.opened=mode?1:amount*5;
+  frame.opened=mode?1:clamp(amount*5);
   if(focus) {
     const pose=meta.poses.find(p=>p.id===part.shot);
+    // A selected assembly already has its covers removed even at zero spread.
+    frame.opened=Number(!!(pose.open||pose.panels));
     Object.assign(frame.amounts,assembled(meta,pose));
     for (const key in frame.opacity)frame.opacity[key]=visible(meta,pose,key);
     for(const [key,bolt] of Object.entries(meta.fasteners))frame.screws[key]=frame.amounts[bolt.belongs];

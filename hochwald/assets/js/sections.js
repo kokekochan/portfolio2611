@@ -96,8 +96,8 @@ function compression(row) {
     ${label(626,65,'Einlass','end','hot')}${label(626,95,temp(row.states[0].T),'end')}
     ${line('M623 109h-84l-91 -19','signal light')}
     ${label(321,26,'Trennschieber','middle') }${line('M320 35v28','fine')}
-    ${label(11,477,'Exzenter')}${line('M12 489h74l219 -188','fine','data-cam-line=""')}
-    ${label(628,477,'Rollkolben','end')}${line('M627 489H536L455 388','fine','data-roll-line=""')}
+    ${label(11,491,'Exzenter')}${line('M12 506H161L305 301','fine','data-cam-line=""')}
+    ${label(628,491,'Rollkolben','end')}${line('M627 506H452L455 388','fine','data-roll-line=""')}
   `;
   return [g,root=>{
     const roll=one('.rolling',root),vane=one('.vane',root),pocket=one('.pocket',root);
@@ -108,8 +108,8 @@ function compression(row) {
       tick(roll,x,y);tick(contact,tx,ty);
       pocket.setAttribute('d',d);
       vane.setAttribute('height',227+tip);
-      eccentric.setAttribute('d',`M12 489H86L${320+x-35} ${290+y+36}`);
-      leader.setAttribute('d',`M627 489H536L${320+x+78} ${290+y+73}`);
+      eccentric.setAttribute('d',`M12 506H161L${320+x-35} ${290+y+36}`);
+      leader.setAttribute('d',`M627 506H452L${320+x+78} ${290+y+73}`);
     };
   }];
 }
@@ -128,8 +128,8 @@ function condensation(row) {
   const g=`
     ${label(20,36,'Dampf','start','hot')}${label(20,68,temp(row.states[1].T))}
     ${label(622,36,'Vorlauf','end')}${label(622,68,temp(row.flow,0),'end')}
-    ${label(20,491,'Flüssigkeit','start','hot')}${label(20,523,temp(row.states[2].T))}
-    ${label(622,491,'Rücklauf','end')}${label(622,523,temp(row.returnC,0),'end')}
+    ${label(20,499,'Flüssigkeit','start','hot')}${label(20,531,temp(row.states[2].T))}
+    ${label(622,499,'Rücklauf','end')}${label(622,531,temp(row.returnC,0),'end')}
     ${line('M76 104H97V437H76ZM546 104H567V437H546Z','hatch')}
     ${stack}
     ${line('M128 112V88H514V112M128 430V451H514V430','signal')}
@@ -138,7 +138,7 @@ function condensation(row) {
     ${times(4,i=>line(`M${177+96*i} 72v38M${177+96*i} 430v39`,'light'))}
     ${arrow('M11 88H87') }${line('M86 88H131','signal')}
     ${line('M128 451H88','signal')}${arrow('M88 451H11')}
-    ${water('M466 71H526L547 48') }${water('M547 493L526 469H467')}
+    ${water('M466 71H516') }${water('M516 469H467')}
     ${times(4,i=>circle(0,0,4,'condensate dot'))}
   `;
   return [g,root=>{
@@ -192,6 +192,10 @@ const captions=[
   'Die Ventilnadel hebt sich schrittweise. Nach der Engstelle bilden sich Dampfblasen.'
 ];
 export function diagrams(root) {
+  new ResizeObserver(([entry])=>{
+    const w=entry.contentRect.width;
+    if(w>0)root.style.setProperty('--sketch-label',Math.min(27,Math.max(22,11.3*640/w))+'px');
+  }).observe(root);
   let prev,row,animate;
   return (current,station,t,s,travel)=>{
     if(station!==prev||current!==row){

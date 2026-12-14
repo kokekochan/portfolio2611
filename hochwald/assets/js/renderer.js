@@ -150,11 +150,17 @@ export async function createRenderer(meta,tier,force,edition,onLost) {
   ]);
   ktx.dispose();
   const scene=new T.Scene(),camera=new T.OrthographicCamera(-1,1,1,-1,.005,20);
+  // SMAA resets the clear alpha while preparing its offscreen passes in r187.
+  // Restore transparency just for the model pass, including partially faded panels.
+  scene.onBeforeRender=r=>r.setClearColor(0,0);
   const group=new T.ClippingGroup();
   group.enabled=false;
   scene.add(group);group.add(model);
   hdri.mapping=T.EquirectangularReflectionMapping;
-  scene.environment=hdri;
+  // Filter the small reflection map once, before the first interactive frame.
+  const reflection=new T.PMREMGenerator(renderer);
+  scene.environment=reflection.fromEquirectangular(hdri).texture;
+  reflection.dispose();hdri.dispose();
   scene.environmentRotation.y=-3;
   scene.environmentIntensity=gpu.ambient;
   T.RectAreaLightNode.setLTC(T.RectAreaLightTexturesLib.init());

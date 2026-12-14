@@ -1,13 +1,12 @@
 // Deliberately narrow renderer surface. All other site modules remain readable and unbundled.
 export {
-  WebGPURenderer, AgXToneMapping, Scene, OrthographicCamera, Vector2, Vector3, Matrix4, Color,
+  WebGPURenderer, AgXToneMapping, Scene, OrthographicCamera, PMREMGenerator, Vector3, Matrix4, Color,
   EquirectangularReflectionMapping, RectAreaLight, RectAreaLightNode, RenderPipeline,
   LineSegments, LineBasicMaterial, EdgesGeometry, DoubleSide, BackSide, FrontSide, Mesh,
-  MeshBasicMaterial, Group, BufferGeometry, Float32BufferAttribute, CanvasTexture,
+  MeshBasicMaterial, Group, BufferGeometry, Float32BufferAttribute,
   PlaneGeometry, ClippingGroup, Plane, IncrementWrapStencilOp, DecrementWrapStencilOp,
-  AlwaysStencilFunc, NotEqualStencilFunc, ReplaceStencilOp, ZeroStencilOp,
-  RepeatWrapping, DataTexture, SRGBColorSpace, LinearFilter, RGBAFormat,
-  TubeGeometry, CatmullRomCurve3, SphereGeometry, InstancedMesh, REVISION
+  AlwaysStencilFunc, NotEqualStencilFunc, ZeroStencilOp,
+  RepeatWrapping, DataTexture, SRGBColorSpace, LinearFilter, REVISION
 } from 'three/webgpu';
 export { pass, output, attribute, vec4, uniform, mix, float } from 'three/tsl';
 export { ao } from 'three/addons/tsl/display/GTAONode.js';

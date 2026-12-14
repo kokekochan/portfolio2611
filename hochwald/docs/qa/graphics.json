@@ -1,0 +1,1734 @@
+{
+ "platform": "Chromium, SwiftShader, software. Reduced motion for direct camera jumps.",
+ "browser": "156.0.8078.79",
+ "runs": [
+  {
+   "edition": "A",
+   "api": "WebGL2",
+   "width": 1440,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "1",
+     "draws": "40",
+     "width": 855,
+     "height": 601,
+     "cornerRGB": [
+      10,
+      29,
+      23
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "2",
+     "draws": "17",
+     "width": 855,
+     "height": 601,
+     "cornerRGB": [
+      10,
+      29,
+      23
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "4",
+     "draws": "17",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "5",
+     "draws": "34",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "6",
+     "draws": "29",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "8",
+     "draws": "38",
+     "width": 885,
+     "height": 516
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "10",
+     "draws": "35",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "13",
+     "draws": "1",
+     "width": 855,
+     "height": 601,
+     "cornerRGB": [
+      10,
+      29,
+      23
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "14",
+     "draws": "18",
+     "width": 435,
+     "height": 367
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "15",
+     "draws": "16",
+     "width": 435,
+     "height": 367
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "16",
+     "draws": "16",
+     "width": 435,
+     "height": 367
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "17",
+     "draws": "16",
+     "width": 435,
+     "height": 367
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "A",
+   "api": "WebGL2",
+   "width": 375,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "1",
+     "draws": "40",
+     "width": 335,
+     "height": 235,
+     "cornerRGB": [
+      9,
+      26,
+      21
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "2",
+     "draws": "17",
+     "width": 335,
+     "height": 235,
+     "cornerRGB": [
+      9,
+      26,
+      21
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "4",
+     "draws": "17",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "5",
+     "draws": "34",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "6",
+     "draws": "30",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "7",
+     "draws": "38",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "8",
+     "draws": "35",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "10",
+     "draws": "40",
+     "width": 335,
+     "height": 235,
+     "cornerRGB": [
+      9,
+      26,
+      21
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "11",
+     "draws": "18",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "12",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "13",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "14",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "A",
+   "api": "WebGPU",
+   "width": 1440,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "1",
+     "draws": "40",
+     "width": 855,
+     "height": 601,
+     "cornerRGB": [
+      10,
+      29,
+      23
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "2",
+     "draws": "17",
+     "width": 855,
+     "height": 601,
+     "cornerRGB": [
+      10,
+      29,
+      23
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "4",
+     "draws": "17",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "5",
+     "draws": "34",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "6",
+     "draws": "29",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "8",
+     "draws": "38",
+     "width": 885,
+     "height": 516
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "10",
+     "draws": "35",
+     "width": 885,
+     "height": 566
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "12",
+     "draws": "40",
+     "width": 855,
+     "height": 601,
+     "cornerRGB": [
+      10,
+      29,
+      23
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "14",
+     "draws": "1",
+     "width": 435,
+     "height": 367
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "15",
+     "draws": "16",
+     "width": 435,
+     "height": 367
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "16",
+     "draws": "16",
+     "width": 435,
+     "height": 367
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "17",
+     "draws": "16",
+     "width": 435,
+     "height": 367
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "A",
+   "api": "WebGPU",
+   "width": 375,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "1",
+     "draws": "40",
+     "width": 335,
+     "height": 235,
+     "cornerRGB": [
+      9,
+      26,
+      21
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "2",
+     "draws": "17",
+     "width": 335,
+     "height": 235,
+     "cornerRGB": [
+      9,
+      26,
+      21
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "4",
+     "draws": "17",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "5",
+     "draws": "34",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "6",
+     "draws": "30",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "7",
+     "draws": "38",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "8",
+     "draws": "35",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "11",
+     "draws": "40",
+     "width": 335,
+     "height": 235,
+     "cornerRGB": [
+      9,
+      26,
+      21
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "12",
+     "draws": "18",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "13",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "14",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "15",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "B",
+   "api": "WebGL2",
+   "width": 1440,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "1",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      233,
+      232,
+      226
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "2",
+     "draws": "17",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      233,
+      232,
+      226
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "4",
+     "draws": "17",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "5",
+     "draws": "34",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "6",
+     "draws": "29",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "8",
+     "draws": "38",
+     "width": 920,
+     "height": 516
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "10",
+     "draws": "35",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "12",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      233,
+      232,
+      226
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "14",
+     "draws": "18",
+     "width": 501,
+     "height": 423
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "15",
+     "draws": "16",
+     "width": 501,
+     "height": 423
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "16",
+     "draws": "16",
+     "width": 501,
+     "height": 423
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "17",
+     "draws": "16",
+     "width": 501,
+     "height": 423
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "B",
+   "api": "WebGL2",
+   "width": 375,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "1",
+     "draws": "40",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      244,
+      243,
+      237
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "2",
+     "draws": "17",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      244,
+      243,
+      237
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "4",
+     "draws": "17",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "5",
+     "draws": "34",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "6",
+     "draws": "30",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "7",
+     "draws": "38",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "8",
+     "draws": "35",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "11",
+     "draws": "1",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      244,
+      243,
+      237
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "13",
+     "draws": "18",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "14",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "15",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "16",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "B",
+   "api": "WebGPU",
+   "width": 1440,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "1",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      233,
+      232,
+      226
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "2",
+     "draws": "17",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      233,
+      232,
+      226
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "4",
+     "draws": "17",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "5",
+     "draws": "34",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "6",
+     "draws": "29",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "8",
+     "draws": "38",
+     "width": 920,
+     "height": 516
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "10",
+     "draws": "35",
+     "width": 920,
+     "height": 566
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "12",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      233,
+      232,
+      226
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "13",
+     "draws": "18",
+     "width": 501,
+     "height": 423
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "14",
+     "draws": "16",
+     "width": 501,
+     "height": 423
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "15",
+     "draws": "16",
+     "width": 501,
+     "height": 423
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "16",
+     "draws": "16",
+     "width": 501,
+     "height": 423
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "B",
+   "api": "WebGPU",
+   "width": 375,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "1",
+     "draws": "40",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      244,
+      243,
+      237
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "2",
+     "draws": "17",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      244,
+      243,
+      237
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "4",
+     "draws": "17",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "5",
+     "draws": "34",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "6",
+     "draws": "30",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "7",
+     "draws": "38",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "8",
+     "draws": "35",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "11",
+     "draws": "1",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      244,
+      243,
+      237
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "12",
+     "draws": "18",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "13",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "14",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "15",
+     "draws": "16",
+     "width": 335,
+     "height": 283
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "C",
+   "api": "WebGL2",
+   "width": 1440,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "1",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "2",
+     "draws": "17",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "4",
+     "draws": "17",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "5",
+     "draws": "34",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "6",
+     "draws": "29",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "8",
+     "draws": "38",
+     "width": 861,
+     "height": 516
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "10",
+     "draws": "35",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "12",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "14",
+     "draws": "18",
+     "width": 659,
+     "height": 556
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "15",
+     "draws": "16",
+     "width": 659,
+     "height": 556
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "16",
+     "draws": "16",
+     "width": 659,
+     "height": 556
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "0",
+     "frames": "17",
+     "draws": "16",
+     "width": 659,
+     "height": 556
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "C",
+   "api": "WebGL2",
+   "width": 375,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "1",
+     "draws": "40",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "2",
+     "draws": "17",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "4",
+     "draws": "17",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "5",
+     "draws": "34",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "6",
+     "draws": "30",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "7",
+     "draws": "38",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "8",
+     "draws": "35",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "11",
+     "draws": "40",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "13",
+     "draws": "18",
+     "width": 325,
+     "height": 275
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "14",
+     "draws": "16",
+     "width": 325,
+     "height": 275
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "15",
+     "draws": "16",
+     "width": 325,
+     "height": 275
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGL2",
+     "lod": "1",
+     "frames": "16",
+     "draws": "16",
+     "width": 325,
+     "height": 275
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "C",
+   "api": "WebGPU",
+   "width": 1440,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "1",
+     "draws": "40",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "2",
+     "draws": "17",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "4",
+     "draws": "17",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "5",
+     "draws": "34",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "6",
+     "draws": "29",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "8",
+     "draws": "38",
+     "width": 861,
+     "height": 516
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "10",
+     "draws": "35",
+     "width": 861,
+     "height": 566
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "13",
+     "draws": "1",
+     "width": 853,
+     "height": 600,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "15",
+     "draws": "18",
+     "width": 659,
+     "height": 556
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "16",
+     "draws": "16",
+     "width": 659,
+     "height": 556
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "17",
+     "draws": "16",
+     "width": 659,
+     "height": 556
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "0",
+     "frames": "18",
+     "draws": "16",
+     "width": 659,
+     "height": 556
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  },
+  {
+   "edition": "C",
+   "api": "WebGPU",
+   "width": 375,
+   "states": [
+    {
+     "state": "start",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "1",
+     "draws": "40",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "compressor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "2",
+     "draws": "17",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "inspect",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "4",
+     "draws": "17",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "isolate",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "5",
+     "draws": "34",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "sensor",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "6",
+     "draws": "30",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "cut",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "7",
+     "draws": "38",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "xray",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "8",
+     "draws": "35",
+     "width": 335,
+     "height": 325
+    },
+    {
+     "state": "spread",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "11",
+     "draws": "40",
+     "width": 335,
+     "height": 236,
+     "cornerRGB": [
+      247,
+      243,
+      235
+     ]
+    },
+    {
+     "state": "route1",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "13",
+     "draws": "18",
+     "width": 325,
+     "height": 275
+    },
+    {
+     "state": "route2",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "14",
+     "draws": "16",
+     "width": 325,
+     "height": 275
+    },
+    {
+     "state": "route3",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "15",
+     "draws": "16",
+     "width": 325,
+     "height": 275
+    },
+    {
+     "state": "route4",
+     "engine": "three.js r187 webgpu",
+     "backend": "WebGPU",
+     "lod": "1",
+     "frames": "16",
+     "draws": "16",
+     "width": 325,
+     "height": 275
+    }
+   ],
+   "errors": [],
+   "offscreenIdle": true
+  }
+ ]
+}

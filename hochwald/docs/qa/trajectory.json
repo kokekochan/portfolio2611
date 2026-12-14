@@ -1,0 +1,114 @@
+{
+  "view": [
+    1536,
+    1080
+  ],
+  "unit": "px",
+  "screwBoundsMm": 16,
+  "results": [
+    {
+      "lod": 0,
+      "positions": 901,
+      "fasteners": 16,
+      "minimum": [
+        {
+          "clearancePx": 62.29,
+          "step": 0,
+          "part": "frame"
+        },
+        {
+          "clearancePx": 53.91,
+          "step": 1.54,
+          "part": "lid"
+        },
+        {
+          "clearancePx": 62.22,
+          "step": 2.99,
+          "part": "front"
+        },
+        {
+          "clearancePx": 62.21,
+          "step": 3,
+          "part": "front"
+        },
+        {
+          "clearancePx": 75.55,
+          "step": 4.5,
+          "part": "right"
+        },
+        {
+          "clearancePx": 23.73,
+          "step": 5.3,
+          "part": "grille"
+        },
+        {
+          "clearancePx": 63.1,
+          "step": 6.99,
+          "part": "compressor"
+        },
+        {
+          "clearancePx": 63.1,
+          "step": 7,
+          "part": "compressor"
+        },
+        {
+          "clearancePx": 68.24,
+          "step": 8,
+          "part": "collector"
+        }
+      ]
+    },
+    {
+      "lod": 1,
+      "positions": 901,
+      "fasteners": 16,
+      "minimum": [
+        {
+          "clearancePx": 62.12,
+          "step": 0,
+          "part": "frame"
+        },
+        {
+          "clearancePx": 53.91,
+          "step": 1.53,
+          "part": "lid"
+        },
+        {
+          "clearancePx": 62.13,
+          "step": 2.99,
+          "part": "front"
+        },
+        {
+          "clearancePx": 62.12,
+          "step": 3,
+          "part": "front"
+        },
+        {
+          "clearancePx": 75.55,
+          "step": 4.5,
+          "part": "right"
+        },
+        {
+          "clearancePx": 23.88,
+          "step": 5.3,
+          "part": "grille"
+        },
+        {
+          "clearancePx": 62.9,
+          "step": 6.99,
+          "part": "compressor"
+        },
+        {
+          "clearancePx": 62.9,
+          "step": 7,
+          "part": "compressor"
+        },
+        {
+          "clearancePx": 68.3,
+          "step": 8,
+          "part": "collector"
+        }
+      ]
+    }
+  ]
+}

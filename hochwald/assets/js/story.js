@@ -149,7 +149,8 @@ export function disassemble(page,viewer) {
   }
   function resize() {
     const was=section.classList.contains('is-pinned');
-    const pin=!reduced() && panel.offsetHeight<=innerHeight+1-one('#head').offsetHeight;
+    const pin=!reduced() && !matchMedia('(max-width:720px) and (max-height:740px)').matches
+      && panel.offsetHeight<=innerHeight+1-one('#head').offsetHeight;
     section.classList.toggle('is-pinned',pin);
     if(!pin||!was)section.style.removeProperty('--run');
     run=pin?Math.max(0,section.offsetHeight-panel.offsetHeight):0;
@@ -158,7 +159,7 @@ export function disassemble(page,viewer) {
   function distance() {
     return Math.max(0,one('#head').offsetHeight-section.getBoundingClientRect().top);
   }
-  function jump(i) {
+  function jump(i,user=true) {
     const to=clamp(i,0,9),from=position;
     cancelAnimationFrame(animation);
     base=last=distance();start=to;
@@ -166,6 +167,11 @@ export function disassemble(page,viewer) {
       // A direct jump does not leave several empty screens after the last step.
       section.style.setProperty('--run',Math.round(base+(9-to)*clamp(innerHeight*.483,255,545))+'px');
       run=Math.max(0,section.offsetHeight-panel.offsetHeight);
+    }
+    if(user&&!run&&innerWidth<=720){
+      // A direct selection can originate below the drawing on a short phone.
+      const bounds=slot.getBoundingClientRect();
+      if(bounds.top<one('#head').offsetHeight||bounds.bottom>innerHeight)slot.scrollIntoView({block:'nearest',behavior:'instant'});
     }
     if(!viewer.active||reduced()||Math.abs(from-to)>1.01)return render(to);
     const began=performance.now();
@@ -212,7 +218,7 @@ export function disassemble(page,viewer) {
   document.addEventListener('visibilitychange',()=>{if(!document.hidden&&visible)render()});
   for(const dlg of all('dialog'))dlg.addEventListener('close',()=>{if(visible)render()});
   resize();
-  if(position>0)jump(position);
+  if(position>0)jump(position,false);
   observe(panel,value=>{
     visible=value;
     if(!value){viewer.release(slot);return}
