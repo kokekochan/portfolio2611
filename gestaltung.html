@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <title>Karaya — Dossier</title>
+  <title>Karaya — Ausstellung</title>
   <link rel="icon" href="favicon.ico">
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components/bundle.css">
@@ -19,7 +19,6 @@
       --stage-plate: 420px;
       --stage-workbench: 390px;
       --stage-screen: 440px;
-      --stage-lore: 420px;
       --tl-signal: #F5EEE4;
       --tl-signal-text: #F5EEE4;
       --tl-on-signal: #0d0c0b;
@@ -35,7 +34,6 @@
         --stage-plate: 280px;
         --stage-workbench: 280px;
         --stage-screen: 250px;
-        --stage-lore: 400px;
       }
     }
     html, body { margin: 0; overflow-x: clip; }
@@ -57,7 +55,7 @@
     }
     .title-row { display: flex; align-items: center; gap: clamp(12px, 1.4vw, 16px); }
     .app-logo { flex: none; width: clamp(34px, 3.6vw, 44px); height: clamp(34px, 3.6vw, 44px); display: block; }
-    /* Unified dark-hardware identity (modeled on LORE-LEY inspector) */
+    /* Unified dark-hardware identity */
     .pb-band__run, .pb-band--alt .pb-band__run {
       background: var(--ground); color: var(--text-muted);
       border-top: 2px solid var(--signal); border-bottom: 1px solid var(--rule);
@@ -99,8 +97,9 @@
       color: var(--signal); list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px;
     }
     .scheda-fold > summary::-webkit-details-marker { display: none; }
-    .scheda-fold > summary::after { content: "+ Öffnen"; color: var(--text-muted); }
-    .scheda-fold[open] > summary::after { content: "− Schließen"; }
+    .scheda-fold > summary::after { content: "+"; color: var(--text-muted); }
+    .scheda-fold[open] > summary::after { content: "−"; }
+    .scheda-fold[open] .ax-open { display: none; }
     .scheda-fold .scheda-demo { margin-top: 0; border: 0; border-top: var(--stroke-hair) solid var(--rule); box-shadow: none; }
     .scheda-demo__log { min-height: 64px; }
     .scheda-demo__grid { max-height: 240px; padding: 12px; gap: 10px; }
@@ -214,7 +213,7 @@
     .heine-out { aspect-ratio: 4 / 3; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 10px; padding: 14px 18px 18px; box-sizing: border-box; color: var(--signal); }
     .heine-out svg { width: 100%; height: 100%; min-height: 0; }
     .heine-rec { color: var(--text); }
-    .heine-rec b { color: var(--signal); }
+    .heine-rec b { color: var(--text); }
     .heine-ui {
       --hui-em: #1c242c; --hui-em-hi: var(--signal, #8fa6bc); --hui-sil: #D4D4CE; --hui-bg: #111316; --hui-panel: #171a1f; --hui-rule: #303c48;
       border: 1.5px solid var(--hui-rule); background: var(--hui-bg); color: var(--hui-sil);
@@ -254,62 +253,6 @@
     .heine-case__img { background: #111; border: var(--stroke-frame) solid var(--frame); padding: clamp(12px, 2.4vw, 24px); height: var(--stage-plate); box-sizing: border-box; display: grid; place-items: center; overflow: hidden; }
     .heine-case__img img { display: block; width: 100%; height: 100%; object-fit: contain; }
     @media (max-width: 760px) { .heine-case { grid-template-columns: minmax(0, 1fr); } }
-    /* LORE-LEY interactive VRAM & ablation inspector (dark green / forest) */
-    .lore-ui {
-      --lui-bar: #163222; --lui-hi: var(--signal-text, #4eb87c); --lui-solid: var(--signal, #2d7a4f);
-      --lui-bg: #0b110d; --lui-panel: #111a14; --lui-rule: #253d2e;
-      border: 1.5px solid var(--lui-rule); background: var(--lui-bg); color: var(--text);
-      box-shadow: 4px 4px 0 color-mix(in srgb, var(--lui-solid) 45%, #000); font-family: var(--font-mono);
-      height: var(--stage-lore); box-sizing: border-box;
-      display: grid; grid-template-rows: auto auto minmax(0, 1fr) auto; overflow: hidden;
-    }
-    .lore-ui__bar {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 14px;
-      padding: 6px 12px; background: color-mix(in srgb, var(--lui-solid) 18%, var(--lui-panel)); color: var(--text); border-bottom: 1px solid var(--lui-rule);
-      font-size: 11.5px; letter-spacing: .12em; text-transform: uppercase; font-weight: 700;
-    }
-    .lore-ui__tools {
-      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; padding: 9px 12px;
-      background: var(--lui-panel); border-bottom: 1px solid var(--lui-rule);
-    }
-    .lore-ui__group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .lore-ui button {
-      font: 700 11px/1 var(--font-mono); letter-spacing: .07em; text-transform: uppercase;
-      padding: 6px 9px; border: 1.5px solid var(--lui-rule); background: var(--lui-bg); color: var(--text); cursor: pointer;
-    }
-    .lore-ui button:hover { border-color: var(--lui-hi); color: var(--lui-hi); }
-    .lore-ui button.is-on { background: var(--lui-solid); border-color: var(--lui-hi); color: var(--on-signal, #ece6da); }
-    .lore-ui__body {
-      display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(240px, .9fr);
-      min-height: 0; overflow-y: auto;
-    }
-    .lore-ui__stage { padding: 14px; background: var(--lui-bg); border-right: 1px solid var(--lui-rule); display: grid; gap: 10px; align-content: start; min-width: 0; }
-    .lore-ui__insp { padding: 14px; background: var(--lui-panel); display: grid; gap: 10px; align-content: start; min-width: 0; }
-    .lore-ui__h { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--lui-hi); border-bottom: 1px solid var(--lui-rule); padding-bottom: 5px; }
-    .lore-vram { display: grid; gap: 6px; }
-    .lore-vram[hidden] { display: none; }
-    .lore-vram__track { display: flex; height: 20px; border: 1.5px solid var(--lui-rule); background: #070a08; }
-    .lore-vram__seg { height: 100%; }
-    .lore-vram__seg--w { background: var(--lui-solid); }
-    .lore-vram__seg--kv { background: #64d192; }
-    .lore-vram__seg--free { background: transparent; }
-    .lore-vram__legend { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: 11px; color: var(--text-muted); }
-    .lore-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 12px; line-height: 1.4; }
-    .lore-list li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; padding-top: 6px; border-top: 1px solid var(--lui-rule); }
-    .lore-list li:first-child { border-top: 0; padding-top: 0; }
-    .lore-tag { font-weight: 700; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--lui-hi); white-space: nowrap; }
-    .lore-ui__dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 11.5px; line-height: 1.45; }
-    .lore-ui__dl dt { color: var(--text-muted); text-transform: uppercase; letter-spacing: .06em; }
-    .lore-ui__dl dd { margin: 0; color: var(--text); overflow-wrap: anywhere; }
-    .lore-ui__dl dd b { color: var(--lui-hi); }
-    .lore-ui__status {
-      padding: 7px 12px; background: var(--lui-bar); color: var(--text); border-top: 1px solid var(--lui-rule);
-      font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
-    }
-    @media (max-width: 860px) {
-      .lore-ui__body { grid-template-columns: minmax(0, 1fr); }
-      .lore-ui__stage { border-right: 0; border-bottom: 1px solid var(--lui-rule); }
-    }
     /* Akte 666: Japanese title as a spine along the live station */
     .akte-stage { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: clamp(14px, 1.8vw, 24px); align-items: stretch; max-width: 980px; }
     .akte-spine {
@@ -349,9 +292,10 @@
     .lead-veil { position: relative; height: var(--stage-head); line-height: 0; contain: layout paint; }
     .lead-veil img, .lead-veil video { display: block; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 24%); }
     .lead-veil::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to bottom, transparent 0%, transparent 34%, color-mix(in srgb, var(--ground) 50%, transparent) 60%, var(--ground) 90%); }
+    .lead-veil [hidden] { display: none; }
     .lead-veil::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to right, var(--ground) 0%, transparent 16%, transparent 84%, var(--ground) 100%); }
     .pb-sheet { contain: layout paint; }
-    .tl-frame, .akte-frame, .heine-case__img, .scheda-shot, .lore-ui { contain: layout paint; }
+    .tl-frame, .akte-frame, .heine-case__img, .scheda-shot { contain: layout paint; }
     .lead-credit { position: absolute; z-index: 2; right: max(var(--gutter), calc((100% - var(--max)) / 2)); top: clamp(16px, 2.4vw, 28px); margin: 0;
       padding: 4px 8px; background: var(--ground); font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--text-muted); }
     .lead-credit a { color: inherit; }
@@ -363,7 +307,7 @@
       .lead-veil img, .lead-veil video { object-position: var(--focus-sm, 46% 36%); }
       .lead-credit { left: var(--gutter); right: auto; top: auto; bottom: calc(-1 * var(--stage-head-pull) + 8px); }
     }
-    /* Custom section accents: Turbo (live-synced), Slate (Heine), Forest (LORE-LEY) */
+    /* Custom section accents: Turbo (live-synced), Slate (Heine) */
     [data-accent="turbo"] {
       --signal: var(--tl-signal); --signal-text: var(--tl-signal-text); --on-signal: var(--tl-on-signal);
       --second-ink: var(--tl-second-ink); --phosphor: var(--tl-phosphor); --shadow-window: 8px 8px 0 var(--tl-signal);
@@ -376,19 +320,13 @@
     }
     .pb-toolbar .pb-tabs a[data-tab-accent="slate"] { --tab-dot: #8fa6bc; }
     [data-accent="slate"] a:hover, [data-accent="slate"] .pb-readout dd.is-hl, [data-accent="slate"] .pb-console__log b { color: var(--signal-text); }
-    [data-accent="forest"] {
-      --signal: #2d7a4f; --signal-text: #4eb87c; --on-signal: #ece6da;
-      --second-ink: #163d28; --phosphor: rgba(45, 122, 79, 0.45); --shadow-window: 8px 8px 0 #2d7a4f;
-    }
-    .pb-toolbar .pb-tabs a[data-tab-accent="forest"] { --tab-dot: #2d7a4f; }
-    [data-accent="forest"] a:hover, [data-accent="forest"] .pb-readout dd.is-hl, [data-accent="forest"] .pb-console__log b { color: var(--signal-text); }
     [data-accent="rosewood"] {
       --signal: #c23b4b; --signal-text: #e4707e; --on-signal: #fff8f6;
       --second-ink: #5e1b24; --phosphor: rgba(194, 59, 75, 0.45); --shadow-window: 8px 8px 0 #c23b4b;
     }
     .pb-toolbar .pb-tabs a[data-tab-accent="rosewood"] { --tab-dot: #c23b4b; }
     [data-accent="rosewood"] a:hover, [data-accent="rosewood"] .pb-readout dd.is-hl, [data-accent="rosewood"] .pb-console__log b { color: var(--signal-text); }
-    /* Rozenregen interactive theme & orchestration inspector */
+    /* Rozenregen palette preview */
     .rozen-shot img { display: block; width: 100%; height: auto; }
     .rozen-ui {
       --rz-bg: #1a0e12; --rz-pane: #271b1e; --rz-fg: #f3e7da; --rz-rose: #c23b4b; --rz-vine: #6f8a5b; --rz-gold: #d4a857;
@@ -413,27 +351,12 @@
     }
     .rozen-ui button:hover { border-color: var(--rz-gold); }
     .rozen-ui button.is-on { background: var(--rz-rose); border-color: var(--rz-rose); color: #fff8f6; }
-    .rozen-ui__body { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(240px, .95fr); }
-    .rozen-ui__stage { padding: 14px; background: var(--rz-bg); border-right: 1px solid var(--rz-rule); display: grid; gap: 10px; align-content: start; min-width: 0; }
-    .rozen-ui__insp { padding: 14px; background: var(--rz-pane); display: grid; gap: 10px; align-content: start; min-width: 0; }
-    .rozen-ui__h { margin: 0; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--rz-gold); border-bottom: 1px solid var(--rz-rule); padding-bottom: 5px; }
     .rozen-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
     .rozen-sw { display: inline-flex; align-items: center; gap: 6px; padding: 4px 8px; border: 1px solid var(--rz-rule); font-size: 11px; }
     .rozen-sw i { display: inline-block; width: 12px; height: 12px; border: 1px solid rgba(255,255,255,.35); }
-    .rozen-list { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 12px; line-height: 1.45; }
-    .rozen-list li { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 6px 12px; padding-top: 6px; border-top: 1px solid var(--rz-rule); }
-    .rozen-list li:first-child { border-top: 0; padding-top: 0; }
-    .rozen-tag { font-weight: 700; font-size: 10.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--rz-gold); white-space: nowrap; }
-    .rozen-ui__dl { margin: 0; display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; font-size: 11.5px; line-height: 1.45; }
-    .rozen-ui__dl dt { opacity: .72; text-transform: uppercase; letter-spacing: .06em; }
-    .rozen-ui__dl dd { margin: 0; overflow-wrap: anywhere; }
     .rozen-ui__status {
       padding: 7px 12px; background: color-mix(in srgb, var(--rz-rose) 16%, var(--rz-bg)); color: var(--rz-fg);
-      border-top: 1px solid var(--rz-rule); font-size: 11px; letter-spacing: .08em; text-transform: uppercase;
-    }
-    @media (max-width: 860px) {
-      .rozen-ui__body { grid-template-columns: minmax(0, 1fr); }
-      .rozen-ui__stage { border-right: 0; border-bottom: 1px solid var(--rz-rule); }
+      border-top: 1px solid var(--rz-rule); font-size: 14px; line-height: 1.5;
     }
     .lead-grid--status { grid-template-columns: minmax(0, 1.25fr) minmax(300px, 440px); align-items: end; }
     .lead-status { margin: 0 0 var(--space-3); }
@@ -451,7 +374,7 @@
     }
     .win-launch:hover { background: var(--signal); color: var(--on-signal); border-color: var(--signal); }
     @media (max-width: 760px) {
-      /* Compact 1-row sticky mobile bar (~52px) + hide overlapping + INDEX pill */
+      /* Compact 1-row sticky mobile bar (~52px) */
       .pb-toolbar {
         position: sticky; top: 0; z-index: 60;
         flex-wrap: nowrap; align-items: center; gap: 8px;
@@ -466,191 +389,158 @@
       .pb-toolbar .pb-tabs a { flex: none; white-space: nowrap; min-height: 38px; padding: 6px 10px; display: inline-flex; align-items: center; }
       .pb-toolbar .pb-tally { display: none; }
       .pb-toolbar .pb-btn--go { flex: none; min-height: 38px; padding: 6px 10px; display: inline-flex; align-items: center; }
-      .pb-console { display: none !important; }
-      /* Eliminate nested LORE-LEY scrollbars on phones */
-      .lore-ui { height: auto; overflow: visible; }
-      .lore-ui__body { overflow: visible; }
       /* Comfortable phone tap targets & compact backdrop credit */
-      .heine-ui button, .lore-ui button, .rozen-ui button, .scheda-demo button, .scheda-demo__chips button { min-height: 40px; padding: 8px 12px; }
+      .heine-ui button, .rozen-ui button, .scheda-demo button, .scheda-demo__chips button { min-height: 40px; padding: 8px 12px; }
       .win-launch { min-height: 34px; padding: 6px 10px; }
       .contact a, .foot a { display: inline-flex; align-items: center; min-height: 44px; padding: 8px 0; }
       .lead-credit { font-size: 10.5px; line-height: 14px; padding: 3px 6px; }
     }
   </style>
+  <link rel="stylesheet" href="gestaltung.css">
 </head>
-<body class="pb-page">
-  <header class="pb-toolbar" data-accent="turbo">
-    <a class="pb-wordmark" href="#turbo" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></a>
-    <nav class="pb-tabs" aria-label="Bereiche">
-      <a href="#turbo" data-tab-accent="turbo" aria-current="page">love.rs</a>
-      <a href="#reverse" data-tab-accent="slate">Heine</a>
+<body class="pb-page ax-page">
+  <a class="ax-skip" href="#saalplan">Zum Saalplan</a>
+  <a class="ax-skip" href="#reverse">Zum ersten Raum</a>
+  <header class="pb-toolbar" data-accent="stitch">
+    <a class="pb-wordmark" href="#reverse" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></a>
+    <nav class="pb-tabs" aria-label="Räume">
+      <a href="#reverse" data-tab-accent="stitch" aria-current="page">Heine</a>
+      <a href="#dazibao" data-tab-accent="paper">dazibao</a>
       <a href="#scheda" data-tab-accent="emerald">SCHEDA</a>
-      <a href="#loreley" data-tab-accent="forest">LORE-LEY</a>
+      <a href="#turbo" data-tab-accent="turbo">love.rs</a>
+      <a href="#peacepipe" data-tab-accent="prussian">Peacepipe</a>
       <a href="#rozenregen" data-tab-accent="rosewood">Rozenregen</a>
+      <a href="#yy" data-tab-accent="yy" class="ax-lower">ylva</a>
+      <a href="#hochwald" data-tab-accent="wald">Hochwald</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 06</span> · Dossiers</span>
+    <span class="pb-tally" data-folio-now>Raum 01 / 09</span>
     <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
     <span class="pb-toolbar__progress" aria-hidden="true"></span>
   </header>
 
   <main>
-    <!-- ═══════════ SHEET 1: LOVE.RS (INK · LIVE THEME) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead sheet-lead--paint sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="01 / 06" style="--sheet-z:1">
-      <div class="paint-head" data-collage="assets/collagen/turbo.jpg" style="--focus:50% 25%;--focus-sm:45% 28%">
-        <div class="lead-veil">
-          <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 800w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="" decoding="async">
-        </div>
-        <p class="lead-credit">John William Waterhouse, Consulting the Oracle, 1884 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Consulting_the_Oracle_-_Tate_Britain.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
-      </div>
-      <div class="wrap dossier-stack">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 01 · Website / Shop <span class="pb-cursor" aria-hidden="true"></span></p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 7h5v2h4V7h5v5l-7 7-7-7z" fill="#ece6da"/><rect x="10" y="10" width="4" height="4" fill="var(--signal)"/></svg>
-              <h1 class="pb-h1">love.rs</h1>
-            </div>
-            <p class="pb-lede">Ein Shop für ein einziges Produkt. Ein Herz aus Lichtpunkten auf einer Weltkarte aus Punkten, in Rosa auf Pflaume, gesetzt in Monospace. Unten läuft der echte Shop.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>love.rs · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-                <dt>Typ</dt><dd>Ein-Produkt-Shop</dd>
-                <dt>Bild</dt><dd class="is-hl">Herz aus Punkten, Punktkarte</dd>
-                <dt>Farben</dt><dd data-tl-colors>Himbeergeist · #741022 · #F5EEE4</dd>
-                <dt>Schrift</dt><dd>Monospace</dd>
-            </dl>
-          </figure>
-        </div>
-        <figure class="shot">
-          <div class="pb-window">
-            <div class="pb-window__bar"><code>turbo-lovers/index.html · live</code><span class="win-bar-right"><a class="win-launch" href="turbo-lovers/index.html" target="_blank" rel="noopener">Vollbild öffnen ↗</a><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></span></div>
-            <div class="tl-frame"><iframe src="turbo-lovers/index.html" title="love.rs, der Shop live"></iframe></div>
-          </div>
-          <figcaption>Der echte Shop, live im Portfolio. Klicken, scrollen und durch den Shop gehen.</figcaption>
-        </figure>
-        <div class="links pb-label">
-          <a href="turbo-lovers/index.html" target="_blank" rel="noopener">love.rs im Vollbild öffnen ↗</a>
-        </div>
-      </div>
-    </section>
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="reverse" data-accent="slate" data-log="heine" data-folio="02 / 06" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack sheet-lead--paint sheet--paint" id="reverse" data-accent="stitch" data-log="Heine" data-folio="Raum 01 / 09" style="--sheet-z:1" tabindex="-1">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Datei|Byte|Stich|Maschine"></div>
       </div>
-      <div class="paint-head" data-collage="assets/collagen/heine.jpg" style="--focus:50% 36%;--focus-sm:50% 38%">
+      <div class="paint-head" style="--focus:50% 36%;--focus-sm:50% 38%">
         <div class="lead-veil">
-          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 800w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 960w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1920w" sizes="100vw" alt="" width="1920" height="1192" fetchpriority="high" decoding="async">
         </div>
-        <p class="lead-credit">Adolph Menzel, Das Eisenwalzwerk, 1875 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit"><a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Adolph Menzel, Das Eisenwalzwerk, 1875 · gemeinfrei · <span>Wikimedia Commons ↗</span></a></p>
       </div>
       <div class="wrap dossier-stack sheet-pad">
         <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 02 · Werkzeug / Analyse</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="3" height="14" fill="#ece6da"/><rect x="16" y="5" width="3" height="14" fill="#ece6da"/><polygon points="8,14 16,8 16,12 8,18" fill="var(--signal)"/></svg>
-              <h2 class="pb-h2">Heine</h2>
-            </div>
-            <p class="pb-lede">Ich digitalisiere Stickmotive selbst, zum Beispiel diese Schlange mit Rose. Aus dieser Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickmaschinen-Dateien Byte für Byte und beschreibe das Verhalten einer Profi-Software, ohne deren Code anzufassen.</p>
-          </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-              <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
-              <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
-              <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
-              <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
-            </dl>
-          </figure>
-        </div>
-
-        <div class="heine-case">
-          <figure class="shot pb-plate heine-case__main">
-            <span class="pb-label">Artwork · Stickmotiv</span>
-            <div class="heine-case__img">
-              <img src="assets/heine-schlange.png" alt="Stickmotiv: eine weiße Schlange windet sich um den Stiel einer roten Rose mit grünen Blättern, das Maul weit offen" width="1400" height="1898" loading="lazy" decoding="async">
-            </div>
-            <figcaption>„Dieses Schlangenmotiv habe ich in Inkscape mit Ink/Stitch für die Stickmaschine digitalisiert.“</figcaption>
-          </figure>
-          <figure class="shot pb-plate heine-case__detail">
-            <span class="pb-label">Artwork · Detail</span>
-            <div class="heine-case__img">
-              <img src="assets/heine-schlange-detail.png" alt="Ausschnitt: Kopf der Schlange mit offenem Maul und roter Zunge" width="1200" height="1200" loading="lazy" decoding="async">
-            </div>
-            <figcaption>Kopf der Schlange. Die Flächen sind als Füllstich mit Unterlage angelegt, meist mit 0,35 mm Reihenabstand. Die Stickdatei hat 45.148 Stiche und 238 Sprünge in drei Farben.</figcaption>
-          </figure>
-        </div>
-
-        <div class="pb-pair" aria-label="Ausgangsmaterial und Befund">
-          <figure class="pb-plate">
-            <span class="pb-label">Ausgangsmaterial</span>
-            <div class="pb-reg" data-register>
-              <div class="pb-window">
-                <div class="pb-window__bar"><code>input</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-                <pre class="heine-hex" aria-label="Rohdaten der Datei elbow.dst"><span class="heine-hex__dim">0000  LA:elbow  ST: 6  CO: 0
-      +X: 70  -X: 20  +Y: 0  -Y: 40
-      … 512 Bytes Kopf …</span>
-0200  0a 05 03   0a 05 03   50 a0 03
-0209  00 05 83   50 a0 03   00 00 f3</pre>
+          <div class="heine-copy">
+            <div class="lead-head">
+              <p class="pb-label" style="margin:0">Fig. 01 · Stickerei / Digitalisierung</p>
+              <div class="title-row">
+                <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="3" height="14" fill="#ece6da"/><rect x="16" y="5" width="3" height="14" fill="#ece6da"/><polygon points="8,14 16,8 16,12 8,18" fill="var(--signal)"/></svg>
+                <h1 class="pb-h1">Heine</h1>
               </div>
+              <p class="pb-lede">Ich digitalisiere Stickmotive. So entsteht meine Schlange mit Rose, Stich für Stich.</p>
             </div>
-            <figcaption>elbow.dst: 530 Bytes. Ein Kopf mit 512 Bytes, danach sechs Datensätze zu je 3 Bytes. Der Kopf gibt die Maße falsch an, deshalb wird er nicht verwendet.</figcaption>
-          </figure>
-          <span class="pb-pair__arrow" aria-hidden="true">→</span>
-          <figure class="pb-plate">
-            <span class="pb-label">Befund / Ergebnis</span>
-            <div class="pb-reg" data-register>
-              <div class="pb-window">
-                <div class="pb-window__bar"><code>output</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-                <div class="heine-out">
-                  <svg viewBox="-12 -12 184 112" role="img" aria-label="Decodierter Stichweg: drei Stiche nach rechts und oben, ein Sprung ohne Faden, ein Stich nach oben">
-                    <g transform="translate(0,90) scale(20,-20)" fill="none">
-                      <polyline points="0,0 2,0 4,0 4,2" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
-                      <line x1="4" y1="2" x2="7" y2="2" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
-                      <line x1="7" y1="2" x2="7" y2="4" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
-                      <g fill="var(--text)"><rect x="-.15" y="-.15" width=".3" height=".3"/><rect x="1.85" y="-.15" width=".3" height=".3"/><rect x="3.85" y="-.15" width=".3" height=".3"/><rect x="3.85" y="1.85" width=".3" height=".3"/><rect x="6.85" y="1.85" width=".3" height=".3"/><rect x="6.85" y="3.85" width=".3" height=".3"/></g>
-                    </g>
-                  </svg>
-                  <pre class="heine-rec">sew  (20, 0)   sew  (40, 0)
-sew  (40,20)   jump (70,20)
-sew  (70,40)   end
-<b>RESULT PASS</b></pre>
+            <figure class="lead-status pb-window pb-crt">
+              <div class="pb-window__bar"><code>reverse-spec</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <dl class="pb-readout">
+                <dt>Zielsystem</dt><dd>Stickdateien DST und PES · Profi-Stick-Software</dd>
+                <dt>Methode</dt><dd>Clean Room: öffentliches Handbuch, beobachtetes Verhalten, eigene Testdateien</dd>
+                <dt>Werkzeuge</dt><dd>Python, pyembroidery, eigener DST-Decoder · geplant: Rust</dd>
+                <dt>Stand</dt><dd class="is-hl">Testdateien dokumentiert und reproduzierbar · Software noch nicht gebaut</dd>
+              </dl>
+            </figure>
+          </div>
+          <figure class="proof pb-window">
+            <div class="pb-window__bar"><code>Schlangenfrist.dst</code><span>207,5 × 281,3 mm</span></div>
+            <div class="ax-stage">
+              <div class="ax-legend" aria-hidden="true"><span>Vorlage</span><span>Stichbild</span></div>
+              <div class="motif">
+                <picture>
+                  <source type="image/webp" srcset="assets/ausstellung/heine-schlange-350w.webp 350w, assets/ausstellung/heine-schlange-1400w.webp 1400w"
+                          sizes="(max-width: 760px) clamp(174px, 68svh - 380px, 32svh), (max-width: 900px) 28svh, clamp(266px, 32svh, 390px)">
+                  <img src="assets/heine-schlange.png" width="1400" height="1898" alt="Eine weiße Schlange windet sich um eine rote Rose mit grünen Blättern.">
+                </picture>
+                <canvas width="700" height="949" aria-hidden="true"></canvas>
+                <div id="seam" tabindex="0" role="slider" aria-label="Naht zwischen Vorlage und Stichbild"
+                     aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50 Prozent Vorlage, 50 Prozent Stichbild">
+                  <span aria-hidden="true"></span>
                 </div>
               </div>
             </div>
-            <figcaption>Mein Decoder liest die Datensätze ohne fremde Bibliothek: drei Stiche, ein Sprung ohne Faden, ein Stich, Ende. Raster 0,1 mm. Jede Koordinate und die Reihenfolge stimmen mit der Vorgabe überein.</figcaption>
+            <div class="transport">
+              <button id="play" type="button">Sticken</button>
+              <button id="restart" type="button">Von vorn</button>
+              <input id="stitch" type="range" min="0" max="45148" value="45148" aria-label="Stichfolge, vereinfachte Darstellung">
+            </div>
+            <div class="ax-threads" role="group" aria-label="Zum ersten Stich eines Fadens"></div>
+            <output for="stitch" aria-live="polite" aria-atomic="true"></output>
+            <figcaption class="pb-sr">Vom Motiv zum Stich. Mit der Naht die Vorlage links und das Stichbild rechts vergleichen.</figcaption>
           </figure>
         </div>
 
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
-            <p>Eine Stick-Software, die sich für Profis vertraut anfühlt, aber unabhängig geschrieben ist und offline läuft. Dafür muss ich zuerst genau verstehen, wie Stickmaschinen-Dateien aufgebaut sind und wie die vorhandene Software arbeitet.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Ich habe die Spezifikation geschrieben: wie man auf der Zeichenfläche arbeitet, die Architektur und die Meilensteine. Ich habe die Regeln festgelegt: kein dekompilierter Code, nur öffentliche Dokumentation und eigene Beobachtung. Fünf Testmotive legen fest, was richtig ist, bevor die Software existiert: Ellbogen, zwei Farben, Linie, Satinsäule, Fenster.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h3>
-            <p>Prüfwerkzeuge und eine durchsuchbare Wissensbasis aus dem öffentlichen Handbuch aufgebaut: 557 Begriffe, 603 Bedienschritte und 630 Aussagen aus den ersten 85 Seiten, jeweils mit Seitenverweis. Die Genauigkeit der Einträge wird als Nächstes stichprobenartig geprüft.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
-            <p>Fertig und reproduzierbar: die Testdateien, ihre Prüfung und das Verzeichnis der Begriffe und Bedienschritte. Offen: rund 1.150 weitere Handbuchseiten, die Suchqualität und die eigentliche Software in Rust. Heine ist ein internes Projekt; über eine Veröffentlichung ist noch nicht entschieden.</p>
+        <div class="ax-vitrine">
+          <figure class="shot pb-plate heine-case__detail">
+            <h2 class="pb-label" style="margin:0">Vom Motiv zum Stich</h2>
+            <div class="heine-case__img">
+              <picture>
+                <source type="image/webp" srcset="assets/ausstellung/heine-schlange-detail-480w.webp 480w, assets/ausstellung/heine-schlange-detail-1200w.webp 1200w"
+                        sizes="295px">
+                <img src="assets/heine-schlange-detail.png" alt="Kopf der Schlange mit offenem Maul und roter Zunge" width="1200" height="1200" loading="lazy" decoding="async">
+              </picture>
+            </div>
+            <figcaption>Detail der Vorlage. In Inkscape mit Ink/Stitch habe ich die Flächen als Füllstich mit Unterlage angelegt, meist mit 0,35 mm Reihenabstand.</figcaption>
+          </figure>
+
+          <div class="pb-pair" role="group" aria-label="Ausgangsmaterial und Befund">
+            <figure class="pb-plate">
+              <span class="pb-label">Ausgangsmaterial</span>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar"><code>Eingabe</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                  <pre class="heine-hex" tabindex="0" role="region" aria-label="Rohdaten der Datei elbow.dst"><span class="heine-hex__dim">0000  LA:elbow  ST: 6  CO: 0
+      +X: 70  -X: 20  +Y: 0  -Y: 40
+      … 512 Bytes Kopf …</span>
+0200  0a 05 03   0a 05 03   50 a0 03
+0209  00 05 83   50 a0 03   00 00 f3</pre>
+                </div>
+              </div>
+              <figcaption>elbow.dst hat 530 Bytes. Auf den Kopf mit 512 Bytes folgen sechs Datensätze zu je 3 Bytes. Der Kopf gibt die Maße falsch an, deshalb wird er nicht verwendet.</figcaption>
+            </figure>
+            <span class="pb-pair__arrow" aria-hidden="true">→</span>
+            <figure class="pb-plate">
+              <span class="pb-label">Befund / Ergebnis</span>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar"><code>Ausgabe</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+                  <div class="heine-out">
+                    <svg viewBox="-12 -12 184 112" role="img" aria-label="Decodierter Stichweg: drei Stiche nach rechts und oben, ein Sprung ohne Faden, ein Stich nach oben">
+                      <g transform="translate(0,90) scale(20,-20)" fill="none">
+                        <polyline points="0,0 2,0 4,0 4,2" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                        <line x1="4" y1="2" x2="7" y2="2" stroke="var(--text-muted)" stroke-width="1.5" stroke-dasharray="5 4" vector-effect="non-scaling-stroke"/>
+                        <line x1="7" y1="2" x2="7" y2="4" stroke="currentColor" stroke-width="2.5" vector-effect="non-scaling-stroke"/>
+                        <g fill="var(--text)"><rect x="-.15" y="-.15" width=".3" height=".3"/><rect x="1.85" y="-.15" width=".3" height=".3"/><rect x="3.85" y="-.15" width=".3" height=".3"/><rect x="3.85" y="1.85" width=".3" height=".3"/><rect x="6.85" y="1.85" width=".3" height=".3"/><rect x="6.85" y="3.85" width=".3" height=".3"/></g>
+                      </g>
+                    </svg>
+                    <pre class="heine-rec" lang="en">sew  (20, 0)   sew  (40, 0)
+sew  (40,20)   jump (70,20)
+sew  (70,40)   end
+<b>RESULT PASS</b></pre>
+                  </div>
+                </div>
+              </div>
+              <figcaption>Mein Decoder liest die Datensätze ohne fremde Bibliothek: drei Stiche, ein Sprung ohne Faden, ein Stich, Ende. Raster 0,1 mm. Jede Koordinate und die Reihenfolge stimmen mit der Vorgabe überein.</figcaption>
+            </figure>
           </div>
         </div>
 
         <figure class="shot" id="heine-ui-mockup">
-          <span class="pb-label">Software-Vorschau · Heine</span>
+          <h3 class="pb-label" style="margin:0">Heine · Werkbank im Entwurf</h3>
           <div class="pb-reg" data-register>
             <div class="heine-ui">
               <div class="heine-ui__bar">
-                <span>HEINE · DIGITIZING WORKBENCH</span>
+                <span lang="en">HEINE · DIGITIZING WORKBENCH</span>
               </div>
               <div class="heine-ui__tools">
                 <div class="heine-ui__group" role="group" aria-label="Testmotive">
@@ -658,7 +548,7 @@ sew  (70,40)   end
                   <button type="button" data-heine-obj="tatami" aria-pressed="false">Tatami + Loch</button>
                   <button type="button" data-heine-obj="satin" aria-pressed="false">Satinsäule</button>
                   <button type="button" data-heine-obj="elbow" aria-pressed="false">elbow.dst</button>
-                  <button type="button" data-heine-replay hidden aria-label="Stichfolge noch einmal abspielen">↻ Nochmal</button>
+                  <button type="button" data-heine-replay hidden aria-label="Nochmal – Stichfolge abspielen"><span aria-hidden="true">↻</span> Nochmal</button>
                 </div>
                 <div class="heine-ui__group" role="group" aria-label="Ansichts-Schalter">
                   <button type="button" data-heine-toggle="points" class="is-on" aria-pressed="true">Stichpunkte</button>
@@ -677,8 +567,10 @@ sew  (70,40)   end
               <div class="heine-ui__status" data-heine-status></div>
             </div>
           </div>
-          <figcaption>So soll Heine aussehen. Die Schalter funktionieren: Motiv wählen, Stichpunkte, Winkel, Sprünge und Faden-Vorschau ein- oder ausblenden. Das erste Motiv ist meine Stickdatei SCHLANGENFRIST.dst, gelesen mit Heines eigenem DST-Decoder. Die Animation zeigt die decodierte Stichfolge. Die anderen Motive und Objektfelder stammen aus der Heine-Spezifikation. Die Software selbst ist noch nicht gebaut.</figcaption>
+          <figcaption>Die Werkbank ist ein Entwurf mit funktionierenden Schaltern. Der eigene DST-Decoder von Heine liest die Stichfolge meiner Schlange. Die übrigen Motive stammen aus der Spezifikation.</figcaption>
         </figure>
+
+        <p class="ax-note">Aus meiner Arbeit entsteht Heine, eine eigene Software zum Digitalisieren. Dafür lese ich Stickdateien Byte für Byte. Aus den ersten 85 Seiten des öffentlichen Handbuchs habe ich 557 Begriffe, 603 Bedienschritte und 630 Aussagen erfasst, jeweils mit Seitenverweis.</p>
 
         <div class="links pb-label">
           <span>Dokumentation intern · nicht öffentlich</span>
@@ -686,18 +578,130 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 3: SCHEDA (INK · EMERALD) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="dazibao" data-accent="paper" data-theme="paper" data-log="dazibao" data-folio="Raum 02 / 09" style="--sheet-z:2" tabindex="-1">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Pinyin|Schriftzeichen|Aussprache|Strichfolge"></div>
+      </div>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="scheda" data-folio="03 / 06" style="--sheet-z:3">
+      <div class="paint-head" style="--focus:45% 45%;--focus-sm:45% 40%">
+        <div class="lead-veil">
+          <img src="assets/ausstellung/wang-ximeng-1600w.avif" srcset="assets/ausstellung/wang-ximeng-800w.avif 800w, assets/ausstellung/wang-ximeng-1600w.avif 1600w" sizes="100vw" alt="" width="1600" height="500" loading="lazy" decoding="async">
+        </div>
+        <p class="lead-credit ax-credit"><a href="https://commons.wikimedia.org/wiki/File:Wang_Ximeng._A_Thousand_Li_of_Rivers_and_Mountains._%28Complete%2C_51%2C3x1191%2C5_cm%29._1113._Palace_museum%2C_Beijing.jpg" target="_blank" rel="noopener">Wang Ximeng<span class="ax-work">, Tausend Li Flüsse und Berge</span>, 1113 · <span class="ax-work">gemeinfrei · </span><span>Wikimedia Commons ↗</span></a></p>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="ax-spread ax-paper">
+          <div class="lead-head">
+            <p class="pb-label">Fig. 02 · Chinesisch lernen</p>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M12 7 4 5v12l8 2 8-2V5z" fill="var(--signal)"/><path d="M12 8v11M6 4l6 1.5L18 4" fill="none" stroke="var(--ground)"/></svg>
+              <h2 class="pb-h2">dazibao</h2>
+            </div>
+            <p class="pb-lede">Mit dazibao lerne ich Chinesisch. Während Bao den Satz des Tages vorliest, leuchten die Zeichen der Reihe nach auf.</p>
+          </div>
+
+          <div class="ax-designs pb-reg" data-register>
+            <div class="pb-window">
+              <div class="ax-selector pb-window__bar" role="group" aria-label="Ansicht von dazibao wählen">
+                <button type="button" aria-controls="bao-lektion" aria-pressed="true">Lektion</button>
+                <button type="button" aria-controls="bao-zeichen" aria-pressed="false">Zeichen</button>
+                <button type="button" aria-controls="bao-schreiben" aria-pressed="false">Schreiben</button>
+                <button type="button" aria-controls="bao-archiv" aria-pressed="false">Archiv</button>
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <figure class="ax-screen" id="bao-lektion">
+                  <button type="button" data-enlarge="dazibao · Lektion" aria-haspopup="dialog">
+                    <img src="assets/ausstellung/dazibao-lektion-760w.avif" width="760" height="660" loading="lazy" decoding="async" alt="Bao steht neben den Tasten zum Vorlesen. Über jedem Zeichen von 我用心学习 steht die Aussprache in Pinyin.">
+                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                  </button>
+                  <figcaption>App-Entwurf · Zum Nachsprechen liest Bao meinen Übungssatz mit 70 % Tempo vor.</figcaption>
+                </figure>
+                <figure class="ax-screen" id="bao-zeichen" hidden>
+                  <button type="button" data-enlarge="dazibao · Zeichen" aria-haspopup="dialog">
+                    <img src="assets/ausstellung/dazibao-zeichen-760w.avif" width="760" height="660" loading="lazy" decoding="async" alt="Die Zeichenkarte zeigt 心, die Aussprache xīn und die vier Striche für „Herz“.">
+                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                  </button>
+                  <figcaption>Zeichenkarte · Ich tippe auf <span lang="zh-Hans">心</span> und höre <i lang="zh-Latn-pinyin">xīn</i>, das Wort für Herz.</figcaption>
+                </figure>
+                <figure class="ax-screen" id="bao-schreiben" hidden>
+                  <button type="button" data-enlarge="dazibao · Schreiben" aria-haspopup="dialog">
+                    <img src="assets/ausstellung/dazibao-schreiben-760w.avif" width="760" height="660" loading="lazy" decoding="async" alt="Die ersten beiden Striche von 心 sind rot nachgezogen. Die App zeigt zwei von vier Strichen und null Fehler.">
+                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                  </button>
+                  <figcaption>Schreibübung · Ich ziehe die vier Striche von <span lang="zh-Hans">心</span> nach. Die App zählt meine Fehler.</figcaption>
+                </figure>
+                <figure class="ax-captures" id="bao-archiv" hidden>
+                  <div class="ax-language">
+                    <label for="ax-locale">App-Sprache</label>
+                    <select id="ax-locale">
+                      <option lang="zh-Hans" value="zh">中文</option>
+                      <option lang="en" value="en">English</option>
+                      <option lang="de" value="de" selected>Deutsch</option>
+                      <option lang="nl" value="nl">Nederlands</option>
+                      <option lang="fr" value="fr">Français</option>
+                      <option lang="es" value="es">Español</option>
+                      <option lang="pt" value="pt">Português</option>
+                      <option lang="ru" value="ru">Русский</option>
+                      <option lang="ja" value="ja">日本語</option>
+                      <option lang="ko" value="ko">한국어</option>
+                      <option lang="ar" value="ar" dir="rtl">العربية</option>
+                      <option lang="hi" value="hi">हिन्दी</option>
+                    </select>
+                  </div>
+                  <div class="ax-screen">
+                    <button type="button" data-enlarge="dazibao · Frühere Desktop-App" aria-haspopup="dialog">
+                      <img data-locale="de" lang="de" dir="ltr" src="assets/ausstellung/dazibao-de-920w.webp" srcset="assets/ausstellung/dazibao-de-690w.webp 690w, assets/ausstellung/dazibao-de-920w.webp 920w" sizes="(max-width: 500px) 94vw, 460px" width="920" height="800" loading="lazy" decoding="async" alt="Ich lerne Chinesisch.">
+                      <img data-locale="zh" lang="zh-Hans" dir="ltr" hidden src="assets/ausstellung/dazibao-zh-920w.webp" srcset="assets/ausstellung/dazibao-zh-690w.webp 690w, assets/ausstellung/dazibao-zh-920w.webp 920w" sizes="(max-width: 500px) 94vw, 460px" width="920" height="800" loading="lazy" decoding="async" alt="我在学中文。">
+                      <img data-locale="en" lang="en" dir="ltr" hidden src="assets/ausstellung/dazibao-en-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="I’m learning Chinese.">
+                      <img data-locale="nl" lang="nl" dir="ltr" hidden src="assets/ausstellung/dazibao-nl-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="Ik leer Chinees.">
+                      <img data-locale="fr" lang="fr" dir="ltr" hidden src="assets/ausstellung/dazibao-fr-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="J’apprends le chinois.">
+                      <img data-locale="es" lang="es" dir="ltr" hidden src="assets/ausstellung/dazibao-es-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="Estoy aprendiendo chino.">
+                      <img data-locale="pt" lang="pt" dir="ltr" hidden src="assets/ausstellung/dazibao-pt-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="Estou aprendendo chinês.">
+                      <img data-locale="ru" lang="ru" dir="ltr" hidden src="assets/ausstellung/dazibao-ru-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="Я учу китайский язык.">
+                      <img data-locale="ja" lang="ja" dir="ltr" hidden src="assets/ausstellung/dazibao-ja-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="中国語を勉強しています。">
+                      <img data-locale="ko" lang="ko" dir="ltr" hidden src="assets/ausstellung/dazibao-ko-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="중국어를 공부하고 있어요.">
+                      <img data-locale="ar" lang="ar" dir="rtl" hidden src="assets/ausstellung/dazibao-ar-920w.webp" srcset="assets/ausstellung/dazibao-ar-690w.webp 690w, assets/ausstellung/dazibao-ar-920w.webp 920w" sizes="(max-width: 500px) 94vw, 460px" width="920" height="800" loading="lazy" decoding="async" alt="أنا أتعلم الصينية.">
+                      <img data-locale="hi" lang="hi" dir="ltr" hidden src="assets/ausstellung/dazibao-hi-690w.webp" width="690" height="600" loading="lazy" decoding="async" alt="मैं चीनी सीख रही हूँ।">
+                      <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                    </button>
+                  </div>
+                  <figcaption>Frühere Desktop-App · mein Beispielsatz in zwölf Sprachen</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+
+          <div class="ax-lesson">
+            <div class="ax-panda">
+              <img src="assets/ausstellung/dazibao-bao-800w.avif" width="800" height="400" loading="lazy" decoding="async" alt="Bao, das Pandamädchen mit der grünen Mütze, liest in einem roten Buch.">
+            </div>
+            <div class="ax-flashcard">
+              <div aria-live="polite" aria-atomic="true">
+                <p class="pb-label">Wort <span id="ax-word-n">1</span> / 4</p>
+                <p class="ax-hanzi" lang="zh-Hans">熊猫</p>
+                <p class="ax-pinyin" lang="zh-Latn-pinyin">xióngmāo</p>
+                <p class="ax-answer"></p>
+              </div>
+              <button type="button" class="ax-reveal">Auflösen</button>
+            </div>
+          </div>
+
+          <p class="ax-check"><strong>25 Lektionen getestet</strong> Für 173 Zeichen gibt es 174 Lesungen. Je nach Satz spricht Bao <span lang="zh-Hans">得</span> als <i lang="zh-Latn-pinyin">dé</i> oder <i lang="zh-Latn-pinyin">děi</i> aus.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="scheda" data-accent="emerald" data-log="SCHEDA" data-folio="Raum 03 / 09" style="--sheet-z:3" tabindex="-1">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
       </div>
 
-      <div class="paint-head" data-collage="assets/collagen/scheda.jpg" style="--focus:50% 42%;--focus-sm:50% 45%">
+      <div class="paint-head" style="--focus:50% 42%;--focus-sm:50% 45%">
         <div class="lead-veil">
-          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/panini-modern-rome-1757-1600.jpg" srcset="assets/panini-modern-rome-1757-800.jpg 800w, assets/panini-modern-rome-1757-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="1237" loading="lazy" decoding="async">
         </div>
-        <p class="lead-credit">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit"><a href="https://commons.wikimedia.org/wiki/File:Modern_Rome_MET_DT1403.jpg" target="_blank" rel="noopener">Giovanni Paolo Panini, Picture Gallery with Views of Modern Rome, 1757 · The Met, CC0 · <span>Wikimedia Commons ↗</span></a></p>
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
@@ -722,42 +726,10 @@ sew  (70,40)   end
           </figure>
         </div>
 
-        <figure class="shot pb-plate">
-          <div class="pb-reg" data-register>
-            <div class="pb-window">
-              <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-              <div class="scheda-shot">
-                <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" decoding="async">
-              </div>
-            </div>
-          </div>
-          <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
-        </figure>
-
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h2>
-            <p>Bilder von Kunstwerken liegen verstreut in vielen Museumsarchiven, oft ohne klare Angabe zu Herkunft und Rechten. Ich wollte ein Werkzeug, das auf meinem Rechner läuft, viele offene Quellen auf einmal durchsucht und jedes Bild mit seiner Quelle speichert. Ohne Cloud, ohne Konto.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h2>
-            <p>Die Idee, das Konzept und die visuelle Gestaltung: Layout, Typografie, Farben, Bewegung. Ich habe festgelegt, welche Quellen zählen und wie mit Rechten umgegangen wird, zum Beispiel keine Umgehung von Sicherheitsabfragen. Jede Version habe ich geprüft und freigegeben.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h2>
-            <p>Umsetzung als lokales Werkzeug mit eigener Galerie, Rechte-Anzeige und ZIP-Export. Jede Version hat einen Prüfbericht, der getestete und ungetestete Punkte trennt. Was nicht live geprüft wurde, wird nicht als fertig ausgegeben.</p>
-          </div>
-          <div class="pb-note">
-            <h2 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h2>
-            <p>Läuft: Suche über rund 20 offene Quellen, Galerie, Einzel-Download und ZIP-Export mit Quellenliste. Dazu der „Librarian“, der zu einem Künstler oder einer Bewegung Werk für Werk nach Bildern sucht. Offen: Die Desktop-App in Rust/Tauri ist im Aufbau. Artnet bleibt eine Zusatzquelle und hält oft an einer Sicherheitsabfrage an.</p>
-          </div>
-        </div>
-
-        <div class="pb-demo" id="scheda-demo" style="padding:14px 16px;gap:8px">
-          <span class="pb-label">Was ich direkt zeigen kann · Demo</span>
-          <p style="margin:0;max-width:62ch">Künstlernamen eingeben, zum Beispiel Mario Sironi. Die Galerie füllt sich mit Bildern aus mehreren Museumsquellen. Auswahl treffen und als ZIP herunterladen: mit Originaldateien und einer Liste aller Quellen.</p>
+        <div class="pb-demo" id="scheda-demo">
+          <h3 class="pb-label" style="margin:0">Im Archiv suchen</h3>
           <details class="scheda-fold">
-            <summary>Offline-Demo öffnen · 47 echte Datensätze</summary>
+            <summary><span>Offline-Demo<span class="ax-open"> öffnen</span> · 47 echte Datensätze</span></summary>
             <div class="pb-window pb-term scheda-demo">
               <div class="pb-window__bar"><code>scheda · demo · offline</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <form class="scheda-demo__form" role="search">
@@ -765,190 +737,215 @@ sew  (70,40)   end
                 <input id="scheda-demo-q" type="search" autocomplete="off" spellcheck="false" placeholder="Künstler, Bewegung oder Titel">
                 <button type="submit">Suchen</button>
               </form>
-              <div class="scheda-demo__chips" aria-label="Beispielsuchen">
+              <div class="scheda-demo__chips" role="group" aria-label="Beispielsuchen">
                 <button type="button" data-demo-q="Mario Sironi">Mario Sironi</button>
                 <button type="button" data-demo-q="Egon Schiele">Egon Schiele</button>
                 <button type="button" data-demo-q="Blauer Reiter">Blauer Reiter</button>
                 <button type="button" data-demo-q="Futurismus">Futurismus</button>
               </div>
-              <div class="pb-term__body scheda-demo__log" data-demo-log aria-live="polite"></div>
+              <div class="pb-term__body scheda-demo__log" data-demo-log></div>
+              <span class="pb-sr" role="status" id="scheda-result"></span>
               <div class="scheda-demo__head"><span>Galerie</span><span data-demo-count>0 Werke</span></div>
-              <div class="scheda-demo__grid" data-demo-grid></div>
-              <p class="scheda-demo__note">Demo mit 47 echten Datensätzen aus meinen SCHEDA-Dossiers, offline gespeichert. Keine Live-Suche, keine Bilder.</p>
+              <div class="scheda-demo__grid" data-demo-grid tabindex="0" role="region" aria-label="Gefundene Werke"></div>
+              <p class="scheda-demo__note">Hier durchsuchen Sie die gespeicherten Einträge meiner SCHEDA-Dossiers. Die Bilder sehen Sie in der Aufnahme darunter.</p>
             </div>
           </details>
         </div>
 
+        <figure class="shot pb-plate">
+          <div class="pb-reg" data-register>
+            <div class="pb-window">
+              <div class="pb-window__bar"><code>scheda-screen.png</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+              <div class="scheda-shot">
+                <picture>
+                  <source type="image/webp" srcset="assets/ausstellung/scheda-screen-640w.webp 640w, assets/ausstellung/scheda-screen-1280w.webp 1280w"
+                          sizes="(max-width: 1280px) 100vw, 1240px">
+                  <img src="assets/scheda-screen.png" alt="SCHEDA-Oberfläche: Suche nach Mario Sironi, Galerie mit Werken aus mehreren Museumsquellen" width="1280" height="884" loading="lazy" decoding="async">
+                </picture>
+              </div>
+            </div>
+          </div>
+          <figcaption>SCHEDA v0.8, Suche nach Mario Sironi: 168 Bilder aus 5 Quellen in der Galerie, oben rechts der Gesamt-Download.</figcaption>
+        </figure>
+
+        <p class="ax-note">Ich bestimme, welche Quellen zählen und wie SCHEDA die Rechte zu jedem Bild ausweist.</p>
+
         <div class="links pb-label">
           <span>Quellcode privat</span>
-          <span>JavaScript · Node.js · Rust/Tauri · Prototyp v0.8</span>
-          <a href="#scheda-demo">Demo öffnen</a>
+          <a href="#scheda-demo">Zur Offline-Demo</a>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 4: LORE-LEY (INK · FOREST) ═══════════ -->
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="loreley" data-accent="forest" data-log="lore-ley" data-folio="04 / 06" style="--sheet-z:4">
-      <div class="pb-band pb-band--alt" aria-hidden="true">
-        <div class="pb-band__run" data-words="HOW, NOT IF|8 GB VRAM|ABLATION|LORE-LEY"></div>
-      </div>
-
-      <div class="paint-head" data-collage="assets/collagen/loreley.jpg" style="--focus:50% 62%;--focus-sm:46% 66%">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="turbo" data-accent="turbo" data-log="love.rs" data-folio="Raum 04 / 09" style="--sheet-z:4" tabindex="-1">
+      <div class="paint-head" style="--focus:50% 25%;--focus-sm:45% 28%">
         <div class="lead-veil">
-          <img src="assets/boecklin-heiliger-hain-1882-1600.jpg" srcset="assets/boecklin-heiliger-hain-1882-800.jpg 800w, assets/boecklin-heiliger-hain-1882-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/waterhouse-oracle-1884-1600.jpg" srcset="assets/waterhouse-oracle-1884-800.jpg 960w, assets/waterhouse-oracle-1884-1600.jpg 1536w" sizes="100vw" alt="" width="1536" height="941" loading="lazy" decoding="async">
         </div>
-        <p class="lead-credit">Arnold Böcklin, Der heilige Hain, 1882 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:B%C3%B6cklin_-_Der_heilige_Hain,_1882,_110.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit"><a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_Consulting_the_Oracle_-_Tate_Britain.jpg" target="_blank" rel="noopener">John William Waterhouse, Consulting the Oracle, 1884 · gemeinfrei · <span>Wikimedia Commons ↗</span></a></p>
       </div>
-
       <div class="wrap dossier-stack sheet-pad">
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 04 · Experiment / Architektur</p>
+            <p class="pb-label" style="margin:0">Fig. 04 · Website / Shop <span class="pb-cursor" aria-hidden="true"></span></p>
             <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="10.5" y="5" width="3" height="14" fill="#ece6da"/><polygon points="10.5,12.5 5,7 5,4.5 10.5,10" fill="var(--signal-text)"/><polygon points="13.5,12.5 19,7 19,4.5 13.5,10" fill="var(--signal-text)"/></svg>
-              <h2 class="pb-h2">LORE-LEY</h2>
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><path d="M5 7h5v2h4V7h5v5l-7 7-7-7z" fill="#ece6da"/><rect x="10" y="10" width="4" height="4" fill="var(--signal)"/></svg>
+              <h2 class="pb-h2">love.rs</h2>
             </div>
-            <p class="pb-lede">Wie viel nutzbare Intelligenz lässt sich aus fester Verbraucher-Hardware holen, ohne ein riesiges Cloud-Modell? LORE-LEY zerlegt lokale Agentenarbeit in Datenbank-Speicher, deterministische Werkzeuge und messbare Ablationsstufen auf 8 GB VRAM.</p>
+            <p class="pb-lede">Ein Shop für ein einziges Produkt. Für love.rs habe ich ein Herz und eine Weltkarte aus Lichtpunkten zusammengesetzt.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>lore-ley · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <div class="pb-window__bar"><code>love.rs · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
-              <dt>Hardware</dt><dd>RTX 2070 SUPER (8 GB) · Ryzen 5 3600X · 32 GB RAM</dd>
-              <dt>Ziel</dt><dd>Lokaler Coding-Agent &amp; Linux-Umgebung (CachyOS)</dd>
-              <dt>Prinzip</dt><dd class="is-hl">HOW, NOT IF · keine Hardware-Upgrades</dd>
-              <dt>Evidenz</dt><dd>E1–E4 · Klassen T / M-eq / M-ref</dd>
-              <dt>Stand</dt><dd>Forschungsdirektive Rev. 2 · Mess-Harness offen</dd>
+                <dt>Typ</dt><dd>Ein-Produkt-Shop</dd>
+                <dt>Bild</dt><dd class="is-hl">Herz aus Punkten, Punktkarte</dd>
+                <dt>Farben</dt><dd data-tl-colors>Himbeergeist · #741022 · #F5EEE4</dd>
+                <dt>Schrift</dt><dd>Monospace</dd>
             </dl>
           </figure>
         </div>
-
         <figure class="shot">
-          <span class="pb-label">Experiment-Inspektor · Ablation &amp; Funktions-Split</span>
-          <div class="pb-reg" data-register>
-            <div class="lore-ui" id="loreley-ui">
-              <div class="lore-ui__bar">
-                <span>LORE-LEY · REFERENZSYSTEM RTX 2070 SUPER (8 GB VRAM · SM_75)</span>
-                <span>CACHYOS · ARCH</span>
-              </div>
-              <div class="lore-ui__tools">
-                <div class="lore-ui__group" role="group" aria-label="Ablationsstufen">
-                  <button type="button" data-lore-stage="1" class="is-on" aria-pressed="true">01 Basis</button>
-                  <button type="button" data-lore-stage="2" aria-pressed="false">02 + Speicher</button>
-                  <button type="button" data-lore-stage="3" aria-pressed="false">03 + Deterministik</button>
-                  <button type="button" data-lore-stage="4" aria-pressed="false">04 + Test-Time</button>
-                  <button type="button" data-lore-stage="5" aria-pressed="false">05 + Fire Teams</button>
-                  <button type="button" data-lore-stage="6" aria-pressed="false">06 Voll</button>
-                </div>
-                <div class="lore-ui__group" role="group" aria-label="Ansicht">
-                  <button type="button" data-lore-split aria-pressed="false">Funktions-Split</button>
-                </div>
-              </div>
-              <div class="lore-ui__body">
-                <div class="lore-ui__stage">
-                  <div class="lore-vram" data-lore-vram>
-                    <h4 class="lore-ui__h">VRAM-Aufteilung (8 GB GDDR6 · 448 GB/s)</h4>
-                    <div class="lore-vram__track" data-lore-bar></div>
-                    <div class="lore-vram__legend" data-lore-legend></div>
-                  </div>
-                  <h4 class="lore-ui__h" data-lore-list-title>Aktive Mechanismen</h4>
-                  <ul class="lore-list" data-lore-list></ul>
-                </div>
-                <div class="lore-ui__insp">
-                  <h4 class="lore-ui__h">Messrahmen</h4>
-                  <dl class="lore-ui__dl" data-lore-dl></dl>
-                </div>
-              </div>
-              <div class="lore-ui__status" data-lore-status></div>
-            </div>
+          <div class="pb-window">
+            <div class="pb-window__bar"><code>turbo-lovers/index.html · live</code><span class="win-bar-right"><a class="win-launch" href="turbo-lovers/index.html" target="_blank" rel="noopener">Vollbild öffnen ↗</a><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></span></div>
+            <div class="tl-frame"><iframe loading="lazy" src="turbo-lovers/index.html" title="love.rs, der Shop live"></iframe></div>
           </div>
-          <figcaption>Interaktives Schema aus der LORE-LEY-Forschungsdirektive (Rev. 2): Jede der 6 Ablationsstufen wird bei gleichem Zeit-, Token- und Energiebudget gegen eine feste Basis verglichen; alle Benchmark-Läufe auf der Ziel-GPU sind als offen (M-ref) markiert.</figcaption>
+          <figcaption>Der echte Shop, live im Portfolio. Klicken, scrollen und durch den Shop gehen.</figcaption>
         </figure>
-
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich untersuchen will</h3>
-            <p>Welche Teile eines Coding-Agents wirklich neuronale Rechenleistung brauchen — und welche sich schneller und verlässlicher an Datenbanken, Compiler, LSP und deterministische Werkzeuge abgeben lassen.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Die Forschungsdirektive (Rev. 2) mit fester Referenzhardware, 10 Untersuchungsfeldern (Tier 1–3), Evidenzklassen (E1–E4), Nachweiskarten und einem additiven wie Leave-one-out-Ablationsplan formuliert.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Methodik &amp; Prüfung</h3>
-            <p>Keine Behauptungen ohne Primärquelle, keine verschwiegenen Negativergebnisse, Pflicht zu gleichen Compute-Budgets (Wall-Clock, Tokens, Energie) und mindestens 3 Seeds plus eigene Held-out-Aufgaben.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Stand heute</h3>
-            <p>Direktive vollständig festgelegt (Anwendung 1: lokaler Coding-Agent für 10k–100k LOC; Anwendung 2: persistente Linux-Umgebung Lore-Ley auf CachyOS). Offen: Benchmark-Läufe auf der Zielhardware und der erste Mess-Harness.</p>
-          </div>
-        </div>
-
         <div class="links pb-label">
-          <span>Forschungsdirektive Rev. 2 · intern</span>
-          <span>RTX 2070 SUPER · CachyOS · SQLite / FTS5 / LSP</span>
+          <a href="turbo-lovers/index.html" target="_blank" rel="noopener">love.rs im Vollbild öffnen ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 5: ROZENREGEN (INK · CRIMSON ROSE) ═══════════ -->
-
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="rozenregen" data-accent="rosewood" data-log="rozenregen" data-folio="05 / 06" style="--sheet-z:5">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="peacepipe" data-accent="prussian" data-log="Peacepipe" data-folio="Raum 05 / 09" style="--sheet-z:5" tabindex="-1">
       <div class="pb-band" aria-hidden="true">
-        <div class="pb-band__run" data-words="ORCHESTRIERUNG|MULTI-EXECUTOR|SQLITE|ROZENREGEN"></div>
+        <div class="pb-band__run" data-words="Peacepipe|PipeWire|Equalizer|Aufnahme"></div>
+      </div>
+
+      <div class="paint-head" style="--focus:50% 22%;--focus-sm:47% 20%">
+        <div class="lead-veil">
+          <img src="assets/ausstellung/caravaggio-1600w.avif" srcset="assets/ausstellung/caravaggio-800w.avif 800w, assets/ausstellung/caravaggio-1600w.avif 1600w" sizes="100vw" alt="" width="1600" height="500" loading="lazy" decoding="async">
+        </div>
+        <p class="lead-credit ax-credit"><a href="https://commons.wikimedia.org/wiki/File:Caravaggio_-_I_Musici.jpg" target="_blank" rel="noopener">Caravaggio<span class="ax-work">, Die Musiker</span>, um 1595 · <span class="ax-work">gemeinfrei · </span><span>Wikimedia Commons ↗</span></a></p>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="ax-spread ax-linux">
+          <div class="lead-head">
+            <p class="pb-label">Fig. 05 · Audio / Linux</p>
+            <div class="title-row">
+              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><g fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="7.5"/><path d="M12 4.5v15M6.7 17.3 12 12l5.3 5.3"/></g></svg>
+              <h2 class="pb-h2">Peacepipe</h2>
+            </div>
+            <p class="pb-lede">Ich habe den Windows-Equalizer Peace für Linux neu gebaut. Mit PipeWire nutze ich meine alten Presets und nehme den bearbeiteten Ton auf.</p>
+          </div>
+          <div class="ax-designs pb-reg" data-register>
+            <div class="pb-window">
+              <div class="ax-selector pb-window__bar" role="group" aria-label="Peacepipe-Ansicht auswählen">
+                <button type="button" aria-controls="pp-advanced" aria-pressed="true">Detailansicht</button>
+                <button type="button" aria-controls="pp-normal" aria-pressed="false">Kompaktansicht</button>
+              </div>
+              <div aria-live="polite" aria-atomic="true">
+                <figure class="ax-screen" id="pp-advanced">
+                  <button type="button" data-enlarge="Peacepipe · Detailansicht" aria-haspopup="dialog">
+                    <img src="assets/ausstellung/peacepipe-linux-1200w.webp" srcset="assets/ausstellung/peacepipe-linux-600w.webp 600w, assets/ausstellung/peacepipe-linux-1200w.webp 1200w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1200" height="810" loading="lazy" decoding="async" alt="Peacepipe unter Linux mit zehn Frequenzreglern und der Kurve des Presets Custom">
+                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                  </button>
+                  <figcaption>Linux-App · Wenn ich an der Kurve ziehe, folgen die Regler.</figcaption>
+                </figure>
+                <figure class="ax-screen" id="pp-normal" hidden>
+                  <button type="button" data-enlarge="Peacepipe · Kompaktansicht" aria-haspopup="dialog">
+                    <img src="assets/ausstellung/peacepipe-normal-1080w.webp" srcset="assets/ausstellung/peacepipe-normal-540w.webp 540w, assets/ausstellung/peacepipe-normal-1080w.webp 1080w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1080" height="620" loading="lazy" decoding="async" alt="Kompaktansicht unter Linux mit denselben zehn Reglern für das Preset Custom">
+                    <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                  </button>
+                  <figcaption>Linux-App · Dieselbe Kurve kann ich auch in der Kompaktansicht bearbeiten.</figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+          <figure class="lead-status pb-window pb-crt">
+            <div class="pb-window__bar"><code>Peacepipe · Stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+            <dl class="pb-readout">
+              <dt>Import</dt><dd>Peace · Equalizer APO</dd>
+              <dt>Aufnahme</dt><dd>Stereo-WAV · 24 Bit</dd>
+              <dt>Tests</dt><dd class="ax-check is-hl">91 bestanden</dd>
+            </dl>
+            <figcaption>Beim Wechsel der Ansicht läuft die Aufnahme weiter. Sie endet, sobald ich den Audioausgang wechsle.</figcaption>
+          </figure>
+        </div>
+        <details class="ax-fold">
+          <summary>Equalizer ausprobieren</summary>
+          <figure class="ax-eq">
+            <div class="ax-panel" role="group" aria-label="Equalizer">
+              <div class="ax-panel-bar">
+                <h3 lang="en">Peacepipe <span>· Equalizer</span></h3>
+                <button type="button" lang="en" id="eq-toggle" aria-pressed="true">EQ ON</button>
+              </div>
+              <div class="ax-controls"></div>
+              <div class="ax-panel-base">
+                <span>Q 1,41 · 48 kHz</span>
+                <button type="button" id="eq-reset" aria-label="Original wiederherstellen">Original</button>
+              </div>
+            </div>
+            <div class="ax-plot">
+              <div class="ax-plot-title"><h3>Frequenzgang</h3><span>20 Hz – 20 kHz</span></div>
+              <div class="ax-chart" role="group" aria-label="Verstärkung direkt in der Kurve einstellen">
+                <svg aria-hidden="true" focusable="false">
+                  <g id="eq-scale"></g>
+                  <path id="eq-curve" fill="none" stroke="currentColor" stroke-width="2"></path>
+                </svg>
+              </div>
+              <p class="ax-hint">Punkt nach oben oder unten ziehen. Mit ↑ und ↓ in Schritten von 0,5 dB einstellen.</p>
+            </div>
+            <figcaption>Nachbau im Browser mit den zehn Bändern des Presets „Custom“. Die Kurve reagiert auf die Regler. Hier läuft kein Ton.</figcaption>
+          </figure>
+        </details>
+      </div>
+    </section>
+
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="rozenregen" data-accent="rosewood" data-log="Rozenregen" data-folio="Raum 06 / 09" style="--sheet-z:6" tabindex="-1">
+      <div class="pb-band" aria-hidden="true">
+        <div class="pb-band__run" data-words="Rozenregen|Mindmap|Aufgaben|Terminal"></div>
       </div>
 
       <div class="paint-head" style="--focus:50% 24%;--focus-sm:44% 24%">
         <div class="lead-veil">
-          <img src="assets/waterhouse-soul-of-the-rose-1908-1600.jpg" srcset="assets/waterhouse-soul-of-the-rose-1908-800.jpg 800w, assets/waterhouse-soul-of-the-rose-1908-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async">
+          <img src="assets/waterhouse-soul-of-the-rose-1908-1600.jpg" srcset="assets/waterhouse-soul-of-the-rose-1908-800.jpg 800w, assets/waterhouse-soul-of-the-rose-1908-1600.jpg 1600w" sizes="100vw" alt="" width="1600" height="2460" loading="lazy" decoding="async">
         </div>
-        <p class="lead-credit">John William Waterhouse, The Soul of the Rose, 1908 · gemeinfrei · <a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg" target="_blank" rel="noopener">Wikimedia Commons ↗</a></p>
+        <p class="lead-credit"><a href="https://commons.wikimedia.org/wiki/File:John_William_Waterhouse_-_The_Soul_of_the_Rose,_1903.jpg" target="_blank" rel="noopener">John William Waterhouse, The Soul of the Rose, 1908 · gemeinfrei · <span>Wikimedia Commons ↗</span></a></p>
       </div>
 
       <div class="wrap dossier-stack sheet-pad">
-        <div class="lead-grid lead-grid--status">
-          <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 05 · Werkzeug / Orchestrierung</p>
-            <div class="title-row">
-              <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5 17,9 15.5,15.5 8.5,15.5 7,9" fill="var(--signal)"/><polygon points="12,8 14.5,10.5 13.5,14 10.5,14 9.5,10.5" fill="#0d0c0b"/><rect x="11" y="15.5" width="2" height="4" fill="#ece6da"/></svg>
-              <h2 class="pb-h2">Rozenregen</h2>
-            </div>
-            <p class="pb-lede">Ein lokaler Multi-Executor-Arbeitsplatz für KI-gestützte Softwarearbeit: Browser-Oberfläche, Antigravity-Sidecar und Rust/Tauri-Desktop-Shell auf einem gemeinsamen Node.js- und SQLite-Dienst — mit Diff-Prüfung, Ausgaben-Deckeln und acht Rozen-Maiden-Farbwelten.</p>
+        <div class="lead-head">
+          <p class="pb-label" style="margin:0">Fig. 06 · Entwicklung / Desktop</p>
+          <div class="title-row">
+            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5 17,9 15.5,15.5 8.5,15.5 7,9" fill="var(--signal)"/><polygon points="12,8 14.5,10.5 13.5,14 10.5,14 9.5,10.5" fill="#0d0c0b"/><rect x="11" y="15.5" width="2" height="4" fill="#ece6da"/></svg>
+            <h2 class="pb-h2">Rozenregen</h2>
           </div>
-          <figure class="lead-status pb-window pb-crt">
-            <div class="pb-window__bar"><code>rozenregen · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-            <dl class="pb-readout">
-              <dt>Typ</dt><dd>Multi-Executor Harness</dd>
-              <dt>Stand</dt><dd>In Entwicklung</dd>
-              <dt>Oberflächen</dt><dd class="is-hl">Browser · Sidecar · Tauri</dd>
-              <dt>Laufzeiten</dt><dd>Gemini · Ergo · Codex · Claude</dd>
-              <dt>Speicher</dt><dd>Node.js &ge;22 · SQLite</dd>
-              <dt>Themes</dt><dd>8 Puppen-Paletten (Shinku)</dd>
-            </dl>
-          </figure>
+          <p class="pb-lede">Rozenregen ist meine Entwicklungssuite. Sie verbindet Mindmap, Aufgaben und Terminal in einem Fenster.</p>
         </div>
 
-        <figure class="shot" id="rozenregen-mindmap">
+        <figure class="ax-screen" id="rozenregen-mindmap">
           <div class="pb-reg" data-register>
-            <div class="pb-window">
-              <div class="pb-window__bar"><code>rozenregen · mindmap</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
-              <div class="rozen-shot">
-                <img src="assets/rozenregen-mindmap-1913w.webp" srcset="assets/rozenregen-mindmap-960w.webp 960w, assets/rozenregen-mindmap-1913w.webp 1913w" sizes="(max-width: 1280px) 100vw, 1240px" alt="Rozenregen im Entwicklungsstand mit Missionsliste, Mindmap mit zwei Notizen, Terminal und Aufgabenstatus" width="1913" height="917" loading="lazy" decoding="async">
-              </div>
+            <div class="lead-status pb-window pb-crt">
+              <button type="button" class="rozen-shot" data-enlarge="Rozenregen" aria-haspopup="dialog">
+                <span class="pb-window__bar"><code>Rozenregen · Mindmap</code><span>Vergrößern <span aria-hidden="true">⤢</span></span></span>
+                <img src="assets/rozenregen-mindmap-1913w.webp" srcset="assets/rozenregen-mindmap-960w.webp 960w, assets/rozenregen-mindmap-1913w.webp 1913w" sizes="(max-width: 1280px) 100vw, 1240px" alt="Die Mindmap in Rozenregen mit Aufgaben links und dem Terminal unter den Notizen" width="1913" height="917" loading="lazy" decoding="async">
+              </button>
             </div>
           </div>
-          <figcaption>Ich entwickle Rozenregen als lokalen Arbeitsplatz für KI-gestützte Softwarearbeit. Der Screenshot zeigt einen Testlauf der Mindmap, in der ich Arbeitsschritte visuell anordnen kann.</figcaption>
         </figure>
 
-        <figure class="shot">
-          <p class="pb-label" style="margin:0">Farbwelten &amp; Betriebsmodi · interaktive Vorschau</p>
+        <details class="ax-fold">
+          <summary>Farben und Arbeitsweisen ansehen</summary>
           <div class="rozen-ui" id="rozen-ui">
             <div class="rozen-ui__bar">
-              <span>ROZENREGEN · 8 PUPPEN-PALETTEN &amp; ORCHESTRIERUNG</span>
-              <span data-rz-hanzi>真紅 · SHINKU</span>
+              <span>Farbvorschau</span>
+              <span lang="ja" data-rz-hanzi>真紅 · SHINKU</span>
             </div>
+            <div class="rozen-swatches" data-rz-swatches></div>
             <div class="rozen-ui__tools">
-              <div class="rozen-ui__group" role="group" aria-label="Farbschema wählen">
+              <div class="rozen-ui__group" data-rz-list role="group" aria-label="Farbschema wählen">
                 <button type="button" class="is-on" data-rz-theme="shinku" aria-pressed="true">Shinku</button>
                 <button type="button" data-rz-theme="suigintou" aria-pressed="false">Suigintou</button>
                 <button type="button" data-rz-theme="suiseiseki" aria-pressed="false">Suiseiseki</button>
@@ -958,64 +955,133 @@ sew  (70,40)   end
                 <button type="button" data-rz-theme="kanaria" aria-pressed="false">Kanaria</button>
                 <button type="button" data-rz-theme="kirakishou" aria-pressed="false">Kirakishou</button>
               </div>
-              <div class="rozen-ui__group" role="group" aria-label="Betriebsmodus wählen">
-                <button type="button" class="is-on" data-rz-mode="orchestrate" aria-pressed="true">Orchestrate</button>
-                <button type="button" data-rz-mode="direct" aria-pressed="false">Direct</button>
-                <button type="button" data-rz-mode="chat" aria-pressed="false">v1 Chat</button>
+              <div class="rozen-ui__group" data-rz-dl role="group" aria-label="Arbeitsweise wählen">
+                <button type="button" class="is-on" lang="en" data-rz-mode="orchestrate" aria-pressed="true">Orchestrate</button>
+                <button type="button" lang="en" data-rz-mode="direct" aria-pressed="false">Direct</button>
+                <button type="button" lang="en" data-rz-mode="chat" aria-pressed="false">Chat</button>
               </div>
             </div>
-            <div class="rozen-ui__body">
-              <div class="rozen-ui__stage">
-                <h4 class="rozen-ui__h" data-rz-mode-title>Orchestrate · Gemini plant, Worker führen aus</h4>
-                <ul class="rozen-list" data-rz-list></ul>
-                <div class="rozen-swatches" data-rz-swatches></div>
-              </div>
-              <div class="rozen-ui__insp">
-                <h4 class="rozen-ui__h">System-Grenzen &amp; Tokens</h4>
-                <dl class="rozen-ui__dl" data-rz-dl></dl>
-              </div>
+            <div class="rozen-ui__status" data-rz-status aria-live="polite">
+              <span data-rz-mode-title>Eine Aufgabe in Teilschritte zerlegen und verteilen.</span>
             </div>
-            <div class="rozen-ui__status" data-rz-status>SHINKU · 5TH DOLL · ORCHESTRATE · HARD CAP $0.50 / 12 STEPS</div>
           </div>
-          <figcaption>Die acht echten Farbpaletten aus <code>ui/color.mjs</code> (alle kontrastgeprüft &ge; 4,5:1) und die drei Betriebsmodi des lokalen Dienstes.</figcaption>
-        </figure>
+        </details>
+      </div>
+    </section>
 
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
-            <p>Ein einziges lokales Cockpit für mehrere KI-Coding-Laufzeiten mit nachvollziehbaren Workspace-Diffs, harten Ausgaben-Deckeln und wiederaufnehmbaren SQLite-Läufen statt verstreuter Terminal-Sitzungen.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Gestaltung, Informationsarchitektur und Abnahme: acht kontrastgeprüfte Rozen-Maiden-Paletten, heraldische Rosen-Ornamente, Typografie (Cinzel, Oswald, Jost, JetBrains Mono), Onboarding-Presets (Heine, Lore-Ley, Ryoku) sowie Missions-, Inspector- und Workbench-Ansichten.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Architektur &amp; Grenzen</h3>
-            <p>Gemeinsamer Node.js- und SQLite-Dienst (<code>chats.sqlite</code>, <code>spend-ledger.sqlite</code>) für Browser (SSE), Sidecar (Cursor-Polling) und Rust/Tauri-Desktop-Shell samt PTY-Host. Kooperativer Checkpoint-Transfer, Neustart-Wiederherstellung und 85%-Soft-Stop für USD-Guthaben.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Stand heute</h3>
-            <p>Lokal lauffähig über <code>127.0.0.1:17642</code>, Antigravity-Sidecar, Rust/Tauri-Build und Offline-Testsuite (<code>node --test</code>); privates Arbeits-Repository ohne öffentliche Demo-Instanz.</p>
-          </div>
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="yy" data-accent="yy" data-log="ylva" data-folio="Raum 07 / 09" style="--sheet-z:7" tabindex="-1">
+      <div class="pb-band pb-band--alt" aria-hidden="true">
+        <div class="pb-band__run" data-words="Terminal|Plan|Arbeitskopie|Codeprüfung"></div>
+      </div>
+
+      <div class="paint-head" style="--focus:50% 65%;--focus-sm:44% 74%">
+        <div class="lead-veil">
+          <img src="assets/ausstellung/vermeer-1600w.avif" srcset="assets/ausstellung/vermeer-800w.avif 800w, assets/ausstellung/vermeer-1600w.avif 1600w" sizes="100vw" alt="" width="1600" height="500" loading="lazy" decoding="async">
         </div>
+        <p class="lead-credit ax-credit"><a href="https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg" target="_blank" rel="noopener">Johannes Vermeer<span class="ax-work">, Der Astronom</span>, 1668 · <span class="ax-work">gemeinfrei · </span><span>Wikimedia Commons ↗</span></a></p>
+      </div>
 
-        <div class="links pb-label">
-          <span>Lokaler Dienst · 127.0.0.1:17642</span>
-          <span>Node.js · SQLite · Rust / Tauri · Multi-Executor</span>
+      <div class="wrap sheet-pad lead-grid lead-grid--status ax-log">
+        <div class="lead-head">
+          <p class="pb-label">Fig. 07 · Entwicklung / Terminal</p>
+          <div class="title-row">
+            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M12 4v16M5 6l7 7 7-7" fill="none" stroke="var(--signal)" stroke-width="2.2"/></svg>
+            <h2 class="pb-h2 ax-lower">ylva</h2>
+          </div>
+          <p class="pb-lede">ylva ist meine CLI. Ich gebe den Plan frei, prüfe die Änderungen und entscheide, welche ich übernehme.</p>
+          <p class="ax-detail">Im Entwurf füge ich mit <kbd>Strg + V</kbd> Screenshots ein. <kbd>F6</kbd> öffnet die durchsuchbare Liste geänderter Dateien.</p>
+        </div>
+        <div class="ax-commands pb-window pb-crt">
+          <div class="pb-window__bar"><code>ylva · Befehle</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+          <div role="group" aria-label="Befehl auswählen">
+            <button type="button" lang="en" aria-pressed="true" data-command="Ich starte eine Aufgabe in einer eigenen Arbeitskopie und sehe, wie weit sie ist.">run</button>
+            <button type="button" lang="en" aria-pressed="false" data-command="Ich vergleiche die Änderungen am Code, übernehme sie oder mache sie rückgängig.">review</button>
+            <button type="button" lang="en" aria-pressed="false" data-command="Ich prüfe, ob der lokale Dienst antwortet und seine Datenbank erreicht.">status</button>
+          </div>
+          <output>Ich starte eine Aufgabe in einer eigenen Arbeitskopie und sehe, wie weit sie ist.</output>
+          <dl class="pb-readout ax-check">
+            <dt>Hauptzweig</dt><dd>170 Tests bestanden</dd>
+            <dt>Entwurf</dt><dd class="is-hl">335 Tests bestanden</dd>
+          </dl>
         </div>
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 6: AKTE 666 (INK · RED) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="hochwald" data-accent="wald" data-theme="paper" data-log="Hochwald" data-folio="Raum 08 / 09" style="--sheet-z:8" tabindex="-1">
+      <div class="pb-band" aria-hidden="true">
+        <div class="pb-band__run" data-words="Wärmepumpe|Wärmebild|Prüfstand|Atelier"></div>
+      </div>
 
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="akte666" data-accent="red" data-log="akte 666" data-folio="06 / 06" style="--sheet-z:6">
+      <div class="paint-head" style="--focus:46% 48%;--focus-sm:38% 36%">
+        <div class="lead-veil">
+          <img src="assets/ausstellung/bierstadt-1600w.avif" srcset="assets/ausstellung/bierstadt-800w.avif 800w, assets/ausstellung/bierstadt-1600w.avif 1600w" sizes="100vw" alt="" width="1600" height="500" loading="lazy" decoding="async">
+        </div>
+        <p class="lead-credit ax-credit"><a href="https://commons.wikimedia.org/wiki/File:Albert_Bierstadt_-_The_Rocky_Mountains%2C_Lander%27s_Peak.jpg" target="_blank" rel="noopener">Albert Bierstadt<span class="ax-work">, The Rocky Mountains, Lander’s Peak</span>, 1863 · <span class="ax-work">gemeinfrei · </span><span>Wikimedia Commons ↗</span></a></p>
+      </div>
+
+      <div class="wrap dossier-stack sheet-pad ax-spread ax-sites">
+        <div class="lead-head">
+          <p class="pb-label">Fig. 08 · Webdesign / Wärmepumpen</p>
+          <div class="title-row">
+            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M4 17 10 6l3 5 2-3 5 9H4Zm5 0 4-6" fill="none" stroke="var(--signal)" stroke-width="1.6"/></svg>
+            <h2 class="pb-h2">Hochwald</h2>
+          </div>
+          <p class="pb-lede">Für den fiktiven Betrieb Hochwald Wärmetechnik habe ich drei Websites entworfen.</p>
+          <p class="ax-detail">In zehn Schritten zeige ich, wie eine Wärmepumpe Wärme aus der Luft ins Heizwasser überträgt.</p>
+        </div>
+
+        <div class="ax-designs pb-reg" data-register>
+          <div class="pb-window">
+            <div class="ax-selector pb-window__bar" role="group" aria-label="Website auswählen">
+              <button type="button" aria-controls="hw-waermebild" aria-pressed="true">Wärmebild</button>
+              <button type="button" aria-controls="hw-pruefstand" aria-pressed="false">Prüfstand</button>
+              <button type="button" aria-controls="hw-atelier" aria-pressed="false">Atelier</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <figure class="ax-screen" id="hw-waermebild">
+                <button type="button" data-enlarge="Hochwald · Wärmebild" aria-haspopup="dialog">
+                  <img src="assets/ausstellung/hochwald-waermebild-1280w.avif" srcset="assets/ausstellung/hochwald-waermebild-640w.avif 640w, assets/ausstellung/hochwald-waermebild-1280w.avif 1280w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1280" height="800" loading="lazy" decoding="async" alt="Hochwald · Entwurf der kostenlosen Demo mit eingeschalteter Wärmebildlupe auf der Wärmepumpe.">
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Die Lupe zeigt die berechneten Temperaturen im Gerät. Die kostenlose Demo läuft ohne Anmeldung.</figcaption>
+              </figure>
+              <figure class="ax-screen" id="hw-pruefstand" hidden>
+                <button type="button" data-enlarge="Hochwald · Prüfstand" aria-haspopup="dialog">
+                  <img src="assets/ausstellung/hochwald-pruefstand-1280w.avif" srcset="assets/ausstellung/hochwald-pruefstand-640w.avif 640w, assets/ausstellung/hochwald-pruefstand-1280w.avif 1280w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1280" height="800" loading="lazy" decoding="async" alt="Startseite Prüfstand · Technische Zeichnung der Wärmepumpe von vorn und von der Seite mit Maßangaben.">
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Im Querschnitt sehe ich den Kolben arbeiten. Daneben zeigt ein Diagramm, wie der Druck steigt.</figcaption>
+              </figure>
+              <figure class="ax-screen" id="hw-atelier" hidden>
+                <button type="button" data-enlarge="Hochwald · Atelier" aria-haspopup="dialog">
+                  <img src="assets/ausstellung/hochwald-atelier-1280w.avif" srcset="assets/ausstellung/hochwald-atelier-640w.avif 640w, assets/ausstellung/hochwald-atelier-1280w.avif 1280w" sizes="(max-width: 860px) 94vw, (max-width: 1300px) 56vw, 736px" width="1280" height="800" loading="lazy" decoding="async" alt="Startseite Atelier · Eine dunkle Wärmepumpe im Streiflicht auf einem hellen Sockel.">
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Wie laut ist es am Fenster? Ich versetze die Pumpe am Haus und vergleiche die geschätzten Schallpegel.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <figure class="lead-status pb-window pb-crt">
+          <div class="pb-window__bar"><code>Hochwald · Heizkostenrechner</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
+          <dl class="pb-readout">
+            <dt>Vergleich</dt><dd>Wärmepumpe · Gas · Öl</dd>
+            <dt>Zeitraum</dt><dd>20 Jahre</dd>
+            <dt>Eingaben</dt><dd>Wohnfläche · Dämmung</dd>
+            <dt>Geprüft</dt><dd class="ax-check is-hl">1.062 Rechenfälle</dd>
+          </dl>
+        </figure>
+      </div>
+    </section>
+
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over sheet--paint" id="akte666" data-accent="red" data-log="Akte 666" data-folio="Raum 09 / 09" style="--sheet-z:9" tabindex="-1">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
 
-      <div class="paint-head" data-collage="assets/collagen/akte.jpg" data-loop="assets/collagen/akte-loop.mp4" style="--focus:50% 34%;--focus-sm:50% 34%">
+      <div class="paint-head" data-loop="assets/collagen/akte-loop.mp4" style="--focus:50% 34%;--focus-sm:50% 34%">
         <div class="lead-veil">
-          <img src="akte-666/bilder/katia-06.jpg" alt="" loading="lazy" decoding="async">
+          <img src="akte-666/bilder/katia-06.jpg" alt="" width="1920" height="1080" loading="lazy" decoding="async">
         </div>
         <p class="lead-credit">Schwarzesmarken (2016) · Szenenbild · Katia Waldheim</p>
       </div>
@@ -1023,18 +1089,18 @@ sew  (70,40)   end
       <div class="wrap dossier-stack sheet-pad">
         <div class="lead-grid lead-grid--status">
           <div class="lead-head">
-            <p class="pb-label" style="margin:0">Fig. 06 · Anime-Adaption (Schwarzesmarken)</p>
+            <p class="pb-label" style="margin:0">Fig. 09 · Anime-Adaption (Schwarzesmarken)</p>
             <div class="title-row">
               <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><polygon points="12,5.5 13.7,10.1 18.6,10.1 14.6,12.9 16.1,17.5 12,14.7 7.9,17.5 9.4,12.9 5.4,10.1 10.3,10.1" fill="var(--signal)"/></svg>
               <h2 class="pb-h2">Akte 666</h2>
             </div>
-            <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
+            <p class="pb-lede">Für meine Adaption des Animes „Schwarzesmarken“ habe ich Katia Waldheims fiktive Akte von 1983 in eine bedienbare Datenstation übersetzt.</p>
           </div>
           <figure class="lead-status pb-window pb-crt">
             <div class="pb-window__bar"><code>akte 666 · stand</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
             <dl class="pb-readout">
               <dt>Vorlage</dt><dd>Schwarzesmarken (2016)</dd>
-              <dt>Format</dt><dd class="is-hl">Robotron FFV-67 · 1360×880</dd>
+              <dt>Format</dt><dd class="is-hl">Robotron FFV-67 · 1.360 × 880</dd>
               <dt>Ansichten</dt><dd>9 Akten · Live-Ortung</dd>
               <dt>Technik</dt><dd>HTML · CSS · Bayer-Canvas</dd>
             </dl>
@@ -1053,27 +1119,10 @@ sew  (70,40)   end
             </div>
           </div>
           </div>
-          <figcaption>Vorlage ist die Light-Novel-Reihe „Schwarzesmarken“, 2016 als Anime in 12 Folgen verfilmt. Interaktive Anime-Adaption live im Portfolio: Klick oder Eingabetaste überspringt den Systemstart, Tasten 1–9 oder das Menü wechseln zwischen den neun fiktiven Akten-Ansichten der Figur (Stammdaten, Dienstausweis, Kontaktbogen, Fernschreiben, Ortung, TSF-Ausrüstung).</figcaption>
+          <figcaption>Meine Datenstation zur Anime-Serie „Schwarzesmarken“ von 2016. Ein Klick oder die Eingabetaste überspringt den Systemstart.</figcaption>
         </figure>
 
-        <div class="pb-notes pb-feed">
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
-            <p>Eine gestalterische Interface-Übung auf Basis des Animes „Schwarzesmarken“: Wie würde eine interne 1983er-Überwachungsakte aus der Welt der Serie als echte, bedienbare CRT-Datenstation aussehen?</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich gemacht habe</h3>
-            <p>Die Adaption der Anime-Vorlage ins Hardware-Terminal-Format: Konzept, Monitor-Anmutung, Monochrom-Rot-Phosphor-Farbraum, Auswahl der Szenenbilder aus dem Anime, deutsche Akten-Texte und visuelle Abnahme aller neun Ansichten.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">C</span>Umsetzung &amp; Prüfung</h3>
-            <p>HTML, CSS-Gehäuse, Bayer-8×8-Rot-Dithering auf Canvas, getippte Ausgabe und Live-Ortungskarte in reinem JavaScript, abgestimmt auf feste 1360×880-Skalierung im Fenster und Vollbild.</p>
-          </div>
-          <div class="pb-note">
-            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
-            <p>Alle 9 fiktiven Berichtsteile der Anime-Adaption, 13 geditherte Standbilder, Echtzeit-Ortung, Tastatursteuerung (0–9) und automatische Skalierung im eingebetteten Fenster oder Vollbild.</p>
-          </div>
-        </div>
+        <p class="ax-note">Ich habe neun fiktive Berichtsteile geschrieben und 13 Standbilder aus dem Anime für den roten Bildschirm gerastert. Mit den Tasten 0–9 lässt sich die Station bedienen.</p>
 
         <div class="links pb-label">
           <a href="akte-666/index.html" target="_blank" rel="noopener">Akte 666 (Anime-Adaption) im Vollbild öffnen ↗</a>
@@ -1082,27 +1131,26 @@ sew  (70,40)   end
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 6: ÜBER & FOOTER (INK · RED) ═══════════ -->
-    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:7">
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="Über" data-folio="Über" style="--sheet-z:10" tabindex="-1">
       <section class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
           <div class="pb-sectionhead__tools">
-            <span class="pb-icon-stamp" aria-label="Karaya"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></span>
+            <span class="pb-icon-stamp" aria-hidden="true"><svg class="pb-logo-mark" viewBox="0 0 24 24" aria-hidden="true"><rect width="24" height="24" fill="#0d0c0b"/><rect x="1" y="1" width="22" height="22" fill="none" stroke="#ece6da" stroke-width="2"/><rect x="5" y="5" width="4" height="14" fill="#ece6da"/><polygon points="10,12 15,5 19,5 13,12" fill="#ff1f2d"/><polygon points="10,12 13,12 19,19 15,19" fill="#ece6da"/></svg></span>
           </div>
         </div>
 
         <div class="about">
           <div class="pb-mark" data-seed="Karaya" aria-hidden="true"></div>
           <div class="about-text">
-            <p class="pb-lede">Ich komme aus dem Grafikdesign und baue Werkzeuge, die ich selbst brauche: für Bildarchive, Experimente und Handwerk. Für die Softwareentwicklung nutze ich KI; Gestaltung, Konzeption und Prüfung liegen bei mir.</p>
+            <p class="pb-lede">Ich komme aus dem Grafikdesign. Mein Handwerk sind Layout, Schrift, Bildrecherche und Stickerei. KI hilft mir beim Programmieren eigener Werkzeuge. Ich gestalte, entscheide und prüfe.</p>
 
             <div class="pb-window pb-crt" style="max-width:440px">
               <div class="pb-window__bar"><code>status</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
               <dl class="pb-readout" style="padding:16px 18px 18px">
                 <dt>Fach</dt><dd>Grafikdesign</dd>
                 <dt>Sprachen</dt><dd>Deutsch, Englisch, Spanisch</dd>
-                <dt>Werkzeuge</dt><dd>Alle Adobe Programme, Inkscape / Ink/Stitch, KI-Werkzeuge (Softwareentwicklung)</dd>
+                <dt>Werkzeuge</dt><dd>Adobe-Programme, Inkscape und Ink/Stitch</dd>
                 <dt>Ortszeit</dt><dd data-clock>--:--:--</dd>
               </dl>
             </div>
@@ -1120,24 +1168,43 @@ sew  (70,40)   end
 
       <footer class="foot">
         <div class="wrap pb-label">
-          <span>© 2026 · Dossier</span>
-          <a href="#turbo">Nach oben</a>
+          <span>© 2026 · Ausstellung</span>
+          <a href="#reverse">Nach oben</a>
         </div>
       </footer>
     </div>
   </main>
 
-  <details class="pb-console" data-accent="turbo">
-    <summary>Index · <span data-log-now>start</span></summary>
-    <div class="pb-console__body">
-      <ul class="pb-console__log"><li class="is-dim"><b>open</b>start</li></ul>
-    </div>
+  <dialog class="ax-viewer" aria-labelledby="ax-caption">
+    <form method="dialog">
+      <strong id="ax-caption"></strong>
+      <button type="button" aria-pressed="false" aria-label="Originalgröße 1:1">1:1</button>
+      <button type="submit" autofocus>Schließen <span aria-hidden="true">×</span></button>
+    </form>
+    <div role="region" tabindex="0" aria-label="Bildansicht"></div>
+  </dialog>
+
+  <details class="pb-console ax-plan" id="saalplan" data-accent="stitch">
+    <summary>Saalplan · <span data-log-now>Heine</span><span class="ax-place" aria-hidden="true">01 / 09</span></summary>
+    <nav aria-label="Saalplan">
+      <a href="#reverse" aria-current="page"><b>01</b><strong>Heine</strong><i></i><span>Ein Motiv wird zu Stichen</span></a>
+      <a href="#dazibao"><b>02</b><strong>dazibao</strong><i></i><span>Mit Bao Chinesisch hören und schreiben</span></a>
+      <a href="#scheda"><b>03</b><strong>SCHEDA</strong><i></i><span>Kunstwerke, Herkunft und Rechte</span></a>
+      <a href="#turbo"><b>04</b><strong>love.rs</strong><i></i><span>Ein Herz, zwölf Farbwelten</span></a>
+      <a href="#peacepipe"><b>05</b><strong>Peacepipe</strong><i></i><span>Peace für Linux mit Tonaufnahme</span></a>
+      <a href="#rozenregen"><b>06</b><strong>Rozenregen</strong><i></i><span>Meine Entwicklungssuite</span></a>
+      <a href="#yy"><b>07</b><strong class="ax-lower">ylva</strong><i></i><span>Meine CLI für Aufgaben und Codeprüfung</span></a>
+      <a href="#hochwald"><b>08</b><strong>Hochwald</strong><i></i><span>Drei Websites für eine Wärmepumpe</span></a>
+      <a href="#akte666"><b>09</b><strong>Akte 666</strong><i></i><span>Eine Welt als bedienbare Station</span></a>
+      <a href="#about"><b>–</b><strong>Über</strong><i></i><span>Wer das gebaut hat</span></a>
+    </nav>
   </details>
 
   <script src="assets/scheda-demo-data.js"></script>
   <script src="assets/heine-snake-data.js"></script>
   <script src="assets/dossier-demos.js"></script>
   <script>
+    document.querySelector('.scheda-fold').open = window.matchMedia('(min-width: 1024px)').matches;
     window.PB && PB.init();
 
     /* Sync #turbo accent & readout live with Turbo Lovers random/picked theme */
@@ -1180,260 +1247,43 @@ sew  (70,40)   end
         if (dd) dd.textContent = (msg.name ? msg.name + ' \u00b7 ' : '') + msg.bg.toUpperCase() + ' \u00b7 ' + msg.fg.toUpperCase();
       }
       window.addEventListener('message', function (ev) {
-        if (ev.data && ev.data.type === 'tl-theme') applyTurboTheme(ev.data);
+        if (ev.source === tlFrame?.contentWindow && ev.origin === location.origin && ev.data?.type === 'tl-theme') applyTurboTheme(ev.data);
       });
       var tlFrame = document.querySelector('.tl-frame iframe');
       if (tlFrame) {
-        var ping = function () { try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-get-theme' }, '*'); } catch (e) {} };
+        var ping = function () { try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-get-theme' }, location.origin); } catch (e) {} };
         tlFrame.addEventListener('load', ping);
         ping();
       }
     })();
 
-    /* Interactive LORE-LEY ablation & function-split inspector */
-    (function () {
-      var ui = document.getElementById('loreley-ui');
-      if (!ui) return;
-      var STAGES = {
-        '1': {
-          title: 'Stufe 01 · Konventionelle Basis',
-          wPct: 68, kvPct: 22, wText: 'Gewichte ~5,4 GB (Q4)', kvText: 'KV-Cache ~1,8 GB (4k–16k)', fText: 'Puffer ~0,8 GB',
-          items: [
-            ['Loop', 'Ein einzelnes kleines Code-Modell (GGUF) direkt in 8 GB VRAM'],
-            ['Retrieval', 'Ad-hoc-Dateilesen ohne strukturierte Indexierung'],
-            ['Verifikation', 'Optionaler Testlauf nach Fertigstellung des Entwurfs']
-          ],
-          dl: [
-            ['Konfiguration', '1 · Konventioneller lokaler Coding-Agent'],
-            ['VRAM / RAM', '<b>~7,2 GB</b> / 8 GB VRAM · CPU minimal'],
-            ['Budget', 'Wall-Clock · Tokens · Energie (Referenzkurve)'],
-            ['Klasse', 'T · Direktive Rev. 2 · <b>M-ref offen</b>']
-          ],
-          status: 'STUFE 01 BASIS · VERGLEICHSGRUNDLAGE OHNE STRUKTUR-SPEICHER'
-        },
-        '2': {
-          title: 'Stufe 02 · + Datenbank-Speicher',
-          wPct: 62, kvPct: 20, wText: 'Code-SLM ~5,0 GB', kvText: 'KV-Cache ~1,6 GB', fText: 'Embeddings CPU / Frei ~1,4 GB',
-          items: [
-            ['SQLite + FTS5', 'Volltextsuche und strukturierte Projekt- und Fehlerzustände auf NVMe'],
-            ['sqlite-vec / Graph', 'Semantischer, episodischer und relationaler Wissensspeicher außerhalb der Gewichte'],
-            ['Kontext-Disziplin', 'Modell als semantische Schnittstelle zu strukturierten Abfragen']
-          ],
-          dl: [
-            ['Konfiguration', '2 · Basis + strukturiertes Gedächtnis'],
-            ['VRAM / RAM', '<b>~6,6 GB</b> VRAM · DB & Index auf NVMe / 32 GB RAM'],
-            ['Budget', 'Prefill-Verkürzung durch gezielten Retrieval-Kontext'],
-            ['Klasse', 'T · Ablation 1→2 · <b>M-ref offen</b>']
-          ],
-          status: 'STUFE 02 + SPEICHER · SQLITE, FTS5 & WISSENSGRAPH'
-        },
-        '3': {
-          title: 'Stufe 03 · + Deterministik & Prozeduren',
-          wPct: 58, kvPct: 18, wText: 'Code-SLM ~4,6 GB', kvText: 'KV-Cache ~1,5 GB', fText: 'Puffer ~1,9 GB',
-          items: [
-            ['LSP & tree-sitter', 'Strukturelles Parsing, Symbolsuche und Typen ohne neuronale Tokens'],
-            ['Compiler & Linter', 'Sofortiges hartes Feedback nach jedem Edit vor nächstem Modellschritt'],
-            ['Prozedur-Archiv', 'Ausführbare Abläufe mit Vorbedingungen, Prüf- und Abbruchkriterien']
-          ],
-          dl: [
-            ['Konfiguration', '3 · + Deterministische Werkzeuge & Prozeduren'],
-            ['VRAM / RAM', '<b>~6,1 GB</b> VRAM · LSP / Compiler auf Ryzen 5 3600X'],
-            ['Budget', 'Weniger generierte Tokens pro geprüfter Änderung'],
-            ['Klasse', 'T · Ablation 2→3 · <b>M-ref offen</b>']
-          ],
-          status: 'STUFE 03 + DETERMINISTIK · TREE-SITTER, LSP & PROZEDUREN'
-        },
-        '4': {
-          title: 'Stufe 04 · + Test-Time Compute',
-          wPct: 58, kvPct: 24, wText: 'Code-SLM ~4,6 GB', kvText: 'Prefix-KV + N Samples ~1,9 GB', fText: 'Puffer ~1,5 GB',
-          items: [
-            ['Best-of-N', 'Mehrere unabhängige Kandidaten bei festem Wall-Clock-Budget statt Teil-Offload'],
-            ['Externe Verifier', 'Compiler, Typprüfer und Testsuites filtern Fehlversuche objektiv aus'],
-            ['Prefix-Reuse', 'Gemeinsamer Kontext bleibt für N Läufe im VRAM-Cache']
-          ],
-          dl: [
-            ['Konfiguration', '4 · + Inferenz-Suche & Verifikation'],
-            ['VRAM / RAM', '<b>~6,5 GB</b> VRAM · KV-Cache-Wiederverwendung'],
-            ['Budget', 'Vergleich kleines SLM × N Samples vs. großes Offload-Modell'],
-            ['Klasse', 'T · Ablation 3→4 · <b>M-ref offen</b>']
-          ],
-          status: 'STUFE 04 + TEST-TIME · BEST-OF-N MIT EXTERNEN VERIFIERN'
-        },
-        '5': {
-          title: 'Stufe 05 · + Spezialisierte Fire Teams',
-          wPct: 56, kvPct: 22, wText: 'Geteiltes SLM / Swap ~4,5 GB', kvText: 'Rollen-Kontext ~1,8 GB', fText: 'Swap-Reserve ~1,7 GB',
-          items: [
-            ['Enge Rollen', 'Orchestrierung, Forschung, Ausführung, Falsifikation auf einer GPU'],
-            ['Baseline-Pflicht', 'Vergleich gegen Einzel-Agent + Best-of-N bei identischem Compute'],
-            ['Audit-Spur', 'Jeder Rollenwechsel und Modell-Swap wird als Kostenfaktor mitgeloggt']
-          ],
-          dl: [
-            ['Konfiguration', '5 · + Spezialisierte Fire Teams'],
-            ['VRAM / RAM', '<b>1 GPU gemeinsam</b> (Swap-Kosten im Budget gemessen)'],
-            ['Budget', 'Gegen Einzel-Agent + Best-of-N geprüft'],
-            ['Klasse', 'T · Ablation 4→5 · <b>M-ref offen</b>']
-          ],
-          status: 'STUFE 05 + FIRE TEAMS · GLEICHES BUDGET GEGEN BEST-OF-N'
-        },
-        '6': {
-          title: 'Stufe 06 · Vollarchitektur (Additiv + Leave-One-Out)',
-          wPct: 58, kvPct: 24, wText: 'SLM + Grammatik ~4,6 GB', kvText: 'Prefix-KV ~1,9 GB', fText: 'Systempuffer ~1,5 GB',
-          items: [
-            ['Constrained Output', 'Grammatiken & JSON-Schemas (llama.cpp / Outlines) gegen Formatfehler'],
-            ['Linux-Integration', 'CachyOS · User-Units, D-Bus/Sockets, Sandbox (bwrap / Landlock / seccomp)'],
-            ['Persona getrennt', 'Charakter und Gedächtnis strikt von Systemrechten isoliert']
-          ],
-          dl: [
-            ['Konfiguration', '6 · LORE-LEY Gesamtarchitektur'],
-            ['Testsets', 'Öffentliche + private Held-out-Commits (min. 3 Seeds)'],
-            ['Ablation', 'Additiv (1→6) & Leave-One-Out je Mechanismus'],
-            ['Klasse', 'T · Direktive Rev. 2 · <b>M-ref offen</b>']
-          ],
-          status: 'STUFE 06 VOLL · ADDITIVE & LEAVE-ONE-OUT ABLATION'
-        }
-      };
-      var SPLIT = {
-        title: 'Funktions-Zerlegung des Coding-Agents (Abschnitt 4)',
-        items: [
-          ['NOTWENDIG', 'Planung, unklare Absichtserkennung und Fehlerdiagnose über mehrere Dateien'],
-          ['TEILWEISE', 'Kontextauswahl & Edit-Erzeugung (geführt durch Grammatik, FTS5 und Repo-Map)'],
-          ['NICHT NEURAL', 'Syntax (tree-sitter), Typen/LSP, Compiler-Checks, Tests, Git-Rollback & Sandbox']
-        ],
-        dl: [
-          ['Forschungsfrage', 'Welche Funktion braucht wirklich neuronale Rechenzeit?'],
-          ['Mechanismus', 'Hybrid: SLM als Schnittstelle zu SQLite, LSP & Verifiern'],
-          ['Bewertung', 'Einsparung in Tokens & Wall-Clock je zerlegter Funktion'],
-          ['Evidenzklasse', '<b>E1–E4</b> · Negativbefunde verpflichtend']
-        ],
-        status: 'FUNKTIONS-SPLIT · NEURAL VS. HYBRID VS. DETERMINISTISCH'
-      };
-
-      var activeStage = '1';
-      var showSplit = false;
-      var stageBtns = ui.querySelectorAll('[data-lore-stage]');
-      var splitBtn = ui.querySelector('[data-lore-split]');
-      var vramWrap = ui.querySelector('[data-lore-vram]');
-      var barEl = ui.querySelector('[data-lore-bar]');
-      var legendEl = ui.querySelector('[data-lore-legend]');
-      var listTitle = ui.querySelector('[data-lore-list-title]');
-      var listEl = ui.querySelector('[data-lore-list]');
-      var dlEl = ui.querySelector('[data-lore-dl]');
-      var statusEl = ui.querySelector('[data-lore-status]');
-
-      function render() {
-        var s = STAGES[activeStage] || STAGES['1'];
-        vramWrap.hidden = showSplit;
-        if (!showSplit) {
-          var freePct = Math.max(0, 100 - s.wPct - s.kvPct);
-          barEl.innerHTML =
-            '<span class="lore-vram__seg lore-vram__seg--w" style="width:' + s.wPct + '%"></span>' +
-            '<span class="lore-vram__seg lore-vram__seg--kv" style="width:' + s.kvPct + '%"></span>' +
-            '<span class="lore-vram__seg lore-vram__seg--free" style="width:' + freePct + '%"></span>';
-          legendEl.innerHTML =
-            '<span>' + s.wText + '</span><span>' + s.kvText + '</span><span>' + s.fText + '</span>';
-        }
-        var data = showSplit ? SPLIT : s;
-        listTitle.textContent = data.title;
-        listEl.innerHTML = data.items.map(function (it) {
-          return '<li><span class="lore-tag">' + it[0] + '</span><span>' + it[1] + '</span></li>';
-        }).join('');
-        dlEl.innerHTML = data.dl.map(function (row) {
-          return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
-        }).join('');
-        statusEl.textContent = data.status;
-
-        Array.prototype.forEach.call(stageBtns, function (b) {
-          var on = !showSplit && b.getAttribute('data-lore-stage') === activeStage;
-          b.classList.toggle('is-on', on);
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        });
-        splitBtn.classList.toggle('is-on', showSplit);
-        splitBtn.setAttribute('aria-pressed', showSplit ? 'true' : 'false');
-      }
-
-      Array.prototype.forEach.call(stageBtns, function (b) {
-        b.addEventListener('click', function () {
-          activeStage = b.getAttribute('data-lore-stage') || '1';
-          showSplit = false;
-          render();
-        });
-      });
-      splitBtn.addEventListener('click', function () {
-        showSplit = !showSplit;
-        render();
-      });
-      render();
-    })();
-
-    /* Rozenregen interactive 8-doll palette & execution mode preview */
+    /* Rozenregen palette and mode preview */
     (function () {
       var ui = document.getElementById('rozen-ui');
       if (!ui) return;
       var THEMES = {
-        shinku:      { name: 'Shinku · 5th Doll',      hanzi: '真紅',     bg: '#1A0E12', pane: '#271B1E', fg: '#F3E7DA', rose: '#C23B4B', vine: '#6F8A5B', gold: '#D4A857', rule: 'rgba(243,231,218,0.22)' },
-        suigintou:   { name: 'Suigintou · 1st Doll',   hanzi: '水銀燈',   bg: '#141218', pane: '#201D26', fg: '#C8C6D4', rose: '#A43A52', vine: '#4E6B5E', gold: '#B5A6C8', rule: 'rgba(200,198,212,0.22)' },
-        suiseiseki:  { name: 'Suiseiseki · 3rd Doll',  hanzi: '翠星石',   bg: '#10241A', pane: '#193225', fg: '#F3E5C6', rose: '#BE4752', vine: '#5D9B74', gold: '#CFA86A', rule: 'rgba(243,229,198,0.22)' },
-        souseiseki:  { name: 'Souseiseki · 4th Doll',  hanzi: '蒼星石',   bg: '#101724', pane: '#192334', fg: '#E6ECF5', rose: '#BF4958', vine: '#5B8770', gold: '#8FB3DF', rule: 'rgba(230,236,245,0.22)' },
-        hinaichigo:  { name: 'Hinaichigo · 6th Doll',  hanzi: '雛莓',     bg: '#21131C', pane: '#2F1D29', fg: '#F8E8EE', rose: '#E27D9E', vine: '#6E986D', gold: '#E0B96A', rule: 'rgba(248,232,238,0.22)' },
-        barasuishou: { name: 'Barasuishou · Fake 7th', hanzi: '薔薇水晶', bg: '#171221', pane: '#231C30', fg: '#E6DFF5', rose: '#C77DAE', vine: '#5C7E73', gold: '#B388EB', rule: 'rgba(230,223,245,0.22)' },
-        kanaria:     { name: 'Kanaria · 2nd Doll',     hanzi: '金絲雀',   bg: '#1B1910', pane: '#282519', fg: '#F5EED8', rose: '#CE6B58', vine: '#7E9A5A', gold: '#DFB24C', rule: 'rgba(245,238,216,0.22)' },
-        kirakishou:  { name: 'Kirakishou · 7th Doll',  hanzi: '雪華綺晶', bg: '#F4EFEA', pane: '#E8E0D8', fg: '#2A1F24', rose: '#B8667B', vine: '#5A7858', gold: '#8A6B3E', rule: 'rgba(42,31,36,0.22)' }
+        shinku:      { hanzi: '真紅',     bg: '#1A0E12', pane: '#271B1E', fg: '#F3E7DA', rose: '#C23B4B', vine: '#6F8A5B', gold: '#D4A857', rule: 'rgba(243,231,218,0.22)' },
+        suigintou:   { hanzi: '水銀燈',   bg: '#141218', pane: '#201D26', fg: '#C8C6D4', rose: '#A43A52', vine: '#4E6B5E', gold: '#B5A6C8', rule: 'rgba(200,198,212,0.22)' },
+        suiseiseki:  { hanzi: '翠星石',   bg: '#10241A', pane: '#193225', fg: '#F3E5C6', rose: '#BE4752', vine: '#5D9B74', gold: '#CFA86A', rule: 'rgba(243,229,198,0.22)' },
+        souseiseki:  { hanzi: '蒼星石',   bg: '#101724', pane: '#192334', fg: '#E6ECF5', rose: '#BF4958', vine: '#5B8770', gold: '#8FB3DF', rule: 'rgba(230,236,245,0.22)' },
+        hinaichigo:  { hanzi: '雛莓',     bg: '#21131C', pane: '#2F1D29', fg: '#F8E8EE', rose: '#E27D9E', vine: '#6E986D', gold: '#E0B96A', rule: 'rgba(248,232,238,0.22)' },
+        barasuishou: { hanzi: '薔薇水晶', bg: '#171221', pane: '#231C30', fg: '#E6DFF5', rose: '#C77DAE', vine: '#5C7E73', gold: '#B388EB', rule: 'rgba(230,223,245,0.22)' },
+        kanaria:     { hanzi: '金絲雀',   bg: '#1B1910', pane: '#282519', fg: '#F5EED8', rose: '#CE6B58', vine: '#7E9A5A', gold: '#DFB24C', rule: 'rgba(245,238,216,0.22)' },
+        kirakishou:  { hanzi: '雪華綺晶', bg: '#F4EFEA', pane: '#E8E0D8', fg: '#2A1F24', rose: '#B8667B', vine: '#5A7858', gold: '#8A6B3E', rule: 'rgba(42,31,36,0.22)' }
       };
       var MODES = {
-        orchestrate: {
-          title: 'Orchestrate · Gemini plant, Worker führen aus',
-          items: [
-            ['Planung', 'Gemini zerlegt das Briefing und delegiert an Ergo (Standard für Code-Edits), Codex oder Claude'],
-            ['Prüfung', 'Baseline-Diffs und beobachtete Exit-Codes werden strukturiert als accepted / needs revision / blocked gespeichert'],
-            ['Transfer', 'Kooperativer Checkpoint-Transfer übergibt Restbudget, Schritte und Diff-Verlauf an einen Ersatz-Worker']
-          ],
-          dl: [
-            ['Run-Deckel', '$0.50 · max. 12 Schritte · max. 2 Revisionen'],
-            ['Ergo-Pool', '85%-Soft-Stop mit expliziter Freigabe-Sperre'],
-            ['Persistenz', 'chats.sqlite & spend-ledger.sqlite (Neustart-Recovery)']
-          ],
-          tag: 'ORCHESTRATE · HARD CAP $0.50 / 12 STEPS'
-        },
-        direct: {
-          title: 'Direct · Ein begrenzter Worker direkt am Workspace',
-          items: [
-            ['Ausführung', 'Ein gewählter Executor (Ergo, Codex oder Claude) arbeitet direkt im begrenzten Schritt- und Kostenrahmen'],
-            ['Sicherheit', 'Shell-Tool optional deaktivierbar; vollständiger Diff gegen Pre-Run-Baseline ohne sauberes Git-Repo'],
-            ['Abbruch', 'Stop-Button beendet aktive Prozessbäume sauber (taskkill /T /F) und erhält Entwurf sowie Teilergebnisse']
-          ],
-          dl: [
-            ['Schritte', 'max. 12 Schritte · 8192 Tokens/Schritt'],
-            ['Timeout', '30 s je Kommando · Abbruch jederzeit'],
-            ['Clients', 'Browser-UI (SSE) · Sidecar · Tauri-Shell']
-          ],
-          tag: 'DIRECT · SINGLE BOUNDED WORKER'
-        },
-        chat: {
-          title: 'v1 Chat · Nur-Lese-Runden mit manueller Diff-Freigabe',
-          items: [
-            ['Read-Only', 'Codex (-s read-only) und Claude (plan mode) liefern strukturierte ratchet-edit-Vorschläge'],
-            ['Freigabe', 'Jede Dateiänderung wird manuell per Apply edit übernommen oder per Decline verworfen'],
-            ['Fallback', 'Bleibt auch ohne Gemini-Zugangsdaten vollständig lokal nutzbar']
-          ],
-          dl: [
-            ['Abrechnung', 'Subscription-Zähler (Codex/Claude) vs. USD-Ledger (Ergo)'],
-            ['Export', 'JSON-Backup über export.mjs (flag wx, überschreibt nie)'],
-            ['Oberfläche', 'Workbench: Terminal, Canvas, Vault, Governance, UX-Critic']
-          ],
-          tag: 'V1 CHAT · MANUAL APPLY / DECLINE'
-        }
+        orchestrate: 'Eine Aufgabe in Teilschritte zerlegen und verteilen.',
+        direct: 'Eine Aufgabe direkt im Projektordner bearbeiten.',
+        chat: 'Im Gespräch Änderungen am Code vorschlagen und einzeln freigeben.'
       };
-
       var curTheme = 'shinku';
       var curMode = 'orchestrate';
-      var tBtns = ui.querySelectorAll('[data-rz-theme]');
-      var mBtns = ui.querySelectorAll('[data-rz-mode]');
+      var tBtns = ui.querySelector('[data-rz-list]').querySelectorAll('[data-rz-theme]');
+      var mBtns = ui.querySelector('[data-rz-dl]').querySelectorAll('[data-rz-mode]');
       var hanziEl = ui.querySelector('[data-rz-hanzi]');
-      var titleEl = ui.querySelector('[data-rz-mode-title]');
-      var listEl = ui.querySelector('[data-rz-list]');
-      var swEl = ui.querySelector('[data-rz-swatches]');
-      var dlEl = ui.querySelector('[data-rz-dl]');
       var statusEl = ui.querySelector('[data-rz-status]');
+      var titleEl = statusEl.querySelector('[data-rz-mode-title]');
+      var swEl = ui.querySelector('[data-rz-swatches]');
 
       function render() {
         var t = THEMES[curTheme] || THEMES.shinku;
@@ -1447,19 +1297,10 @@ sew  (70,40)   end
         ui.style.setProperty('--rz-rule', t.rule);
 
         hanziEl.textContent = t.hanzi + ' · ' + curTheme.toUpperCase();
-        titleEl.textContent = m.title;
-        listEl.innerHTML = m.items.map(function (it) {
-          return '<li><span class="rozen-tag">' + it[0] + '</span><span>' + it[1] + '</span></li>';
+        titleEl.textContent = m;
+        swEl.innerHTML = [t.bg, t.fg, t.rose, t.vine, t.gold].map(function (color) {
+          return '<span class="rozen-sw"><i style="background:' + color + '"></i>' + color + '</span>';
         }).join('');
-        swEl.innerHTML = [
-          ['BG', t.bg], ['FG', t.fg], ['ROSE', t.rose], ['VINE', t.vine], ['GOLD', t.gold]
-        ].map(function (s) {
-          return '<span class="rozen-sw"><i style="background:' + s[1] + '"></i>' + s[0] + ' ' + s[1] + '</span>';
-        }).join('');
-        dlEl.innerHTML = m.dl.concat([['Theme', t.name + ' (' + t.hanzi + ')']]).map(function (row) {
-          return '<dt>' + row[0] + '</dt><dd>' + row[1] + '</dd>';
-        }).join('');
-        statusEl.textContent = t.name.toUpperCase() + ' · ' + m.tag;
 
         Array.prototype.forEach.call(tBtns, function (b) {
           var on = b.getAttribute('data-rz-theme') === curTheme;
@@ -1490,7 +1331,7 @@ sew  (70,40)   end
 
     /* Auto-swap interim headers when looping video or collages exist in assets/collagen/ */
     (function () {
-      var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
       var heads = document.querySelectorAll('.paint-head[data-collage], .paint-head[data-loop]');
       function swapCollage(head, url) {
         if (!url || !window.fetch) return;
@@ -1509,57 +1350,74 @@ sew  (70,40)   end
           var sheet = head.closest('.pb-sheet');
           if (sheet) sheet.classList.add('sheet--paint');
           var credit = head.querySelector('.lead-credit');
-          if (credit) credit.textContent = 'Collage \u00b7 Juno Henseler';
+          if (credit) credit.textContent = 'Collage';
         }).catch(function () {});
       }
       for (var i = 0; i < heads.length; i++) (function (head) {
-        var loopUrl = !reduceMotion && head.getAttribute('data-loop');
+        var loopUrl = head.getAttribute('data-loop');
         var colUrl = head.getAttribute('data-collage');
-        if (loopUrl && window.fetch) {
-          fetch(loopUrl, { method: 'HEAD' }).then(function (res) {
-            if (res.ok) {
-              var veil = head.querySelector('.lead-veil');
-              var img = veil && veil.querySelector('img');
-              if (veil && img) {
-                var vid = document.createElement('video');
-                vid.autoplay = true;
-                vid.muted = true;
-                vid.loop = true;
-                vid.playsInline = true;
-                if (img.src) vid.poster = img.src;
-                vid.src = loopUrl;
-                veil.replaceChild(vid, img);
-                if ('IntersectionObserver' in window) {
-                  new IntersectionObserver(function (es) {
-                    es.forEach(function (e) {
-                      if (e.isIntersecting) vid.play().catch(function () {});
-                      else vid.pause();
-                    });
-                  }, { rootMargin: '200px' }).observe(vid);
-                }
-                head.hidden = false;
-                var sheet = head.closest('.pb-sheet');
-                if (sheet) sheet.classList.add('sheet--paint');
-                return;
-              }
-            }
-            swapCollage(head, colUrl);
-          }).catch(function () { swapCollage(head, colUrl); });
-        } else {
+        var img = head.querySelector('.lead-veil img');
+        if (!img || !loopUrl || !window.fetch || !('IntersectionObserver' in window)) {
           swapCollage(head, colUrl);
+          return;
         }
+
+        // Load this short loop once, even on static servers without range support.
+        var visible = false, requested = false, video;
+        function syncLoop() {
+          var active = visible && !document.hidden && !motion.matches;
+          if (video) {
+            video.hidden = motion.matches;
+            img.hidden = !motion.matches;
+            if (active) video.play().catch(function (error) {
+              if (error.name !== 'AbortError') { video.hidden = true; img.hidden = false; }
+            });
+            else video.pause();
+          } else if (active && !requested) {
+            requested = true;
+            fetch(loopUrl).then(function (res) {
+              if (!res.ok) throw new Error('Film nicht verfügbar');
+              return res.blob();
+            }).then(function (file) {
+              // Avoid a second, cancellable range request when scrolling past the header.
+              var reader = new FileReader();
+              reader.onload = function () {
+                video = document.createElement('video');
+                video.muted = video.loop = video.playsInline = true;
+                video.poster = img.src;
+                video.setAttribute('aria-hidden', 'true');
+                video.src = reader.result;
+                img.after(video);
+                syncLoop();
+              };
+              reader.readAsDataURL(file);
+            }).catch(function () { swapCollage(head, colUrl); });
+          }
+        }
+        new IntersectionObserver(function (entries) {
+          visible = entries[entries.length - 1].isIntersecting;
+          syncLoop();
+        }).observe(head);
+        document.addEventListener('visibilitychange', syncLoop);
+        motion.addEventListener('change', syncLoop);
       })(heads[i]);
 
       /* Pause embedded turbo-lovers heart animation when #turbo is scrolled off-screen */
       var tlFrame = document.querySelector('#turbo .tl-frame iframe');
       if (tlFrame && 'IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) {
-            try { tlFrame.contentWindow && tlFrame.contentWindow.postMessage({ type: 'tl-vis', on: e.isIntersecting }, '*'); } catch (_) {}
-          });
-        }, { rootMargin: '200px' }).observe(tlFrame);
+        var inView = false;
+        function sendVisibility() {
+          tlFrame.contentWindow?.postMessage({ type: 'tl-vis', on: inView && !document.hidden }, location.origin);
+        }
+        tlFrame.addEventListener('load', sendVisibility);
+        document.addEventListener('visibilitychange', sendVisibility);
+        new IntersectionObserver(function (entries) {
+          inView = entries[entries.length - 1].isIntersecting;
+          sendVisibility();
+        }).observe(tlFrame);
       }
     })();
   </script>
+  <script src="gestaltung.js"></script>
 </body>
 </html>
