@@ -1,7 +1,8 @@
+import { config } from '../assets/js/config.js';
 import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { config } from '../assets/js/config.js';
+import { installer, equipment } from '../heatpump/check.mjs';
 import { cycleAt } from '../assets/js/pressure-enthalpy.js';
 
 export const root = fileURLToPath(new URL('../', import.meta.url));
@@ -41,17 +42,12 @@ function catalogue(facts,meta,parts) {
 }
 
 export function project(key='hochwald') {
-  const client = json('heatpump/projects/'+safeKey(key)+'.json');
+  safeKey(key);
+  const client=json(key==='hochwald'?'heatpump/projects/hochwald.json':'_work/projects/'+key+'/project.json');
+  installer(client);
   const folder='heatpump/profiles/'+safeKey(client.profile)+'/';
   const p = json(folder+'profile.json');
   if (p.status!=='verified') throw Error('Unverified product. Complete its evidence, geometry and cycle checks first.');
-  if (client.designer!=='Juno Henseler') throw Error('Preserve the author credit.');
-  if (!client.name || !client.trade || !client.intro || client.scenarios?.length!==3) throw Error('Incomplete installer brief.');
-  if (client.base!==null && (!/^https:\/\/[^ <>"]+\/$/.test(client.base) || new URL(client.base).search)) throw Error('Expected canonical HTTPS site folder with final slash, or null.');
-  if (new Set(client.editions).size!==3 || !Object.keys(config.editions).every(k=>client.editions.includes(k))) throw Error('Choose an order for A, B and C.');
-  for (const string of [client.name,client.trade,client.intro,...client.scenarios.flatMap(x=>[x.name,x.note])]) {
-    if (typeof string!=='string' || /[<>]/.test(string)) throw Error('Use plain text for the company and house entries.');
-  }
   const facts=json(local(p.evidence));
   const table=json(local(p.fluid));
   const meta=json(local(p.model+'/assembly.json'));
@@ -64,7 +60,7 @@ export function project(key='hochwald') {
   const windows=json(folder+'windows.json');
   const row=cycleAt(table,config.model.air,config.model.flow);
   const model={...meta,poses,paths:json(folder+'paths.json'),isolation:json(folder+'isolation.json'),groups:{air:p.air,power:p.power,pump:p.pump},parts};
-  if (!/^[a-z0-9-]+\.svg$/.test(client.mark)) throw Error('Expected a local SVG mark.');
+  equipment({p,facts,table,model,parts,measurements:json(local(p.geometry)).measurements,fit:json(local(p.fit))});
   const mark=read('assets/brand/'+client.mark).trim().replace(' id="hochwald-mark"','')
     .replace('fill="#f4f5f2"','fill="currentColor"').replace('<svg ','<svg aria-hidden="true" ');
   if (/<script|<foreignObject|on[a-z]+=|href=|url\(/i.test(mark)) throw Error('Use a self-contained mark with paths only.');

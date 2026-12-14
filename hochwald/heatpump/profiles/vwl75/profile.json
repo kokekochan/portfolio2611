@@ -1,5 +1,8 @@
 {
   "status": "verified",
+  "adapter": "vwl75-8.1",
+  "product": "Vaillant aroTHERM plus VWL 75/8.1 A 230V",
+  "manual": "8000041775_04",
   "kind": "Luft / Wasser",
   "evidence": "docs/reference/geraet.json",
   "measurements": "docs/reference/measurements.csv",

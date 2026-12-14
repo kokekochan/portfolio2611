@@ -41,7 +41,7 @@ def figures():
 def art():
     for name in ['a-hero','a-heat','c-hero']:
         for w in [1200,2400]:web(BOARDS/(name+'.png'),f'images/{name}-{w}',w,88 if w==1200 else 90)
-    for name in ['c-macro','c-detail','a-pack','a-pack-heat']:
+    for name in ['c-macro','c-detail','a-pack']:
         web(BOARDS/(name+'.png'),'images/'+name,1190,88)
     # Separate physical light positions. No film or image bundle on first paint.
     from develop import Studio

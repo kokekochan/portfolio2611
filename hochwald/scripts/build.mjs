@@ -124,7 +124,15 @@ export async function build(key='hochwald',privateCopy=false) {
     await copy(ctx.p.fluid,'assets/data/r290.json');
     await save(dest,'assets/models/unit.json',JSON.stringify(ctx.model));
     await copy('assets/brand/'+ctx.client.mark);
-    await copy('RIGHTS.txt');
+    if(key==='hochwald')await copy('RIGHTS.txt');
+    else{
+      for(const edition of ['a','b','c'])for(const kind of ['card-', 'demo-']) {
+        const card=kind+edition+(kind==='card-'?'.jpg':'.webp');
+        await copy(ctx.folder+'cards/'+card,'assets/images/'+card);
+      }
+      const notice=await text(join(root,'RIGHTS.txt'));
+      await save(dest,'RIGHTS.txt',notice.replace(/^HOCHWALD/,()=>ctx.client.name.toUpperCase()));
+    }
     const proof=dirname(ctx.p.geometry);
     for(const face of ['front','right','rear','top','bottom'])await copy(proof+'/overlay-'+face+'.png','assets/proof/'+face+'.png');
     await copy(proof+'/calibration.jpg','assets/proof/calibration.jpg');

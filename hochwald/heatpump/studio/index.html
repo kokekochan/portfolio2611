@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="de" class="studio">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="copyright" content="© 2026 Juno Henseler. Alle Rechte vorbehalten.">
+  <title>Wärmepumpen · Werkstatt von Juno Henseler</title>
+  <link rel="icon" href="/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/create.js"></script>
+</head>
+<body>
+  <header class="wrap"><b>Juno Henseler</b> <span>Werkstatt für Wärmepumpen</span><em>Nur lokal</em></header>
+  <main class="wrap">
+    <div class="sheet">
+      <section>
+        <p class="issue">Neue Studie</p>
+        <h1>Ein Gerät.<br><i>Drei Entwürfe.</i></h1>
+        <p class="lead">Geben Sie Ihrem fiktiven Betrieb einen Namen. Alle drei Websites übernehmen ihn, die Einleitung und Ihre Hausbeispiele.</p>
+        <form id="create">
+          <div class="fields">
+            <label>Betrieb<input id="name" name="name" type="text" maxlength="18" placeholder="z. B. Tannwerk" required autocomplete="off"></label>
+            <label>Zusatz<input id="trade" name="trade" type="text" maxlength="28" value="Wärmetechnik" required></label>
+          </div>
+          <label>Erster Satz<input id="intro" name="intro" type="text" maxlength="80" required value="Wir planen und installieren Wärmepumpen."></label>
+          <fieldset><legend>Welcher Entwurf steht in der Auswahl zuerst?</legend>
+            <div class="variants">
+              <label><img src="/a.webp" alt=""><input type="radio" name="first" value="A" checked>Wärmebild</label>
+              <label><img src="/b.webp" alt=""><input type="radio" name="first" value="B">Prüfstand</label>
+              <label><img src="/c.webp" alt=""><input type="radio" name="first" value="C">Atelier</label>
+            </div>
+          </fieldset>
+          <details>
+            <summary>Drei fiktive Häuser anpassen</summary>
+            <div id="examples"></div>
+          </details>
+          <div class="submit"><button type="submit" disabled>Drei Entwürfe erstellen <span>→</span></button>
+            <small>Jeder Durchlauf legt einen eigenen Ordner an. Ihre bisherigen Versionen bleiben erhalten.</small></div>
+          <div id="result" role="status"></div>
+        </form>
+      </section>
+      <aside>
+        <div class="cover">
+          <div class="brand"><img src="/mark.svg" width="46" height="46" alt=""><span><b id="brand">Ihr Betrieb</b><small id="sub">Wärmetechnik</small></span></div>
+          <img class="pump" src="/unit.webp" alt="Explosionsansicht der Außeneinheit">
+          <p>Referenzgerät<br><strong>Vaillant aroTHERM plus VWL 75/8.1 A 230V</strong></p>
+        </div>
+        <details>
+          <summary>Ein anderes Gerät vorbereiten</summary>
+          <p>Die Nachweise, die Zeichnungen und das Modell gehören zusammen. Für eine andere Wärmepumpe legt dieser Befehl eine leere Recherchemappe an.</p>
+          <code>npm run heatpump -- product neues-geraet</code>
+          <p>Die nächsten Schritte stehen in der Datei NEXT.md. Das Gerät erscheint erst nach der technischen Prüfung in einer Studie.</p>
+        </details>
+      </aside>
+    </div>
+    <section class="library" hidden>
+      <h2>Ihre Entwürfe</h2>
+      <div id="projects"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Juno Henseler · Nur für die eigene Arbeit.</span>
+  <span>Keine Veröffentlichung. Keine Kontaktformulare. Keine Analyse.</span></footer>
+</body></html>
