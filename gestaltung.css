@@ -42,7 +42,7 @@
 .ax-page .pb-band__run { min-height: 34px; }
 .ax-page .pb-sheet { scroll-margin-top: var(--ax-bar); }
 .ax-page .pb-sheet:focus { outline: none; }
-.ax-page .pb-sheet :where(a, button, input, select, summary, [tabindex="0"]) {
+.ax-page .pb-sheet :where([id], a, button, input, select, summary, [tabindex="0"]) {
   scroll-margin-block: calc(var(--ax-bar) + 10px) 80px;
 }
 .ax-page .pb-toolbar {

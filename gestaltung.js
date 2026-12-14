@@ -184,8 +184,19 @@
     subtree: true, attributes: true, attributeFilter: ['aria-current']
   });
   new ResizeObserver(revealCurrent).observe(tabs);
+
+  // Bookmarks can point to the demo wrapper or to a control inside a folded panel.
+  const demo = document.querySelector('.scheda-fold');
+  function openLinkedPanel() {
+    if (!location.hash) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const panel = target === demo.parentElement ? demo : target?.closest('main details');
+    if (panel) panel.open = true;
+  }
+  openLinkedPanel();
+  window.addEventListener('hashchange', openLinkedPanel);
   document.querySelector('a[href="#scheda-demo"]').addEventListener('click', () => {
-    document.querySelector('.scheda-fold').open = true;
+    demo.open = true;
   }, true);
 
   // The shared catalogue writes several lines per second. Announce only the result.
