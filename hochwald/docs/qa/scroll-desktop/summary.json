@@ -1,0 +1,50 @@
+{
+ "browser": "156.0.8078.79",
+ "cpuThrottle": 1,
+ "units": "Frame time in ms. Frame arrays contain rAF timestamp, vertical offset and optional renderer count.",
+ "method": "CDP scroll gestures to each page end on headless Chromium without a hardware GPU. Only the 4x pass includes a forced GL diagnostic using warmed SwiftShader and rAF-driven native scrolling during disassembly. Long tasks count only during scroll. Event Timing follows trusted button and keyboard interactions after that scroll. Durations under the 16 ms reporting floor may be absent. This is a local INP proxy, not a field metric.",
+ "traces": [
+  {
+   "route": "A-1440",
+   "file": "A-1440.json.gz",
+   "seconds": 9.38,
+   "intervals": 555,
+   "rafPerSecond": 59.15,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 50.0,
+   "scrollTasksOver50Ms": [],
+   "noInputShiftSum": 0.001782,
+   "maxInteractionMs": 32,
+   "observedInteractions": 9
+  },
+  {
+   "route": "B-1440",
+   "file": "B-1440.json.gz",
+   "seconds": 9.38,
+   "intervals": 545,
+   "rafPerSecond": 58.08,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 83.3,
+   "scrollTasksOver50Ms": [],
+   "noInputShiftSum": 0.001838,
+   "maxInteractionMs": 32,
+   "observedInteractions": 11
+  },
+  {
+   "route": "C-1440",
+   "file": "C-1440.json.gz",
+   "seconds": 9.38,
+   "intervals": 545,
+   "rafPerSecond": 58.08,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 66.7,
+   "scrollTasksOver50Ms": [],
+   "noInputShiftSum": 0.001738,
+   "maxInteractionMs": 32,
+   "observedInteractions": 11
+  }
+ ]
+}

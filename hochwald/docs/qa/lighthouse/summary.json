@@ -1,0 +1,446 @@
+{
+ "lighthouse": "13.8.0",
+ "method": "Fresh headless Chromium with GPU disabled. HTTP/1.1 on loopback with gzip. Default simulated throttling. Representative run is the median by LCP for each route and profile.",
+ "scoreOrder": [
+  "performance",
+  "accessibility",
+  "best-practices",
+  "seo"
+ ],
+ "representative": [
+  {
+   "site": "A",
+   "device": "mobile",
+   "run": 1,
+   "report": "A-mobile-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1731,
+   "cls": 0,
+   "tbtMs": 21,
+   "totalBytes": 348217,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "mobile",
+   "run": 2,
+   "report": "B-mobile-2.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1880,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "mobile",
+   "run": 1,
+   "report": "C-mobile-1.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1958,
+   "cls": 0,
+   "tbtMs": 16,
+   "totalBytes": 298166,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "A",
+   "device": "desktop",
+   "run": 1,
+   "report": "A-desktop-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 566,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 748634,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "desktop",
+   "run": 3,
+   "report": "B-desktop-3.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 425,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "desktop",
+   "run": 1,
+   "report": "C-desktop-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 548,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 555895,
+   "requests": 25,
+   "warnings": []
+  }
+ ],
+ "results": [
+  {
+   "site": "A",
+   "device": "mobile",
+   "run": 1,
+   "report": "A-mobile-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1731,
+   "cls": 0,
+   "tbtMs": 21,
+   "totalBytes": 348217,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "A",
+   "device": "mobile",
+   "run": 2,
+   "report": "A-mobile-2.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1879,
+   "cls": 0,
+   "tbtMs": 8,
+   "totalBytes": 348217,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "A",
+   "device": "mobile",
+   "run": 3,
+   "report": "A-mobile-3.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1728,
+   "cls": 0,
+   "tbtMs": 29,
+   "totalBytes": 348217,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "mobile",
+   "run": 1,
+   "report": "B-mobile-1.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1803,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "mobile",
+   "run": 2,
+   "report": "B-mobile-2.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1880,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "mobile",
+   "run": 3,
+   "report": "B-mobile-3.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1881,
+   "cls": 0,
+   "tbtMs": 13,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "mobile",
+   "run": 1,
+   "report": "C-mobile-1.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1958,
+   "cls": 0,
+   "tbtMs": 16,
+   "totalBytes": 298166,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "mobile",
+   "run": 2,
+   "report": "C-mobile-2.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1956,
+   "cls": 0,
+   "tbtMs": 14,
+   "totalBytes": 298166,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "mobile",
+   "run": 3,
+   "report": "C-mobile-3.json.gz",
+   "scores": [
+    99,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 1981,
+   "cls": 0,
+   "tbtMs": 13,
+   "totalBytes": 298166,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "A",
+   "device": "desktop",
+   "run": 1,
+   "report": "A-desktop-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 566,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 748634,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "A",
+   "device": "desktop",
+   "run": 2,
+   "report": "A-desktop-2.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 545,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 748634,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "A",
+   "device": "desktop",
+   "run": 3,
+   "report": "A-desktop-3.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 566,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 748634,
+   "requests": 24,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "desktop",
+   "run": 1,
+   "report": "B-desktop-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 408,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "desktop",
+   "run": 2,
+   "report": "B-desktop-2.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 427,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "B",
+   "device": "desktop",
+   "run": 3,
+   "report": "B-desktop-3.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 425,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 324163,
+   "requests": 23,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "desktop",
+   "run": 1,
+   "report": "C-desktop-1.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 548,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 555895,
+   "requests": 25,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "desktop",
+   "run": 2,
+   "report": "C-desktop-2.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 568,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 555895,
+   "requests": 25,
+   "warnings": []
+  },
+  {
+   "site": "C",
+   "device": "desktop",
+   "run": 3,
+   "report": "C-desktop-3.json.gz",
+   "scores": [
+    100,
+    100,
+    100,
+    100
+   ],
+   "lcpMs": 545,
+   "cls": 0,
+   "tbtMs": 0,
+   "totalBytes": 555895,
+   "requests": 25,
+   "warnings": []
+  }
+ ]
+}

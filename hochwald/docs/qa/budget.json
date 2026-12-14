@@ -1,0 +1,67 @@
+{
+  "coreGzip": 49298,
+  "modules": 18,
+  "files": 211,
+  "desktop": {
+    "lod": 0,
+    "modelBytes": 1755924,
+    "rendererAndModelBytesGzip": 1905035,
+    "rendererAndModelWithoutCompression": 3801103,
+    "maxTexture": 1024,
+    "triangles": 146324,
+    "peakDraws": 40
+  },
+  "mobile": {
+    "lod": 1,
+    "modelBytes": 737628,
+    "rendererAndModelBytesGzip": 1265400,
+    "rendererAndModelWithoutCompression": 2782783,
+    "maxTexture": 512,
+    "triangles": 50154,
+    "peakDraws": 40
+  },
+  "limits": {
+    "critical": 600000,
+    "coreGzip": 60000,
+    "mobile3d": 2500000,
+    "desktop3d": 5000000,
+    "mobileTextures": 1024,
+    "desktopTextures": 2048,
+    "mobileTris": 120000,
+    "desktopTris": 350000,
+    "mobileDraws": 60,
+    "desktopDraws": 120,
+    "cls": 0.02,
+    "lcpMs": 2000,
+    "inpMs": 200,
+    "performance": {
+      "mobile": 90,
+      "desktop": 95
+    },
+    "accessibility": 100,
+    "seo": 100,
+    "practices": 100
+  },
+  "misses": [
+    "C supply input 296",
+    "A-1440 1x rAF/s 59.15",
+    "B-1440 1x rAF/s 58.08",
+    "C-1440 1x rAF/s 58.08",
+    "A-390 4x local Event Timing 232",
+    "A-390 4x rAF/s 57.55",
+    "A-1440 4x rAF/s 56.7",
+    "B-390 4x scroll tasks >50 ms · 104, 69, 94, 55, 65, 90",
+    "B-390 4x rAF/s 55.31",
+    "B-1440 4x local Event Timing 208",
+    "B-1440 4x scroll tasks >50 ms · 67, 113",
+    "B-1440 4x rAF/s 54.59",
+    "C-390 4x scroll tasks >50 ms · 85",
+    "C-390 4x rAF/s 56.81",
+    "C-1440 4x scroll tasks >50 ms · 83, 51",
+    "C-1440 4x rAF/s 54.99",
+    "A-1440-forced-gl 4x scroll tasks >50 ms · 141, 119, 4366, 86",
+    "A-1440-forced-gl 4x rAF/s 2.62",
+    "A-1440-forced-gl 4x rendered fps 0.55"
+  ],
+  "note": "Includes generated notices and source map links in project scripts. Model delivery includes three.js, Basis JS and WASM, studio HDR, the renderer and both JSON files for the tier. Gzip as served on loopback. Draw peaks are measured in the sampled UI states. Field INP and hardware GPU frame rates remain unverified."
+}

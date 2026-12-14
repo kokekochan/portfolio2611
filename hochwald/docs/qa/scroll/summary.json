@@ -1,0 +1,127 @@
+{
+ "browser": "156.0.8078.79",
+ "cpuThrottle": 4,
+ "units": "Frame time in ms. Frame arrays contain rAF timestamp, vertical offset and optional renderer count.",
+ "method": "CDP scroll gestures to each page end on headless Chromium without a hardware GPU. Only the 4x pass includes a forced GL diagnostic using warmed SwiftShader and rAF-driven native scrolling during disassembly. Long tasks count only during scroll. Event Timing follows trusted button and keyboard interactions after that scroll. Durations under the 16 ms reporting floor may be absent. This is a local INP proxy, not a field metric.",
+ "traces": [
+  {
+   "route": "A-390",
+   "file": "A-390.json.gz",
+   "seconds": 9.38,
+   "intervals": 540,
+   "rafPerSecond": 57.55,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 83.3,
+   "scrollTasksOver50Ms": [],
+   "noInputShiftSum": 0,
+   "maxInteractionMs": 232,
+   "observedInteractions": 10
+  },
+  {
+   "route": "A-1440",
+   "file": "A-1440.json.gz",
+   "seconds": 9.38,
+   "intervals": 532,
+   "rafPerSecond": 56.7,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 83.3,
+   "scrollTasksOver50Ms": [],
+   "noInputShiftSum": 0.001782,
+   "maxInteractionMs": 96,
+   "observedInteractions": 11
+  },
+  {
+   "route": "B-390",
+   "file": "B-390.json.gz",
+   "seconds": 9.38,
+   "intervals": 519,
+   "rafPerSecond": 55.31,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 133.3,
+   "scrollTasksOver50Ms": [
+    104,
+    69,
+    94,
+    55,
+    65,
+    90
+   ],
+   "noInputShiftSum": 0,
+   "maxInteractionMs": 136,
+   "observedInteractions": 10
+  },
+  {
+   "route": "B-1440",
+   "file": "B-1440.json.gz",
+   "seconds": 9.42,
+   "intervals": 514,
+   "rafPerSecond": 54.59,
+   "p50Ms": 16.7,
+   "p95Ms": 33.3,
+   "maxFrameMs": 116.6,
+   "scrollTasksOver50Ms": [
+    67,
+    113
+   ],
+   "noInputShiftSum": 0.001838,
+   "maxInteractionMs": 208,
+   "observedInteractions": 11
+  },
+  {
+   "route": "C-390",
+   "file": "C-390.json.gz",
+   "seconds": 9.38,
+   "intervals": 533,
+   "rafPerSecond": 56.81,
+   "p50Ms": 16.7,
+   "p95Ms": 16.8,
+   "maxFrameMs": 116.7,
+   "scrollTasksOver50Ms": [
+    85
+   ],
+   "noInputShiftSum": 0,
+   "maxInteractionMs": 112,
+   "observedInteractions": 10
+  },
+  {
+   "route": "C-1440",
+   "file": "C-1440.json.gz",
+   "seconds": 9.38,
+   "intervals": 516,
+   "rafPerSecond": 54.99,
+   "p50Ms": 16.7,
+   "p95Ms": 33.3,
+   "maxFrameMs": 100.1,
+   "scrollTasksOver50Ms": [
+    83,
+    51
+   ],
+   "noInputShiftSum": 0.001738,
+   "maxInteractionMs": 120,
+   "observedInteractions": 11
+  },
+  {
+   "route": "A-1440-forced-gl",
+   "file": "A-1440-forced-gl.json.gz",
+   "seconds": 9.17,
+   "intervals": 24,
+   "rafPerSecond": 2.62,
+   "p50Ms": 16.7,
+   "p95Ms": 2133.3,
+   "maxFrameMs": 4366.5,
+   "scrollTasksOver50Ms": [
+    141,
+    119,
+    4366,
+    86
+   ],
+   "noInputShiftSum": 0.00019,
+   "maxInteractionMs": null,
+   "observedInteractions": 0,
+   "renderedFramesPerSecond": 0.55
+  }
+ ]
+}
