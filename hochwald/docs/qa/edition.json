@@ -286,8 +286,8 @@
   "pdf": [
     {
       "name": "auswahl",
-      "meanAbsoluteError": 1.603,
-      "characters": 541
+      "meanAbsoluteError": 1.614,
+      "characters": 548
     },
     {
       "name": "A-hero",
@@ -351,8 +351,8 @@
     },
     {
       "name": "hinweise",
-      "meanAbsoluteError": 1.853,
-      "characters": 1430
+      "meanAbsoluteError": 1.88,
+      "characters": 1477
     }
   ]
 }

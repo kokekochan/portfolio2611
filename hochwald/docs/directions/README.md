@@ -1,5 +1,7 @@
 # Hochwald · Auswahl der Art Direction
 
+© 2026 Juno Henseler · Nur zur Ansicht. [Nutzungsrechte](../../RIGHTS.txt) · Konzept und Art Direction von Juno Henseler. Umsetzung mit KI-Agenten in Codex unter ihrer Leitung.
+
 [Entwürfe ansehen](index.html) · [PDF mit Seitenverzeichnis](Hochwald-Gate-A.pdf) · [Alle Einstiege im Vergleich](vergleich.jpg)
 
 **Empfehlung — A mit der Zeichnung aus B.** Der wichtigste Moment liegt zwischen dem kalten Verdampfer und dem heißen Gas am Kompressorausgang. Die Linse verbindet beide Orte am selben Gerät. Die Zeichnung hilft beim zweiten Blick, wenn es um Maße und die Lage einzelner Teile geht.

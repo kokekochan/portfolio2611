@@ -9,8 +9,8 @@
     "avg_frame_rate": "60/1",
     "duration": "10.000000",
     "nb_frames": "600",
-    "bytes": 3389799,
-    "sha256": "58bc949cb5581ef241c7f885ff97ccf66c24a78f3bb3468074f335d2f62100c2",
+    "bytes": 3389938,
+    "sha256": "4c0b097e270af6ada33f299cf45113cf98b42cdc68f4d540a3727d7b37aa2470",
     "maxTimestampErrorSeconds": 3.33e-07,
     "fastStart": true,
     "ssimToUncompressedYUV420": {
@@ -58,8 +58,8 @@
     "avg_frame_rate": "60/1",
     "duration": "10.000000",
     "nb_frames": "600",
-    "bytes": 4552574,
-    "sha256": "3bcd965edce0346ae21ab99db3d58c216a16d4b3aaae8134bf5b44477265965d",
+    "bytes": 4552713,
+    "sha256": "3bb2f53e1c526f70f4bf47c0959055bb32280682cd281821f211da9c20b52f96",
     "maxTimestampErrorSeconds": 3.33e-07,
     "fastStart": true,
     "ssimToUncompressedYUV420": {
@@ -184,8 +184,8 @@
     "avg_frame_rate": "60/1",
     "duration": "10.000000",
     "nb_frames": "600",
-    "bytes": 4961213,
-    "sha256": "6616b7bbbfb16ab99033f8168ebe41614a39364035f0bde3539403cffd93cf9e",
+    "bytes": 4961352,
+    "sha256": "f910808510683951fb80d448f53e42820ce1375422a69888dadd1447db037783",
     "maxTimestampErrorSeconds": 3.33e-07,
     "fastStart": true,
     "ssimToUncompressedYUV420": {

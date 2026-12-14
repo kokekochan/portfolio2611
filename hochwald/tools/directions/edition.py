@@ -9,6 +9,7 @@ from pathlib import Path
 from io import BytesIO
 from PIL import Image
 import fitz
+from credit import apply,rights
 from proof import BASE,ART,DEST,SIZE,print_page,sync_playwright
 
 HERE=Path(__file__).parent
@@ -52,7 +53,8 @@ def entry(key,theme):
               aria-label="{name} in Bewegung, zehn Sekunden ohne Ton" aria-describedby="{key}-text" src="{film}"></video>
             <figcaption><b>05 &nbsp; / &nbsp; {name}</b><h3>In Bewegung</h3>
               <p id="{key}-text">{html.escape(words['film'])}</p>
-              <a href="{film}" download>MP4 laden · 10 s · 60 fps</a></figcaption>
+              <a href="{film}" download>MP4 laden · 10 s · 60 fps</a>
+              <p>© 2026 Juno Henseler · Nur zur Ansicht</p></figcaption>
           </figure>
         </div>
       </div>
@@ -151,7 +153,7 @@ def deck(boxes):
     toc.append([1,NOTES,len(doc)])
     doc.set_toc(toc,collapse=1)
     doc.set_metadata({'title':'Hochwald · Wärme sichtbar machen','author':'Juno Henseler · Konzept und Art Direction',
-                      'subject':'Entwurfsauswahl A, B, C · Unabhängige Konzeptstudie · Dezember 2026'})
+                      'subject':'Entwurfsauswahl A, B, C · Unabhängige Konzeptstudie · Dezember 2026 · '+rights})
     doc.set_language('de-DE')
     doc.set_pagemode('UseNone')
     for i,box in enumerate(boxes):
@@ -189,6 +191,7 @@ def bundle():
         for name in ['index.html','review.css','review.js']:
             s=(DEST/name).read_text().replace('../../tools/directions/fonts/','schrift/').replace('../../assets/brand/','zeichen/')
             z.writestr(prefix+name,s)
+        z.write(BASE/'RIGHTS.txt',prefix+'RIGHTS.txt')
         z.write(BASE/'assets/brand/hochwald-mark.svg',prefix+'zeichen/hochwald-mark.svg')
         for name in ['onest.woff2','sources.json',*[p.name for p in sorted((HERE/'fonts').glob('*-OFL.txt'))]]:
             z.write(HERE/'fonts'/name,prefix+'schrift/'+name)
@@ -197,7 +200,7 @@ def bundle():
             z.write(DEST/name,prefix+name,compress_type=zipfile.ZIP_STORED)
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-        assert len(z.infolist())==31
+        assert len(z.infolist())==32
         z.extractall(ART/'offline')
     print(archive.name,archive.stat().st_size,'bytes',flush=True)
 
@@ -208,3 +211,4 @@ if __name__=='__main__':
         index()
         boards()
         deck(bookends())
+        apply()

@@ -45,13 +45,13 @@ python3 tools/directions/filming.py
 python3 tools/directions/separate.py
 python3 tools/directions/atelier.py
 python3 -c 'from filming import encode; [encode(k) for k in "ABC"]'
-python3 tools/directions/motion.py
 python3 tools/directions/edition.py
+python3 tools/directions/motion.py
 python3 tools/directions/edition.py zip
 python3 tools/directions/check_edition.py
 ```
 
-The PDF preserves text and vector elements. Only studio RGB image streams are recompressed, preserving their color profiles and alpha masks. Each exported page is rendered back to 1,920 × 1,080 and compared with its screen proof. Three links on the first page jump to the corresponding chapters. The ZIP at `_work/boards/Hochwald-Gate-A.zip` contains the local viewer, contact sheets, images, films, PDF, mark, viewer font and font notices. It is assembled from an explicit file list.
+The PDF preserves text and vector elements. Only studio RGB image streams are recompressed, preserving their color profiles and alpha masks. Each exported page is rendered back to 1,920 × 1,080 and compared with its screen proof. Three links on the first page jump to the corresponding chapters. The ZIP at `_work/boards/Hochwald-Gate-A.zip` contains the local viewer, contact sheets, images, films, PDF, mark, viewer font, font notices and `RIGHTS.txt`. The edition step runs `credit.py`. It checks decoded JPEG pixels and the SHA-256 of each video packet before adding metadata. Run the motion report after this step so the hashes match the tagged films. It is assembled from an explicit file list.
 
 ## How to read the tests
 

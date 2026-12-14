@@ -118,3 +118,8 @@
 - Rechecked the five-width gallery after the thermal label correction. All 2,060 captures passed again. Confirmed the scale and the two reading levels in the accessible text.
 - Inspected the 60 Hz disassembly and diagram in stepped browser captures. All 1,822 adjacent frame pairs were compared by software. Looked at the frames before and after the nine assembly changes, three station changes and additional peaks in the difference trace. Both clips have stable timestamps. The cursor moved at most 1.09 units in its 600-unit chart between frames. This test is independent of real-time performance.
 - Created a separate A4 review sheet inside the local editor. The custom name, order, credit and code carry through to print. Printed the original and two saved variations in Chromium, checked the page count, margins, visible credit, order and absence of local links. Verified the combined 30-second cut, six marked screenshots and a separate one-page speaking guide.
+## 14 December 2026 · Credits in the original presentation
+
+- Juno chose to keep a public v4 branch and draft review, with copyright notices. The public source and media can be saved. The rights notice distinguishes the original work from facts, third-party material and marks.
+- Added Juno's credit to the earlier board gallery, the cover, the last page, the package, all 16 stills and three motion studies. The prior files remain in private working storage and in Git history.
+- Matched the decoded stills, compressed video packets and the twelve interior PDF pages against their earlier versions. Checked the new cover and back page, replayed the three films, measured all 1,800 frames again and tested the extracted viewer at six widths.
