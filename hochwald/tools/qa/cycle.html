@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Hochwald · R290 Modellprüfung</title>
+<style>
+*{box-sizing:border-box}
+body{background:#f5f4ef;color:#1a2c2d;font:16px/1.5 system-ui;margin:auto;max-width:1070px;padding:4vw}
+h1{font-size:clamp(28px,5vw,50px);font-weight:550;letter-spacing:-.04em;margin:10px 0}
+p,fieldset{margin:0}
+form{display:flex;flex-wrap:wrap;gap:14px 36px;padding:22px 0;border-block:1px solid}
+fieldset{padding:0;border:0}
+legend{padding:0;margin-bottom:5px}
+label,button{cursor:pointer}
+input{accent-color:#b33414}
+input[type=range]{width:100%;margin:12px 0;height:20px}
+input[type=radio]{margin:0 4px 0 0}
+fieldset label+label{margin-left:10px}
+button{color:inherit;font:inherit;background:transparent;padding:8px 14px;border:1px solid}
+button[aria-pressed=true]{background:#1a2c2d;color:white}
+#stations{display:flex;flex-wrap:wrap;gap:6px;padding:20px 0 0}
+article{margin-top:5px;display:grid;grid-template-columns:1fr 213px;align-items:center;gap:24px;padding-top:24px}
+svg{display:block;width:100%;--ph-ink:#192b2e;--ph-accent:#ab3015;--ph-paper:#f5f4ef}
+#reading{font-size:18px;font-variant-numeric:tabular-nums}
+strong{font-weight:600}
+#facts{padding-top:16px;border-top:1px solid}
+#facts p{margin-bottom:10px}
+#cop{font-size:27px;color:#ab3015;display:block;margin-bottom:12px}
+small{font-size:14px;letter-spacing:.04em}
+#balance{font-size:19px;margin-bottom:14px}
+[hidden]{display:none}
+@media(max-width:720px){article{grid-template-columns:1fr;gap:8px}#reading{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 20px}button{padding:7px 8px}form{gap:16px}}
+</style>
+<body>
+<small>HOCHWALD &nbsp; / &nbsp; R290 &nbsp; / &nbsp; Modell, keine Messung</small>
+<h1>Vier Schritte im Kältekreis</h1>
+<form>
+ <label>Außenluft &nbsp; <strong id="outside"></strong><br>
+ <input type="range" min="-20" max="15" value="7" step="1" id="air"></label>
+ <fieldset><legend>Vorlauf</legend>
+  <label><input type="radio" name="flow" value="35" checked>35 °C</label>
+  <label><input type="radio" name="flow" value="45">45 °C</label>
+  <label><input type="radio" name="flow" value="55">55 °C</label>
+ </fieldset>
+ <fieldset><legend>Darstellung</legend>
+  <label><input type="radio" name="mode" value="basic">Einfach erklärt</label>
+  <label><input type="radio" name="mode" value="detail" checked>Fachansicht</label>
+ </fieldset>
+</form>
+<div id="stations" role="group" aria-label="Station wählen"></div>
+<article>
+ <svg id="ph"></svg>
+ <div id="reading"><strong id="cop"></strong><div id="values"></div></div>
+</article>
+<label id="positioner">Verlauf der Station<input id="position" type="range" min="0" max="100" step="1" value="100"></label>
+<p id="sentence" hidden></p>
+<div id="facts">
+ <p id="balance"></p>
+ <p id="parameters"></p>
+ <p>Der COP gilt für einen Betriebspunkt. Der SCOP beschreibt eine Heizperiode nach EN 14825. Die Jahresarbeitszahl (JAZ) ergibt sich aus dem gemessenen Stromverbrauch und der gelieferten Wärme eines Hauses in einem Jahr.</p>
+ <small id="source"></small>
+</div>
+<script type="module">
+import {drawPH,cycleAt,stations} from '../../assets/js/pressure-enthalpy.js';
+const $=s=>document.querySelector(s);
+const form=$('form');
+const asset=await fetch('../../assets/data/r290.json');
+if(!asset.ok)throw new Error('Zustandstabelle fehlt');
+const data=await asset.json();
+const draw=drawPH($('#ph'),data);
+const number=(n,d=1)=>n.toFixed(d).replace('.',',').replace('-','−');
+const sentences=[
+ 'Das kalte Kältemittel nimmt Wärme aus der Außenluft auf und verdampft.',
+ 'Der Kompressor presst das Gas zusammen und macht es dadurch heißer.',
+ 'Das Kältemittel gibt Wärme an das Heizwasser ab und wird wieder flüssig.',
+ 'Am Ventil sinkt der Druck, ein Teil der Flüssigkeit verdampft und das Kältemittel kühlt ab.'
+];
+let station=2;
+function update(){
+ const simple=form.elements.mode.value==='basic';
+ const row=cycleAt(data,Number($('#air').value),Number(form.elements.flow.value));
+ $('#outside').textContent=number(row.air,0)+' °C';
+ $('#air').setAttribute('aria-valuetext',$('#outside').textContent);
+ const state=draw(row,station,$('#position').value/100);
+ document.querySelectorAll('button').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===station-1)));
+ $('#cop').textContent='COP '+number(row.cop,2);
+ $('#values').textContent=[state.phase,number(state.T)+' °C',number(state.p,2)+' bar (absolut)',number(state.h)+' kJ/kg'].join(' · ');
+ $('#sentence').textContent=sentences[station-1]+' Am Austritt sind es '+number(row.states[station-1].T)+' °C.';
+ $('#sentence').hidden=!simple;
+ for(const id of ['article','#facts','#positioner'])$(id).hidden=simple;
+ $('#balance').textContent='1 kWh Strom + '+number(row.cop-1,2)+' kWh Umweltwärme = '+number(row.cop,2)+' kWh Heizwärme';
+ const p=data.parameters;
+ $('#parameters').textContent='Verdampfung '+number(row.evap,0)+' °C · Verflüssigung '+row.cond+' °C · Überhitzung '+p.superheatK+' K · Unterkühlung '+p.subcoolingK+' K · isentroper Wirkungsgrad '+number(p.isentropicEfficiency,2)+'. Die Verdampfung liegt '+p.evaporatorApproachK+' K unter der Außenluft, die Verflüssigung '+p.condenserApproachK+' K über dem Vorlauf.';
+ $('#source').textContent=data.source+' · vereinfachter Kreislauf ohne Hilfsantriebe und Abtauphasen';
+}
+stations.forEach((s,i)=>{
+ const b=document.createElement('button');
+ b.type='button';
+ b.textContent=(i+1)+' · '+s;
+ b.addEventListener('click',()=>{station=i+1;$('#position').value='100';update()});
+ $('#stations').appendChild(b);
+});
+form.addEventListener('input',update);
+$('#position').addEventListener('input',update);
+update();
+window.check={data,draw,cycleAt,update};
+</script>
+</body>
+</html>

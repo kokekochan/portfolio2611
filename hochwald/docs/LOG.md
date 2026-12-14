@@ -21,3 +21,9 @@
 - A first software WebGPU test returned a backend name but blank pixels. Dropped the Vulkan surface override, waited for the queue and added image checks. Tested both compressed GLBs in the closed and separated poses on both backends. All eight captures passed. This is Chromium on SwiftShader, with no physical GPU or phone.
 - The model initially looked too bright inside the grille. Added a second Cycles visibility bake for the closed case and calibrated three area lights against a matched 78 mm Cycles view. The mean RGB difference between WebGL 2 and WebGPU is 1.23 levels out of 255. Reflections, especially on the lid, still differ from the offline reference.
 - Added a parent around the fan pivot so mesh quantization cannot move the axis. Checked 16 instanced fixings, overall bounds, both geometry budgets, five embedded KTX2 textures per file and the decoded pixels. See docs/qa/ and tools/blender/README.md. No production page code changed.
+
+## 14 December 2026 · Physics
+
+- Generated the saturation dome, eight isotherms, 108 complete cycles and intermediate process samples with CoolProp 8.1.0. All 37 Appendix B values agree within 0.20%. Both EN 14511 comparisons are within 10%. Retained 0.70 efficiency.
+- Explicitly normalized the air balance to 1 kW input and the maximum published air volume. No unit output curve is inferred. See tools/physics/README.md for assumptions and limits.
+- Checked the independent SVG plot across the full grid at 101 positions per process (43,632 samples). Checked native controls at three widths and both reading levels. The diagram does not start motion on its own.

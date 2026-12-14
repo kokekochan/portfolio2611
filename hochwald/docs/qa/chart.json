@@ -1,0 +1,15 @@
+{
+  "cases": 108,
+  "cursorSamples": 43632,
+  "widths": [
+    1170,
+    375,
+    768
+  ],
+  "modes": [
+    "basic",
+    "detail"
+  ],
+  "browser": "156.0.8078.79",
+  "errors": []
+}
