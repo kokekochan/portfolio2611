@@ -3,7 +3,7 @@
 // choices belong in heatpump/projects. Prices and their sources live in calculator.js.
 export const config = {
   editions: {
-    A: { path: '', name: 'Wärmebild', headline: 'Wärme sichtbar machen', lead: 'Entdecken Sie, wie aus Luft Heizwärme wird.', description:'Folgen Sie der Wärme mit der Lupe. Öffnen Sie das Gerät und verfolgen Sie den Kältekreis.' },
+    A: { path: '', name: 'Wärmebild', headline: 'Ihre Website zum Testen', lead: 'Kostenlose Website-Demo', description:'Öffnen Sie die Wärmepumpe, schalten Sie das Wärmebild ein und vergleichen Sie Heizkosten.' },
     B: { path: 'pruefstand/', name: 'Prüfstand', headline: 'Wärme im Detail', lead: 'Sehen Sie, wie die einzelnen Teile zusammenarbeiten.', description:'Wechseln Sie die Ansicht, prüfen Sie Maße und bewegen Sie den Rollkolben im Schnitt.' },
     C: { path: 'atelier/', name: 'Atelier', headline: 'Wärme aus Luft', lead: 'Hier sehen Sie, was in ihnen steckt.', description:'Führen Sie das Licht über die Oberfläche. Entdecken Sie das Gerät in Nahaufnahmen.' },
   },

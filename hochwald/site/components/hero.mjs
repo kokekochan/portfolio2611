@@ -39,16 +39,15 @@ export function elevations(c,id) {
 
 function photo(c,name,alt='',cls='') {
   const path=c.path+'assets/images/'+name;
-  return `<picture class="${cls}"><source media="(max-width: 700px)" srcset="${path}-1200.webp"><img alt="${esc(alt)}" src="${path}-2400.webp" width="2400" height="1350" fetchpriority="${name==='a-heat'?'auto':'high'}"></picture>`;
+  return `<picture class="${cls}"><source media="(max-width: 700px)" srcset="${path}-1200.webp"><img alt="${esc(alt)}" src="${path}-2400.webp" width="2400" height="1350" fetchpriority="${name.startsWith('a-')?'low':'high'}"></picture>`;
 }
 function thermal(c) {
-  const tick=Array.from({length:120},(_,i)=>`<path transform="rotate(${i*3})" d="M0 -225v-${i%10===0?13:i%5===0?8:4}" opacity="${i%5===0?.85:.45}"/>`).join('');
-  return `<div class="hero-photo">
-    ${photo(c,'a-hero','Anthrazitfarbene Außeneinheit mit einem Ventilator, von schräg links.','key-plate')}
+  return `<div class="hero-photo visible-case">
+    ${photo(c,'a-hero','','key-plate')}
     <div class="grade"></div>
     <div class="aperture" aria-hidden="true">${photo(c,'a-heat','','ir')}
       <svg viewBox="-240 -240 480 480" fill="none" stroke="currentColor" stroke-width="1.5" class="dial">
-      <circle r="221" opacity=".8"/>${tick}<path d="M-224 0h8M224 0h-8M0 -224v8M0 224v-8" stroke="var(--hot)" stroke-width="3"/></svg></div>
+      <circle r="221" stroke-width="2"/></svg></div>
     <div class="lens-target"></div>
     <svg class="probe" viewBox="0 0 1920 1080" aria-hidden="true"><polyline points="1571,426 1618,287 1698,287" fill="none" stroke="currentColor" stroke-width="1.7"/><g transform="translate(1571 426)"><circle r="11" fill="var(--base)" stroke="currentColor" stroke-width="2"/><circle r="5" fill="var(--hot)"/></g></svg>
     <div class="probe-value"><span>Heißgas · R290</span><strong>${temp(c.row.states[1].T)}</strong></div>
@@ -73,22 +72,43 @@ function bench(c) {
     </div></section>`;
 }
 
-export function hero(c) {
-  if(c.keyName==='B')return bench(c);
-  const thermalMode=c.keyName==='A';
-  return `<section class="hero" aria-labelledby="headline">
-    <div class="art-fit">${thermalMode?thermal(c):`<div class="hero-photo">${photo(c,'c-hero','Außeneinheit auf einem hellen Podest im Streiflicht.','key-plate')}<div class="studio-passes"></div><div class="grade"></div></div>`}</div>
-    <div class="hero-copy wrap">
-      <h1 id="headline">${thermalMode?'Wärme<br> sichtbar<br> machen<em>.</em>':'Wärme<br> <i>aus Luft.</i>'}</h1>
-      <p class="intro">${esc(c.client.intro)}<br> ${config.editions[c.keyName].lead}</p>
-      ${jump('#technik',thermalMode?'Gerät öffnen':'Ein Blick ins Innere')}
+function invitation(c) {
+  return `<section class="hero welcome" aria-labelledby="headline">
+    <div class="hero-copy">
+      <p class="sample-label">${config.editions.A.lead}</p>
+      <h1 id="headline">Ihre Website<br> <i>zum Testen.</i></h1>
+      <p class="intro">So könnten Ihre Kunden eine Wärmepumpe von innen sehen, den Standort am Haus prüfen und ihre Heizkosten vergleichen.</p>
+      <div class="try">
+        <a href="#technik" class="action">Demo starten ${icon('down')}</a>
+        <span>Ohne Anmeldung</span>
+      </div>
     </div>
-    <div class="legend wrap">
-      <div class="reference"><span>${thermalMode?'Referenzgerät':'Abb. 01'}</span> ${c.facts.product}</div>
-      ${thermalMode?`<div class="thermal-controls">
+    <div class="art-fit">
+      ${photo(c,'c-hero','Anthrazitfarbene Luft-Wasser-Wärmepumpe im Tageslicht.','daylight')}
+      ${thermal(c)}
+    </div>
+    <div class="legend">
+      <div class="reference"><span>Referenzgerät</span> ${c.facts.product}</div>
+      <div class="thermal-controls">
         <a class="method" href="quellen.html#waermebild">Modell, keine Messung</a>
         <span class="scale" role="img" aria-label="Temperaturskala von null bis sechzig Grad Celsius">0 °C <i></i> 60 °C</span>
-        <button id="infrared" type="button" aria-pressed="true"><i></i>Wärmebild</button>
-      </div>`:`<button class="light" type="button" aria-pressed="false">Licht bewegen ${icon('right')}</button>`}
+        <button id="infrared" type="button" aria-pressed="false"><i></i>Wärmebild</button>
+      </div>
+    </div>
+  </section>`;
+}
+export function hero(c) {
+  if(c.keyName==='B')return bench(c);
+  if(c.keyName==='A')return invitation(c);
+  return `<section class="hero" aria-labelledby="headline">
+    <div class="art-fit"><div class="hero-photo">${photo(c,'c-hero','Außeneinheit auf einem hellen Podest im Streiflicht.','key-plate')}<div class="studio-passes"></div><div class="grade"></div></div></div>
+    <div class="hero-copy wrap">
+      <h1 id="headline">Wärme<br> <i>aus Luft.</i></h1>
+      <p class="intro">${esc(c.client.intro)}<br> ${config.editions.C.lead}</p>
+      ${jump('#technik','Ein Blick ins Innere')}
+    </div>
+    <div class="legend wrap">
+      <div class="reference"><span>Abb. 01</span> ${c.facts.product}</div>
+      <button class="light" type="button" aria-pressed="false">Licht bewegen ${icon('right')}</button>
     </div></section>`;
 }

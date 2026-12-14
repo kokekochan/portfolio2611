@@ -1,6 +1,6 @@
 {
   "A": {
-    "name": "Wärmebild", "base": "#071612", "ink": "#f4f4e9", "quiet": "#b2c5bd", "signal": "#ff6927",
+    "name": "Wärmebild", "base": "#f8f6f1", "ink": "#262521", "quiet": "#625e57", "signal": "#99431f",
     "ramp": ["#362078","#712990","#aa3387","#d43b68","#f04b41","#ff6927","#ff8738","#ffa43d","#ffc35b","#ffdf82","#fff1b6"]
   },
   "B": {

@@ -31,7 +31,7 @@ function lens(data) {
   const media=matchMedia('(pointer:coarse), (max-width:820px)');
   const pointer=one('.lens-target');
   let [x,y]=view.focus;
-  let mode='lens';
+  let mode='off';
   function paint() {
     const scale=hero.clientWidth/1920;
     const vars=hero.style;
@@ -55,12 +55,14 @@ function lens(data) {
     one('strong',tag).textContent=temp(low?cold:hot);
   }
   const draw=delayFrame(paint);
-  function reset(){
+  function setMode(enabled){
     [x,y]=view.focus;
-    mode='lens';
-    hero.classList.remove('whole','visible-case');
-    button.setAttribute('aria-pressed',String(!media.matches));
-    button.setAttribute('aria-label',media.matches?'Wärmebild für das ganze Gerät':'Wärmebild');
+    mode=enabled ? (media.matches?'whole':'lens') : 'off';
+    hero.classList.toggle('whole',mode==='whole');
+    hero.classList.toggle('visible-case',!enabled);
+    hero.closest('.welcome').classList.toggle('show-heat',enabled);
+    button.setAttribute('aria-pressed',String(enabled));
+    tag.setAttribute('aria-hidden',String(!enabled));
     paint();
   }
   pointer.addEventListener('pointermove',event=>{
@@ -71,22 +73,10 @@ function lens(data) {
     draw();
   });
   pointer.addEventListener('pointerleave',()=>{[x,y]=view.focus;draw()});
-  button.onclick=()=>{
-    if(media.matches) {
-      mode=mode==='whole'?'lens':'whole';
-      hero.classList.toggle('whole',mode==='whole');
-      button.setAttribute('aria-pressed',String(mode==='whole'));
-    } else {
-      mode=mode==='off'?'lens':'off';
-      hero.classList.toggle('visible-case',mode==='off');
-      button.setAttribute('aria-pressed',String(mode!=='off'));
-    }
-    one('.probe-value').setAttribute('aria-hidden',String(mode==='off'));
-    paint();
-  };
+  button.onclick=()=>setMode(mode==='off');
   new ResizeObserver(draw).observe(hero);
-  media.addEventListener('change',reset);
-  reset();
+  media.addEventListener('change',()=>setMode(mode!=='off'));
+  setMode(false);
 }
 
 function daylight() {

@@ -54,10 +54,11 @@ export function shell(context, page, title, description, main, payload=null) {
   const base=c.client.base?c.client.base+edition.path:'';
   const meta=esc(`${title} · ${c.client.name} ${c.client.trade} · ${edition.name}`);
   const canonical=base+(c.home?'':page);
-  const cover=(c.client.base||c.path)+'assets/images/card-'+c.keyName.toLowerCase()+'.jpg';
+  const card=c.key==='hochwald'&&c.home&&c.keyName==='A'?'website-demo':'card-'+c.keyName.toLowerCase();
+  const cover=(c.client.base||c.path)+'assets/images/'+card+'.jpg';
   const theme=c.themes[c.keyName];
   const colors=`--base:${theme.base};--ink:${theme.ink};--quiet:${theme.quiet};--hot:${theme.signal};--ramp:${c.themes.A.ramp.join(',')}`;
-  const fonts={A:['bricolage','onest'],B:['plex','source-code'],C:['source-serif','source-serif-italic','onest']}[c.keyName];
+  const fonts={A:['onest','source-serif-italic'],B:['plex','source-code'],C:['source-serif','source-serif-italic','onest']}[c.keyName];
   return `<!doctype html>
 <html lang="de" class="${c.keyName} ${c.home?'visit':'leaf'}" data-assets="${c.path}assets/" style="${colors}">
 <head>
@@ -76,7 +77,7 @@ ${base?`<link rel="canonical" href="${canonical}"><meta property="og:url" conten
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:image" content="${cover}">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Wärmepumpe im Entwurf ${edition.name} von Juno Henseler">
+<meta property="og:image:alt" content="Wärmepumpe im Entwurf von Juno Henseler">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${cover}">
 <link rel="icon" href="${c.path}assets/brand/${c.client.mark}" type="image/svg+xml">
