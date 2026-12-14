@@ -23,8 +23,12 @@ def web(im,name,w,q=87):
     if name=='plans/view-front':
         # The grille has antialiased ink edges on a single paper tint.
         # An indexed palette preserves line placement better than lossy chroma.
+        # The transparent edges around the projected feet must show the drawing grid.
+        alpha=im.getchannel('A')
         im=im.convert('RGB').quantize(16,dither=Image.Dither.NONE).convert('RGB')
+        im.putalpha(alpha)
         im.save(f,lossless=True,method=6)
+        assert Image.open(f).getchannel('A').tobytes()==alpha.tobytes()
     else:im.save(f,quality=q,method=5)
     print(f.name,f.stat().st_size,flush=True)
 

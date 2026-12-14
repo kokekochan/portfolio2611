@@ -20,6 +20,11 @@ for(const line of manifest){
   assert(!bytes.has(key)&&!key.includes('\\')&&actual.includes(resolve(folder,key)),key);
   const buffer=await readFile(resolve(folder,key));
   assert.equal(digest(buffer),line.slice(0,64),key);
+  if(/^assets\/plans\/view-(front|side|top)\.webp$/.test(key)){
+    // Opaque padding would hide the grid and add a false border around the unit.
+    assert.equal(buffer.toString('ascii',12,16),'VP8X');
+    assert.equal(buffer[20]&0x14,0x14,'Missing drawing transparency or XMP · '+key);
+  }
   const size=/\.(js|wasm|html|json|glb|css|svg|txt|map)$/.test(key)?gzipSync(buffer).length:buffer.length;
   bytes.set(key,{size,raw:buffer.length});
   if(/^assets\/(js|css)\/.*\.(js|css)$/.test(key)){
