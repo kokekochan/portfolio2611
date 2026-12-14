@@ -87,3 +87,8 @@
 
 - The first complete keyboard walk exposed two timing and focus issues. Opening the small-screen menu with Enter now sends focus to its first link. IntersectionObserver can deliver several visibility changes together during a fast Tab run. Used the most recent record, then verified the on-screen position at Play.
 - Passed 15 keyboard-only runs in Chromium on the three releases from 320 to 1,440 px. Covered the desk, skip link, menu, every major interaction, dialogs, sources and return. The initial 154 axe-core scans found no violations. Added explicit references from steps to their descriptions and from examples to their sound values.
+## 14 December 2026 · Slow and restricted connections
+
+- Added early WebGL 2 detection on devices without WebGPU. The single successful context now goes directly to three.js. The no-graphics run loaded no code from the vendor directory and no GLB files, even after selecting isolate.
+- Prioritized the dimensioned front view in Prüfstand. Re-encoded three plates from the original render output and rechecked attribution on the 118 assets remaining after removal of the obsolete overlay.
+- Repeated all three releases under simulated Fast 3G, no graphics, data saving and WebGL 2 alone. All 12 routes passed. The Fast 3G run on Prüfstand improved from 2.13 to 1.83 seconds to largest paint. This local comparison does not include CPU slowdown.

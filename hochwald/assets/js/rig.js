@@ -36,8 +36,17 @@ export function rig(edition) {
     if(failed||active||loading)return loading;
     if(engine){active=true;notify();return}
     if(api==='off'||(typeof WebGL2RenderingContext==='undefined'&&!navigator.gpu))return lost();
+    // Test the actual context before downloading the engine on WebGL-only devices.
+    // Reuse it for every view, including the cutaway.
+    let gl;
+    if(!navigator.gpu||api==='gl'){
+      const canvas=document.createElement('canvas');
+      const context=canvas.getContext('webgl2',{alpha:true,antialias:true,stencil:true});
+      if(!context)return lost();
+      gl={canvas,context};
+    }
     loading=Promise.all([import('./renderer.js'),data()])
-      .then(([{createRenderer},meta])=>createRenderer(meta,tier,api,edition,lost))
+      .then(([{createRenderer},meta])=>createRenderer(meta,tier,gl,edition,lost))
       .then(result=>{
         engine=result;
         active=true;

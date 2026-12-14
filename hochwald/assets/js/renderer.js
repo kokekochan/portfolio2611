@@ -126,9 +126,9 @@ function subset(entry,id) {
   return entry.cutouts.get(id);
 }
 
-export async function createRenderer(meta,tier,force,edition,onLost) {
+export async function createRenderer(meta,tier,gl,edition,onLost) {
   const {gpu}=config;
-  const renderer=new T.WebGPURenderer({alpha:true,antialias:true,stencil:true,forceWebGL:force==='gl'});
+  const renderer=new T.WebGPURenderer({alpha:true,antialias:true,stencil:true,forceWebGL:!!gl,...gl});
   const canvas=renderer.domElement;
   canvas.setAttribute('aria-hidden','true');
   renderer.onDeviceLost=onLost;

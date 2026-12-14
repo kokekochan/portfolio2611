@@ -80,6 +80,7 @@ ${base?`<link rel="canonical" href="${canonical}"><meta property="og:url" conten
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="${cover}">
 <link rel="icon" href="${c.path}assets/brand/${c.client.mark}" type="image/svg+xml">
+${c.home&&c.keyName==='B'?`<link rel="preload" href="${c.path}assets/plans/view-front.webp" as="image" fetchpriority="high">`:''}
 ${fonts.map(font=>`<link rel="preload" href="${c.path}assets/fonts/${font}.woff2" as="font" type="font/woff2" crossorigin>`).join('\n')}
 <link rel="stylesheet" href="${c.path}assets/css/base.css">
 <link rel="stylesheet" href="${c.path}assets/css/${c.home?'visit':'pages'}.css">

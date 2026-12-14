@@ -52,7 +52,7 @@ export function dissection(c) {
           </div>
           <div class="plot-box ${dir}">
             <div class="assembly-frame">
-              <div id="layers" aria-hidden="true">${image(c,dir+'/closed.webp','','still current','width="1536" height="1080" loading="lazy"')}</div>
+              <div id="layers" aria-hidden="true">${image(c,dir+'/closed.webp','','still current','width="1536" height="1080" loading="lazy" fetchpriority="low"')}</div>
               <div id="stage-3d" class="model-slot" aria-hidden="true"></div>
               <svg id="leaders" aria-hidden="true"></svg>
               <div id="pins"></div>
