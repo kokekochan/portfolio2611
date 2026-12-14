@@ -21,7 +21,8 @@ function noise({house,windows,edition}) {
     const [a,b]=edition==='B'?[project(site.center),project(house.window)]:
       [source,target].map(([u,v])=>[u*1000,v*800]);
     if(picture){
-      picture.src=siteSource(site.id);
+      const path=siteSource(site.id);
+      if(picture.getAttribute('src')!==path)picture.src=path;
       picture.alt='Fiktives Holzhaus. Standort der Außeneinheit · '+site.label+'.';
     } else one('.plan-unit').setAttribute('transform',`translate(${x/10} ${y/10})`);
     one('.waves',signals).setAttribute('transform',`translate(${a.join(' ')})`);
@@ -36,6 +37,21 @@ function noise({house,windows,edition}) {
     set('metres',unit(r,'m',2));
     all('[data-db]').forEach((el,i)=>{el.textContent=db(soundAt(house,house.sites[i],Number(volume.value)).db)});
     if(!reduced() && signals.animate)signals.animate([{opacity:.3},{opacity:1}],{duration:190});
+  }
+  if(picture&&!navigator.connection?.saveData){
+    // Decode alternative placements on intent. Do not fetch them at page entry.
+    let warm=false;
+    const prepare=()=>{
+      if(warm)return;
+      warm=true;
+      for(const site of house.sites)if(siteSource(site.id)!==picture.getAttribute('src')){
+        const next=new Image();
+        next.src=siteSource(site.id);
+        next.decode().catch(()=>{});
+      }
+    };
+    panel.addEventListener('pointerenter',prepare,{once:true});
+    panel.addEventListener('focusin',prepare,{once:true});
   }
   all('button',panel).forEach((button,i)=>{button.onclick=()=>{chosen=i;show()}});
   volume.addEventListener('change',show);

@@ -95,6 +95,9 @@ export async function cycle(page,viewer) {
     section.dataset.reading='basic';one('.station-art').hidden=true;
     return;
   }
+  // Let the browser paint between network parsing and mounting each illustration.
+  const resume=()=>globalThis.scheduler?.yield?.()??new Promise(done=>setTimeout(done,0));
+  await resume();
   const ph=box('ph'),graph=drawPH(ph,table);
   const sizeLabels=()=>{
     const w=Math.min(ph.clientWidth,ph.clientHeight*600/355);
@@ -107,6 +110,7 @@ export async function cycle(page,viewer) {
   };
   new ResizeObserver(sizeLabels).observe(ph);
   sizeLabels();
+  await resume();
   const sketch=diagrams(views.diagram),photo=photographs(views.photo);
   const thermal=views.thermal&&thermalPlate(views.thermal,page);
   const redraw=delayFrame(()=>{if(ready&&visible&&mode==='route')draw()});

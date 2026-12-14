@@ -23,7 +23,10 @@ export const read = async file => {
   return response.json();
 };
 export function choose(group, current) {
-  for (const el of all('[data-choice]',group)) el.setAttribute('aria-pressed',String(el.dataset.choice===String(current)));
+  for (const el of all('[data-choice]',group)) {
+    const next=String(el.dataset.choice===String(current));
+    if(el.getAttribute('aria-pressed')!==next)el.setAttribute('aria-pressed',next);
+  }
 }
 export function delayFrame(fn) {
   let requested = false;

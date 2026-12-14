@@ -89,7 +89,7 @@ function compression(row) {
         ${arrow('M0 -236v92')}
       </g>
       ${arrow('M73 26A78 78 0 0 1 -42 65')}
-      ${circle(0,0,5,'contact dot')}
+      ${circle(0,0,5,'roller-contact dot')}
     </g>
     ${label(12,65,'Auslass','start','hot')}${label(12,95,temp(row.states[1].T))}
     ${line('M14 109h123l90 -34','signal light')}
@@ -101,7 +101,7 @@ function compression(row) {
   `;
   return [g,root=>{
     const roll=one('.rolling',root),vane=one('.vane',root),pocket=one('.pocket',root);
-    const contact=one('.contact',root),leader=one('[data-roll-line]',root),eccentric=one('[data-cam-line]',root);
+    const contact=one('.roller-contact',root),leader=one('[data-roll-line]',root),eccentric=one('[data-cam-line]',root);
     return t=>{
       const angle=(247+720*t)%360;
       const {x,y,tx,ty,tip,pocket:d}=rolling(angle||.001);

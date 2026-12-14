@@ -42,6 +42,11 @@
 .renderer[aria-pressed=true]{color:var(--hot);border-color:currentColor}
 .spread{display:grid;grid-template-columns:30% minmax(0,1fr);align-items:stretch;min-height:0;gap:1%}
 .story-copy{align-self:center;z-index:2;min-width:0}
+@media screen and (min-width:821px){
+  .story-text{display:grid;grid-template-columns:minmax(0,1fr)}
+  .step-copy{grid-area:1/1;align-self:end}
+  .story-text .step-copy[hidden]{display:block!important;visibility:hidden;pointer-events:none}
+}
 .step-copy h3,.station-copy h3,.contact h2{font:var(--weight) clamp(49px,5.5vw,110px)/.95 var(--display);letter-spacing:-.044em;hyphens:auto}
 .step-copy h3{margin-bottom:.35em}
 .official{font-weight:550;color:var(--hot);font-size:var(--small);margin:.66em 0;letter-spacing:-.012em}

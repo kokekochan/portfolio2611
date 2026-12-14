@@ -61,9 +61,10 @@ async function source(dest,file) {
   const lines=body.split('\n').length;
   const map={ version:3, file:name, sources:['author/'+name],sourcesContent:[body],names:[],
     mappings:';AAAA'+';AACA'.repeat(lines-1) };
-  await save(dest,file,'/* '+rights+' */\n'+body+(js?'\n//# '+marker:'\n/*# '+marker+' */')+'\n');
+  const output='/* '+rights+' */\n'+body+(js?'\n//# '+marker:'\n/*# '+marker+' */')+'\n';
+  await save(dest,file,output);
   await save(dest,file+'.map',JSON.stringify(map));
-  return js?gzipSync(body).length:0;
+  return js?gzipSync(output).length:0;
 }
 
 async function verify(dest,client) {

@@ -7,6 +7,7 @@ const $nav=one('#nav');
 root.classList.add('js');
 
 function setMenu(active) {
+  if(menu.getAttribute('aria-expanded')===String(active))return;
   root.classList.toggle('nav-open',active);
   menu.setAttribute('aria-expanded',String(active));
   menu.setAttribute('aria-label',active?'Menü schließen':'Menü öffnen');
@@ -21,13 +22,14 @@ document.addEventListener('click',event=>{if(!menu.contains(event.target))setMen
 document.addEventListener('focusin',event=>{if(!one('#head').contains(event.target))setMenu(false)});
 matchMedia('(max-width:940px)').addEventListener('change',()=>setMenu(false));
 const elements=all('#nav a').map(a=>[a,document.getElementById(a.hash.slice(1))]).filter(([,el])=>el);
+let highlighted;
 function update() {
   root.classList.toggle('scrolled',scrollY>8);
   const target=elements.filter(([,el])=>el.getBoundingClientRect().top<=innerHeight*.32).at(-1)?.[0];
-  for(const [a] of elements) {
-    if(target===a)a.setAttribute('aria-current','location');
-    else a.removeAttribute('aria-current');
-  }
+  if(highlighted===target)return;
+  highlighted?.removeAttribute('aria-current');
+  highlighted=target;
+  target?.setAttribute('aria-current','location');
 }
 update();
 const scroll=delayFrame(update);
@@ -39,7 +41,7 @@ const token=new URLSearchParams(location.search).get('demo');
 const review=one('.review-stamp');
 const presenting=token && /^[a-z0-9-]{1,10}$/i.test(token);
 function toggleSwitch(show) {
-  if(!presenting)return;
+  if(!presenting||one('nav',review).hidden===!show)return;
   one('nav',review).hidden=!show;
   one('button',review).setAttribute('aria-expanded',String(show));
 }

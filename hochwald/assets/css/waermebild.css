@@ -19,13 +19,11 @@
 .A .story:before,.A .cycle-stage:before{content:"";position:absolute;inset:-14% -4% -8% 16%;background:radial-gradient(closest-side,#204639 0%,#132f26 49%,transparent);pointer-events:none;z-index:-1}
 .A .cycle-stage:before{inset:-7% 26% -5% 14%}
 .A .cycle{overflow:visible}
-.A .plot-box .still{filter:drop-shadow(0 25px 20px #0001)}
 .A .pin{background:#071612db}
 .A .house{background:radial-gradient(ellipse at 68% 42%,#204c3e,#0b201a 60%,var(--base))}
 .A .contact{background:radial-gradient(closest-side,#163b2d,transparent)}
 .A .hot-label{color:var(--quiet)}
 .A #explorer{background:radial-gradient(ellipse at 32% 42%,#183b31,var(--base) 67%)}
-.A #sketch{filter:drop-shadow(0 4px 12px #0003)}
 .A .house h2 i,.A .questions h2 i{color:var(--hot)}
 .A .level button{border:0;border-bottom:1px solid transparent;border-radius:0;padding-inline:.18em;background:none;color:var(--quiet)}
 .A .level{gap:1.32em}

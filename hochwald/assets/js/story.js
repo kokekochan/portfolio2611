@@ -15,13 +15,9 @@ const layout={
 
 function callouts(page) {
   const box=one('#pins'),leaders=one('#leaders'), ids=Object.keys(page.legend);
-  let items=[],shot,w,h;
-  function refresh(pose) {
-    if(pose===shot)return;
-    const focused=box.contains(document.activeElement);
-    shot=pose;
-    box.replaceChildren();leaders.replaceChildren();
-    items=pose.pins.map((id,i)=>{
+  let items=[],shot,w,h,resting=false;
+  // Build once. Only the active pose belongs in the tab order.
+  const groups=new Map(page.poses.map(pose=>[pose,pose.pins.map((id,i)=>{
       const button=document.createElement('button');
       const name=page.legend[id],no=two(ids.indexOf(id)+1);
       button.type='button';button.className='pin';button.dataset.part=id;
@@ -32,20 +28,38 @@ function callouts(page) {
       button.lastElementChild.textContent=name;
       const symbol=document.createElementNS(leaders.namespaceURI,'g');
       symbol.innerHTML='<polyline/><g><circle r="6" class="target"/><circle r="3" class="point"/></g>';
-      leaders.append(symbol);box.append(button);
-      return {id,button,pref:layout[pose.id][i],line:symbol.firstElementChild,point:symbol.lastElementChild};
-    });
+      return {id,button,symbol,pref:layout[pose.id][i],line:symbol.firstElementChild,point:symbol.lastElementChild};
+  })]));
+  function refresh(pose) {
+    if(pose===shot)return;
+    const focused=box.contains(document.activeElement);
+    shot=pose;
+    items=groups.get(pose);
+    resting=false;
+    box.replaceChildren(...items.map(item=>item.button));
+    leaders.replaceChildren(...items.map(item=>item.symbol));
     if(focused)items[0].button.focus({preventScroll:true});
-    arrange();
   }
   function arrange(){
     w=box.clientWidth;h=box.clientHeight;
     if(!w||!h)return;
+    resting=false;
     box.classList.toggle('compact',w<656);
-    const sizes=items.map(({button})=>[button.offsetWidth,button.offsetHeight]);
+    // Batch the width reads at resize, never between scroll updates.
+    const all=[...groups.values()].flat();
+    const detached=all.filter(item=>!item.button.isConnected);
+    box.append(...detached.map(item=>item.button));
+    for(const label of all){
+      label.width=label.button.offsetWidth;
+      label.height=label.button.offsetHeight;
+    }
+    for(const item of detached)item.button.remove();
+    for(const group of groups.values())place(group);
+  }
+  function place(group){
     const used=[];
-    for(const [i,label] of items.entries()) {
-      const [width,height]=sizes[i];
+    for(const label of group) {
+      const {width,height}=label;
       const x=clamp(label.pref[0]*w,width/2+6,w-width/2-6);
       const y0=clamp(label.pref[1]*h,height/2+5,h-height/2-5);
       let y=y0;
@@ -54,12 +68,13 @@ function callouts(page) {
         if(used.every(l=>Math.abs(l.x-x)>(l.width+width)/2+5||Math.abs(l.y-y)>(l.height+height)/2+5))break;
       }
       used.push({x,y,width,height});
-      Object.assign(label,{x,y,width,height});
+      Object.assign(label,{x,y});
       label.button.style.transform=`translate(${x-width/2}px,${y-height/2}px)`;
     }
   }
   function draw(meta,frame,fade=1) {
-    if(!w||!h)return;
+    if(!w||!h||(!frame&&resting))return;
+    resting=!frame;
     const opacity=String(clamp(fade).toFixed(2));
     leaders.style.opacity=box.style.opacity=opacity;
     for(const {id,line,point,x,y,width,height} of items) {
@@ -123,10 +138,13 @@ export function disassemble(page,viewer) {
   let last=0,run=0;
   function caption(i) {
     if(chosen===i)return;
+    // The static document shows step zero, including on a deep link to another step.
+    const previous=chosen<0?0:chosen;
+    if(previous!==i)copy[previous].hidden=true;
     chosen=i;
     const pose=page.poses[i];
     choose(steps,i);
-    copy.forEach((card,j)=>{card.hidden=j!==i});
+    copy[i].hidden=false;
     back.disabled=i===0;
     const forwardFocus=document.activeElement===forth;
     const nextFocus=document.activeElement===next;
