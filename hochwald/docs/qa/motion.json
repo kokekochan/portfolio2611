@@ -1,0 +1,214 @@
+{
+  "A": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_frames": "600",
+    "bytes": 3389799,
+    "sha256": "58bc949cb5581ef241c7f885ff97ccf66c24a78f3bb3468074f335d2f62100c2",
+    "maxTimestampErrorSeconds": 3.33e-07,
+    "fastStart": true,
+    "decodedFrames": 600,
+    "transitions": 599,
+    "crossfadesSeconds": [
+      [
+        4.54,
+        5.16
+      ]
+    ],
+    "maxMeanLumaDeltaOutsideFades": 0.785,
+    "peakFrames": [
+      461,
+      197,
+      196,
+      198,
+      200,
+      199
+    ],
+    "minLumaStdDev": 12.156,
+    "minLumaStdDevOutsideFades": 40.636,
+    "abruptFrames": [],
+    "labelMeanAbsoluteDeltaMax": 1.649,
+    "consecutiveFramesReviewedAround": [
+      41,
+      172,
+      292,
+      361,
+      415,
+      448
+    ]
+  },
+  "B": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_frames": "600",
+    "bytes": 7416411,
+    "sha256": "1af3a5a62af424e96b4b1f3a80db7a70e537e703e862c187108885b4264b5d87",
+    "maxTimestampErrorSeconds": 3.33e-07,
+    "fastStart": true,
+    "decodedFrames": 600,
+    "transitions": 599,
+    "crossfadesSeconds": [],
+    "maxMeanLumaDeltaOutsideFades": 4.997,
+    "peakFrames": [
+      61,
+      62,
+      60,
+      64,
+      58,
+      59
+    ],
+    "minLumaStdDev": 44.064,
+    "minLumaStdDevOutsideFades": 44.064,
+    "abruptFrames": [],
+    "labelMeanAbsoluteDeltaMax": 0.817,
+    "consecutiveFramesReviewedAround": [
+      45,
+      165,
+      270,
+      314,
+      342,
+      393,
+      472,
+      542
+    ],
+    "geometry": {
+      "rect": [
+        58,
+        126,
+        1246,
+        788
+      ],
+      "minimumMargins": [
+        66,
+        53,
+        88,
+        27
+      ],
+      "seconds": {
+        "lid": [
+          [
+            [
+              0.5,
+              1.0
+            ]
+          ],
+          [
+            1.055,
+            1.88
+          ]
+        ],
+        "right": [
+          [
+            [
+              1.94,
+              2.38
+            ]
+          ],
+          [
+            2.435,
+            3.37
+          ]
+        ],
+        "front": [
+          [
+            [
+              3.43,
+              3.88
+            ]
+          ],
+          [
+            3.935,
+            4.96
+          ]
+        ],
+        "grille": [
+          [
+            [
+              5.02,
+              5.47
+            ],
+            [
+              5.51,
+              5.95
+            ]
+          ],
+          [
+            6.005,
+            7.035
+          ]
+        ],
+        "left": [
+          [
+            [
+              7.095,
+              7.54
+            ]
+          ],
+          [
+            7.595,
+            8.35
+          ]
+        ]
+      }
+    }
+  },
+  "C": {
+    "codec_name": "h264",
+    "width": 1920,
+    "height": 1080,
+    "pix_fmt": "yuv420p",
+    "color_space": "bt709",
+    "r_frame_rate": "60/1",
+    "avg_frame_rate": "60/1",
+    "duration": "10.000000",
+    "nb_frames": "600",
+    "bytes": 7985202,
+    "sha256": "dd2ff5deae6d75988c62adc07457b56baef7f304acdb5e0a4107b325b4019a68",
+    "maxTimestampErrorSeconds": 3.33e-07,
+    "fastStart": true,
+    "decodedFrames": 600,
+    "transitions": 599,
+    "crossfadesSeconds": [
+      [
+        3.8,
+        4.0
+      ],
+      [
+        6.71,
+        6.93
+      ]
+    ],
+    "maxMeanLumaDeltaOutsideFades": 0.96,
+    "peakFrames": [
+      356,
+      331,
+      330,
+      332,
+      333,
+      334
+    ],
+    "minLumaStdDev": 42.079,
+    "minLumaStdDevOutsideFades": 49.875,
+    "abruptFrames": [],
+    "labelMeanAbsoluteDeltaMax": null,
+    "consecutiveFramesReviewedAround": [
+      130,
+      235,
+      349,
+      409,
+      544
+    ]
+  }
+}
