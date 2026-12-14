@@ -8,11 +8,11 @@
 .pb-toolbar .pb-tabs a[data-tab-accent="yylva"] { --tab-dot: #5eea8c; text-transform: none; }
 .pb-toolbar .pb-tabs a[data-tab-accent="yylva"]::before,
 #yylva .pb-window__bar code::before {
-  content: ""; display: inline-block; background: url(algiz.svg) center / contain no-repeat;
+  content: ""; display: inline-block; background: url(y.svg) center / contain no-repeat;
   width: 1.18em; height: 1.18em; vertical-align: -.2em; margin-right: .4em;
 }
 #yylva-title { display: flex; align-items: center; gap: .12em; font-family: var(--font-mono); text-transform: none; }
-#yylva-title img { width: .84em; height: .84em; flex: none; }
+#yylva-title img { width: .94em; height: .94em; flex: none; }
 #yylva .pb-window__bar { background: var(--signal); color: var(--on-signal); }
 #yylva .pb-window__bar a { color: inherit; }
 #yylva .pb-window__bar code { text-transform: none; }
