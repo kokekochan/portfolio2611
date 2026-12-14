@@ -102,10 +102,11 @@ export async function cycle(page,viewer) {
   const sizeLabels=()=>{
     const w=Math.min(ph.clientWidth,ph.clientHeight*600/355);
     if(w>0){
-      const size=Math.max(16,Math.min(24,11.3*600/w));
+      const size=Math.max(16,Math.min(26.5,11.3*600/w));
       ph.style.setProperty('--ticks',size+'px');
       ph.style.setProperty('--dots',Math.max(size,17)+'px');
       ph.classList.toggle('condensed',w<405);
+      ph.classList.toggle('narrow',w<330);
     }
   };
   new ResizeObserver(sizeLabels).observe(ph);

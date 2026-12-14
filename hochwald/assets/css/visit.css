@@ -277,7 +277,7 @@
 .explorer-controls label{font-size:var(--small);display:flex;gap:1em;align-items:center;flex:1}
 .explorer-controls input{min-width:110px}
 .cut-control{flex-basis:100%!important}
-#inspect-sheet{min-height:220px;flex:1}
+#inspect-sheet{min-height:320px;flex:1}
 #inspector-status{padding-top:1em}
 .directory{overflow:hidden;padding:clamp(20px,2vw,34px) 0 20px 2vw;border-left:1px solid var(--quiet-line);display:flex;flex-direction:column}
 .selected-part{padding:0 0 1.55em;border-bottom:1px solid var(--quiet-line)}
@@ -586,7 +586,13 @@
 }
 #ph text{font-size:var(--ticks,16px)}
 #ph .ph-axis g[font-weight] text{font-size:var(--dots,17px)}
-#ph.condensed .ph-skip{display:none}
+#ph.condensed .ph-skip,#ph.narrow .ph-3,#ph.narrow .ph-key,.B #ph .ph-30{display:none}
+#ph.narrow .ph-tick{transform:translateY(-4px)}
+#ph.narrow .ph-unit{transform:translateY(2px)}
+@media(max-width:360px){
+  #reverse{width:74%}
+  #years text{font-size:23px}
+}
 @media(min-width:1001px){
   .cycle{padding-top:1.55svh}
   .cycle-head{padding-block:1.45svh}
@@ -605,7 +611,7 @@
   .C #funktion .readout{margin-top:1.1em}
   .C #funktion .energy{margin-top:.62em}
   .C #funktion .station-copy #passage{min-height:3em}
-  .C #funktion .energy .technical #ph{max-height:24svh;max-width:100%}
+  .C #funktion .energy .technical #ph{max-height:max(160px,24svh);max-width:100%}
   .C #funktion .chart-title{margin-bottom:.55em}
   .C #funktion .heat-balance{margin-top:.5em}
   .C #funktion .energy-line{margin-block:.75em}

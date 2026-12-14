@@ -94,15 +94,15 @@ export function drawPH(svg, table) {
   for (const h of [100,200,300,400,500,600,700]) {
     const x = X(h);
     append(grid,'path',{d:'M'+x+' 42V294'});
-    append(plot,'text',{x,y:319,'text-anchor':'middle',class:h%200===0?'ph-skip':''},String(h));
+    append(plot,'text',{x,y:319,'text-anchor':'middle',class:h%200===0?'ph-tick ph-skip':'ph-tick'},String(h));
   }
   for (const p of [2,3,5,10,20,30,40]) {
     const y = Y(p);
     append(grid,'path',{d:'M52 '+y+'H577'});
-    append(plot,'text',{x:39,y:y+5,'text-anchor':'end',class:p===30?'ph-skip':''},String(p));
+    append(plot,'text',{x:39,y:y+5,'text-anchor':'end',class:p===30?'ph-skip ph-30':p===3?'ph-3':''},String(p));
   }
   append(plot,'text',{x:52,y:23,'font-size':15},'Druck (bar absolut) · log');
-  append(plot,'text',{x:577,y:345,'text-anchor':'end','font-size':15},'Enthalpie (kJ/kg)');
+  append(plot,'text',{x:577,y:345,class:'ph-unit','text-anchor':'end','font-size':15},'Enthalpie (kJ/kg)');
   append(plot,'path',{d:'M52 42V294H577',fill:'none',stroke:ink,'stroke-width':1.2});
   const outline = ph.dome.map(([p,,hf]) => [hf,p])
     .concat(ph.dome.slice(0,-1).reverse().map(([p,,,hg]) => [hg,p]));
@@ -113,7 +113,7 @@ export function drawPH(svg, table) {
     append(line,'title',{},decimal(curve.T,0)+' °C');
   }
   append(data,'circle',{cx:X(ph.critical.h),cy:Y(ph.critical.p),r:3,fill:ink});
-  append(plot,'path',{d:'M330 18h28',stroke:ink,'stroke-dasharray':'4 3',opacity:.67});
+  append(plot,'path',{d:'M330 18h28',class:'ph-key',stroke:ink,'stroke-dasharray':'4 3',opacity:.67});
   append(plot,'text',{x:369,y:23,'font-size':14},'Isothermen · 20 K');
   const trace = append(data,'path',{stroke:accent,'stroke-width':2.8,'stroke-linejoin':'round'});
   const active = append(data,'path',{stroke:accent,'stroke-width':5,'stroke-linecap':'round'});

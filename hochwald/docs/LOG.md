@@ -123,3 +123,8 @@
 - Juno chose to keep a public v4 branch and draft review, with copyright notices. The public source and media can be saved. The rights notice distinguishes the original work from facts, third-party material and marks.
 - Added Juno's credit to the earlier board gallery, the cover, the last page, the package, all 16 stills and three motion studies. The prior files remain in private working storage and in Git history.
 - Matched the decoded stills, compressed video packets and the twelve interior PDF pages against their earlier versions. Checked the new cover and back page, replayed the three films, measured all 1,800 frames again and tested the extracted viewer at six widths.
+## 14 December 2026 · Diagram lettering
+
+- Checked smaller drawings separately from the HTML pixel checks. Increased room names, dimensions, reversing valve and axis labels. Moved the scale and caption outside the three sound paths. Allowed for three-digit cost ticks when all prices are high.
+- Tested the four mechanism drawings, professional chart, plan and projections across 35 viewport sizes per site. Of 7,578 visible SVG label samples, the smallest was 11.13 CSS px. No tested text boxes overlapped or exceeded the horizontal drawing bounds by more than one pixel. Added this check to the repeatable keyboard and accessibility group.
+- Updated the Prüfstand site film after checking the three sound positions. Rechecked the credit on all 7,200 frames of the four 30-second films. The combined film and A4 handout did not change.

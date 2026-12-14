@@ -52,10 +52,18 @@
 .B .subviews button{background:var(--base)}
 .B .subviews button[aria-pressed=true]{background:var(--ink)}
 .B .house{background:var(--base);border-block:2px solid}
-.B .scene{border:1px solid;margin-bottom:1.6em}
+.B .scene{border:1px solid;margin-bottom:1.6em;container:site-plan / inline-size}
+/* Maintain legible lettering as the 17.2 m plan shrinks in its column. */
+@container site-plan (width < 535px){.plan text{font-size:45px}}
+@container site-plan (width < 425px){.plan text{font-size:55px}}
+@container site-plan (width < 350px){.plan text{font-size:62px}}
+@container site-plan (width < 310px){.plan text{font-size:69px}}
 .B .service li div{flex-direction:row-reverse}
 .B .service li span{color:var(--hot)}
 .B .contact{border-top:2px solid}
+@media(min-width:1001px) and (max-width:1100px){
+  .B .energy{padding-inline:1vw}
+}
 @media(max-width:1100px){
   .B .hero{height:clamp(625px,min(100svh,86vw),900px)}
   .B .title-block>span{font-size:14px}
@@ -71,7 +79,7 @@
   .B .energy{grid-column:1/-1;grid-row:2;border-top:1px solid;padding:1.65em;background:var(--base)}
 }
 @media(max-width:820px) and (orientation:portrait),(max-width:720px){
-  .B .hero{height:max(min(100svh,1100px),720px);padding-bottom:16px}
+  .B .hero{height:max(min(100svh,1100px),clamp(720px,550px + 36vw,840px));padding-bottom:16px}
   .B .paper-sheet{display:flex;flex-direction:column;min-height:0}
   .B .hero .drawing-grid{flex:1;border:0;border-bottom:1px solid;min-height:0}
   .B .manifest{width:100%;display:grid;grid-template-columns:1fr auto;align-items:center;gap:13px 10px;padding:1.35em 0;order:-1}

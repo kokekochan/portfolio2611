@@ -13,7 +13,7 @@ export function drawing(container) {
     // Text remains measurable at phone width, even in a short inspection panel.
     const [,,width,height]=frames[current].split(' ').map(Number);
     const scale=Math.min(svg.clientWidth/width,svg.clientHeight/height);
-    svg.style.fontSize=Math.max(34,Math.min(current===1?52:58,11.4/scale))+'px';
+    svg.style.fontSize=Math.max(34,Math.min(58,11.4/scale))+'px';
     for (const [i,group] of all(':scope > g',svg).entries())group.style.display=current===i||(multi&&i===1)?'':'none';
     const label=one('.view-label',container);
     if(label)label.textContent=[multi?'Vorne und rechts':'Vorne','Rechts','Oben'][current];

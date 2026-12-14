@@ -66,7 +66,7 @@ function chart(r,year) {
   const path=data=>data.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v).toFixed(2)).join('');
   const grid=Array.from({length:5},(_,i)=>{
     const amount=top*i/4,t=y(amount);
-    return `<path d="M84 ${t}H532" stroke="currentColor" opacity=".27"/><text x="69" y="${t+6}" text-anchor="end">${num(amount/1000)} T€</text>`;
+    return `<path d="M84 ${t}H532" stroke="currentColor" opacity=".27"/><text x="76" y="${t+6}" text-anchor="end">${num(amount/1000)} T€</text>`;
   }).join('');
   const ticks=[0,5,10,15,20].map(i=>`<text x="${x(i)}" y="286" text-anchor="middle">${i}</text>`).join('');
   const old=r.oldSeries[year],fresh=r.hpSeries[year];

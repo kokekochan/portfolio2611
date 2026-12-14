@@ -68,6 +68,7 @@ try{
     await test('access');
     await py('directions/contrast');
     await test('legibility');
+    await test('diagrams');
   }
   if(enabled('fallbacks'))await test('resilience');
   if(enabled('engines'))await test('engines',...engines);

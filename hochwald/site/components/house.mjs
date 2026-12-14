@@ -21,9 +21,9 @@ function plan(c) {
       <path d="M-376 0h210" stroke="var(--base)" stroke-width="21"/><path d="M-376 0h210" stroke-width="9" stroke="var(--hot)"/>
       <g class="plan-unit"><rect x="-55" y="-22.5" width="110" height="45" fill="var(--hot)"/><path d="M-33 -41h66M-16 -57h32"/></g>
     </g>
-    <text x="-291" y="-105">Schlafen</text><text x="220" y="-106">Wohnen</text>
-    <text x="-345" y="508">Grundriss · Modell</text><path d="M-462 571h200M-462 553v36M-362 555v32M-262 553v36"/>
-    <text x="-170" y="588">2 m</text>
+    <text x="-291" y="-105">Schlafen</text><text x="104" y="-105">Wohnen</text>
+    <text x="389" y="588">Grundriss · Modell</text><path d="M-511 563h200M-511 545v36M-411 547v32M-311 545v36"/>
+    <text x="-411" y="502">2 m</text>
     </svg>`;
 }
 export function residence(c) {
