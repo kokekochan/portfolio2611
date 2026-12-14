@@ -4,3 +4,6 @@ import { front } from './front.js';
 
 const page=pageData();
 front(page);
+
+import { install } from './home.js';
+install(page);
