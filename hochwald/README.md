@@ -14,7 +14,7 @@ Use Node.js 20 or newer. From `hochwald/`, run **`npm run demo`**. Open [the pre
 
 The desk lets you start directly at a chapter. Use **Entwürfe** to change designs or **Alt + Shift + D** to return. A code like `P01` appears on the page and in the URL. Keep names and contact details out of it.
 
-The [one-page cue sheet](docs/PITCH.pdf) and [presentation guide](docs/PITCH.md) include a German walk-through and a 90-second route. For a follow-up use the **marked video**. Keep the editor, models and working files on your own computer. [Rights and review](docs/REVIEW.md) · [copyright notice](RIGHTS.txt)
+The [one-page cue sheet](docs/PITCH.pdf) and [presentation guide](docs/PITCH.md) include a German walk-through and a 90-second route. For a follow-up use the **marked video** or choose **Ansichtsblatt erstellen** in the editor to print a matching one-page PDF. Keep the editor, models and working files on your own computer. [Rights and review](docs/REVIEW.md) · [copyright notice](RIGHTS.txt)
 
 ## Make three more
 
@@ -24,6 +24,6 @@ Run **`npm run studio`** and open [the local editor](http://127.0.0.1:4174/). Us
 
 - `npm run build` generates 13 static pages in `dist/`. Only this output is intended for serving. No editor or submission materials are included.
 - `npm test` runs the dependency-free checks. `npm run qa` runs the [full suite](tools/qa/README.md) with the documented development tools.
-- [Reference evidence](docs/reference/README.md) · [Blender pipeline](tools/blender/README.md) · [R290 model](tools/physics/README.md) · [independent review](docs/qa/REVIEW.md)
+- [Reference evidence](docs/reference/README.md) · [Blender pipeline](tools/blender/README.md) · [R290 model](tools/physics/README.md) · [independent review](docs/qa/REVIEW.md) · [artwork and film production](tools/production/README.md)
 
 Unabhängige Konzeptstudie. Keine Verbindung zu Vaillant. Vaillant und aroTHERM sind Marken ihrer jeweiligen Inhaber.

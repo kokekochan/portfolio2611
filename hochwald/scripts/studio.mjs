@@ -15,11 +15,15 @@ const approved=defaults();
 const works=new Map();
 const offline=await available();
 const assets=new Map([
+  ['/blatt/','heatpump/studio/print.html'],['/print.css','heatpump/studio/print.css'],['/print.js','heatpump/studio/print.js'],
   ['/','heatpump/studio/index.html'],['/style.css','heatpump/studio/style.css'],['/create.js','heatpump/studio/create.js'],
   ['/base.css','assets/css/base.css'],['/unit.webp','assets/units/spread.webp'],['/mark.svg','assets/brand/flow.svg']
 ]);
 for(const filename of ['onest','bricolage','source-code','source-serif-italic'])assets.set('/fonts/'+filename+'.woff2','assets/fonts/'+filename+'.woff2');
-for(const k of ['a','b','c'])assets.set('/'+k+'.webp','heatpump/profiles/vwl75/cards/demo-'+k+'.webp');
+for(const k of ['a','b','c']){
+  assets.set('/'+k+'.webp','heatpump/profiles/vwl75/cards/demo-'+k+'.webp');
+  assets.set('/hw-'+k+'.webp','assets/images/demo-'+k+'.webp');
+}
 const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css; charset=utf-8',webp:'image/webp',woff2:'font/woff2',svg:'image/svg+xml'};
 let building=false;
 async function catalogue() {
@@ -72,7 +76,10 @@ async function create(req,res) {
 const server=localServer(async(req,res,path)=>{
   if(path==='/create')return create(req,res);
   if(req.method!=='GET')return error(res,405);
-  if(path==='/projects')return send(res,{projects:await catalogue(),houses:approved.scenarios,offline});
+  if(path==='/projects'){
+    const {name,trade,editions}=approved;
+    return send(res,{projects:await catalogue(),houses:approved.scenarios,original:{name,trade,editions},offline});
+  }
   const match=path.match(/^\/show\/([a-z][a-z0-9-]{1,39})(\/.*)$/);
   if(match){
     const [,id,file]=match;

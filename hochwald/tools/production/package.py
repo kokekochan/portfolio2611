@@ -70,7 +70,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('folder',type=Path,help='The exact folder containing the verified START.html')
     parser.add_argument('--dest',type=Path,default=hand,help='New archive output under _work/')
-    parser.add_argument('--media',action='store_true',help='Also package both the film set and the submission draft')
+    parser.add_argument('--media',action='store_true',help='Also package the reviewer copy, the film set and the submission draft')
     opt=parser.parse_args()
     output=opt.dest.resolve()
     assert output.is_relative_to(work.resolve())
@@ -90,7 +90,11 @@ if __name__=='__main__':
         for name in ['README.md','SHA256SUMS',films[0]]:prepared[name]=submission/name
         prepared['RIGHTS.txt']=root/'RIGHTS.txt'
         paths.append(archive(output/'Hochwald-Submission.zip',prepared))
-        for name in films:
+        proof=hand/'Hochwald-P01.pdf'
+        assert proof.read_bytes().startswith(b'%PDF-')
+        view={proof.name:proof,films[0]:hand/films[0],'RIGHTS.txt':root/'RIGHTS.txt'}
+        paths.append(archive(output/'Hochwald-P01.zip',view))
+        for name in [*films,proof.name]:
             dest=output/name
             if dest!=hand/name:save(dest,(hand/name).read_bytes())
             paths.append(dest)

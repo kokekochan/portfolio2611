@@ -55,11 +55,14 @@ export DEMO_URL=http://127.0.0.1:4173/
 python3 tools/production/showreel.py all
 python3 tools/qa/media.py
 python3 tools/production/guide.py
+python3 tools/production/handout.py
 (cd docs/submission && sha256sum README.md *.jpg Hochwald-P01.mp4 > SHA256SUMS && sha256sum --check SHA256SUMS)
 npm run portable
 ```
 
 The film editor also accepts `grab` for the short interactions, `studio` for the Atelier disassembly, `stills` for the six photographs, or `edit A`, `edit B`, `edit C` and `edit ABC` for individual cuts. It writes one combined film to the submission draft. All four marked cuts are in `_work/handoff/`. Use `python3 tools/qa/media.py ABC` to check just the public film and six stills. The checker compares the visible credit on every decoded frame with the appropriate design's still, and checks MP4 timing, attribution and JPEG metadata.
+
+The local editor's **Ansichtsblatt erstellen** opens a print view. It uses the selected project's title, study order and a short review code. In the repository, `handout.py` captures that view as a tagged PDF, adds author metadata and checks the page count, credit, margins, links and images. The default export is `_work/handoff/Hochwald-P01.pdf`. Use `--project waldhaus --code P02` to export another local study. Only the original P01 sheet and matching film go into `Hochwald-P01.zip` alongside `RIGHTS.txt`.
 
 Review the new files, the rights scope, the current submission description and the 90-second guide. Include the intended kit files in the Git index before packaging. Use the exact new folder printed by `npm run portable`. Choose an unused destination under `_work/`.
 

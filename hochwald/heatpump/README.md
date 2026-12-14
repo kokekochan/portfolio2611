@@ -20,6 +20,10 @@ To show the original Hochwald version use **`npm run demo`** and open [the three
 
 Every design includes its own German sources, making-of and rights pages. The [review guide](../docs/REVIEW.md) covers rights and sharing. The three sites use the same verified appliance data and calculators.
 
+## Leave a review copy
+
+In the editor, choose **Ansichtsblatt erstellen**. Choose Hochwald or one of your saved studies and enter the same review code you showed in the meeting. The three panels use your chosen order. The additional studies have a project heading and neutral preview images. Use **Drucken / PDF** and select A4 portrait, default scale, with browser headers and footers off. Read the resulting PDF before sending. It carries your name, the code and the rights notice. No project directory, contact form or online service is needed by the recipient. The images and text can still be copied.
+
 ## Optional commands
 
 Run these in order for a new fictional installer. Change `waldhaus` each time.

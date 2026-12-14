@@ -1,6 +1,7 @@
 """Exercise the actual installer workflow in a temporary copy. Leave saved projects alone."""
 from pathlib import Path
 import json,os,shutil,subprocess,sys,tempfile
+import fitz
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
 
@@ -102,10 +103,43 @@ def check(b,dest,origin):
         p.keyboard.press('Alt+Shift+d')
         p.wait_for_selector('#code')
         assert p.locator('#code').input_value()=='NF-7'
+    # The print copy is an owner tool. The PDF must not include the private origin or controls.
+    p.goto(origin)
+    p.locator('.print-link a').click()
+    p.wait_for_selector('#print:enabled')
+    assert p.locator('#study option').count()==3
+    assert 'Hochwald' in p.locator('#installer').inner_text()
+    for index,slug in enumerate(['hochwald',first,second]):
+        p.locator('#study').select_option(slug)
+        p.wait_for_selector('#print:enabled')
+        p.locator('#code').fill('u-7 /?')
+        assert p.locator('#code').input_value()=='U-7'
+        p.locator('#code').fill('K-2026-A03')
+        assert p.locator('[data-code]').all_text_contents()==['K-2026-A03']*4
+        order=p.eval_on_selector_all('#editions section','els=>els.map(e=>e.id).join("")')
+        assert order==['ABC','CAB','BAC'][index]
+        if index==2:
+            for w in widths:snap('print',w)
+        raw=p.pdf(prefer_css_page_size=True,print_background=True,tagged=True)
+        with fitz.open(stream=raw,filetype='pdf')as doc:
+            assert len(doc)==1
+            sheet=doc[0]
+            assert not sheet.get_links() and len(sheet.get_image_info())==3
+            label=sheet.get_text()
+            assert label.count('K-2026-A03')==4 and 'Juno Henseler' in label
+            assert 'Keine Verbindung zu Vaillant' in label
+            assert '127.0.0.1' not in label and 'Werkstatt' not in label
+            assert ('Schwarzwaldwärme' if index else 'Hochwald') in label
+            for x,y,u,v,*_ in sheet.get_text('blocks'):
+                assert min(x,y,sheet.rect.width-u,sheet.rect.height-v)>18
+            sheet.get_pixmap().save(work/f'blatt-{index}.png')
+    p.evaluate("window.print=()=>{document.body.dataset.printed='yes'}")
+    p.locator('#print').click()
+    assert p.locator('body').get_attribute('data-printed')=='yes'
     p.close()
     assert not errors,errors[:5]
     return dict(browser=b.version,widths=widths,projects=2,offlineExports=2,previousUnchanged=True,
-        reusedOrder='BAC',visits=15,errors=errors,host='Disposable copy with no installed Node packages')
+        reusedOrder='BAC',visits=15,printedSheets=3,errors=errors,host='Disposable copy with no installed Node packages')
 
 with tempfile.TemporaryDirectory(prefix='Editor Test ',dir=work)as temp:
     dest=Path(temp)
