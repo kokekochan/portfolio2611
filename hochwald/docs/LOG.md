@@ -79,3 +79,7 @@
 - Added a no-server copy with embedded property tables, thermal masks and fonts. It keeps all three site routes, the code stamp, diagrams, calculator, prepared inspection images and license notices. It leaves out GLB files, renderer, development sources and source maps.
 - Opened local files in Firefox and WebKit with HTTP(S) blocked. Firefox flagged the old, unescaped hyphen in the input pattern. Replaced that expression and reran the review. Both engines completed the desk, explosion, drawing, cycle, house, cost and return path at 375 and 1,440 px across all three sites.
 - Reused a previously saved variation in the editor. Tested a 16-character name, a long trade and an extended introduction. Shortened the visual header action for long names while keeping the accessible label. Retested the local editor and desktop, tablet and phone headers. Corrected the static first paint of the price inputs to German format and derived them from the same assumptions as the calculation.
+## 14 December 2026 · German text and calculations
+
+- Attached 238 distinct numeric fragments to an independent ledger. It distinguishes 113 sourced strings, 68 model statements and 57 pieces of editorial numbering, dates and interface labels. Checked 360 local links and their anchor targets on the 13 generated pages.
+- Compared heating cost results for 1,062 configurations and 22,302 annual values. Checked the five sound levels at each of the three placements. Rechecked 36,000 roller angles, 26 projected pins and the four thermal states at each of 108 operating points.

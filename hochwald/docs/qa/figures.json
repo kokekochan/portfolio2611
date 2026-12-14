@@ -1,0 +1,55 @@
+{
+  "sound": [
+    {
+      "site": "free",
+      "distance": "5,76 m",
+      "levels": [
+        "23,6 dB(A)",
+        "34,2 dB(A)",
+        "26,2 dB(A)",
+        "24,4 dB(A)",
+        "23,0 dB(A)"
+      ]
+    },
+    {
+      "site": "wall",
+      "distance": "3,85 m",
+      "levels": [
+        "30,1 dB(A)",
+        "40,7 dB(A)",
+        "32,7 dB(A)",
+        "30,9 dB(A)",
+        "29,5 dB(A)"
+      ]
+    },
+    {
+      "site": "corner",
+      "distance": "5,80 m",
+      "levels": [
+        "29,6 dB(A)",
+        "40,2 dB(A)",
+        "32,2 dB(A)",
+        "30,4 dB(A)",
+        "29,0 dB(A)"
+      ]
+    }
+  ],
+  "heating": {
+    "cases": 1062,
+    "annualComparisons": 22302,
+    "examples": [
+      "1.221 €",
+      "1.118 €",
+      "505 €"
+    ]
+  },
+  "roller": {
+    "positions": 36000,
+    "maxTangencyError": 5.684341886080802e-14
+  },
+  "anchors": {
+    "count": 26,
+    "maxNormalizedDelta": 0.000005743076927414309
+  },
+  "thermalRows": 108
+}

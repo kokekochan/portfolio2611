@@ -1,0 +1,14 @@
+{
+  "pages": 13,
+  "localLinks": 360,
+  "distinctFragments": 238,
+  "fragmentsByCategory": {
+    "Redaktion": 57,
+    "Quelle": 113,
+    "Modell": 68
+  },
+  "filesPerFragment": 888,
+  "missing": [],
+  "stale": [],
+  "scope": "Static German text, labels, alternate text, part records and local link fragments. Dynamic calculations tested separately."
+}
