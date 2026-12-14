@@ -1,0 +1,68 @@
+{
+  "method": "Stepped Chromium at 1440 × 900. Examined presentation time and state at every frame. Compared luma of each adjacent pair after area reduction to 720 × 450. Contact sheets flag station transitions and local peaks for visual inspection. Playback files do not measure real-time frame rate.",
+  "clips": [
+    {
+      "file": "A-assembly.mp4",
+      "sha256": "b6c9ca35713db7cf31391a9dbf99c651255da3947c8a1da0efe0d40076aec87f",
+      "frames": 720,
+      "seconds": 12.0,
+      "fps": 60,
+      "comparedPairs": 719,
+      "stateChanges": [
+        61,
+        135,
+        210,
+        285,
+        360,
+        435,
+        509,
+        584,
+        659
+      ],
+      "maxDraws": 40,
+      "maxPinAlphaAtSwitch": 0.03,
+      "largestMeanLumaChange": 6.838,
+      "largestAreaChangeOver31Pct": 5.5065,
+      "reviewFrames": [
+        61,
+        135,
+        210,
+        285,
+        360,
+        435,
+        447,
+        456,
+        495,
+        509,
+        524,
+        584,
+        659
+      ]
+    },
+    {
+      "file": "A-diagram.mp4",
+      "sha256": "0eb3f363605ad5ed040a7edd29a3bf03353e3f85a5b40e45ace898dd089e1632",
+      "frames": 1104,
+      "seconds": 18.4,
+      "fps": 60,
+      "comparedPairs": 1103,
+      "stationChanges": [
+        276,
+        552,
+        828
+      ],
+      "maxCursorDeltaIn600UnitViewBox": 1.09,
+      "largestMeanLumaChange": 6.8472,
+      "largestAreaChangeOver31Pct": 6.1204,
+      "reviewFrames": [
+        276,
+        319,
+        364,
+        457,
+        496,
+        552,
+        828
+      ]
+    }
+  ]
+}
