@@ -32,7 +32,7 @@ function catalogue(facts,meta,parts) {
     return labels.map((label,i)=>{
       const [id,group,description,fact,extra] = parts[type][i];
       const pin = ({pack:'compressor',feed:'supply',inlet:'return'})[id] || id;
-      const shot = ({covers:id,inside:'core',rear:'rear',compressorFront:'pack',compressorRear:'back'})[type];
+      const shot = id==='evapSensor'?'core':({covers:id,inside:'core',rear:'rear',compressorFront:'pack',compressorRear:'back'})[type];
       if (!meta.anchors[pin] || names.has(id) || !fact || !description || !label) throw Error('Missing or duplicate part · '+id);
       names.add(id);
       return {id,pin,group,category,shot,label,description,fact,page:type==='covers'?facts.covers[i].page:page,extra};
@@ -63,7 +63,7 @@ export function project(key='hochwald') {
   const house=json(folder+'house.json');
   const windows=json(folder+'windows.json');
   const row=cycleAt(table,config.model.air,config.model.flow);
-  const model={...meta,poses,groups:{air:p.air,power:p.power,pump:p.pump},parts};
+  const model={...meta,poses,isolation:json(folder+'isolation.json'),groups:{air:p.air,power:p.power,pump:p.pump},parts};
   if (!/^[a-z0-9-]+\.svg$/.test(client.mark)) throw Error('Expected a local SVG mark.');
   const mark=read('assets/brand/'+client.mark).trim().replace(' id="hochwald-mark"','')
     .replace('fill="#f4f5f2"','fill="currentColor"').replace('<svg ','<svg aria-hidden="true" ');

@@ -88,3 +88,13 @@ export function project(camera,point,ratio=1536/1080) {
   const v=(y*Math.cos(a)-x*Math.sin(a))*Math.sin(b)+z*Math.cos(b);
   return [.5+u/camera.span,.5-ratio*v/camera.span];
 }
+// The same orthographic crop is used by the interactive tool and by its
+// prerecorded isolation plate. A small sensor needs a different field of view.
+export function isolated(meta,part) {
+  return meta.isolation[part.id];
+}
+export function fallbackTool(meta,mode,id,slice=0){
+  const part=meta.parts.find(p=>p.id===id)||meta.parts[0];
+  const camera=mode==='isolate'?isolated(meta,part):meta.poses[0];
+  return inspectScene(meta,camera,0,mode,part,slice,false);
+}

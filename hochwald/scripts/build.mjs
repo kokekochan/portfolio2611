@@ -115,7 +115,7 @@ export async function build(key='hochwald',privateCopy=false) {
     }
     if(js>config.limits.coreGzip)throw Error('Core exceeds gzip budget · '+js+' bytes');
     for(const dir of ['fonts','licenses','vendor'])await copy('assets/'+dir);
-    for(const dir of ['plans','units','images'])await copy(ctx.p.art+'/'+dir,'assets/'+dir);
+    for(const dir of ['plans','units','images','inspection'])await copy(ctx.p.art+'/'+dir,'assets/'+dir);
     for(const name of ['studio.hdr','pieces-0.json','pieces-1.json','unit-lod0.glb','unit-lod1.glb'])await copy(ctx.p.model+'/'+name,'assets/models/'+name);
     await copy(ctx.p.fluid,'assets/data/r290.json');
     await save(dest,'assets/models/unit.json',JSON.stringify(ctx.model));

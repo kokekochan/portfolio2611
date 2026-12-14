@@ -169,7 +169,7 @@ export async function createRenderer(meta,tier,force,edition,onLost) {
   const opened=T.uniform(0);
   const glass=new T.MeshBasicMaterial({color:edition==='A'?0xb0f2e7:0x14515a,
     transparent:true,opacity:.105,depthWrite:false,toneMapped:false});
-  const traces=new T.LineBasicMaterial({color:edition==='A'?0xe0fff6:0x152425,
+  const traces=new T.LineBasicMaterial({color:edition==='plate'?0x73968d:edition==='A'?0xe0fff6:0x152425,
     transparent:true,opacity:.1,depthWrite:false,toneMapped:false});
   const objects=[],roots=[];
   let releaseScrews;
