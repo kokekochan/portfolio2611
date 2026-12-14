@@ -67,7 +67,6 @@
 .ax-page .pb-toolbar [data-tab-accent="yy"] { --tab-dot: #5eea8c; }
 .ax-page .pb-toolbar [aria-current][data-tab-accent="prussian"]::before { outline: 1px solid var(--text); }
 .ax-page .pb-toolbar :focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
-.ax-page .pb-toolbar .pb-tabs .ax-lower,
 .ax-page .ax-lower, .ax-plan[data-accent="yy"] [data-log-now] { text-transform: none; }
 .ax-page .ax-skip {
   position: fixed;
@@ -774,7 +773,6 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
   --phosphor: transparent;
   --shadow-window: 4px 4px 0 var(--signal);
 }
-.ax-page .pb-toolbar .pb-tabs a[data-tab-accent="yy"]::before,
 #yy .ax-commands .pb-window__bar code::before {
   content: ""; display: inline-block; width: 1.18em; height: 1.18em;
   vertical-align: -.2em; margin-right: .4em;
