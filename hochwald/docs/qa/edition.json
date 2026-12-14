@@ -1,0 +1,358 @@
+{
+  "transport": "HTTP loopback. Managed Chromium blocks local file URLs.",
+  "browser": "156.0.8078.79",
+  "repo": [
+    {
+      "width": 375,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false,
+      "playback": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false,
+      "playback": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "javascript": false,
+      "figures": 15
+    }
+  ],
+  "offline": [
+    {
+      "width": 320,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 320,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false,
+      "playback": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "width": 375,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1280,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false,
+      "playback": [
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        },
+        {
+          "width": 1920,
+          "height": 1080,
+          "duration": 10,
+          "frames": [
+            0,
+            0,
+            0
+          ]
+        }
+      ]
+    },
+    {
+      "width": 1440,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "motion": "no-preference",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "motion": "reduce",
+      "controls": 15,
+      "errors": [],
+      "overflow": false
+    },
+    {
+      "width": 375,
+      "javascript": false,
+      "figures": 15
+    }
+  ],
+  "pdf": [
+    {
+      "name": "auswahl",
+      "meanAbsoluteError": 1.603,
+      "characters": 541
+    },
+    {
+      "name": "A-hero",
+      "meanAbsoluteError": 1.078,
+      "characters": 369
+    },
+    {
+      "name": "A-spread",
+      "meanAbsoluteError": 1.019,
+      "characters": 582
+    },
+    {
+      "name": "A-cycle",
+      "meanAbsoluteError": 0.925,
+      "characters": 611
+    },
+    {
+      "name": "A-type",
+      "meanAbsoluteError": 0.775,
+      "characters": 896
+    },
+    {
+      "name": "B-hero",
+      "meanAbsoluteError": 2.487,
+      "characters": 372
+    },
+    {
+      "name": "B-spread",
+      "meanAbsoluteError": 2.847,
+      "characters": 490
+    },
+    {
+      "name": "B-cycle",
+      "meanAbsoluteError": 1.868,
+      "characters": 714
+    },
+    {
+      "name": "B-type",
+      "meanAbsoluteError": 1.34,
+      "characters": 934
+    },
+    {
+      "name": "C-hero",
+      "meanAbsoluteError": 0.956,
+      "characters": 243
+    },
+    {
+      "name": "C-spread",
+      "meanAbsoluteError": 1.5,
+      "characters": 291
+    },
+    {
+      "name": "C-cycle",
+      "meanAbsoluteError": 1.409,
+      "characters": 342
+    },
+    {
+      "name": "C-type",
+      "meanAbsoluteError": 1.348,
+      "characters": 838
+    },
+    {
+      "name": "hinweise",
+      "meanAbsoluteError": 1.853,
+      "characters": 1430
+    }
+  ]
+}
