@@ -8,5 +8,6 @@
   {"id":"core", "yaw":31, "pitch":19, "panels":5, "open":true, "focus":"inside", "pins":["evap","fan","compressor","inverter"]},
   {"id":"pack", "yaw":14, "pitch":10, "panels":5, "focus":"pump", "pins":["pump","compressor","reverse","expansion","exchanger"]},
   {"id":"back", "yaw":172, "pitch":11, "panels":5, "focus":"pump", "pins":["collector","separator","pressureLow","filterBack"]},
-  {"id":"spread", "yaw":40, "pitch":19, "panels":5, "open":true, "pins":["grille","fan","lid","inverter","compressor"]}
+  {"id":"spread", "yaw":40, "pitch":19, "panels":5, "open":true, "pins":["grille","fan","lid","inverter","compressor"]},
+  {"id":"rear", "yaw":174, "pitch":6, "panels":0, "pins":["return","supply","airSensor","rearCover"]}
 ]
