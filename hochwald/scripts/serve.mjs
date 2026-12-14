@@ -6,6 +6,7 @@ import { fileURLToPath,pathToFileURL } from 'node:url';
 import { gzip } from 'node:zlib';
 import { promisify } from 'node:util';
 import { createHash } from 'node:crypto';
+import { setTimeout as wait } from 'node:timers/promises';
 
 const here=dirname(fileURLToPath(import.meta.url));
 const zip=promisify(gzip);
@@ -40,6 +41,7 @@ export function localServer(handler) {
     }
   });
 }
+const replacing=Symbol('replacing generated files');
 export async function files(folder) {
   const base=await realpath(folder),file=resolve(base,'SHA256SUMS');
   let release,version;
@@ -54,7 +56,22 @@ export async function files(folder) {
     return release;
   }
   await current();
-  return async(...args)=>(await current())(...args);
+  return async(req,res,path)=>{
+    // A rebuild can replace the release between reading its manifest and opening
+    // the requested file. Never return unchecked bytes, even during that window.
+    for(const delay of [0,20,45,95,160]){
+      if(delay)await wait(delay);
+      if(res.destroyed)return;
+      try{
+        const result=await (await current())(req,res,path);
+        if(result!==replacing)return result;
+      }catch(err){
+        if(err.code!=='ENOENT'||res.headersSent)throw err;
+        version=undefined;
+      }
+    }
+    return error(res,409,'Release changed. Restart the preview.');
+  };
 }
 async function snapshot(base,file) {
   const manifest=await readFile(file,'utf8');
@@ -82,7 +99,7 @@ async function snapshot(base,file) {
     if(gz&&compressed.has(key))data=await compressed.get(key);
     else{
       data=await readFile(filename);
-      if(digest(data)!==hash)return error(res,409,'Release changed. Restart the preview.');
+      if(digest(data)!==hash)return replacing;
       if(gz){
         const compact=zip(data);
         compressed.set(key,compact);

@@ -50,6 +50,11 @@ test('Local preview follows a complete new build and refuses unpublished files',
   await publish('Neue Studie');
   assert.equal(await (await get('/demo/',{headers:old})).text(),'Neue Studie');
   assert.equal(await readFile(join(base,'private.txt'),'utf8'),'hidden');
+  await rename(join(base,'SHA256SUMS'),join(base,'sum.previous'));
+  const pending=get('/demo/');
+  await new Promise(resolve=>setTimeout(resolve,30));
+  await publish('Nach dem Wechsel');
+  assert.equal(await (await pending).text(),'Nach dem Wechsel');
   await writeFile(join(base,'demo/index.html'),'partial');
   assert.equal((await get('/demo/',{headers:{'accept-encoding':'identity'}})).status,409);
 });
