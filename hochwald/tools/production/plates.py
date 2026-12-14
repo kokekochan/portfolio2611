@@ -20,7 +20,12 @@ def web(im,name,w,q=87):
     if im.width>w:im=im.resize((w,round(im.height*w/im.width)),Image.Resampling.LANCZOS)
     f=ASSETS/(name+'.webp')
     f.parent.mkdir(exist_ok=True,parents=True)
-    im.save(f,quality=q,method=5)
+    if name=='plans/view-front':
+        # The grille has antialiased ink edges on a single paper tint.
+        # An indexed palette preserves line placement better than lossy chroma.
+        im=im.convert('RGB').quantize(16,dither=Image.Dither.NONE).convert('RGB')
+        im.save(f,lossless=True,method=6)
+    else:im.save(f,quality=q,method=5)
     print(f.name,f.stat().st_size,flush=True)
 
 def figures():
@@ -36,7 +41,7 @@ def figures():
         web(PRODUCT/(pose['id']+'.png'),'units/'+pose['id'],1536,90)
     pen.close()
     for name in ['front','side','top']:
-        web(BOARDS/('b-'+name+'.png'),'plans/view-'+name,1300,91 if name=='front' else 97)
+        web(BOARDS/('b-'+name+'.png'),'plans/view-'+name,1300,97)
 
 def art():
     for name in ['a-hero','a-heat','c-hero']:

@@ -24,11 +24,12 @@ for slug,record in json.loads((SRC/'sources.json').read_text()).items():
     opt=subset.Options()
     opt.name_IDs=['*']
     opt.name_languages=['*']
-    opt.layout_features=['*']
+    opt.layout_features=['calt','ccmp','kern','liga','locl','tnum','pnum','mark','mkmk','case']
     opt.hinting=False
     s=subset.Subsetter(options=opt)
-    s.populate(unicodes=[*range(0x20,0x180),*range(0x300,0x370),*range(0x2000,0x20d0),
-                        *range(0x2150,0x2300),0x1e9e,0x2122])
+    s.populate(unicodes=[*range(0x20,0x100),*range(0x300,0x370),*range(0x2000,0x20d0),
+                        *range(0x2190,0x219a),0x2212,0x201e,0x1e9e,0x2122,0x2264,0x2265,
+                        0x0152,0x0153,0x0178,0x0160,0x0161,0x017d,0x017e])
     s.subset(font)
     instantiateVariableFont(font,axes,inplace=True)
     style='Italic' if slug.endswith('italic') else 'Regular'
