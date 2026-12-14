@@ -43,9 +43,9 @@ function photo(c,name,alt='',cls='') {
 }
 function thermal(c) {
   return `<div class="hero-photo visible-case">
-    ${photo(c,'a-hero','','key-plate')}
+    <template data-thermal-base>${photo(c,'a-hero','','key-plate')}</template>
     <div class="grade"></div>
-    <div class="aperture" aria-hidden="true">${photo(c,'a-heat','','ir')}
+    <div class="aperture" aria-hidden="true"><template data-thermal-overlay>${photo(c,'a-heat','','ir')}</template>
       <svg viewBox="-240 -240 480 480" fill="none" stroke="currentColor" stroke-width="1.5" class="dial">
       <circle r="221" stroke-width="2"/></svg></div>
     <div class="lens-target"></div>

@@ -55,7 +55,15 @@ function lens(data) {
     one('strong',tag).textContent=temp(low?cold:hot);
   }
   const draw=delayFrame(paint);
+  function prepareThermal(){
+    for(const plate of hero.querySelectorAll('template[data-thermal-base], template[data-thermal-overlay]')){
+      plate.replaceWith(plate.content.cloneNode(true));
+    }
+  }
+  button.addEventListener('pointerenter',prepareThermal,{once:true});
+  button.addEventListener('focus',prepareThermal,{once:true});
   function setMode(enabled){
+    if(enabled)prepareThermal();
     [x,y]=view.focus;
     mode=enabled ? (media.matches?'whole':'lens') : 'off';
     hero.classList.toggle('whole',mode==='whole');

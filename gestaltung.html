@@ -427,7 +427,7 @@
       </div>
       <div class="paint-head" style="--focus:50% 36%;--focus-sm:50% 38%">
         <div class="lead-veil">
-          <img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 960w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1920w" sizes="100vw" alt="" width="1920" height="1192" fetchpriority="high" decoding="async">
+          <picture style="display:block;height:100%"><source type="image/webp" srcset="assets/ausstellung/menzel-eisenwalzwerk-800w.webp 960w, assets/ausstellung/menzel-eisenwalzwerk-1600w.webp 1920w" sizes="100vw"><img src="assets/menzel-eisenwalzwerk-1875-1600.jpg" srcset="assets/menzel-eisenwalzwerk-1875-800.jpg 960w, assets/menzel-eisenwalzwerk-1875-1600.jpg 1920w" sizes="100vw" alt="" width="1920" height="1192" fetchpriority="high" decoding="async"></picture>
         </div>
         <p class="lead-credit"><a href="https://commons.wikimedia.org/wiki/File:Adolph_Menzel_-_Eisenwalzwerk_-_Google_Art_Project.jpg" target="_blank" rel="noopener">Adolph Menzel, Das Eisenwalzwerk, 1875 · gemeinfrei · <span>Wikimedia Commons ↗</span></a></p>
       </div>
@@ -603,7 +603,7 @@ sew  (70,40)   end
 
           <div class="ax-lesson" aria-label="Interaktive Wortkarten">
             <div class="ax-panda">
-              <img src="assets/ausstellung/dazibao-bao-800w.avif" width="800" height="400" loading="lazy" decoding="async" alt="Bao, das Pandamädchen mit der grünen Mütze, liest in einem roten Buch.">
+              <img src="assets/ausstellung/dazibao-bao-school-800w.webp" width="800" height="400" loading="lazy" decoding="async" alt="Bao in Schuluniform grüßt und liest in einem roten Buch.">
             </div>
             <div class="ax-flashcard">
               <div aria-live="polite" aria-atomic="true">
@@ -1430,18 +1430,18 @@ sew  (70,40)   end
               if (!res.ok) throw new Error('Film nicht verfügbar');
               return res.blob();
             }).then(function (file) {
-              // Avoid a second, cancellable range request when scrolling past the header.
-              var reader = new FileReader();
-              reader.onload = function () {
-                video = document.createElement('video');
-                video.muted = video.loop = video.playsInline = true;
-                video.poster = img.src;
-                video.setAttribute('aria-hidden', 'true');
-                video.src = reader.result;
-                img.after(video);
-                syncLoop();
-              };
-              reader.readAsDataURL(file);
+              // Use the fetched bytes directly rather than copying the whole film into base64.
+              var objectURL = URL.createObjectURL(file);
+              video = document.createElement('video');
+              video.muted = video.loop = video.playsInline = true;
+              video.poster = img.currentSrc || img.src;
+              video.setAttribute('aria-hidden', 'true');
+              video.src = objectURL;
+              window.addEventListener('pagehide', function (event) {
+                if (!event.persisted) URL.revokeObjectURL(objectURL);
+              });
+              img.after(video);
+              syncLoop();
             }).catch(function () { swapCollage(head, colUrl); });
           }
         }
