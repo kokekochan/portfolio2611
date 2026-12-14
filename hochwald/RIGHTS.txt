@@ -1,0 +1,45 @@
+HOCHWALD  /  Wärmebild · Prüfstand · Atelier
+© 2026 Juno Henseler (Karaya). Alle Rechte vorbehalten.
+Kontakt: juno_henseler@outlook.com
+
+Nur zur Ansicht und zur Beurteilung der Arbeitsprobe. Die Vorführung, die
+Übermittlung einer Ansicht und der Zugang zu Dateien übertragen keine
+Nutzungsrechte an den geschützten eigenen Beiträgen. Dazu gehören, soweit
+geschützt, Gestaltung, Texte, Auswahl und Anordnung der Inhalte, Grafiken,
+3D-Darstellungen, Animationen und Programmcode.
+
+Für eine Übernahme in eigene oder fremde Projekte, eine Bearbeitung, eine
+Weitergabe, eine Veröffentlichung oder eine kommerzielle Nutzung dieser
+Beiträge ist die vorherige schriftliche Zustimmung der Rechteinhaberin
+erforderlich. Gesetzlich erlaubte Nutzungen und bereits eingeräumte Rechte
+bleiben unberührt.
+
+Diese Erklärung erfasst keine bloßen Ideen, technischen Tatsachen,
+physikalischen Zusammenhänge oder gemeinfreien Inhalte. Sie begründet
+keinen Schutz für rein maschinell erzeugte Bestandteile. Für Materialien
+Dritter gelten deren jeweilige Rechte und Lizenzen. Insbesondere gelten
+die freien Lizenzen für Software und Schriften sowie CC0 für das verwendete
+Studiolicht. Nachweise stehen in quellen.html und assets/licenses/.
+
+Unabhängige Konzeptstudie. Keine Verbindung zu Vaillant. Vaillant und
+aroTHERM sind Marken ihrer jeweiligen Inhaber.
+
+---
+
+© 2026 Juno Henseler (Karaya). All rights reserved.
+
+For review of this work sample only. Showing the work, providing a preview,
+or granting access to files does not license the author's protected
+contributions. These include the design, writing, selection and arrangement,
+graphics, 3D artwork, animation and code to the extent protected by law.
+
+Incorporation into another project, adaptation, redistribution, publication
+and commercial use of those contributions require the rights holder's prior
+written permission. Statutory exceptions and existing permissions remain
+unaffected. This notice does not claim rights over ideas, technical facts,
+physical principles, public-domain works or purely machine-generated material.
+
+Third-party rights and licenses remain in effect, including the open software
+and font licenses and the CC0 studio lighting. See quellen.html and
+assets/licenses/. This independent study has no affiliation with Vaillant.
+All trademarks belong to their respective owners.

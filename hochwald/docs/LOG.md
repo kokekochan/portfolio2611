@@ -49,3 +49,5 @@
 - Juno approved Wärmebild with the drawing mode, a reusable heat-pump process and several working demo sites. The release will keep that combination at the original address. Prüfstand and Atelier will also be complete visits. All three will use one factual record. The demo chooser is separate from the installer pages.
 - Juno authorized a push of v4 and one draft PR into the presentation branch after verification. No merge or deployment.
 - Staged ten orthographic disassembly views with camera poses and projected anchor locations. Checked the first seven Cycles frames, including visibility of the removed left panel.
+
+- GitHub reports PUBLIC for the portfolio. Confirmed the repository already carries Juno's all-rights-reserved notice. After the new request for protection, held all public writes pending an informed choice. Added a bilingual notice preserving applicable exceptions and third-party rights.
