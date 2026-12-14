@@ -1,6 +1,6 @@
 // Static site generator. CI runs plain Node 20 without package installation.
 import { cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
-import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { basename, dirname, extname, join, relative, resolve, sep } from 'node:path';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
@@ -50,7 +50,7 @@ function check(code,name) {
 
 async function source(dest,file) {
   const body=await text(join(root,file));
-  const name=file.split('/').pop();
+  const name=basename(file);
   check(body,file);
   const marker='sourceMappingURL='+name+'.map';
   const js=name.endsWith('.js');

@@ -1,6 +1,7 @@
 // Portable review copies use ordinary local images, inlined data and classic scripts.
 // No ES module, fetch, server, GPU, source map or model file is needed to open one.
 import { readFile,mkdir,writeFile,copyFile,access } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import { join,resolve,dirname,relative,sep } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { root,safeKey } from '../site/project.mjs';
@@ -8,7 +9,9 @@ import { build,walk } from './build.mjs';
 import { digest } from './serve.mjs';
 const utf=path=>readFile(path,'utf8');
 const read=path=>utf(join(root,path));
-const cache=join(root,'_work/portable');
+// An extracted owner kit has four prebuilt files. No private projects belong in it.
+const kit=join(root,'kit-offline');
+const cache=existsSync(join(kit,'key'))?kit:join(root,'_work/portable');
 const entries=['visit','demo','navigation'];
 const esbuild=join(root,'_work/env/node_modules/esbuild/lib/main.js');
 const notice='/*! © 2026 Juno Henseler · Nur zur Ansicht. Siehe RIGHTS.txt. */\n';

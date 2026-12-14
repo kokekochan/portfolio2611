@@ -2,5 +2,6 @@ dist/
 node_modules/
 _quellen/
 _work/
+kit-offline/
 __pycache__/
 docs/reference/private/

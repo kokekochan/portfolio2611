@@ -1,0 +1,29 @@
+HOCHWALD  /  Juno Henseler  /  Werkstatt
+
+Diesen Ordner behalten. Nur die Präsentation zeigen.
+Die Werkstatt enthält die bearbeitbaren Dateien und die 3D-Modelle.
+
+Voraussetzung für die Werkstatt und die bewegliche 3D-Ansicht
+Node.js 20 oder neuer. Keine weiteren Pakete nötig.
+
+Die fertigen Websites zeigen
+Windows    START-DEMO.cmd ausführen.
+Terminal   In diesem Ordner npm run demo eingeben.
+Browser    http://127.0.0.1:4173/demo/
+
+Eine neue Studie erstellen
+Windows    START-STUDIO.cmd ausführen.
+Terminal   In diesem Ordner npm run studio eingeben.
+Browser    http://127.0.0.1:4174/
+
+Im Browser Betrieb, Text, Reihenfolge und fiktive Häuser anpassen.
+Für unterwegs „Offline-Kopie anlegen“ auswählen. Die Datei START.html
+im neu erstellten Ordner lässt sich ohne Server öffnen. Die Einzelansichten
+bleiben verfügbar. Für die bewegliche 3D-Ansicht die Demo starten.
+
+Das Terminal geöffnet lassen. Zum Beenden Strg+C drücken.
+Die Entwürfe liegen nur auf diesem Computer unter _work/projects/.
+Bitte diesen Ordner regelmäßig sichern.
+
+Weitere Hinweise stehen in heatpump/README.md und docs/REVIEW.md.
+Für Rückfragen nach der Präsentation das markierte Video verwenden.
