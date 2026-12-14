@@ -67,7 +67,7 @@
 .ax-page .pb-toolbar [data-tab-accent="yy"] { --tab-dot: #5eea8c; }
 .ax-page .pb-toolbar [aria-current][data-tab-accent="prussian"]::before { outline: 1px solid var(--text); }
 .ax-page .pb-toolbar :focus-visible { outline: 2px solid currentColor; outline-offset: -5px; }
-.ax-page .ax-lower, .ax-plan[data-accent="yy"] [data-log-now] { text-transform: none; }
+.ax-page .ax-lower { text-transform: none; }
 .ax-page .ax-skip {
   position: fixed;
   z-index: 90;
