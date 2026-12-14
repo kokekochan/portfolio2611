@@ -38,11 +38,12 @@ def entry(key,theme):
         alt=html.escape(words['alt'][tag])
         desc=f'<ol>{lines}</ol>' if tag=='type' else f'<p>{alt}</p>'
         img=f'{key}-{tag}.jpg'
+        sheet=f'<a href="{key}-board.jpg">Alle vier Bilder auf einer Tafel</a>' if tag=='hero' else ''
         content+=f"""
           <figure id="{key}-{tag}" data-name="{label}">
             <a href="{img}" aria-label="{label} für {name} vergrößern"><img src="{img}" width="1920" height="1080" loading="lazy" alt="{alt}"></a>
             <figcaption><b>0{i+1} &nbsp; / &nbsp; {name}</b><h3>{title}</h3>
-              {desc}<a href="{img}">Bild öffnen · 1.920 × 1.080</a></figcaption>
+              {desc}<a href="{img}">Bild öffnen · 1.920 × 1.080</a>{sheet}</figcaption>
           </figure>"""
     film=f'{key}-motion.mp4'
     content+=f"""
@@ -189,14 +190,14 @@ def bundle():
             s=(DEST/name).read_text().replace('../../tools/directions/fonts/','schrift/').replace('../../assets/brand/','zeichen/')
             z.writestr(prefix+name,s)
         z.write(BASE/'assets/brand/hochwald-mark.svg',prefix+'zeichen/hochwald-mark.svg')
-        for name in ['onest.woff2','onest-OFL.txt']:
+        for name in ['onest.woff2','sources.json',*[p.name for p in sorted((HERE/'fonts').glob('*-OFL.txt'))]]:
             z.write(HERE/'fonts'/name,prefix+'schrift/'+name)
         media=[k+'-'+tag+'.jpg' for k in STYLES for tag in [*LABELS,'board']]
         for name in [PDF,'vergleich.jpg',*media,*[k+'-motion.mp4' for k in STYLES]]:
             z.write(DEST/name,prefix+name,compress_type=zipfile.ZIP_STORED)
     with zipfile.ZipFile(archive) as z:
         assert z.testzip() is None
-        assert len(z.infolist())==26
+        assert len(z.infolist())==31
         z.extractall(ART/'offline')
     print(archive.name,archive.stat().st_size,'bytes',flush=True)
 
