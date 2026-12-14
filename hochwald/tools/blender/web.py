@@ -228,7 +228,8 @@ def primitive(g,batches,field,kind):
 
 def encode(parts,baked):
     names=['albedo','orm','powder','fins','circuit']
-    data={'asset':{'version':'2.0','generator':'Hochwald · bpy 5.3.1'},'scene':0,
+    data={'asset':{'version':'2.0','generator':'Hochwald · bpy 5.3.1',
+                   'copyright':'© 2026 Juno Henseler (Karaya). All rights reserved for protected contributions. See RIGHTS.txt.'},'scene':0,
           'scenes':[{'nodes':[]}],'buffers':[], 'nodes':[], 'meshes':[], 'accessors':[],
           'bufferViews':[],'materials':[],'textures':[{'source':i} for i in range(len(names))],
           'images':[{'uri':k+'.png','name':k} for k in names]}

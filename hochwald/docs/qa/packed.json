@@ -1,9 +1,9 @@
 [
   {
     "file": "unit-lod0.glb",
-    "bytes": 1756664,
+    "bytes": 1756776,
     "assemblyBytes": 23953,
-    "sha256": "e25a8732d5ad4e31156f35a65bc24da64df38d9dbca185c619335f09d545f079",
+    "sha256": "0aa86898b91bc3609afd81a580359e22235468a7f35bcb94e206556d2b23b649",
     "textures": {
       "albedo": {
         "codec": "ETC1S",
@@ -39,9 +39,9 @@
   },
   {
     "file": "unit-lod1.glb",
-    "bytes": 738368,
+    "bytes": 738480,
     "assemblyBytes": 23953,
-    "sha256": "1c083e3995759cb40675ede8b670bfe55e10e66894a58ef1fd4df3d3961ae250",
+    "sha256": "1d5cbc6ae343595ef4c5a869bae3a5637902f0a395000d86b1bd53891ae3aa50",
     "textures": {
       "albedo": {
         "codec": "ETC1S",

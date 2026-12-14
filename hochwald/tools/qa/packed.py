@@ -17,6 +17,7 @@ for lod,level in enumerate(('desktop','mobile')):
         assert kind==b'BIN\x00'
         offset=f.tell()
         assert offset+nbin==size
+        assert '© 2026 Juno Henseler' in contents['asset']['copyright']
         assert set(contents['extensionsUsed'])=={'KHR_texture_basisu','KHR_mesh_quantization','EXT_mesh_gpu_instancing','EXT_meshopt_compression'}
         textures={}
         for image in contents['images']:

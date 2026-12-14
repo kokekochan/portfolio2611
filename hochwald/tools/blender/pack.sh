@@ -21,3 +21,5 @@ gltf-transform meshopt "$dir/surfaces.glb" "$dir/unit.glb" --quantize-position 1
 gltf-transform validate "$dir/weld.glb" > "$dir/validation.txt"
 gltf-transform inspect "$dir/unit.glb" --format csv > "$dir/inspect.txt"
 cp "$dir/unit.glb" "assets/models/unit-lod$id.glb"
+
+node tools/production/mark.mjs models
