@@ -13,6 +13,11 @@
     "sha256": "58bc949cb5581ef241c7f885ff97ccf66c24a78f3bb3468074f335d2f62100c2",
     "maxTimestampErrorSeconds": 3.33e-07,
     "fastStart": true,
+    "ssimToUncompressedYUV420": {
+      "mean": 0.998063,
+      "minimum": 0.99598,
+      "minimumFrame": 280
+    },
     "decodedFrames": 600,
     "transitions": 599,
     "crossfadesSeconds": [
@@ -53,14 +58,19 @@
     "avg_frame_rate": "60/1",
     "duration": "10.000000",
     "nb_frames": "600",
-    "bytes": 7416411,
-    "sha256": "1af3a5a62af424e96b4b1f3a80db7a70e537e703e862c187108885b4264b5d87",
+    "bytes": 4552574,
+    "sha256": "3bcd965edce0346ae21ab99db3d58c216a16d4b3aaae8134bf5b44477265965d",
     "maxTimestampErrorSeconds": 3.33e-07,
     "fastStart": true,
+    "ssimToUncompressedYUV420": {
+      "mean": 0.99797,
+      "minimum": 0.997207,
+      "minimumFrame": 369
+    },
     "decodedFrames": 600,
     "transitions": 599,
     "crossfadesSeconds": [],
-    "maxMeanLumaDeltaOutsideFades": 4.997,
+    "maxMeanLumaDeltaOutsideFades": 5.005,
     "peakFrames": [
       61,
       62,
@@ -69,10 +79,10 @@
       58,
       59
     ],
-    "minLumaStdDev": 44.064,
-    "minLumaStdDevOutsideFades": 44.064,
+    "minLumaStdDev": 43.996,
+    "minLumaStdDevOutsideFades": 43.996,
     "abruptFrames": [],
-    "labelMeanAbsoluteDeltaMax": 0.817,
+    "labelMeanAbsoluteDeltaMax": 1.324,
     "consecutiveFramesReviewedAround": [
       45,
       165,
@@ -174,10 +184,15 @@
     "avg_frame_rate": "60/1",
     "duration": "10.000000",
     "nb_frames": "600",
-    "bytes": 7985202,
-    "sha256": "dd2ff5deae6d75988c62adc07457b56baef7f304acdb5e0a4107b325b4019a68",
+    "bytes": 4961213,
+    "sha256": "6616b7bbbfb16ab99033f8168ebe41614a39364035f0bde3539403cffd93cf9e",
     "maxTimestampErrorSeconds": 3.33e-07,
     "fastStart": true,
+    "ssimToUncompressedYUV420": {
+      "mean": 0.995436,
+      "minimum": 0.991853,
+      "minimumFrame": 235
+    },
     "decodedFrames": 600,
     "transitions": 599,
     "crossfadesSeconds": [
@@ -190,17 +205,17 @@
         6.93
       ]
     ],
-    "maxMeanLumaDeltaOutsideFades": 0.96,
+    "maxMeanLumaDeltaOutsideFades": 0.747,
     "peakFrames": [
-      356,
-      331,
-      330,
-      332,
+      476,
       333,
-      334
+      331,
+      332,
+      330,
+      329
     ],
-    "minLumaStdDev": 42.079,
-    "minLumaStdDevOutsideFades": 49.875,
+    "minLumaStdDev": 42.08,
+    "minLumaStdDevOutsideFades": 49.822,
     "abruptFrames": [],
     "labelMeanAbsoluteDeltaMax": null,
     "consecutiveFramesReviewedAround": [

@@ -2,11 +2,12 @@
 import hashlib
 import json
 import subprocess
+import re
 import sys
 import cv2
 import numpy as np
 from proof import BASE, ART, DEST
-from filming import FPS, LENGTH
+from filming import FPS, LENGTH, MASTERS, YUV
 
 # First and last timestamps of planned fades, inclusive of their bordering frames.
 CUTS={'A':[(4.54,5.16)],'B':[],'C':[(3.80,4.),(6.71,6.93)]}
@@ -35,6 +36,7 @@ def metadata(path):
     error=float(np.max(np.abs(timestamps-np.arange(LENGTH)/FPS)))
     assert error<1e-6
     content=path.read_bytes()
+    assert len(content)<=5_000_000
     assert 0<content.find(b'moov')<content.find(b'mdat')
     return dict(**stream,bytes=len(content),sha256=hashlib.sha256(content).hexdigest(),
         maxTimestampErrorSeconds=round(error,9),fastStart=True)
@@ -56,11 +58,25 @@ def sheet(frames,cols,w,h,file):
     cv2.imwrite(str(file),out,[cv2.IMWRITE_JPEG_QUALITY,94])
 
 
+def compare(key,folder):
+    """Compare every decoded H.264 frame with its uncompressed YUV 4:2:0 reference."""
+    log=folder/'ssim.log'
+    transform=f'[0:v]{YUV}[ref];[1:v][ref]ssim=stats_file=ssim.log'
+    subprocess.run(['ffmpeg','-hide_banner','-v','error','-xerror','-threads','2','-framerate',str(FPS),
+        '-i',str(MASTERS/key/'%04d.png'),'-threads','2','-i',str(DEST/(key+'-motion.mp4')),
+        '-filter_complex',transform,'-an','-f','null','-'],cwd=folder,check=True)
+    values=np.array([float(v) for v in re.findall(r'All:([0-9.]+)',log.read_text())])
+    assert len(values)==LENGTH
+    return dict(mean=round(float(values.mean()),6),minimum=round(float(values.min()),6),
+                minimumFrame=int(np.argmin(values)))
+
+
 def review(key):
     path=DEST/(key+'-motion.mp4')
     report=metadata(path)
     folder=ART/'decoded'/key
     folder.mkdir(exist_ok=True,parents=True)
+    report['ssimToUncompressedYUV420']=compare(key,folder)
     stream=cv2.VideoCapture(str(path))
     assert stream.isOpened()
     previous=None

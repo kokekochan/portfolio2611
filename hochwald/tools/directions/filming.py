@@ -10,6 +10,8 @@ from proof import ART, DEST, SIZE, load, check, sync_playwright
 FPS=60
 LENGTH=10*FPS
 MASTERS=ART/'films'
+YUV='scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p'
+ENCODING={'A':('medium',15,2),'B':('slow',19,4),'C':('slow',18,4)}
 cv2.setNumThreads(2)
 
 
@@ -111,14 +113,15 @@ def expose_a(frames=None):
 
 
 def encode(key):
+    preset,quality,key_seconds=ENCODING[key]
     frames=MASTERS/key
     assert len(list(frames.glob('????.png')))==LENGTH
     DEST.mkdir(exist_ok=True,parents=True)
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-xerror','-y','-threads','2',
         '-framerate',str(FPS),'-i',str(frames/'%04d.png'),'-an',
-        '-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
-        '-c:v','libx264','-preset','medium','-crf','15','-profile:v','high','-level:v','4.2',
-        '-threads','4','-g',str(2*FPS),'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
+        '-vf',YUV,
+        '-c:v','libx264','-preset',preset,'-crf',str(quality),'-profile:v','high','-level:v','4.2',
+        '-threads','4','-g',str(key_seconds*FPS),'-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709',
         '-movflags','+faststart',str(DEST/(key+'-motion.mp4'))],check=True)
     print(key,'encoded',flush=True)
 
