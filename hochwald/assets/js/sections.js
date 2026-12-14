@@ -4,6 +4,13 @@ const times=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
 const line=(d,cls='',extra='')=>`<path d="${d}" class="${cls}" ${extra}/>`;
 const circle=(x,y,r,cls='')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>`;
 const label=(x,y,text,align='start',cls='')=>`<text x="${x}" y="${y}" text-anchor="${align}" class="${cls}">${text}</text>`;
+const meter=key=>`<tspan data-thermometer="${key}"></tspan>`;
+const readout={
+  air:r=>temp(r.air,0),leaving:r=>temp(r.air-r.balance.air.dropK),
+  flow:r=>temp(r.flow,0),water:r=>temp(r.returnC,0),
+  out0:r=>temp(r.states[0].T),out1:r=>temp(r.states[1].T),
+  out2:r=>temp(r.states[2].T),out3:r=>temp(r.states[3].T)
+};
 const arrow=(d,cls='')=>line(d,'signal arrow '+cls,'marker-end="url(#stream)"');
 const water=d=>line(d,'arrow','marker-end="url(#water)"');
 const tick=(el,x,y)=>el.setAttribute('transform','translate('+x+' '+y+')');
@@ -17,7 +24,7 @@ const shared=`<defs>
   <marker id="water" viewBox="0 0 12 10" markerWidth="7" markerHeight="6" refX="10.6" refY="5" orient="auto">
     <path d="M0 0L12 5 0 10 3 5Z" fill="var(--ink)" stroke="none"/></marker>
 </defs>`;
-function evaporation(row) {
+function evaporation() {
   const box=`<clipPath id="window"><path d="M73 229H573V318H73Z"/></clipPath>`;
   const fins=times(15,i=>{
     const x=i*31+100;
@@ -26,8 +33,8 @@ function evaporation(row) {
   const jets=times(5,i=>arrow(`M${151+i*84} 87v106`)+water(`M${151+i*84} 350v111`));
   const bubbles=times(49,i=>circle(0,0,2+(i*11)%6,'vapor'));
   const graphic=`${box}
-    ${label(320,48,'Luft · '+temp(row.air,0),'middle','hot')}
-    ${label(320,508,'Luft · '+temp(row.air-row.balance.air.dropK),'middle')}
+    ${label(320,48,'Luft · '+meter('air'),'middle','hot')}
+    ${label(320,508,'Luft · '+meter('leaving'),'middle')}
     ${fins}${jets}
     ${line('M47 229H599V211H47ZM47 318H599V336H47Z','hatch')}
     ${line('M74 229H572V318H74Z','wash')}
@@ -65,7 +72,7 @@ export function rolling(angle) {
   return {x,y,tx,ty,tip,pocket};
 }
 
-function compression(row) {
+function compression() {
   const g=`
     <g transform="translate(320 290)">
       ${circle(0,0,203,'hatch')}${circle(0,0,161,'paper')}
@@ -91,9 +98,9 @@ function compression(row) {
       ${arrow('M73 26A78 78 0 0 1 -42 65')}
       ${circle(0,0,5,'roller-contact dot')}
     </g>
-    ${label(12,65,'Auslass','start','hot')}${label(12,95,temp(row.states[1].T))}
+    ${label(12,65,'Auslass','start','hot')}${label(12,95,meter('out1'))}
     ${line('M14 109h123l90 -34','signal light')}
-    ${label(626,65,'Einlass','end','hot')}${label(626,95,temp(row.states[0].T),'end')}
+    ${label(626,65,'Einlass','end','hot')}${label(626,95,meter('out0'),'end')}
     ${line('M623 109h-84l-91 -19','signal light')}
     ${label(321,26,'Trennschieber','middle') }${line('M320 35v28','fine')}
     ${label(11,491,'Exzenter')}${line('M12 506H161L305 301','fine','data-cam-line=""')}
@@ -114,7 +121,7 @@ function compression(row) {
   }];
 }
 
-function condensation(row) {
+function condensation() {
   const stack=times(9,i=>{
     const x=129+48*i;
     const refrigerant=i%2===0;
@@ -126,10 +133,10 @@ function condensation(row) {
       ${line(port,(refrigerant?'signal ':'')+'stream','data-dir="'+(refrigerant?1:-1)+'"')}</g>`;
   });
   const g=`
-    ${label(20,36,'Dampf','start','hot')}${label(20,68,temp(row.states[1].T))}
-    ${label(622,36,'Vorlauf','end')}${label(622,68,temp(row.flow,0),'end')}
-    ${label(20,499,'Flüssigkeit','start','hot')}${label(20,531,temp(row.states[2].T))}
-    ${label(622,499,'Rücklauf','end')}${label(622,531,temp(row.returnC,0),'end')}
+    ${label(20,36,'Dampf','start','hot')}${label(20,68,meter('out1'))}
+    ${label(622,36,'Vorlauf','end')}${label(622,68,meter('flow'),'end')}
+    ${label(20,499,'Flüssigkeit','start','hot')}${label(20,531,meter('out2'))}
+    ${label(622,499,'Rücklauf','end')}${label(622,531,meter('water'),'end')}
     ${line('M76 104H97V437H76ZM546 104H567V437H546Z','hatch')}
     ${stack}
     ${line('M128 112V88H514V112M128 430V451H514V430','signal')}
@@ -150,7 +157,7 @@ function condensation(row) {
   }];
 }
 
-function expansion(row) {
+function expansion() {
   const winding=times(6,i=>line(`M214 ${83+i*13}h71v8h-71ZM355 ${83+i*13}h71v8h-71Z`,'hatch'));
   const g=`
     ${label(320,31,'Schrittmotor','middle')}
@@ -168,8 +175,8 @@ function expansion(row) {
     ${line('M320 37V427','axis')}
     ${arrow('M21 239H219')}${arrow('M412 346H610')}
     ${label(11,87,'Nadel')}${line('M13 102H106L310 192','fine')}
-    ${label(16,445,'Flüssigkeit','start','hot')}${label(16,481,temp(row.states[2].T))}
-    ${label(623,445,'Gemisch','end','hot')}${label(623,481,temp(row.states[3].T),'end')}
+    ${label(16,445,'Flüssigkeit','start','hot')}${label(16,481,meter('out2'))}
+    ${label(623,445,'Gemisch','end','hot')}${label(623,481,meter('out3'),'end')}
     ${times(22,()=>circle(0,0,5,'flash vapor'))}
   `;
   return [g,root=>{
@@ -196,14 +203,23 @@ export function diagrams(root) {
     const w=entry.contentRect.width;
     if(w>0)root.style.setProperty('--sketch-label',Math.min(27,Math.max(22,11.3*640/w))+'px');
   }).observe(root);
-  let prev,row,animate;
+  let prev,row,animate,readings;
   return (current,station,t,s,travel)=>{
-    if(station!==prev||current!==row){
-      prev=station;row=current;
-      const [contents,connect]=[evaporation,compression,condensation,expansion][station-1](row);
+    if(station!==prev){
+      prev=station;row=undefined;
+      const [contents,connect]=[evaporation,compression,condensation,expansion][station-1]();
       root.innerHTML=`<svg viewBox="0 0 640 540" aria-hidden="true">${shared}${contents}</svg>`;
       root.setAttribute('aria-label',captions[station-1]+' Schematische Darstellung.');
       animate=connect(root);
+      readings=all('[data-thermometer]',root);
+    }
+    // Keep the mechanism mounted when just the temperatures change.
+    if(current!==row){
+      row=current;
+      for(const field of readings){
+        const text=readout[field.dataset.thermometer](row);
+        if(field.textContent!==text)field.textContent=text;
+      }
     }
     animate(t,s,travel);
   };

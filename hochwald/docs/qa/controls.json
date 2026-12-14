@@ -1,0 +1,90 @@
+{
+ "chromium": "156.0.8078.79",
+ "method": "Compare all 108 combinations at every station in the production page with reduced motion. In a separate normal-motion visit repeat 18 trusted supply control clicks at 390 \u00d7 844. CPU slowed four times. Event Timing with a 16 ms floor. This is a local sample.",
+ "results": [
+  {
+   "edition": "A",
+   "visits": 432,
+   "labels": 1080,
+   "clicks": 18,
+   "observedMs": [
+    40,
+    48,
+    24,
+    32,
+    32,
+    32,
+    32,
+    32,
+    40,
+    32,
+    24,
+    24,
+    24,
+    40,
+    32,
+    240,
+    32,
+    32
+   ],
+   "medianObservedMs": 32.0,
+   "maximumObservedMs": 240
+  },
+  {
+   "edition": "B",
+   "visits": 432,
+   "labels": 1080,
+   "clicks": 18,
+   "observedMs": [
+    40,
+    48,
+    40,
+    40,
+    24,
+    32,
+    24,
+    32,
+    24,
+    32,
+    32,
+    32,
+    24,
+    24,
+    32,
+    32,
+    24,
+    40
+   ],
+   "medianObservedMs": 32.0,
+   "maximumObservedMs": 48
+  },
+  {
+   "edition": "C",
+   "visits": 432,
+   "labels": 1080,
+   "clicks": 18,
+   "observedMs": [
+    40,
+    40,
+    24,
+    32,
+    24,
+    32,
+    24,
+    24,
+    24,
+    24,
+    24,
+    32,
+    32,
+    24,
+    24,
+    32,
+    24,
+    24
+   ],
+   "medianObservedMs": 24.0,
+   "maximumObservedMs": 40
+  }
+ ]
+}
