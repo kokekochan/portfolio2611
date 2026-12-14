@@ -1,0 +1,53 @@
+{
+  "A": {
+    "idea": "Die Temperatur führt durch das Gerät.",
+    "lines": [
+      "Die Linse zeigt, wo das Kältemittel Wärme aufnimmt.",
+      "Am Kompressor lässt sich der Temperaturanstieg ablesen.",
+      "Je wärmer das Kältemittel, desto heller der Farbton.",
+      "Die Zahlen bleiben auch ohne Farbe verständlich.",
+      "Auf dem Smartphone schaltet das ganze Bild um."
+    ],
+    "alt": {
+      "hero": "Auf dunklem Grün steht das Außengerät. Eine runde Linse zeigt den Kompressor in Falschfarben. Die Heißgastemperatur beträgt im Modell 59,2 °C.",
+      "spread": "Das Gehäuse ist geöffnet. Linien kennzeichnen Verkleidungsdeckel, Luftaustrittsgitter, Ventilator, Baugruppe INVERTER und Kompressor.",
+      "cycle": "Links stehen Temperatur, Druck und Enthalpie am Kompressorausgang. Rechts zeigt ein Punkt dieselbe Stelle im log p-h-Diagramm.",
+      "type": "Bricolage Grotesque, Onest und Source Code Pro. Eine Skala von Violett bis Hellgelb zeigt die Temperatur von 0 bis 60 °C."
+    },
+    "film": "Die Linse öffnet sich über den Rohren des Verdampfers bei 0 °C und wandert zum Heißgas. In der Nahansicht steigt die Temperatur beim Verdichten von 5,0 auf 59,2 °C. Der Punkt im Diagramm folgt dem Modell."
+  },
+  "B": {
+    "idea": "Die Zeichnung erklärt den Aufbau.",
+    "lines": [
+      "Vorderansicht und Seitenansicht machen die Maße greifbar.",
+      "Strichstärken trennen Konturen von Maßlinien.",
+      "Rot markiert, welches Teil sich gerade löst.",
+      "Der Schnitt zeigt, wie der Rollkolben das Gas verdichtet.",
+      "Auf kleinen Bildschirmen brauchen die Details mehr Platz."
+    ],
+    "alt": {
+      "hero": "Bemaßte Vorderansicht und rechte Seite des Geräts auf hellem Zeichenpapier. Das Gehäuse ist 1.100 mm breit, 965 mm hoch und 450 mm tief.",
+      "spread": "Die Explosionszeichnung zeigt sechs nummerierte Baugruppen. Der Ventilator ist in der Zeichnung und in der Liste rot markiert.",
+      "cycle": "Querschnitt eines Rollkolbenkompressors mit Schieber, Exzenter, Einlass und Auslass. Daneben stehen Diagramm und Modellwerte.",
+      "type": "IBM Plex Sans und Source Code Pro mit vier Linienarten, Schraffur und einer roten Signalfarbe."
+    },
+    "film": "In der Zeichnung drehen sich die Schrauben heraus. Nacheinander lösen sich Deckel, rechte Seite, Front, Gitter und linke Seite. Beim Gitter sind zuerst fünf, dann drei Schrauben zu sehen. Zum Schluss rückt der Ventilator nach vorn."
+  },
+  "C": {
+    "idea": "Das Material steht im Mittelpunkt.",
+    "lines": [
+      "Streiflicht macht die Kanten der Verkleidung sichtbar.",
+      "Die Nahaufnahme zeigt, wie das Gitter aufgebaut ist.",
+      "Am Kupferrohr lässt sich der Weg des Heißgases verfolgen.",
+      "Große Kursivschrift führt von Kapitel zu Kapitel.",
+      "Zwei Zahlen zeigen, wie stark sich das Gas erwärmt."
+    ],
+    "alt": {
+      "hero": "Warmes Tageslicht trifft auf das dunkle Außengerät auf einem Steinsockel. Links steht in großer Serifenschrift „Wärme aus Luft.“",
+      "spread": "Neben der geöffneten Wärmepumpe ist ein Detail des Luftaustrittsgitters zu sehen. Acht Schrauben halten das Gitter.",
+      "cycle": "Eine feine Linie markiert das Heißgasrohr über dem Kompressor. Die Einlasstemperatur beträgt im Modell 5,0 °C, die Auslasstemperatur 59,2 °C.",
+      "type": "Source Serif 4 in aufrechter und kursiver Schrift mit Onest. Helle Papiertöne und ein kupferbrauner Akzent."
+    },
+    "film": "Ein Lichtstreifen wandert über das Gehäuse und das Luftaustrittsgitter. Die letzte Einstellung zeigt die Kupferrohre am Kompressor und die modellierten Temperaturen am Einlass und am Auslass."
+  }
+}

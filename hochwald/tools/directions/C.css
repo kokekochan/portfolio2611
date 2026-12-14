@@ -1,0 +1,53 @@
+.C{display:block;font-weight:410}
+.C #head{left:98px;right:99px;top:36px;font-size:19px;font-weight:450}
+.C .id{gap:13px}
+.C .id>svg{width:53px;height:53px}
+.C .id b{font:500 35px/.98 BookFace;letter-spacing:-.043em;font-variation-settings:"opsz" 60}
+.C .id small{font-size:14px;letter-spacing:.078em;margin-top:3px}
+.C .call{border:0;border-bottom:1px solid currentColor;border-radius:0;padding:7px 0 9px;gap:22px}
+.C nav{gap:46px}
+.C .chosen::after{content:'';position:absolute;bottom:-7px;left:0;right:0;height:1px;background:var(--ink)}
+.C .veil{background:linear-gradient(90deg,rgba(244,239,229,.67),rgba(244,239,229,.56) 24%,rgba(244,239,229,.21) 40%,transparent 52%),linear-gradient(180deg,rgba(245,239,229,.52),transparent 19%)}
+.C h1,.C h2,.C i,.C .reading span{font-family:BookFace;font-variation-settings:"opsz" 60;font-weight:390}
+.C h1{font-size:178px;line-height:.96;letter-spacing:-.065em}
+.C h1 i{font-weight:370;letter-spacing:-.069em}
+.C .intro,.C .body-copy{font-size:24px;letter-spacing:-.026em;line-height:1.55}
+.enter .flex{gap:23px;font-size:21px;font-weight:480}
+.enter .flex span{display:grid;place-items:center;width:66px;height:66px;border-radius:50%;border:1.4px solid currentColor}
+.enter svg{width:32px;height:32px}
+.plate,.chapter{font-size:17px;font-weight:460;letter-spacing:0;gap:22px}
+.plate i,.chapter i{font-size:24px;letter-spacing:-.035em;line-height:1.25}
+.plate>span,.chapter>span{display:block;width:52px;height:1px;background:currentColor}
+.C .chapter{font-size:20px;color:var(--hot)}
+.C .chapter i{font-size:34px}
+.C .hair{left:98px;right:98px;top:130px;border-top:1px solid #a29f95}
+.illus{top:118px;bottom:0;left:-100px;width:1440px;background:radial-gradient(closest-side,#e5ddd1 2%,transparent 98%)}
+.C .ring-photo{position:relative;overflow:hidden;height:301px}
+.C .ring-photo img{width:100%}
+.preview-cap{color:var(--quiet);font-size:18px}
+.C .detail-head{font-size:103px;line-height:1.1;letter-spacing:-.065em}
+.C .figure-tag{font:italic 24px/1 BookFace;color:var(--base);display:grid;place-items:center;background:var(--hot);width:43px;height:43px;border-radius:50%}
+.plain-link{font-size:20px;font-weight:510;border-bottom:1.3px solid currentColor;padding-bottom:10px;gap:36px}
+.plates-nav .flex{height:30px;gap:10px}
+.plates-nav span{width:65px;height:1px;background:#a29f95}
+.plates-nav .active{height:3px;background:var(--hot)}
+.close-up{overflow:hidden;left:0;top:157px;bottom:0;width:1040px;background:radial-gradient(ellipse at 86% 40%,#968976 10%,#b4a694 42%,#eee5d9 97%)}
+.macro-tag{font:italic 38px/1.1 BookFace;letter-spacing:-.045em}
+.C .chapter-title{font-size:130px;letter-spacing:-.065em;line-height:1.14}
+.reading>.flex{gap:54px}
+.reading small{font-size:18px;display:block;margin-bottom:12px}
+.C .reading span{font-size:74px;letter-spacing:-.055em;font-weight:400;line-height:1.15}
+.reading .arrow{margin-top:34px;width:48px;height:48px}
+.reading>.flex div:last-child span{color:var(--hot)}
+.explain{color:var(--quiet);font-size:16px;margin-top:19px}
+.reading-level .flex{font-size:19px;gap:28px}
+.reading-level .flex b{font-weight:540}
+.reading-level span{color:var(--quiet)}
+.C .go{left:auto!important;right:100px}
+
+.C .macro-tag{color:var(--base);text-shadow:0 1px 5px #090e0e,0 1px 10px #080708}
+.C.ring{color:var(--base);background:transparent}
+.studio-shadow{background:radial-gradient(ellipse 66% 52% at 8% 94%,#15140ffe,#17120c99 49%,transparent 87%)}
+.C .studio-head{font-size:151px;letter-spacing:-.061em;line-height:1.04}
+.C .macro-tag{isolation:isolate}
+.C .macro-tag::before{content:'';position:absolute;inset:-36px -42px;z-index:-1;background:radial-gradient(closest-side,#0f0d0bb0,#0d0e0e77 52%,transparent)}

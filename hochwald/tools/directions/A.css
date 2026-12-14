@@ -1,0 +1,64 @@
+.A .grade{background:linear-gradient(90deg,rgba(5,19,15,.97) 0%,rgba(5,19,15,.85) 27%,rgba(5,19,15,.60) 38%,transparent 53%),
+ linear-gradient(180deg,rgba(5,19,15,.75),transparent 16%,transparent 74%,rgba(5,19,15,.14) 83%,rgba(5,19,15,.92) 97%,#071612 100%),
+ linear-gradient(270deg,rgba(6,23,17,.32),transparent 19%)}
+.A .chosen:before,.A .code-dot{display:block;width:8px;height:8px;border-radius:50%;background:var(--hot)}
+.A .chosen:before{content:'';position:absolute;left:-16px;top:50%;margin-top:-4px}
+.A .hero-title,.A h2,.temperature,.pin b{font-family:Bricolage;font-weight:550;letter-spacing:-.038em;line-height:.90;font-variation-settings:"opsz" 74,"wdth" 96}
+.A .hero-title{font-size:151px}
+.A .hero-title em,.A h2 em{font-weight:550}
+.A .intro{font-size:26px;letter-spacing:-.027em;line-height:1.415;font-weight:410}
+.scope{border-radius:50%;pointer-events:none;position:absolute}
+.aperture{position:absolute;inset:0;clip-path:circle(50% at center);overflow:hidden;background:radial-gradient(#0b081c,#100a21 85%);isolation:isolate}
+.scope .scale{position:absolute;inset:-17px;width:calc(100% + 34px);height:calc(100% + 34px)}
+.aperture:after{content:'';position:absolute;inset:0;background:radial-gradient(closest-side,transparent 71%,#1a003b26 91%,#eb88ea2a 100%)}
+.pin{white-space:nowrap;line-height:1;text-shadow:0 1px 5px #071612,0 1px 17px #071612}
+.pin.end{transform:translateX(-100%);text-align:right}
+.pin small{font-weight:480;font-size:20px;letter-spacing:-.025em}
+.pin b{display:block;font-size:48px;line-height:1.1;margin-top:6px;letter-spacing:-.045em}
+.foot{bottom:0;left:82px;right:82px;height:96px;font-size:17px}
+.subdued{color:var(--quiet);font-size:16px}
+.legend{gap:37px}
+.legend .range{gap:14px}
+.legend .spectrum{display:block;width:238px}
+.thermal-switch{gap:12px;font-size:18px}
+.thermal-switch i{width:48px;height:26px;background:var(--hot);position:relative;border-radius:23px}
+.thermal-switch i:after{content:'';width:18px;height:18px;position:absolute;border-radius:20px;background:#102019;right:4px;top:4px;transform:translateX(var(--slide,0px))}
+.pack-glow{background:radial-gradient(ellipse 52% 56% at 62% 48%,#40594e 0%,#213b32 43%,#0b211a 72%,transparent 96%)}
+.cycle-glow{background:radial-gradient(ellipse 23% 60% at 45% 51%,#3b5449 5%,#1c362e 53%,transparent 95%)}
+.badge{color:var(--quiet);text-transform:uppercase;gap:15px;letter-spacing:.045em}
+.A .spread-title{font-size:111px;line-height:.95}
+.A.spread{display:block}
+.A.spread .intro,.A.cycle .intro{font-size:24px;line-height:1.48}
+.A.spread .pin small{font-weight:500;font-size:19px}
+.steps,.process{bottom:39px;left:82px;right:82px;height:78px;justify-content:space-between;font-size:19px}
+.step-action{gap:14px}
+.timeline{width:1200px;gap:7px;justify-content:space-evenly}
+.timeline>div,.process>div{flex:1;padding:20px 0;border-top:2px solid #769389;color:var(--quiet)}
+.timeline span,.process span{margin-right:11px}
+.timeline .current,.process .current{border-color:var(--hot);color:var(--ink)}
+.timeline .current span,.process .current span{color:var(--hot)}
+.process{gap:12px;font-size:23px}
+.process>div{padding-left:12px}
+.process .arrow:first-child{margin-right:30px}
+.process .arrow:last-child{margin-left:30px}
+.A .cycle-title{font-size:102px;line-height:1.04}
+.power .caps{color:var(--quiet);font-size:15px}
+.power .temperature{font-size:148px;line-height:1.15;letter-spacing:-.012em;color:var(--hot);font-variant-numeric:tabular-nums;margin:4px 0 16px -5px}
+.power .deg{font-size:88px;letter-spacing:-.04em}
+.data-row{gap:21px;font-size:21px}
+.data-row i{width:1px;height:17px;background:#779088}
+.data-row b{font-variant-numeric:tabular-nums}
+.science .reading{font-size:20px;margin-right:28px;padding:0 0 11px;color:var(--quiet)}
+.science .reading.current{color:var(--ink);border-bottom:2px solid var(--hot)}
+.science .mono{margin-left:auto;color:var(--quiet)}
+.science .chart{margin:28px 0 23px -6px;width:calc(100% + 12px)}
+.conditions{padding:21px 0;color:var(--quiet)}
+.conditions b{font-size:24px;margin-left:10px;font-weight:560;color:var(--ink)}
+.balance{font-size:18px;letter-spacing:-.032em;padding:16px 0 23px}
+.balance strong{font-weight:550;color:var(--hot)}
+.A.cycle .aperture{background:#160f25}
+
+#temp{display:inline-block;width:261px;text-align:right}
+#pressure{min-width:94px;text-align:right}
+.hero .pin{isolation:isolate}
+.hero .pin::after{content:'';position:absolute;inset:-40px -72px;z-index:-1;background:radial-gradient(closest-side,#00100dc7,#02130c73 65%,transparent)}
