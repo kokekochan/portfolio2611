@@ -1,0 +1,297 @@
+[
+  {
+    "id": "closed",
+    "yaw": -21,
+    "pitch": 10,
+    "panels": 0,
+    "pins": [
+      "grille",
+      "front"
+    ],
+    "focusMm": [
+      -0.8965,
+      -2.3354,
+      484.4277
+    ],
+    "span": 1749.4152,
+    "pinUV": {
+      "grille": [
+        0.43723,
+        0.52315
+      ],
+      "front": [
+        0.70992,
+        0.50771
+      ]
+    }
+  },
+  {
+    "id": "lid",
+    "yaw": 21,
+    "pitch": 26,
+    "panels": 1,
+    "pins": [
+      "lid"
+    ],
+    "focusMm": [
+      1.9457,
+      -5.0688,
+      634.381
+    ],
+    "span": 2373.8709,
+    "pinUV": {
+      "lid": [
+        0.5,
+        0.16438
+      ]
+    }
+  },
+  {
+    "id": "right",
+    "yaw": 54,
+    "pitch": 15,
+    "panels": 2,
+    "pins": [
+      "right"
+    ],
+    "focusMm": [
+      446.361,
+      22.9871,
+      639.4527
+    ],
+    "span": 2680.0193,
+    "pinUV": {
+      "right": [
+        0.72546,
+        0.69518
+      ]
+    }
+  },
+  {
+    "id": "front",
+    "yaw": 27,
+    "pitch": 15,
+    "panels": 3,
+    "pins": [
+      "front"
+    ],
+    "focusMm": [
+      618.7793,
+      -424.6147,
+      639.4527
+    ],
+    "span": 2833.5988,
+    "pinUV": {
+      "front": [
+        0.1792,
+        0.71403
+      ]
+    }
+  },
+  {
+    "id": "grille",
+    "yaw": 35,
+    "pitch": 13,
+    "panels": 4,
+    "pins": [
+      "grille",
+      "fan"
+    ],
+    "focusMm": [
+      268.6135,
+      -549.6529,
+      642.0157
+    ],
+    "span": 3294.9225,
+    "pinUV": {
+      "grille": [
+        0.13264,
+        0.64547
+      ],
+      "fan": [
+        0.46478,
+        0.49371
+      ]
+    }
+  },
+  {
+    "id": "left",
+    "yaw": 52,
+    "pitch": 24,
+    "panels": 5,
+    "pins": [
+      "left"
+    ],
+    "focusMm": [
+      -40.9779,
+      -457.287,
+      550.7028
+    ],
+    "span": 3367.5451,
+    "pinUV": {
+      "left": [
+        0.42162,
+        0.33703
+      ]
+    }
+  },
+  {
+    "id": "core",
+    "yaw": 31,
+    "pitch": 19,
+    "panels": 5,
+    "open": true,
+    "focus": "inside",
+    "pins": [
+      "evap",
+      "fan",
+      "compressor",
+      "inverter"
+    ],
+    "focusMm": [
+      111.7548,
+      -4.913,
+      485.6393
+    ],
+    "span": 2009.4377,
+    "pinUV": {
+      "evap": [
+        0.48932,
+        0.40424
+      ],
+      "fan": [
+        0.26148,
+        0.52958
+      ],
+      "compressor": [
+        0.71889,
+        0.7907
+      ],
+      "inverter": [
+        0.79808,
+        0.1187
+      ]
+    }
+  },
+  {
+    "id": "pack",
+    "yaw": 14,
+    "pitch": 10,
+    "panels": 5,
+    "focus": "pump",
+    "pins": [
+      "pump",
+      "compressor",
+      "reverse",
+      "expansion",
+      "exchanger"
+    ],
+    "focusMm": [
+      307.6682,
+      27.1194,
+      462.9189
+    ],
+    "span": 1411.8534,
+    "pinUV": {
+      "pump": [
+        0.53879,
+        0.63579
+      ],
+      "compressor": [
+        0.42658,
+        0.72258
+      ],
+      "reverse": [
+        0.46122,
+        0.36209
+      ],
+      "expansion": [
+        0.38187,
+        0.43828
+      ],
+      "exchanger": [
+        0.59044,
+        0.62121
+      ]
+    }
+  },
+  {
+    "id": "back",
+    "yaw": 172,
+    "pitch": 11,
+    "panels": 5,
+    "focus": "pump",
+    "pins": [
+      "collector",
+      "separator",
+      "pressureLow",
+      "filterBack"
+    ],
+    "focusMm": [
+      316.6511,
+      -7.6625,
+      450.2634
+    ],
+    "span": 1340.3602,
+    "pinUV": {
+      "collector": [
+        0.52826,
+        0.75709
+      ],
+      "separator": [
+        0.57325,
+        0.53462
+      ],
+      "pressureLow": [
+        0.58938,
+        0.42124
+      ],
+      "filterBack": [
+        0.6205,
+        0.4407
+      ]
+    }
+  },
+  {
+    "id": "spread",
+    "yaw": 40,
+    "pitch": 19,
+    "panels": 5,
+    "open": true,
+    "pins": [
+      "grille",
+      "fan",
+      "lid",
+      "inverter",
+      "compressor"
+    ],
+    "focusMm": [
+      118.2224,
+      -425.063,
+      583.3887
+    ],
+    "span": 3346.9511,
+    "pinUV": {
+      "grille": [
+        0.12666,
+        0.66816
+      ],
+      "fan": [
+        0.42914,
+        0.50124
+      ],
+      "lid": [
+        0.55458,
+        0.1746
+      ],
+      "inverter": [
+        0.7381,
+        0.27756
+      ],
+      "compressor": [
+        0.68013,
+        0.67717
+      ]
+    }
+  }
+]

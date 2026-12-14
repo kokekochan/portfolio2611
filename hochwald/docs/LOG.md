@@ -43,3 +43,9 @@
 - The archive at `_work/boards/Hochwald-Gate-A.zip` contains only the review material, mark, font and license material. Tested the extracted copy on loopback at 320, 375, 768, 1,280, 1,440 and 1,920 px with both motion preferences. Checked all 15 choices by keyboard, video playback and seeking at 375 and 1,440 px, and the no-script view at 375 px. Managed Chromium blocks direct file URLs. No external requests or horizontal overflow in these tests.
 - Repeated the existing build, six physics tests, 43,632 chart positions and eight model renders on software WebGL 2 and WebGPU. The default portfolio startup check also passed at four widths and both motion settings. Review tooling is documented in [tools/directions](../tools/directions/README.md).
 - **Gate A.** Recommended Wärmebild with Prüfstand as an optional drawing mode. Waiting for Juno's choice. No production page implementation, push, deployment or pull request.
+
+## 14 December 2026 · Production begins
+
+- Juno approved Wärmebild with the drawing mode, a reusable heat-pump process and several working demo sites. The release will keep that combination at the original address. Prüfstand and Atelier will also be complete visits. All three will use one factual record. The demo chooser is separate from the installer pages.
+- Juno authorized a push of v4 and one draft PR into the presentation branch after verification. No merge or deployment.
+- Staged ten orthographic disassembly views with camera poses and projected anchor locations. Checked the first seven Cycles frames, including visibility of the removed left panel.

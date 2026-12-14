@@ -1,0 +1,12 @@
+[
+  {"id":"closed", "yaw":-21, "pitch":10, "panels":0, "pins":["grille","front"]},
+  {"id":"lid", "yaw":21, "pitch":26, "panels":1, "pins":["lid"]},
+  {"id":"right", "yaw":54, "pitch":15, "panels":2, "pins":["right"]},
+  {"id":"front", "yaw":27, "pitch":15, "panels":3, "pins":["front"]},
+  {"id":"grille", "yaw":35, "pitch":13, "panels":4, "pins":["grille","fan"]},
+  {"id":"left", "yaw":52, "pitch":24, "panels":5, "pins":["left"]},
+  {"id":"core", "yaw":31, "pitch":19, "panels":5, "open":true, "focus":"inside", "pins":["evap","fan","compressor","inverter"]},
+  {"id":"pack", "yaw":14, "pitch":10, "panels":5, "focus":"pump", "pins":["pump","compressor","reverse","expansion","exchanger"]},
+  {"id":"back", "yaw":172, "pitch":11, "panels":5, "focus":"pump", "pins":["collector","separator","pressureLow","filterBack"]},
+  {"id":"spread", "yaw":40, "pitch":19, "panels":5, "open":true, "pins":["grille","fan","lid","inverter","compressor"]}
+]
