@@ -33,9 +33,12 @@
     var grid = root.querySelector('[data-demo-grid]');
     var count = root.querySelector('[data-demo-count]');
     var timers = [];
+    // A direct link to the Yylva sheet needs the offscreen results at
+    // their final height. Keep the stepped reveal on subsequent searches.
+    var directLink = location.hash === '#yylva';
 
     function clear() { timers.forEach(clearTimeout); timers = []; }
-    function later(fn, ms) { if (reduce) fn(); else timers.push(setTimeout(fn, ms)); }
+    function later(fn, ms) { if (reduce || directLink) fn(); else timers.push(setTimeout(fn, ms)); }
 
     function resolve(q) {
       var k = q.trim().toLowerCase();
@@ -101,6 +104,7 @@
     });
     input.value = 'Mario Sironi';
     run(input.value);
+    directLink = false;
   }
 
   /* ───────────── 2. Garden of Despair: Protocol 2.0 (5 Arms) ───────────── */

@@ -946,24 +946,88 @@ sew  (70,40)   end
         <div class="pb-band__run" data-words="Terminal|Plan|Arbeitskopie|Codeprüfung"></div>
       </div>
 
-      <div class="paint-head" style="--focus:50% 65%;--focus-sm:44% 74%">
-        <div class="lead-veil">
-          <img src="assets/ausstellung/vermeer-1600w.avif" srcset="assets/ausstellung/vermeer-800w.avif 800w, assets/ausstellung/vermeer-1600w.avif 1600w" sizes="100vw" alt="" width="1600" height="500" loading="lazy" decoding="async">
-        </div>
-        <p class="lead-credit ax-credit"><a href="https://commons.wikimedia.org/wiki/File:Johannes_Vermeer_-_The_Astronomer_-_1668.jpg" target="_blank" rel="noopener">Johannes Vermeer<span class="ax-work">, Der Astronom</span>, 1668 · <span class="ax-work">gemeinfrei · </span><span>Wikimedia Commons ↗</span></a></p>
+      <div class="paint-head">
+        <button type="button" class="lead-veil" data-enlarge="Caspar David Friedrich, Zwei Männer in Betrachtung des Mondes, um 1825–1830 · The Met, 2000.51" aria-label="Gemälde von Caspar David Friedrich vergrößern" aria-haspopup="dialog">
+          <img src="assets/yylva/friedrich-1600w.webp" srcset="assets/yylva/friedrich-800w.webp 800w, assets/yylva/friedrich-1600w.webp 1600w" sizes="100vw" width="1600" height="1295" alt="Zwei Männer blicken zwischen einer Tanne und einer knorrigen Eiche auf die schmale Mondsichel." loading="lazy" decoding="async">
+        </button>
+        <a class="yy-credit" href="https://www.metmuseum.org/art/collection/search/438417" target="_blank" rel="noopener" aria-label="Caspar David Friedrich, Zwei Männer in Betrachtung des Mondes, um 1825–1830 · The Metropolitan Museum of Art, gemeinfrei">Caspar David Friedrich<span class="yy-work">, Zwei Männer in Betrachtung des Mondes, um 1825–1830</span> · <span class="yy-source">The Met ↗</span></a>
       </div>
 
-      <div class="wrap sheet-pad lead-grid lead-grid--status ax-log">
+      <div class="wrap sheet-pad ax-spread">
         <div class="lead-head">
           <p class="pb-label">Fig. 07 · Entwicklung / Terminal</p>
           <div class="title-row">
-            <svg class="app-logo" viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="1" width="22" height="22" fill="var(--ground)" stroke="currentColor" stroke-width="2"/><path d="M12 4v16M5 6l7 7 7-7" fill="none" stroke="var(--signal)" stroke-width="2.2"/></svg>
+            <img class="app-logo" src="assets/yylva/algiz.svg" width="44" height="44" alt="">
             <h2 class="pb-h2 ax-lower">yylva_</h2>
           </div>
-          <p class="pb-lede">yylva_ ist meine CLI. Ich gebe den Plan frei, prüfe die Änderungen und entscheide, welche ich übernehme.</p>
-          <p class="ax-detail">Im Entwurf füge ich mit <kbd>Strg + V</kbd> Screenshots ein. <kbd>F6</kbd> öffnet die durchsuchbare Liste geänderter Dateien.</p>
+          <p class="pb-lede">Mit yylva_ steuere ich KI-Aufträge im Terminal und auf dem Desktop. Ich prüfe jede Änderung, bevor sie in mein Projekt kommt.</p>
+          <p class="ax-detail">An einem Beispiel zeige ich den Weg vom Auftrag bis zur Codeprüfung, die Modellwahl und die Nutzung. Im Terminal filtere ich die Dateiliste beim Prüfen mit <kbd>/</kbd>.</p>
+          <a class="yy-link" href="index.html#yylva">Zum Projektbericht →</a>
         </div>
-        <div class="ax-commands pb-window pb-crt">
+        <div class="ax-designs pb-reg" data-register>
+          <div class="pb-window">
+            <div class="ax-selector pb-window__bar" role="group" aria-label="Ansicht der Desktop-App auswählen">
+              <button type="button" aria-controls="yy-inbox" aria-pressed="true">Eingang</button>
+              <button type="button" aria-controls="yy-run" aria-pressed="false">Verlauf</button>
+              <button type="button" aria-controls="yy-review" aria-pressed="false">Vergleich</button>
+              <button type="button" aria-controls="yy-models" aria-pressed="false">Modelle</button>
+              <button type="button" aria-controls="yy-usage" aria-pressed="false">Verbrauch</button>
+            </div>
+            <div aria-live="polite" aria-atomic="true">
+              <figure class="ax-screen" id="yy-inbox">
+                <button type="button" data-enlarge="yylva_ · Eingang" aria-haspopup="dialog">
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/inbox-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/inbox-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Der Eingang zeigt die zwei offenen Entscheidungen über den laufenden Aufträgen.">
+                  </picture>
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Zwei Aufträge brauchen eine Entscheidung. Einer wartet auf die Codeprüfung, der andere auf die Freigabe des Plans.</figcaption>
+              </figure>
+              <figure class="ax-screen" id="yy-run" hidden>
+                <button type="button" data-enlarge="yylva_ · Verlauf" aria-haspopup="dialog">
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/run-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/run-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Der Verlauf verbindet die Arbeitsschritte mit einer Vorschau der Änderungen.">
+                  </picture>
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Ich öffne den ersten Auftrag. Im Verlauf sehe ich, welche Schritte abgeschlossen sind und welche Dateien sich geändert haben.</figcaption>
+              </figure>
+              <figure class="ax-screen" id="yy-review" hidden>
+                <button type="button" data-enlarge="yylva_ · Vergleich" aria-haspopup="dialog">
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/review-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/review-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Der Vergleich für inbox.ts zeigt Zeilennummern, neue und entfernte Zeilen und die Dateiliste.">
+                  </picture>
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Ich wähle eine Datei aus und prüfe jede geänderte Zeile. Nach der Freigabe entscheide ich, ob ich den Code übernehme.</figcaption>
+              </figure>
+              <figure class="ax-screen" id="yy-models" hidden>
+                <button type="button" data-enlarge="yylva_ · Modelle" aria-haspopup="dialog">
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/models-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/models-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Im Team übernehmen Claude-Modelle bei Anthropic und Amazon Bedrock in den USA und Europa verschiedene Rollen.">
+                  </picture>
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Dasselbe Modell gibt es bei mehreren Anbietern. Deshalb sehe ich für jede Rolle, ob Claude direkt bei Anthropic oder über Amazon Bedrock läuft.</figcaption>
+              </figure>
+              <figure class="ax-screen" id="yy-usage" hidden>
+                <button type="button" data-enlarge="yylva_ · Verbrauch" aria-haspopup="dialog">
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/usage-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/usage-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Kleine Kreisdiagramme zeigen genutzte Kontingente. Darüber steht ein Vorschlag für die nächste Git-Abfrage.">
+                  </picture>
+                  <span><span class="ax-zoom">Vergrößern</span> <span aria-hidden="true">⤢</span></span>
+                </button>
+                <figcaption>Für zwei kurze Git-Abfragen lief im Beispiel Claude Opus. Yylva schlägt vor, beim nächsten Mal zuerst den lokalen Befehl zu nutzen.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+        <div class="ax-commands lead-status pb-window pb-crt">
           <div class="pb-window__bar"><code>yylva_ · Befehle</code><span class="pb-window__controls" aria-hidden="true"><i></i><i></i></span></div>
           <div role="group" aria-label="Befehl auswählen">
             <button type="button" lang="en" aria-pressed="true" data-command="Ich starte eine Aufgabe in einer eigenen Arbeitskopie und sehe, wie weit sie ist.">run</button>
@@ -972,6 +1036,24 @@ sew  (70,40)   end
           </div>
           <output>Ich starte eine Aufgabe in einer eigenen Arbeitskopie und sehe, wie weit sie ist.</output>
         </div>
+      </div>
+      <div class="wrap yy-clips">
+        <figure class="pb-window">
+          <div class="pb-window__bar"><code>Bild einfügen</code><span>12 s · ohne Ton</span></div>
+          <video controls playsinline muted preload="none" width="1050" height="640" poster="assets/yylva/terminal.png" aria-label="Bild im Terminal einfügen" aria-describedby="yy-paste">
+            <source type="video/mp4" src="assets/yylva/terminal.mp4">
+            <a href="assets/yylva/terminal.mp4">Aufnahme öffnen</a>
+          </video>
+          <figcaption id="yy-paste">Mit <kbd>Strg + V</kbd> füge ich einen Screenshot in den Entwurf ein. Erst beim Senden geht das Bild an den lokalen Testdienst.</figcaption>
+        </figure>
+        <figure class="pb-window">
+          <div class="pb-window__bar"><code>Änderung zurücknehmen</code><span>37 s · ohne Ton</span></div>
+          <video controls playsinline muted preload="none" width="1280" height="800" poster="assets/yylva/undo.png" aria-label="Freigeben, übernehmen und rückgängig machen" aria-describedby="yy-undo">
+            <source type="video/mp4" src="assets/yylva/undo.mp4">
+            <a href="assets/yylva/undo.mp4">Aufnahme öffnen</a>
+          </video>
+          <figcaption id="yy-undo">Im Testprojekt ändert die Freigabe allein die Datei noch nicht. Mit <kbd>Umschalt + A</kbd> übernehme ich die Änderung von <code>before</code> zu <code>after</code>. Mit <kbd>u</kbd> hole ich die alte Zeile zurück.</figcaption>
+        </figure>
       </div>
     </section>
 

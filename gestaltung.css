@@ -407,7 +407,6 @@
     background: linear-gradient(transparent calc(100% - 24px), var(--ground) 0);
   }
   .ax-page .ax-credit a > span:last-child { padding-left: .5ch; }
-  #yy .lead-credit { top: -6px; bottom: auto; }
   #peacepipe .lead-credit { bottom: calc(-1 * var(--stage-head-pull) - 6px); }
   .ax-page .ax-credit .ax-work, .ax-page .ax-zoom {
     position: absolute;
@@ -768,14 +767,75 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
   #rozenregen .rozen-ui button { min-height: 44px; }
 }
 
-/* 07 · Command reference. The green matches the CLI’s Algiz mark. */
+/* 07 · Desktop review and terminal recordings. */
 #yy, .ax-page .pb-toolbar[data-accent="yy"] {
   --signal: #5eea8c;
+  --on-signal: #0d0c0b;
   --phosphor: transparent;
-  --shadow-window: 4px 4px 0 #235033;
+  --shadow-window: 4px 4px 0 var(--signal);
 }
-#yy .ax-log { align-items: start; border-bottom: 0; }
-#yy kbd { font: 700 .9em var(--font-mono); color: var(--signal); white-space: nowrap; }
+.ax-page .pb-toolbar .pb-tabs a[data-tab-accent="yy"]::before,
+#yy .ax-commands .pb-window__bar code::before {
+  content: ""; display: inline-block; width: 1.18em; height: 1.18em;
+  vertical-align: -.2em; margin-right: .4em;
+  background: url(assets/yylva/algiz.svg) center / contain no-repeat;
+}
+#yy .ax-commands .pb-window__bar code { text-transform: none; }
+#yy .yy-link { width: fit-content; color: var(--text); text-underline-offset: .22em; }
+#yy .yy-link:hover { text-decoration-thickness: 3px; }
+#yy :focus-visible { outline-color: currentColor; }
+#yy .ax-selector [aria-pressed="true"] { color: var(--on-signal); }
+#yy {
+  --stage-head: clamp(218px, 32vw, 660px);
+  --stage-head-pull: clamp(-126px, -8vw, -48px);
+}
+#yy .lead-veil img { height: 100%; object-position: 50% 43%; }
+@media (max-width: 440px) {
+  #yy .lead-veil::after {
+    background: linear-gradient(90deg, var(--ground), transparent 7%, transparent 93%, var(--ground));
+  }
+}
+#yy .lead-veil::before {
+  background: linear-gradient(transparent 62%, var(--ground) 98%);
+}
+#yy .lead-veil:is(:hover, :focus-visible) img { outline: none; }
+#yy .lead-veil:focus-visible { outline: 2px solid var(--signal); outline-offset: -3px; }
+#yy .yy-credit {
+  text-decoration: none;
+  position: absolute; z-index: 2; top: clamp(10px, 1.8vw, 24px);
+  right: max(var(--gutter), calc((100% - var(--max)) / 2));
+  padding: 4px 8px; background: var(--ground); color: var(--text-muted);
+  font: 13px/18px var(--font-mono);
+}
+#yy .yy-source { text-decoration: underline; }
+#yy .yy-credit:is(:hover, :focus-visible) { color: var(--text); }
+@media (max-width: 930px) {
+  #yy .yy-credit { top: 4px; padding: 6px 8px; }
+  #yy .yy-work { display: none; }
+}
+#yy .ax-designs { container-type: inline-size; }
+@container (max-width: 500px) {
+  #yy .ax-selector { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  #yy .ax-selector button { grid-column: span 2; padding-inline: 2px; font-size: 13px; }
+  #yy .ax-selector button:nth-child(3) { border-right: 0; }
+  #yy .ax-selector button:nth-child(n + 4) { grid-column: span 3; border-top: 1px solid var(--rule); }
+}
+#yy .yy-clips {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 3vw, 42px);
+  padding-bottom: clamp(28px, 4vw, 52px);
+}
+#yy .yy-clips figure { margin: 0; min-width: 0; }
+#yy .yy-clips video { display: block; width: 100%; height: auto; aspect-ratio: 8 / 5; background: #000; }
+#yy .yy-clips figcaption {
+  padding: 12px 16px;
+  border-top: 1px solid var(--rule);
+  font: 15px/1.45 var(--font-sans);
+  text-wrap: pretty;
+}
+#yy .ax-screen picture { display: block; }
+#yy kbd { font: 700 .9em var(--font-mono); background: var(--signal); color: var(--on-signal); padding: 1px 5px; white-space: nowrap; }
 #yy .ax-commands { margin: 0; min-width: 0; font: 16px/1.5 var(--font-mono); }
 #yy .ax-commands [role="group"] { display: flex; padding: 16px 18px 0; gap: 8px; }
 #yy .ax-commands button {
@@ -789,7 +849,7 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
   border: 1px solid var(--rule);
 }
 #yy .ax-commands button[aria-pressed="true"] {
-  color: var(--ground);
+  color: var(--on-signal);
   background: var(--signal);
   border-color: var(--signal);
 }
@@ -798,11 +858,14 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
 #yy .ax-commands output { display: block; min-height: 4.5em; margin: 16px 18px; }
 #yy .ax-commands .pb-readout { border-top: 1px solid var(--rule); padding: 12px 18px 14px; }
 @media (max-width: 900px) {
-  #yy .ax-log { gap: 18px; }
+  #yy .yy-clips { grid-template-columns: minmax(0, 1fr); }
   #yy .ax-commands { font-size: 15px; }
   #yy .ax-commands [role="group"] { padding: 12px 12px 0; }
   #yy .ax-commands output { margin: 10px 12px; }
   #yy .ax-commands .pb-readout { padding: 12px; column-gap: 8px; letter-spacing: .02em; }
+}
+@media (max-width: 640px) {
+  #yy .ax-designs { width: min(100%, 420px); justify-self: center; }
 }
 
 /* 08 · Three views of the same heat pump. */
@@ -816,7 +879,7 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
 @media (max-width: 760px) {
   .ax-page .ax-designs .ax-screen figcaption { padding-right: 52px; }
   .ax-page .ax-spread .lead-status .pb-readout { padding-block: 10px; }
-  .ax-page .ax-spread, #yy .ax-log { row-gap: 16px; }
+  .ax-page .ax-spread { row-gap: 16px; }
   .ax-page .ax-designs .ax-screen [data-enlarge] > span {
     display: grid;
     place-items: center;

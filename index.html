@@ -6,6 +6,7 @@
   <title>Karaya — Dossier</title>
   <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="components/bundle.css">
+  <link rel="stylesheet" href="assets/yylva/dossier.css">
   <script src="components/bundle.js"></script>
   <style>
     :root { --gutter: clamp(16px, 4vw, 56px); --max: 1240px; }
@@ -219,17 +220,18 @@
       <a href="#reverse" data-tab-accent="purple" aria-current="page">Heine</a>
       <a href="#scheda" data-tab-accent="emerald">Scheda</a>
       <a href="#garden" data-tab-accent="prussian">Garden of Despair</a>
+      <a href="#yylva" data-tab-accent="yylva">yylva_</a>
       <a href="#akte666" data-tab-accent="red">Akte 666</a>
       <a href="#about" data-tab-accent="red">Über</a>
     </nav>
-    <span class="pb-tally"><span data-folio-now>01 / 04</span> · Dossiers</span>
+    <span class="pb-tally"><span data-folio-now>01 / 05</span> · Dossiers</span>
     <a class="pb-btn pb-btn--go" href="#about">Kontakt</a>
     <span class="pb-toolbar__progress" aria-hidden="true"></span>
   </header>
 
   <main>
     <!-- ═══════════ SHEET 1: HEINE (INK · PURPLE · LEAD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack sheet-lead" id="reverse" data-accent="purple" data-log="heine" data-folio="01 / 04" style="--sheet-z:1">
+    <section class="pb-sheet pb-sheet--stack sheet-lead" id="reverse" data-accent="purple" data-log="heine" data-folio="01 / 05" style="--sheet-z:1">
       <div class="wrap dossier-stack">
         <div class="lead-grid lead-grid--solo">
           <div class="lead-head">
@@ -368,7 +370,7 @@ sew  (70,40)   end
     </section>
 
     <!-- ═══════════ SHEET 2: SCHEDA (INK · EMERALD) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 04" style="--sheet-z:2">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="scheda" data-accent="emerald" data-log="scheda" data-folio="02 / 05" style="--sheet-z:2">
       <div class="pb-band pb-band--alt" aria-hidden="true">
         <div class="pb-band__run" data-words="Suche|Quelle|Rechte|Archiv"></div>
       </div>
@@ -446,7 +448,7 @@ sew  (70,40)   end
     </section>
 
     <!-- ═══════════ SHEET 3: GARDEN OF DESPAIR (PAPER · PRUSSIAN BLUE) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="garden" data-theme="paper" data-accent="prussian" data-log="garden of despair" data-folio="03 / 04" style="--sheet-z:3">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="garden" data-theme="paper" data-accent="prussian" data-log="garden of despair" data-folio="03 / 05" style="--sheet-z:3">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="Heine|SCHEDA|Garden of Despair|Akte 666"></div>
       </div>
@@ -579,8 +581,148 @@ Guthaben &lt; R_t  ⇒  <b>Shortfall</b> (Ermüdung baut nicht ab → Kosten-Spi
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 4: AKTE 666 (INK · RED · ANIME-ADAPTION) ═══════════ -->
-    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="04 / 04" style="--sheet-z:4">
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="yylva" data-accent="yylva" data-log="yylva_" data-folio="04 / 05" style="--sheet-z:4" aria-labelledby="yylva-title">
+      <div class="pb-band" aria-hidden="true">
+        <div class="pb-band__run" data-words="Auftrag|Verlauf|Codevergleich|Terminal"></div>
+      </div>
+      <a class="yv-cover" href="https://www.metmuseum.org/art/collection/search/438417" target="_blank" rel="noopener" aria-label="Caspar David Friedrich, Zwei Männer in Betrachtung des Mondes, um 1825–1830 · The Metropolitan Museum of Art, gemeinfrei">
+        <img src="assets/yylva/friedrich-1600w.webp" srcset="assets/yylva/friedrich-800w.webp 800w, assets/yylva/friedrich-1600w.webp 1600w" sizes="100vw" width="1600" height="1295" alt="Zwei Männer blicken zwischen einer Tanne und einer knorrigen Eiche auf die schmale Mondsichel." loading="lazy" decoding="async">
+        <span class="yy-credit">Caspar David Friedrich<span class="yy-work">, Zwei Männer in Betrachtung des Mondes, um 1825–1830</span> · <span class="yy-source">The Met ↗</span></span>
+      </a>
+      <div class="wrap dossier-stack sheet-pad">
+        <div class="yv-head">
+          <div class="yv-intro">
+            <p class="pb-label">Fig. 04 · Werkzeug / Linux</p>
+            <h2 class="pb-h2" id="yylva-title"><img src="assets/yylva/algiz.svg" width="72" height="72" alt="">yylva_</h2>
+            <p class="pb-lede">Yylva zeigt mir, welche KI-Aufträge auf eine Entscheidung warten. Ich kann den Plan lesen und jede geänderte Codezeile prüfen.</p>
+            <p class="pb-label yv-meta">In Entwicklung · Rust · Qt / QML</p>
+          </div>
+          <figure class="yv-video">
+            <div class="pb-window">
+              <div class="pb-window__bar"><code>yylva_ · terminal</code><span>12 s · ohne Ton</span></div>
+              <video controls playsinline muted preload="none" width="1050" height="640" poster="assets/yylva/terminal.png" aria-label="Bild im Terminal einfügen" aria-describedby="yv-clip">
+                <source src="assets/yylva/terminal.mp4" type="video/mp4">
+                <a href="assets/yylva/terminal.mp4">Aufnahme öffnen</a>
+              </video>
+            </div>
+            <figcaption id="yv-clip">Im Terminal füge ich mit Strg + V ein Bild ein. Ein lokaler Testdienst bestätigt den Empfang.</figcaption>
+          </figure>
+        </div>
+
+        <fieldset class="yv-steps">
+          <legend class="pb-label">Was ich direkt zeigen kann · Beispieldaten</legend>
+          <input type="radio" name="yv-view" id="yv-inbox" aria-controls="yv-inbox-view" checked>
+          <label for="yv-inbox"><span>01</span> Eingang</label>
+          <input type="radio" name="yv-view" id="yv-run" aria-controls="yv-run-view">
+          <label for="yv-run"><span>02</span> Verlauf</label>
+          <input type="radio" name="yv-view" id="yv-review" aria-controls="yv-review-view">
+          <label for="yv-review"><span>03</span> Vergleich</label>
+          <input type="radio" name="yv-view" id="yv-models" aria-controls="yv-models-view">
+          <label for="yv-models"><span>04</span> Modelle</label>
+          <input type="radio" name="yv-view" id="yv-usage" aria-controls="yv-usage-view">
+          <label for="yv-usage"><span>05</span> Verbrauch</label>
+          <div class="yv-screens" aria-live="polite">
+            <figure class="yv-screen" id="yv-inbox-view">
+              <figcaption>Zwei Aufträge warten auf mich. Beim ersten kann ich den Code prüfen, beim zweiten soll ich den Plan freigeben.</figcaption>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar">
+                    <code>yylva_ · eingang</code>
+                    <a href="assets/yylva/inbox-wide.png" target="_blank" rel="noopener" aria-label="Eingang in Originalgröße in neuem Tab öffnen">Originalgröße</a>
+                  </div>
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/inbox-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/inbox-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Im grünen Posteingang stehen zwei Aufträge ganz oben, für die eine Entscheidung fehlt.">
+                  </picture>
+                </div>
+              </div>
+            </figure>
+            <figure class="yv-screen" id="yv-run-view">
+              <figcaption>Ich öffne den ersten Auftrag. Der Verlauf zeigt, was die Agenten geändert haben und welche Prüfungen durchgelaufen sind.</figcaption>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar">
+                    <code>yylva_ · verlauf</code>
+                    <a href="assets/yylva/run-wide.png" target="_blank" rel="noopener" aria-label="Verlauf in Originalgröße in neuem Tab öffnen">Originalgröße</a>
+                  </div>
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/run-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/run-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Der Verlauf zeigt die einzelnen Arbeitsschritte des Auftrags.">
+                  </picture>
+                </div>
+              </div>
+            </figure>
+            <figure class="yv-screen" id="yv-review-view">
+              <figcaption>Ich wähle eine Datei aus und prüfe die Änderungen Zeile für Zeile. Nach der Freigabe entscheide ich separat, ob ich sie übernehme.</figcaption>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar">
+                    <code>yylva_ · vergleich</code>
+                    <a href="assets/yylva/review-wide.png" target="_blank" rel="noopener" aria-label="Vergleich in Originalgröße in neuem Tab öffnen">Originalgröße</a>
+                  </div>
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/review-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/review-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Der Codevergleich zeigt Zeilennummern, grün hinterlegte Ergänzungen und die Liste der geänderten Dateien.">
+                  </picture>
+                </div>
+              </div>
+            </figure>
+            <figure class="yv-screen" id="yv-models-view">
+              <figcaption>Dasselbe Modell gibt es bei mehreren Anbietern. Deshalb sehe ich für jede Rolle, ob Claude direkt bei Anthropic oder über Amazon Bedrock läuft.</figcaption>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar">
+                    <code>yylva_ · modelle</code>
+                    <a href="assets/yylva/models-wide.png" target="_blank" rel="noopener" aria-label="Modelle in Originalgröße in neuem Tab öffnen">Originalgröße</a>
+                  </div>
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/models-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/models-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Im Team übernehmen Claude-Modelle bei Anthropic und Amazon Bedrock in den USA und Europa verschiedene Rollen.">
+                  </picture>
+                </div>
+              </div>
+            </figure>
+            <figure class="yv-screen" id="yv-usage-view">
+              <figcaption>Für zwei kurze Git-Abfragen lief im Beispiel Claude Opus. Yylva schlägt vor, beim nächsten Mal zuerst den lokalen Befehl zu nutzen.</figcaption>
+              <div class="pb-reg" data-register>
+                <div class="pb-window">
+                  <div class="pb-window__bar">
+                    <code>yylva_ · verbrauch</code>
+                    <a href="assets/yylva/usage-wide.png" target="_blank" rel="noopener" aria-label="Verbrauch in Originalgröße in neuem Tab öffnen">Originalgröße</a>
+                  </div>
+                  <picture>
+                    <source media="(max-width: 640px)" srcset="assets/yylva/usage-narrow.png" width="420" height="800">
+                    <img src="assets/yylva/usage-wide.png" width="1280" height="800" loading="lazy" decoding="async" alt="Kleine Kreisdiagramme zeigen genutzte Kontingente. Darüber steht ein Vorschlag für die nächste Git-Abfrage.">
+                  </picture>
+                </div>
+              </div>
+            </figure>
+          </div>
+        </fieldset>
+
+        <div class="pb-notes pb-feed">
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">A</span>Was ich bauen wollte</h3>
+            <p>Wenn mehrere KI-Agenten gleichzeitig arbeiten, verliere ich in einzelnen Chats den Überblick. Ich wollte an einer Stelle sehen, wo es weitergeht und wo eine Entscheidung von mir fehlt.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">B</span>Was ich selbst gemacht habe</h3>
+            <p>Ich habe den Ablauf und die Gestaltung vorgegeben und die Desktop-App und das Terminal selbst ausprobiert. Mir waren der mintgrüne Rahmen, die feste Zeichenbreite und die Dateiliste direkt neben dem Code wichtig.</p>
+          </div>
+          <div class="pb-note pb-note--ai">
+            <h3 class="pb-h3"><span class="pb-note__key">C</span>Wo KI geholfen hat</h3>
+            <p>KI-Agenten haben nach meinen Vorgaben den Code geschrieben und Tests ergänzt. Auch die schmale Ansicht haben sie mit Beispieldaten geprüft.</p>
+          </div>
+          <div class="pb-note">
+            <h3 class="pb-h3"><span class="pb-note__key">D</span>Was heute funktioniert</h3>
+            <p>Ich sehe, welches Modell bei welchem Anbieter läuft und wie viel vom Kontingent übrig ist. Im Terminal kann ich Bilder einfügen. Später möchte ich darüber auch Rozenregen bedienen.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════ SHEET 5: AKTE 666 (INK · RED · ANIME-ADAPTION) ═══════════ -->
+    <section class="pb-sheet pb-sheet--stack pb-sheet--over" id="akte666" data-accent="red" data-log="akte 666" data-folio="05 / 05" style="--sheet-z:5">
       <div class="pb-band" aria-hidden="true">
         <div class="pb-band__run" data-words="ANIME-ADAPTION|SCHWARZESMARKEN|AKTE 666|FFV-67"></div>
       </div>
@@ -588,7 +730,7 @@ Guthaben &lt; R_t  ⇒  <b>Shortfall</b> (Ermüdung baut nicht ab → Kosten-Spi
       <div class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Akte 666</h2>
-          <p class="pb-sectionhead__status">Fig. 04 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
+          <p class="pb-sectionhead__status">Fig. 05 · Anime-Adaption (Schwarzesmarken) · Interaktive Datenstation</p>
         </div>
 
         <p class="pb-lede">Eine interaktive Fan- und Interface-Adaption des Animes „<a href="https://de.wikipedia.org/wiki/Schwarzesmarken" target="_blank" rel="noopener">Schwarzesmarken</a>“: Das fiktive 1983er-Dossier der Anime-Figur Katia Waldheim, umgesetzt als vollständig bedienbare Robotron-CRT-Datenstation direkt hier im Browser.</p>
@@ -634,8 +776,8 @@ Guthaben &lt; R_t  ⇒  <b>Shortfall</b> (Ermüdung baut nicht ab → Kosten-Spi
       </div>
     </section>
 
-    <!-- ═══════════ SHEET 5: ÜBER & FOOTER (INK · RED) ═══════════ -->
-    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:5">
+    <!-- ═══════════ SHEET 6: ÜBER & FOOTER (INK · RED) ═══════════ -->
+    <div class="pb-sheet pb-sheet--over" id="about" data-accent="red" data-log="ueber" data-folio="ÜBER" style="--sheet-z:6">
       <section class="wrap dossier-stack sheet-pad">
         <div class="pb-sectionhead">
           <h2 class="pb-h2">Über</h2>
