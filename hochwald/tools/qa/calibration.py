@@ -35,4 +35,8 @@ for i,(im,lab,sub) in enumerate([(ref,'Blender 5.3.1','Cycles    /    16 Samples
     sheet.paste(im,(x,119))
     d.text((x,954),lab,font=font(36,True),fill='#172c32')
     d.text((x,1017),sub,font=font(22),fill='#172c32')
-sheet.save(root/'docs/reference/calibration.jpg',quality=95,subsampling=0)
+d.text((sheet.width//2,28),'© 2026 Juno Henseler',font=font(24),fill='#172c32',anchor='ma')
+credit=Image.Exif()
+credit[315]='Juno Henseler'
+credit[33432]='Copyright 2026 Juno Henseler. Review only. Third-party rights reserved.'
+sheet.save(root/'docs/reference/calibration.jpg',quality=95,subsampling=0,exif=credit)

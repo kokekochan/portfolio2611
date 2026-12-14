@@ -2,6 +2,7 @@
 from pathlib import Path
 import math, json, hashlib, io
 from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL.PngImagePlugin import PngInfo
 import fitz
 
 root=Path(__file__).resolve().parents[2]
@@ -117,5 +118,11 @@ for key,(page,clip,x0,x1,y0,mm) in register.items():
               'bottom':'Ablauf und Befestigungsachsen','rear':'Rohrmitten 122 mm über der Standfläche'}[key]
         d.text((30,h+111),note if folder==dest else 'Rot · 8000041775_04    /    Grau · Rekonstruktion',font=font(16),fill=ink)
         d.text((30,h+138),'VWL 75/8.1 A 230V    ·    1 mm / Pixel    ·    8000041775_04',font=font(14),fill=ink)
-        canvas.save(folder/f'overlay-{key}.png',optimize=True)
+        info=PngInfo()
+        if folder==dest:
+            credit='© 2026 Juno Henseler'
+            d.text((w+30,18),credit,font=font(15),fill=ink,anchor='ra')
+            info.add_itxt('Author','Juno Henseler')
+            info.add_itxt('Copyright',credit+' · Nur zur Ansicht. Rechte Dritter bleiben unberührt.')
+        canvas.save(folder/f'overlay-{key}.png',optimize=True,pnginfo=info)
     print(key,'render extent',box,'px/mm',scale)

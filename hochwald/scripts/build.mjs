@@ -77,8 +77,9 @@ async function verify(dest,client) {
     if(!names.has(target))fail.push(relative(dest,from)+' missing '+ref);
   }
   for(const name of files) {
-    if(['.webp','.jpg','.glb'].includes(extname(name))&&!name.includes(sep+'proof'+sep)) {
-      if(!(await readFile(name)).includes('© 2026 Juno Henseler'))fail.push('Attribution missing · '+relative(dest,name));
+    if(['.webp','.jpg','.glb','.png','.svg'].includes(extname(name))) {
+      const notice=name.endsWith(sep+'calibration.jpg')?'Copyright 2026 Juno Henseler':'© 2026 Juno Henseler';
+      if(!(await readFile(name)).includes(notice))fail.push('Attribution missing · '+relative(dest,name));
     }
     if(!['.html','.css','.js'].includes(extname(name)) || name.includes(sep+'vendor'+sep))continue;
     const body=await text(name);
@@ -124,7 +125,8 @@ export async function build(key='hochwald',privateCopy=false) {
     for(const name of ['studio.hdr','pieces-0.json','pieces-1.json','unit-lod0.glb','unit-lod1.glb'])await copy(ctx.p.model+'/'+name,'assets/models/'+name);
     await copy(ctx.p.fluid,'assets/data/r290.json');
     await save(dest,'assets/models/unit.json',JSON.stringify(ctx.model));
-    await copy('assets/brand/'+ctx.client.mark);
+    const mark='assets/brand/'+ctx.client.mark;
+    await save(dest,mark,(await text(join(root,mark))).replace('</svg>','  <metadata>'+rights+'</metadata>\n</svg>'));
     if(key==='hochwald')await copy('RIGHTS.txt');
     else{
       for(const edition of ['a','b','c'])for(const kind of ['card-', 'demo-']) {
