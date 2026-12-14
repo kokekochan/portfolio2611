@@ -1,6 +1,7 @@
 // Static site generator. CI runs plain Node 20 without package installation.
 import { cp, mkdir, readFile, readdir, rename, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, extname, join, relative, resolve, sep } from 'node:path';
+import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { spawnSync } from 'node:child_process';
 import { pathToFileURL } from 'node:url';
@@ -75,6 +76,9 @@ async function verify(dest,client) {
     if(!names.has(target))fail.push(relative(dest,from)+' missing '+ref);
   }
   for(const name of files) {
+    if(['.webp','.jpg','.glb'].includes(extname(name))&&!name.includes(sep+'proof'+sep)) {
+      if(!(await readFile(name)).includes('© 2026 Juno Henseler'))fail.push('Attribution missing · '+relative(dest,name));
+    }
     if(!['.html','.css','.js'].includes(extname(name)) || name.includes(sep+'vendor'+sep))continue;
     const body=await text(name);
     if(name.endsWith('.html')) {
@@ -140,7 +144,13 @@ export async function build(key='hochwald',privateCopy=false) {
       }
     }
     await emit('demo/index.html',demo(ctx));
-    const count=await verify(dest,ctx.client);
+    const count=1+await verify(dest,ctx.client);
+    const hashes=[];
+    for(const file of await walk(dest)){
+      const digest=createHash('sha256').update(await readFile(file)).digest('hex');
+      hashes.push(digest+'  '+relative(dest,file).split(sep).join('/'));
+    }
+    await save(dest,'SHA256SUMS',hashes.join('\n')+'\n');
     // Only the generated output is replaceable. Keep the last working build on a verification error.
     await rm(target,{recursive:true,force:true});
     await rename(dest,target);

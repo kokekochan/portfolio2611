@@ -92,6 +92,6 @@ ${payload?`<script type="application/json" id="page-data">${data(payload)}</scri
 ${header(c)}
 <main id="inhalt" tabindex="-1">${main}</main>
 ${footer(c)}
-<div class="review-stamp" aria-hidden="true" hidden></div>
+<div class="review-stamp" hidden></div>
 </body></html>`;
 }

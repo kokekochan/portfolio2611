@@ -1,4 +1,4 @@
-# Show the work and keep the sources private
+# Presenting the public work sample
 
 Juno Henseler · 14 December 2026
 
@@ -17,3 +17,9 @@ Before disclosing editable work, agree in writing what the recipient may use and
 ## Scope of the notice
 
 The [notice](../RIGHTS.txt) covers protected contributions. Ownership of third-party components stays with their owners. No exclusive claim is made over the physical product, scientific facts, ideas, open assets or purely machine-generated material. Preserve the tool and license credits. German copyright law protects personal intellectual creations under [§ 2 UrhG](https://www.gesetze-im-internet.de/urhg/__2.html). [§ 31 UrhG](https://www.gesetze-im-internet.de/urhg/__31.html) addresses rights of use. This is general information.
+
+## File checks
+
+The finished build includes a `SHA256SUMS` file. Keep a separate copy with each dated version. To check a copy on Linux, open that release directory and run `sha256sum --check SHA256SUMS`. Anyone able to change the files could also rewrite the list. Use the independent copy for comparison.
+
+The generated models carry a glTF copyright field. Original WebP and JPEG renders carry XMP author and rights metadata. Text, code, the review view and the recording carry visible or embedded notices. The metadata can be removed. Nothing on the site watches or records a visitor. There is no password gate.
