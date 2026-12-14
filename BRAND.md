@@ -22,6 +22,10 @@ This is the identity for my personal portfolio and anything else that carries my
 - **Casing:** labels, tags, nav and project names are uppercase through CSS; write them in normal case in the source so screen readers and copy-paste stay sane.
 - **No emoji.** The only glyphs are the small square `■` (list and band separator), the arrow `→` (input to result), the signal prompt `>` (terminal commands, added by CSS) and the block cursor (`pb-cursor`).
 
+## Ausstellung (gestaltung.html)
+
+On this page only, each room presents an Exponat with a short Wandtext, a factual readout and captions. The four-question blocks are omitted.
+
 ## Mood: the qualities to reach for
 
 - **Density against emptiness.** Packed rows of small uppercase labels and repeated upright print strips beside open fields of ground.
