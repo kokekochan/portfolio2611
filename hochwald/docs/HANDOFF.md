@@ -2,7 +2,9 @@
 
 **Draft for Juno’s review.** No merge or deployment. The presentation branch still triggers Pages.
 
-**Wärmebild** uses a thermal lens and the technical drawing Juno chose. **Prüfstand** opens with dimensioned drawings. **Atelier** uses moving light and close-ups. Each has a full German site with a disassembly, 37 searchable parts, a working R290 cycle, sound and cost comparisons, sources, making-of and rights pages. Hochwald is a fictional installer. The consultation demo sends nothing.
+**14 December · Free demo update.** The shared Hochwald URL will open on “Ihre Website zum Testen.” Select “Demo starten” to enter the disassembly without signing up. The review film, submission screenshots and earlier performance results predate this update. See [the log](LOG.md) for the new checks.
+
+**Wärmebild** opens in daylight with an optional thermal view and the technical drawing Juno chose. **Prüfstand** opens with dimensioned drawings. **Atelier** uses moving light and close-ups. Each has a full German site with a disassembly, 37 searchable parts, a working R290 cycle, sound and cost comparisons, sources, making-of and rights pages. Hochwald is a fictional installer. The consultation demo sends nothing.
 
 ## Show it
 

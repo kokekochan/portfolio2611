@@ -58,3 +58,14 @@ test('Local preview follows a complete new build and refuses unpublished files',
   await writeFile(join(base,'demo/index.html'),'partial');
   assert.equal((await get('/demo/',{headers:{'accept-encoding':'identity'}})).status,409);
 });
+
+test('Shared Hochwald URL starts with the free demo and optional thermal image',async()=>{
+  const html=await readFile(join(root,'dist/index.html'),'utf8');
+  assert.match(html,/Kostenlose Website-Demo/);
+  assert.match(html,/Ohne Anmeldung/);
+  assert.match(html,/<a href="#technik" class="action">Demo starten/);
+  assert.match(html,/id="technik"/);
+  assert.match(html,/id="infrared"[^>]+aria-pressed="false"/);
+  assert.match(html,/property="og:image" content="[^"]+website-demo\.jpg"/);
+  await readFile(join(root,'dist/assets/images/website-demo.jpg'));
+});

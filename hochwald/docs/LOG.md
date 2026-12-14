@@ -146,3 +146,11 @@
 
 - Entered the house chapter directly in 18 fresh presenter visits under fourfold CPU slowdown. Confirmed distance and sound level on 216 location changes, credit and dismissal on 36 consultation dialogs and the active choice on 54 temperature changes. The two temperature outliers took 384 and 424 ms. Checked event types separately on Wärmebild at both widths. A dismissal can send a separate key release to the header button.
 - Prepared the draft review and measurements with the scope of the evidence, performance exceptions, independently raised issues, rights, review film and submission pack. Kept the Pages workflow unchanged. Juno authorized the public v4 branch and one draft pull request into the presentation branch. Merge, deployment and submission remain separate decisions.
+
+## 14 December 2026 · Free website demo
+
+- Started from the published presentation at `21e777b`. The German landing page now calls the work a free website demo with no registration. “Demo starten” jumps straight to the disassembly. The consultation still sends nothing.
+- Reused the original Atelier daylight render, local typefaces and the existing calibrated thermal view. The new 1200 × 630 link image is a screenshot of this entrance with Juno’s credit. The thermal view is optional. Removed decorative waves, glow and dial markings. Changed the default palette to ivory, charcoal and copper. Kept the other two designs and the Pages workflow unchanged.
+- `npm test` passed the 13-page build, three workshop checks, 1,062 calculation cases and the bundle checks. Core scripts weigh 49,250 bytes gzipped.
+- Verified the entrance, thermal switch and jump in local Chromium with reduced motion and WebGL disabled at 320, 375, 768, 940, 1280 and 1440 px. Also tested normal motion with emulated touch at 375 and 768 px and keyboard activation at 1280 and 1440 px. No script or HTTP errors appeared in these runs.
+- The default edition passed keyboard navigation at five widths. The axe run reported zero violations in 50 checks. The legibility sample flagged none of 285 text runs in 18 views. No new Lighthouse, physical phone or hardware GPU measurements. The published URL will change only after Juno merges and Pages completes.
