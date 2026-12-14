@@ -1,0 +1,6 @@
+[
+  {"yaw":-14,"pitch":8,"focusMm":[-118,110,463],"span":1325,"groups":["evap","pipes","compressor","separator","reverse","expansion","exchanger","pump","sensors","water","collector"]},
+  {"yaw":-21,"pitch":12,"focusMm":[288,-62,388],"span":952,"groups":["pipes","compressor","separator","reverse","expansion","exchanger","pump","sensors","water","collector"]},
+  {"yaw":36,"pitch":13,"focusMm":[324,-33,373],"span":951,"groups":["pipes","compressor","separator","reverse","expansion","exchanger","pump","sensors","water","collector"]},
+  {"yaw":-57,"pitch":14,"focusMm":[169,-38,351],"span":830,"groups":["pipes","compressor","separator","reverse","expansion","exchanger","pump","sensors","water","collector"]}
+]

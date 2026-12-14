@@ -22,6 +22,7 @@ def apply(row,ramp):
     def material(signal):
         if signal in cache:return cache[signal]
         mat=bpy.data.materials.new(str(signal))
+        mat['thermal_code']=str(signal)
         mat.use_nodes=True
         nodes=mat.node_tree.nodes
         link=mat.node_tree.links.new
