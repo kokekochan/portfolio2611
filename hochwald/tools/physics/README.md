@@ -28,7 +28,7 @@ Energy is normalized to 1 kWh input. Rates assume 1 kW input for comparison.
 
 The [SVG component](../../assets/js/pressure-enthalpy.js) uses linear specific enthalpy and logarithmic absolute pressure. Isotherms span −20 to 120 °C in 20 K steps. The saturation branches meet at the critical density and temperature. Intermediate compressor samples use the same efficiency at each pressure. The valve path is isenthalpic with a solved bubble point. In a two-phase segment temperature follows the saturation curve. The browser interpolates between samples by enthalpy on isobars and by log pressure elsewhere. The marker tracks process progress, independent of residence time. Endpoints use stored states exactly.
 
-Run from `hochwald/` with the local QA server from [the modeling notes](../blender/README.md) for the browser step.
+Run from `hochwald/`. The browser fixture reads only the required local files.
 
 ```sh
 python3 -m pip install --target _work/env/physics CoolProp==8.1.0
