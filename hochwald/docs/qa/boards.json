@@ -1,0 +1,142 @@
+[
+  {
+    "view": "A-hero",
+    "fonts": [
+      "Onest",
+      "Bricolage",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 390262
+  },
+  {
+    "view": "A-spread",
+    "fonts": [
+      "Onest",
+      "Bricolage",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 333570
+  },
+  {
+    "view": "A-cycle",
+    "fonts": [
+      "Onest",
+      "Bricolage",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 332697
+  },
+  {
+    "view": "A-type",
+    "fonts": [
+      "Onest",
+      "Bricolage",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 274727
+  },
+  {
+    "view": "B-hero",
+    "fonts": [
+      "Plex",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 311085
+  },
+  {
+    "view": "B-spread",
+    "fonts": [
+      "Plex",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 387317
+  },
+  {
+    "view": "B-cycle",
+    "fonts": [
+      "Plex",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 362686
+  },
+  {
+    "view": "B-type",
+    "fonts": [
+      "Plex",
+      "Code"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 267283
+  },
+  {
+    "view": "C-hero",
+    "fonts": [
+      "Onest",
+      "BookFace",
+      "BookFace"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 312106
+  },
+  {
+    "view": "C-spread",
+    "fonts": [
+      "Onest",
+      "BookFace",
+      "BookFace"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 333629
+  },
+  {
+    "view": "C-cycle",
+    "fonts": [
+      "Onest",
+      "BookFace",
+      "BookFace"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 356704
+  },
+  {
+    "view": "C-type",
+    "fonts": [
+      "Onest",
+      "BookFace",
+      "BookFace"
+    ],
+    "width": 1920,
+    "height": 1080,
+    "overflow": [],
+    "bytes": 235184
+  }
+]

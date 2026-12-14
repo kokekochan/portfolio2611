@@ -1,0 +1,98 @@
+{
+  "A-hero": {
+    "measuredRuns": 23,
+    "minimum": {
+      "normal": 9.525,
+      "large": 5.883
+    },
+    "review": []
+  },
+  "A-spread": {
+    "measuredRuns": 36,
+    "minimum": {
+      "normal": 6.08,
+      "large": 6.24
+    },
+    "review": []
+  },
+  "A-cycle": {
+    "measuredRuns": 64,
+    "minimum": {
+      "normal": 6.392,
+      "large": 6.008
+    },
+    "review": []
+  },
+  "A-type": {
+    "measuredRuns": 52,
+    "minimum": {
+      "normal": 6.447,
+      "large": 6.447
+    },
+    "review": []
+  },
+  "B-hero": {
+    "measuredRuns": 32,
+    "minimum": {
+      "normal": 5.167,
+      "large": 5.167
+    },
+    "review": []
+  },
+  "B-spread": {
+    "measuredRuns": 42,
+    "minimum": {
+      "normal": 5.167,
+      "large": 5.167
+    },
+    "review": []
+  },
+  "B-cycle": {
+    "measuredRuns": 61,
+    "minimum": {
+      "normal": 5.134,
+      "large": 5.167
+    },
+    "review": []
+  },
+  "B-type": {
+    "measuredRuns": 45,
+    "minimum": {
+      "normal": 5.167,
+      "large": 5.167
+    },
+    "review": []
+  },
+  "C-hero": {
+    "measuredRuns": 15,
+    "minimum": {
+      "normal": 5.783,
+      "large": 7.17
+    },
+    "review": []
+  },
+  "C-spread": {
+    "measuredRuns": 20,
+    "minimum": {
+      "normal": 5.965,
+      "large": 6.85
+    },
+    "review": []
+  },
+  "C-cycle": {
+    "measuredRuns": 22,
+    "minimum": {
+      "normal": 6.018,
+      "large": 6.85
+    },
+    "review": []
+  },
+  "C-type": {
+    "measuredRuns": 42,
+    "minimum": {
+      "normal": 6.018,
+      "large": 6.018
+    },
+    "review": []
+  }
+}
