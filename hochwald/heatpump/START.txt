@@ -25,5 +25,6 @@ Das Terminal geöffnet lassen. Zum Beenden Strg+C drücken.
 Die Entwürfe liegen nur auf diesem Computer unter _work/projects/.
 Bitte diesen Ordner regelmäßig sichern.
 
+Für die Vorführung die einseitige Anleitung docs/PITCH.pdf öffnen.
 Weitere Hinweise stehen in heatpump/README.md und docs/REVIEW.md.
 Für Rückfragen nach der Präsentation das markierte Video verwenden.

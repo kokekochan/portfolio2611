@@ -2,7 +2,8 @@
 
 Öffnen Sie vor dem Gespräch die Auswahl über `npm run demo` oder die entpackte Datei `START.html`. Prüfen Sie Ton und Bildschirmfreigabe getrennt. Die Filme sind stumm. Teilen Sie nur das Browserfenster. Lassen Sie die Werkstatt und das Projektverzeichnis geschlossen.
 
-**Einstieg**  
+**Einstieg**
+
 „Ich wollte wissen, wie sich dasselbe Gerät für verschiedene Menschen erklären lässt. Dafür habe ich einen fiktiven Fachbetrieb entworfen. Die Technik dahinter ist in allen drei Studien dieselbe.“
 
 | Zeit | Zeigen | Dazu passt |

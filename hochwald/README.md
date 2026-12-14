@@ -14,7 +14,7 @@ Use Node.js 20 or newer. From `hochwald/`, run **`npm run demo`**. Open [the pre
 
 The desk lets you start directly at a chapter. Use **Entwürfe** to change designs or **Alt + Shift + D** to return. A code like `P01` appears on the page and in the URL. Keep names and contact details out of it.
 
-The [presentation guide](docs/PITCH.md) includes a German walk-through and a 90-second route. For a follow-up use the **marked video**. Keep the editor, models and working files on your own computer. [Rights and review](docs/REVIEW.md) · [copyright notice](RIGHTS.txt)
+The [one-page cue sheet](docs/PITCH.pdf) and [presentation guide](docs/PITCH.md) include a German walk-through and a 90-second route. For a follow-up use the **marked video**. Keep the editor, models and working files on your own computer. [Rights and review](docs/REVIEW.md) · [copyright notice](RIGHTS.txt)
 
 ## Make three more
 

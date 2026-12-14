@@ -57,7 +57,7 @@ def launcher(command):
         'node '+command+'\r\nif errorlevel 1 pause\r\n').encode('ascii')
 def kit_files():
     parts=tracked('.gitignore','AGENTS.md','README.md','RIGHTS.txt','package.json','assets','heatpump',
-                  'site','scripts','tools','docs/PITCH.md','docs/REVIEW.md','docs/reference','docs/qa/r290.json','docs/qa/REVIEW.md')
+                  'site','scripts','tools','docs/PITCH.md','docs/PITCH.pdf','docs/REVIEW.md','docs/reference','docs/qa/r290.json','docs/qa/REVIEW.md')
     for file in ['key','navigation.js','demo.js','visit.js']:
         parts['kit-offline/'+file]=cache/file
     parts['START-DEMO.cmd']=launcher('scripts/heatpump.mjs demo hochwald')
