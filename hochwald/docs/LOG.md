@@ -92,3 +92,7 @@
 - Added early WebGL 2 detection on devices without WebGPU. The single successful context now goes directly to three.js. The no-graphics run loaded no code from the vendor directory and no GLB files, even after selecting isolate.
 - Prioritized the dimensioned front view in Prüfstand. Re-encoded three plates from the original render output and rechecked attribution on the 118 assets remaining after removal of the obsolete overlay.
 - Repeated all three releases under simulated Fast 3G, no graphics, data saving and WebGL 2 alone. All 12 routes passed. The Fast 3G run on Prüfstand improved from 2.13 to 1.83 seconds to largest paint. This local comparison does not include CPU slowdown.
+## 14 December 2026 · Checks on the packaged models
+
+- Found two obsolete 16-screw transform arrays after quantization. Removed them, compared the remaining 325 payloads with the original exports and found them byte-identical.
+- Checked all ten KTX2 images through the Khronos Basis validator with warnings treated as errors. The glTF CLI still emits diagnostics for three extensions it cannot inspect. Confirmed each reporting location against the live image and instance references. The public check now opens both release files without private export logs.

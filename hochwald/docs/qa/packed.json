@@ -1,9 +1,16 @@
 [
   {
     "file": "unit-lod0.glb",
-    "bytes": 1756776,
+    "bytes": 1755924,
     "assemblyBytes": 23953,
-    "sha256": "0aa86898b91bc3609afd81a580359e22235468a7f35bcb94e206556d2b23b649",
+    "extensionDiagnostics": {
+      "UNSUPPORTED_EXTENSION": 3,
+      "VALUE_NOT_IN_LIST": 5,
+      "UNUSED_OBJECT": 8,
+      "IMAGE_UNRECOGNIZED_FORMAT": 5
+    },
+    "validatedKTX2": 5,
+    "sha256": "53ea13dc7293dfa8b4e37e0e639f02420042f8c926974d876a10a8849c1f8864",
     "textures": {
       "albedo": {
         "codec": "ETC1S",
@@ -39,9 +46,16 @@
   },
   {
     "file": "unit-lod1.glb",
-    "bytes": 738480,
+    "bytes": 737628,
     "assemblyBytes": 23953,
-    "sha256": "1d5cbc6ae343595ef4c5a869bae3a5637902f0a395000d86b1bd53891ae3aa50",
+    "extensionDiagnostics": {
+      "UNSUPPORTED_EXTENSION": 3,
+      "VALUE_NOT_IN_LIST": 5,
+      "UNUSED_OBJECT": 8,
+      "IMAGE_UNRECOGNIZED_FORMAT": 5
+    },
+    "validatedKTX2": 5,
+    "sha256": "c94a0c6cf974c2cd246d602a2e7b8e62868d92d74daa7b4a67c562c0011d5042",
     "textures": {
       "albedo": {
         "codec": "ETC1S",
