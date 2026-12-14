@@ -12,3 +12,9 @@ front(page);
 const selection=disassemble(page,viewer);
 inspect(page,viewer,selection);
 install(page);
+import { observe } from './shared.js';
+const preloadCycle=observe(document.getElementById('funktion'),value=>{
+  if(!value)return;
+  preloadCycle.disconnect();
+  import('./cycle.js').then(({cycle})=>cycle(page,viewer));
+},'700px');

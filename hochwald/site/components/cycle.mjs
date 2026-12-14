@@ -9,6 +9,7 @@ export const verbs=[
   ['Elektronisches Expansionsventil','Am Ventil sinkt der Druck, ein Teil der Flüssigkeit verdampft und das Gemisch wird wieder kälter als die Außenluft.','Die Nadel dosiert den Durchfluss. Bei annähernd konstanter Enthalpie fällt der Druck. Ein Teil der Flüssigkeit verdampft.']
 ];
 export function cycle(c) {
+  const thermal=c.keyName==='A';
   const pro = c.keyName==='B', editorial=c.keyName==='C';
   const {row,table}=c;
   const state=row.states[0];
@@ -31,23 +32,26 @@ export function cycle(c) {
           <strong id="cycle-temperature">${temp(state.T)}</strong>
           <div class="pro live-numbers"><span data-state="p">${num(state.p,2)} bar</span>
             <span data-state="h">${num(state.h,1)} kJ/kg</span><span data-state="phase">Gas</span></div>
-          <div class="basic plain-numbers">Einlass <span id="t-in">${temp(row.states[3].T)}</span> ${icon()} Auslass <span id="t-out">${temp(state.T)}</span></div>
+          <div class="basic plain-numbers"><b>Einlass</b> <span id="t-in">${temp(row.states[3].T)}</span> ${icon()} <b>Auslass</b> <span id="t-out">${temp(state.T)}</span></div>
           <p class="note" id="passage"></p>
         </div>
       </div>
-      <div class="station-art">
+      <div class="station-art" id="station-art">
         <div class="shot">
-          <div id="sketch" role="img"></div>
-          <div class="route-shot" hidden>
+          <div id="sketch" role="img" aria-label="Kreisprozess im Schnitt"></div>
+          ${thermal?`<div class="thermal-display" hidden role="img" aria-label="Schematische Temperaturen des Kältemittels im Gerät">
+            <div class="thermal-frame"></div><div class="thermal-key" hidden><b></b><i></i><span></span></div></div>`:''}
+          <div class="route-shot" hidden role="img" aria-label="Rekonstruierter Weg des Kältemittels in der Außeneinheit"><div class="route-view">
             <div class="model-slot" id="path-3d" aria-hidden="true"></div>
             <div class="route-plate" aria-hidden="true"></div>
             <svg id="route" viewBox="0 0 640 540" aria-hidden="true"></svg>
-            <span class="route-caption"></span>
+            </div><span class="route-caption pro"></span><span class="route-caption basic">Leitungsweg · Schema</span>
           </div>
-          ${editorial?'<div class="editorial-plate"></div>':''}
+          ${editorial?'<div class="editorial-plate" hidden></div>':''}
         </div>
         <div class="subviews" role="group" aria-label="Darstellung der Station">
           ${editorial?press('photo','Detail',true):''}
+          ${thermal?press('thermal','Wärmebild'):''}
           ${press('diagram','Schnitt',!editorial)}${press('route','Leitungsweg')}
         </div>
       </div>
@@ -106,9 +110,10 @@ export function cycle(c) {
       <div class="reversal">
         <div class="reverse-text">
           <h3>Wenn sich der Kreis umkehrt.</h3>
-          <p>Das 4-Wege-Umschaltventil ändert die Richtung des Kältemittels.</p>
+          <p>Das 4-Wege-Umschaltventil lenkt das heiße Gas um. Der Kompressor läuft in gleicher Richtung weiter.</p>
           <div class="switch" role="group" aria-label="Betriebsart">${press('heat','Heizen',true)}${press('cool','Kühlen') }${press('ice','Abtauen')}</div>
           <p id="reverse-note">Im Heizbetrieb fließt Wärme von der Außenluft ins Haus.</p>
+          <a class="source-note" href="quellen.html#geraet">Anleitung, S. 8 und 11</a>
         </div>
         <svg id="reverse" viewBox="0 0 290 215" aria-hidden="true"></svg>
       </div>

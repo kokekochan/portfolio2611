@@ -11,7 +11,7 @@ export function home(c) {
   const description='Öffnen Sie eine Luft-Wasser-Wärmepumpe. Entdecken Sie den Kältekreis und vergleichen Sie Standorte und Heizkosten. Eine interaktive Konzeptstudie von '+c.client.designer+'.';
   const page=hero(c)+dissection(c)+cycle(c)+residence(c)+costs(c)+ending()+explorer(c)+consultation();
   return shell(c,'index.html',title,description,page,{
-    edition:c.keyName, view:c.p.view, house:c.house, windows:c.windows, scenarios:c.client.scenarios,
+    edition:c.keyName, view:c.p.view, ramp:c.themes.A.ramp,zoneInks:c.zoneInks, house:c.house, windows:c.windows, scenarios:c.client.scenarios,
     poses:c.shots.map(({id,pins,pinUV})=>({id,pins,pinUV})),
     legend:Object.fromEntries(c.parts.map(({id,label})=>[id,label])),
     hot:c.row.states[1].T,cold:c.row.evap

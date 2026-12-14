@@ -123,9 +123,13 @@ caption{text-align:left;font-weight:570;margin:2.6em 0 .7em}
 dialog{background:var(--base);color:var(--ink);border:1px solid var(--quiet-line);max-width:100%;max-height:100%;padding:0;overscroll-behavior:contain}
 dialog::backdrop{background:#010a09ae}
 .dialog-head{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid var(--quiet-line)}
-.review-stamp{position:fixed;z-index:60;right:10px;bottom:8px;display:flex;align-items:center;gap:1em;color:var(--ink);background:var(--base);font:510 12px/1.2 var(--code);padding:4px 10px;border:1px solid var(--strong-line);max-width:calc(100vw - 20px)}
-.review-stamp>a,.review-stamp>button{display:inline-flex;min-height:26px;align-items:center;gap:.5em}
-.review-stamp nav{position:absolute;bottom:100%;right:-1px;display:grid;padding:.65em 1em;border:1px solid var(--strong-line);background:var(--base);min-width:230px}
+:root.review{--top:calc(var(--header) + 32px)}
+.review-stamp{position:relative;z-index:60;display:flex;align-items:center;height:32px;gap:1em;color:var(--ink);background:var(--wash);font:510 12px/1.2 var(--code);padding-inline:max(var(--gutter),50% - 880px);border-bottom:1px solid var(--quiet-line)}
+.review-stamp>a,.review-stamp>button{display:inline-flex;min-height:28px;align-items:center;gap:.45em}
+.review-stamp>span{padding-left:1em;border-left:1px solid var(--strong-line)}
+.review-stamp>button{margin-left:auto}
+.review-stamp nav{position:absolute;top:100%;right:max(var(--gutter),50% - 880px);display:grid;padding:.65em 1em;border:1px solid var(--strong-line);background:var(--base);min-width:230px}
+.review-stamp nav a+a{border-top:1px solid var(--quiet-line)}
 .review-stamp nav a{display:flex;justify-content:space-between;align-items:center;padding:1em .2em;min-height:40px}
 .review-stamp [aria-current]{color:var(--hot)}
 @media(hover:hover){
@@ -140,7 +144,7 @@ dialog::backdrop{background:#010a09ae}
   .menu{display:grid;margin-right:-8px}
   .menu[aria-expanded=true] .icon:first-child{display:none}
   .menu[aria-expanded=true] .icon:nth-child(2){display:block}
-  #nav{display:none;position:absolute;inset:100% 0 auto;transform:none;padding:6px var(--gutter) 26px;background:var(--base);width:100%;border-bottom:1px solid var(--strong-line);max-height:calc(100dvh - var(--header));overflow:auto}
+  #nav{display:none;position:absolute;inset:100% 0 auto;transform:none;padding:6px var(--gutter) 26px;background:var(--base);width:100%;border-bottom:1px solid var(--strong-line);max-height:calc(100dvh - var(--top));overflow:auto}
   .nav-open #nav{display:block}
   #nav a{font-size:24px;min-height:55px;border-top:1px solid var(--quiet-line);padding-left:20px}
   #nav a[aria-current]:before{left:0}
@@ -171,7 +175,8 @@ dialog::backdrop{background:#010a09ae}
   .assumptions tr>*:first-child,.assumptions tr>*:nth-child(2){width:auto}
   .assumptions td:last-child{grid-column:1/-1}
   .switch button,.subviews button,.tools button,.model-modes button,.consult-topics button{min-height:37px;padding:.52em .84em;font-size:13px}
-  .review-stamp{font-size:11px;right:7px;bottom:6px}
+  .review-stamp{font-size:11px;gap:6px}
+  .review-stamp b,.review-stamp>span{display:none}
 }
 @media(max-width:369px){
   .head-row .brand svg{width:26px}

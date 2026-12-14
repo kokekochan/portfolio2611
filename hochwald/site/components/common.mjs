@@ -15,7 +15,7 @@ export const icon = (dir='right') => {
 export const jump = (href,label,dir='down')=>`<a href="${href}" class="action"><span>${icon(dir)}</span>${label}</a>`;
 export const openParts = (id='',label='Bauteile erkunden')=>`<button type="button" class="action" data-part="${id}" aria-haspopup="dialog"><span>${icon('ne')}</span>${label}</button>`;
 export const consult = (label='Beratung (Demo)') =>`<button class="consult" type="button" data-consult aria-haspopup="dialog">${label} ${icon('ne')}</button>`;
-export const chapter = (n,text) => `<div class="chapter"><span>${two(n)}</span><i>${['','I','II','III','IV','V'][n]}</i>${text}</div>`;
+export const chapter = (n,text) => `<span class="chapter"><span>${two(n)}</span><i>${['','I','II','III','IV','V'][n]}</i>${text}</span>`;
 export const cite = (n,label='Anleitung') => `<a href="quellen.html#geraet">${label}, S. ${n}</a>`;
 export const press = (value,label,current=false,other='')=>`<button type="button" data-choice="${value}" aria-pressed="${current}" ${other}>${label}</button>`;
 export const field = (name,label,min,max,value,step=1) => `<input type="range" id="${name}" aria-label="${label}" min="${min}" max="${max}" step="${step}" value="${value}">`;
@@ -26,7 +26,7 @@ export const sections=[['technik','Technik'],['funktion','Funktion'],['haus','Ih
 function header(c) {
   const prefix=c.home?'':'index.html';
   return `<a class="skip" href="#inhalt">Zum Inhalt</a>
-  <header id="head"><div class="wrap head-row">
+  <header id="head"><div class="review-stamp" hidden></div><div class="wrap head-row">
     ${brand(c)}
     <nav id="nav" aria-label="Hauptmenü">${sections.map(([link,label])=>`<a href="${prefix}#${link}">${label}</a>`).join('')}</nav>
     <div class="head-tools">${c.home?consult():`<a href="index.html" class="consult">Zur Studie ${icon('ne')}</a>`}
@@ -42,7 +42,7 @@ function footer(c) {
     <div class="foot-brand">${brand(c)}<nav aria-label="Über die Studie">
       <a href="quellen.html">Quellen</a><a href="making-of.html">Making-of</a><a href="hinweis.html">Hinweis &amp; Rechte</a>
     </nav><a class="return-top" href="#start">Nach oben ${icon('up')}</a></div>
-    <div class="fine"><p>${c.client.name} ${c.client.trade} ist ein fiktiver Fachbetrieb. ${c.p.trademark}</p>
+    <div class="fine"><p>${esc(c.client.name)} ${esc(c.client.trade)} ist ein fiktiver Fachbetrieb. ${c.p.trademark}</p>
     <a class="credit" href="hinweis.html#rechte">© 2026 ${esc(c.client.designer)}<br>Alle Rechte vorbehalten</a></div>
     ${otherEditions(c)}
   </footer>`;
@@ -92,6 +92,5 @@ ${payload?`<script type="application/json" id="page-data">${data(payload)}</scri
 ${header(c)}
 <main id="inhalt" tabindex="-1">${main}</main>
 ${footer(c)}
-<div class="review-stamp" hidden></div>
 </body></html>`;
 }

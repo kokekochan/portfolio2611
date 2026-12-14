@@ -63,7 +63,7 @@ export function project(key='hochwald') {
   const house=json(folder+'house.json');
   const windows=json(folder+'windows.json');
   const row=cycleAt(table,config.model.air,config.model.flow);
-  const model={...meta,poses,isolation:json(folder+'isolation.json'),groups:{air:p.air,power:p.power,pump:p.pump},parts};
+  const model={...meta,poses,paths:json(folder+'paths.json'),isolation:json(folder+'isolation.json'),groups:{air:p.air,power:p.power,pump:p.pump},parts};
   if (!/^[a-z0-9-]+\.svg$/.test(client.mark)) throw Error('Expected a local SVG mark.');
   const mark=read('assets/brand/'+client.mark).trim().replace(' id="hochwald-mark"','')
     .replace('fill="#f4f5f2"','fill="currentColor"').replace('<svg ','<svg aria-hidden="true" ');
@@ -71,5 +71,5 @@ export function project(key='hochwald') {
   for (const k of ['evidence','measurements','fluid','fit','geometry','art','model']) {
     if (!existsSync(join(root,local(p[k])))) throw Error('Missing product record · '+k);
   }
-  return {key,client,folder,p,facts,themes,shots,parts,names,house,windows,row,table,model,mark};
+  return {key,client,folder,p,facts,themes,zoneInks:json(folder+'zones.json'),shots,parts,names,house,windows,row,table,model,mark};
 }

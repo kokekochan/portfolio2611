@@ -94,7 +94,6 @@
   .B .step-copy h3{font-size:clamp(31px,7vw,50px)}
   .B .story-actions .action{gap:1em;padding:.62em .8em}
   .B .pin{width:28px;height:28px}
-  .B .review .hero,.B.review .hero{padding-bottom:45px}
 }
 @media(max-width:720px){
   .B .cycle-stage{display:flex}

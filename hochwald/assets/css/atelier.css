@@ -75,7 +75,7 @@
   .C .hero-photo{width:173%;height:auto;aspect-ratio:16/9;top:auto;bottom:0;left:-65%;transform:none}
   .C .grade{background:linear-gradient(180deg,#ebe5db,transparent 15%,transparent 78%,#ebe5db)}
   .C .hero h1{font-size:clamp(66px,15.2vw,120px)}
-  .C .hero-copy{margin-top:calc(var(--header) + 2.2svh)}
+  .C .hero-copy{margin-top:calc(var(--top) + 2.2svh)}
   .C .hero .intro{font-size:clamp(15px,3.85vw,23px)}
   .C .legend{min-height:0;display:flex;justify-content:space-between;align-items:center;gap:20px}
   .C .reference{font-size:clamp(12px,3.12vw,18px);max-width:24ch;order:0}

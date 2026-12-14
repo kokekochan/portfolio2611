@@ -55,8 +55,8 @@ if(presenting) {
     const href=link.getAttribute('href');
     if(!href.startsWith('#')&&/\.html(?:#|$)/.test(href)&&link.origin===location.origin)link.search='?demo='+token;
   }
-  review.innerHTML=`<a href="${desktop}">© Juno Henseler · ${token}</a>
-    <button type="button" aria-expanded="false" aria-controls="change-design">Entwürfe ↑</button>
+  review.innerHTML=`<a href="${desktop}">© 2026 Juno Henseler · ${token}</a><span>Nur zur Ansicht</span>
+    <button type="button" aria-expanded="false" aria-controls="change-design"><b>${config.editions[here].name} · </b>Entwürfe ↓</button>
     <nav id="change-design" aria-label="Präsentation" hidden></nav>`;
   const nav=one('nav',review);
   nav.innerHTML=Object.entries(config.editions).map(([id,e])=>`<a data-design="${id}" ${here===id?'aria-current="page"':''} href="${folder}${e.path}${filename}?demo=${token}">${e.name} <span>↗</span></a>`).join('')+`<a href="${desktop}">Zur Übersicht <span>↗</span></a>`;
@@ -93,7 +93,7 @@ export function attachDialog(dialog) {
     (e.clientX<dialog.offsetLeft||e.clientX>dialog.offsetLeft+dialog.offsetWidth||e.clientY<dialog.offsetTop||e.clientY>dialog.offsetTop+dialog.offsetHeight))close()});
   return ()=>{
     if(dialog.open)return;
-    if(presenting)dialog.dataset.credit='© Juno Henseler · '+token;
+    if(presenting)one('.dialog-head',dialog).dataset.credit='© Juno Henseler · '+token;
     setMenu(false);
     dialog.showModal();
     dialog.scrollTop=0;
