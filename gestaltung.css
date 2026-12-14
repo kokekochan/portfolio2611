@@ -778,8 +778,9 @@ html:has(.ax-viewer[open]) { overflow: hidden; }
 #yy .ax-commands .pb-window__bar code::before {
   content: ""; display: inline-block; width: 1.18em; height: 1.18em;
   vertical-align: -.2em; margin-right: .4em;
-  background: url(assets/yylva/algiz.svg) center / contain no-repeat;
+  background: url(assets/yylva/y.svg) center / contain no-repeat;
 }
+#yy .app-logo { width: clamp(40px, 4vw, 56px); height: auto; }
 #yy .ax-commands .pb-window__bar code { text-transform: none; }
 #yy .yy-link { width: fit-content; color: var(--text); text-underline-offset: .22em; }
 #yy .yy-link:hover { text-decoration-thickness: 3px; }
