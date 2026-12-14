@@ -1,0 +1,2605 @@
+{
+ "browser": "156.0.8078.79",
+ "method": "Follow-up on placement controls, the contact dialog and the heating supply temperature. Headless Chromium with disabled GPU, emulated 390 × 844 touch and 1440 × 900 desktop, normal motion and 4× CPU slowdown. Three fresh contexts per design and viewport, each starting directly at #haus with demo=P01 over local HTTP. Wait 650 ms after fonts and review label. Repeat wall, corner and open space four times with 190 ms pauses. Assert active choice, distance and dB(A) after every tap or click against figures.json. Open the contact dialog twice via the header. Check its review credit and close with Escape. Move to the professional compressor diagram, select 45, 55 and 35 °C and check each selection. Group Event Timing entries by interaction ID, using a 16 ms observation floor and the maximum recorded duration per interaction. Delay is the largest dispatch delay per group. Processing sums the recorded handlers. Different events can overlap. Timing covers the next paint and can exclude completion of an image decode. This supplemental test does not replace the scrolling runs or estimate field INP.",
+ "controls": {
+  "placement": {
+   "actions": 216,
+   "observed": 216,
+   "medianMs": 40.0,
+   "largestMs": 128,
+   "above200": 0
+  },
+  "contact": {
+   "actions": 36,
+   "observed": 72,
+   "medianMs": 52.0,
+   "largestMs": 160,
+   "above200": 0
+  },
+  "flow": {
+   "actions": 54,
+   "observed": 54,
+   "medianMs": 88.0,
+   "largestMs": 424,
+   "above200": 2
+  }
+ },
+ "errors": [],
+ "results": [
+  {
+   "edition": "A",
+   "width": 390,
+   "visit": 1,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 25,
+     "processingMs": 6.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 25.5,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 56,
+     "inputDelayMs": 24.7,
+     "processingMs": 8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 20.4,
+     "processingMs": 3.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 23.5,
+     "processingMs": 4.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 21.7,
+     "processingMs": 3.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 15.7,
+     "processingMs": 2.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 21.5,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 19.7,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 64,
+     "inputDelayMs": 23.8,
+     "processingMs": 8.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 21.8,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 20.7,
+     "processingMs": 3.4
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 104,
+     "inputDelayMs": 21.4,
+     "processingMs": 67.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 17.8,
+     "processingMs": 0.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 19.6,
+     "processingMs": 29.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 0.2,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 88,
+     "inputDelayMs": 57,
+     "processingMs": 5.1
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 80,
+     "inputDelayMs": 54,
+     "processingMs": 4.2
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 384,
+     "inputDelayMs": 330.7,
+     "processingMs": 22.6
+    }
+   ]
+  },
+  {
+   "edition": "A",
+   "width": 390,
+   "visit": 2,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 64,
+     "inputDelayMs": 32.2,
+     "processingMs": 7.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 22.6,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 25.7,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 20.4,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21.1,
+     "processingMs": 4.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 17.9,
+     "processingMs": 3
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 56,
+     "inputDelayMs": 21.6,
+     "processingMs": 6.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 21.8,
+     "processingMs": 5.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 21.5,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 22,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 19.7,
+     "processingMs": 2.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 48,
+     "inputDelayMs": 26.3,
+     "processingMs": 3.9
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 112,
+     "inputDelayMs": 19.2,
+     "processingMs": 70.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 1,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 64,
+     "inputDelayMs": 18.1,
+     "processingMs": 32.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 19.5,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 424,
+     "inputDelayMs": 50,
+     "processingMs": 192.3
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 104,
+     "inputDelayMs": 61.8,
+     "processingMs": 5.5
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 104,
+     "inputDelayMs": 73.6,
+     "processingMs": 4.2
+    }
+   ]
+  },
+  {
+   "edition": "A",
+   "width": 390,
+   "visit": 3,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 56,
+     "inputDelayMs": 31,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 56,
+     "inputDelayMs": 22.4,
+     "processingMs": 4.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 48,
+     "inputDelayMs": 24.1,
+     "processingMs": 7.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 20.3,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 16.7,
+     "processingMs": 3.3
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 20.2,
+     "processingMs": 3.2
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21.7,
+     "processingMs": 0.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 23.6,
+     "processingMs": 2.2
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 72,
+     "inputDelayMs": 32.9,
+     "processingMs": 11
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 22.7,
+     "processingMs": 3.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 20.9,
+     "processingMs": 2.8
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 128,
+     "inputDelayMs": 23.7,
+     "processingMs": 82.1
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 17,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 18.5,
+     "processingMs": 34.3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 19.7,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 96,
+     "inputDelayMs": 53.9,
+     "processingMs": 6.4
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 88,
+     "inputDelayMs": 55.8,
+     "processingMs": 4.3
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 80,
+     "inputDelayMs": 51.8,
+     "processingMs": 3.4
+    }
+   ]
+  },
+  {
+   "edition": "A",
+   "width": 1440,
+   "visit": 1,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 14.2,
+     "processingMs": 6.6
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 72,
+     "inputDelayMs": 22,
+     "processingMs": 12.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 5.4,
+     "processingMs": 3.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 6.9,
+     "processingMs": 5.2
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 4,
+     "processingMs": 4.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 8.5,
+     "processingMs": 4.5
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 5.7,
+     "processingMs": 4.6
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 7.8,
+     "processingMs": 7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 48,
+     "inputDelayMs": 9.6,
+     "processingMs": 5.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 7.9,
+     "processingMs": 3.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 8.2,
+     "processingMs": 5.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 9.1,
+     "processingMs": 5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 152,
+     "inputDelayMs": 10.9,
+     "processingMs": 112.6
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 0.2,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 80,
+     "inputDelayMs": 4.4,
+     "processingMs": 57.2
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 48,
+     "inputDelayMs": 33.8,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 80,
+     "inputDelayMs": 27.3,
+     "processingMs": 7.7
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 96,
+     "inputDelayMs": 37.3,
+     "processingMs": 10.7
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 80,
+     "inputDelayMs": 28.1,
+     "processingMs": 7
+    }
+   ]
+  },
+  {
+   "edition": "A",
+   "width": 1440,
+   "visit": 2,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 9.5,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 16.5,
+     "processingMs": 6.8
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 7.7,
+     "processingMs": 5.6
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 10,
+     "processingMs": 4.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 10.2,
+     "processingMs": 8
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 7,
+     "processingMs": 4.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 8.7,
+     "processingMs": 4.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 5.9,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 10.6,
+     "processingMs": 3.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 6.7,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 56,
+     "inputDelayMs": 18.1,
+     "processingMs": 6.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 120,
+     "inputDelayMs": 9.7,
+     "processingMs": 81.3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 18.9,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 56,
+     "inputDelayMs": 3,
+     "processingMs": 34.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 17.8,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 80,
+     "inputDelayMs": 25.7,
+     "processingMs": 8.6
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 88,
+     "inputDelayMs": 44,
+     "processingMs": 5.8
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 64,
+     "inputDelayMs": 23.7,
+     "processingMs": 5.6
+    }
+   ]
+  },
+  {
+   "edition": "A",
+   "width": 1440,
+   "visit": 3,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 112,
+     "inputDelayMs": 32.6,
+     "processingMs": 9.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 8.7,
+     "processingMs": 5.8
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.4,
+     "processingMs": 4.4
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 10.1,
+     "processingMs": 6.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 7.6,
+     "processingMs": 6.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 5.1,
+     "processingMs": 2.6
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 7.2,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 7.9,
+     "processingMs": 7.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.8,
+     "processingMs": 3.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 6.1,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 9.4,
+     "processingMs": 5.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 4.8,
+     "processingMs": 3.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 96,
+     "inputDelayMs": 7,
+     "processingMs": 64.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 0.2,
+     "processingMs": 0.1
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 4.7,
+     "processingMs": 44.9
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 0.1,
+     "processingMs": 0.1
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 80,
+     "inputDelayMs": 25.3,
+     "processingMs": 7.3
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 96,
+     "inputDelayMs": 43.2,
+     "processingMs": 6.8
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 56,
+     "inputDelayMs": 18.8,
+     "processingMs": 3.8
+    }
+   ]
+  },
+  {
+   "edition": "B",
+   "width": 390,
+   "visit": 1,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 24.6,
+     "processingMs": 5.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 23,
+     "processingMs": 2.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 21.7,
+     "processingMs": 2.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 64,
+     "inputDelayMs": 23.1,
+     "processingMs": 4.9
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 56,
+     "inputDelayMs": 24.7,
+     "processingMs": 4.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 19.2,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 21.8,
+     "processingMs": 2.2
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 20.7,
+     "processingMs": 2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 22.6,
+     "processingMs": 2.5
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 21.3,
+     "processingMs": 2.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 56,
+     "inputDelayMs": 26.5,
+     "processingMs": 5.1
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 22.8,
+     "processingMs": 2.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 104,
+     "inputDelayMs": 21,
+     "processingMs": 69.3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 28.4,
+     "processingMs": 0.1
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 18,
+     "processingMs": 41
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 16.4,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 96,
+     "inputDelayMs": 66.5,
+     "processingMs": 6.4
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 88,
+     "inputDelayMs": 54.1,
+     "processingMs": 5.1
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 80,
+     "inputDelayMs": 53.4,
+     "processingMs": 3.2
+    }
+   ]
+  },
+  {
+   "edition": "B",
+   "width": 390,
+   "visit": 2,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 80,
+     "inputDelayMs": 38.1,
+     "processingMs": 7.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21.4,
+     "processingMs": 3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 24.8,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 22.1,
+     "processingMs": 4.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 17,
+     "processingMs": 2.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 20.8,
+     "processingMs": 1.6
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 21,
+     "processingMs": 2.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 22,
+     "processingMs": 4.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 25.9,
+     "processingMs": 3.2
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 24.4,
+     "processingMs": 4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21.3,
+     "processingMs": 2.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 20.8,
+     "processingMs": 2.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 104,
+     "inputDelayMs": 21.4,
+     "processingMs": 65.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 12.9,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 80,
+     "inputDelayMs": 19.6,
+     "processingMs": 46
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 0.4,
+     "processingMs": 0.4
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 112,
+     "inputDelayMs": 72.2,
+     "processingMs": 10.1
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 88,
+     "inputDelayMs": 52.9,
+     "processingMs": 6.1
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 120,
+     "inputDelayMs": 77.9,
+     "processingMs": 6.1
+    }
+   ]
+  },
+  {
+   "edition": "B",
+   "width": 390,
+   "visit": 3,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 21.5,
+     "processingMs": 5.3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21,
+     "processingMs": 2.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 23.8,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 23.7,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 104,
+     "inputDelayMs": 50.2,
+     "processingMs": 11.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 64,
+     "inputDelayMs": 45,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 56,
+     "inputDelayMs": 27.2,
+     "processingMs": 2.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21,
+     "processingMs": 2.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 48,
+     "inputDelayMs": 23.9,
+     "processingMs": 2.7
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 56,
+     "inputDelayMs": 27.6,
+     "processingMs": 4.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 19.1,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 64,
+     "inputDelayMs": 26.1,
+     "processingMs": 7.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 160,
+     "inputDelayMs": 37.7,
+     "processingMs": 102
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 0.6,
+     "processingMs": 0.2
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 18.2,
+     "processingMs": 37.6
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 22.6,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 88,
+     "inputDelayMs": 51.7,
+     "processingMs": 6.4
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 104,
+     "inputDelayMs": 60.4,
+     "processingMs": 8.5
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 120,
+     "inputDelayMs": 85.8,
+     "processingMs": 5.3
+    }
+   ]
+  },
+  {
+   "edition": "B",
+   "width": 1440,
+   "visit": 1,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 11.2,
+     "processingMs": 4.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 6.2,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 10.6,
+     "processingMs": 5.4
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 8.3,
+     "processingMs": 4.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 7.9,
+     "processingMs": 4.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 6.5,
+     "processingMs": 3.2
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 7.2,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 4.5,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 6.2,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 9.1,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 5.6,
+     "processingMs": 1.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.8,
+     "processingMs": 3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 128,
+     "inputDelayMs": 6.3,
+     "processingMs": 92.3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 29.6,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 88,
+     "inputDelayMs": 3.5,
+     "processingMs": 55.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 22.3,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 56,
+     "inputDelayMs": 15.8,
+     "processingMs": 4.6
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 64,
+     "inputDelayMs": 19.8,
+     "processingMs": 12.5
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 48,
+     "inputDelayMs": 15.7,
+     "processingMs": 3.2
+    }
+   ]
+  },
+  {
+   "edition": "B",
+   "width": 1440,
+   "visit": 2,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 17.2,
+     "processingMs": 10.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 22,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 72,
+     "inputDelayMs": 24.4,
+     "processingMs": 9.7
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 8.7,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 6.1,
+     "processingMs": 3.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.3,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 4.8,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 5.8,
+     "processingMs": 2.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 15.5,
+     "processingMs": 6.5
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 88,
+     "inputDelayMs": 26.1,
+     "processingMs": 34
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 6.9,
+     "processingMs": 4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 5.6,
+     "processingMs": 2.3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 112,
+     "inputDelayMs": 5.5,
+     "processingMs": 75.6
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 27.9,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 5.5,
+     "processingMs": 44.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 21.6,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 48,
+     "inputDelayMs": 16.5,
+     "processingMs": 5.5
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 48,
+     "inputDelayMs": 18.1,
+     "processingMs": 5.8
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 72,
+     "inputDelayMs": 26.8,
+     "processingMs": 6.4
+    }
+   ]
+  },
+  {
+   "edition": "B",
+   "width": 1440,
+   "visit": 3,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 18.1,
+     "processingMs": 8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 9.1,
+     "processingMs": 4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 5.7,
+     "processingMs": 3.7
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 5.8,
+     "processingMs": 2.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 4.8,
+     "processingMs": 2.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 4.7,
+     "processingMs": 2.6
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 2,
+     "processingMs": 4.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 5,
+     "processingMs": 3.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.9,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 8.2,
+     "processingMs": 5.3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 8.8,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 4.7,
+     "processingMs": 3.3
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 88,
+     "inputDelayMs": 6.2,
+     "processingMs": 57
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 24.7,
+     "processingMs": 0.1
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 4.1,
+     "processingMs": 46.6
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 25.6,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 64,
+     "inputDelayMs": 23.2,
+     "processingMs": 7.3
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 64,
+     "inputDelayMs": 21.9,
+     "processingMs": 7
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 64,
+     "inputDelayMs": 13.4,
+     "processingMs": 6.7
+    }
+   ]
+  },
+  {
+   "edition": "C",
+   "width": 390,
+   "visit": 1,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 128,
+     "inputDelayMs": 24.4,
+     "processingMs": 7.3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 56,
+     "inputDelayMs": 28.1,
+     "processingMs": 3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 20.6,
+     "processingMs": 3.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 20.2,
+     "processingMs": 3.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 24.2,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 17.4,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 24,
+     "processingMs": 3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 26.5,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 20.7,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 22.5,
+     "processingMs": 3.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 22.9,
+     "processingMs": 3.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 20.6,
+     "processingMs": 2.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 112,
+     "inputDelayMs": 23.8,
+     "processingMs": 68.2
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 16.9,
+     "processingMs": 0.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 21.4,
+     "processingMs": 41.2
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 24,
+     "inputDelayMs": 24.2,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 112,
+     "inputDelayMs": 68.4,
+     "processingMs": 9.7
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 128,
+     "inputDelayMs": 88.1,
+     "processingMs": 7
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 96,
+     "inputDelayMs": 59,
+     "processingMs": 4.1
+    }
+   ]
+  },
+  {
+   "edition": "C",
+   "width": 390,
+   "visit": 2,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 56,
+     "inputDelayMs": 27.1,
+     "processingMs": 6.1
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 21.3,
+     "processingMs": 4.5
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 23.7,
+     "processingMs": 4.5
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 48,
+     "inputDelayMs": 23.7,
+     "processingMs": 5.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 20.2,
+     "processingMs": 5.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 20.9,
+     "processingMs": 3.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 23.7,
+     "processingMs": 3.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 72,
+     "inputDelayMs": 44.8,
+     "processingMs": 4.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 21.9,
+     "processingMs": 4.2
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 16.9,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 56,
+     "inputDelayMs": 27.3,
+     "processingMs": 9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 72,
+     "inputDelayMs": 30.7,
+     "processingMs": 8.9
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 112,
+     "inputDelayMs": 18.4,
+     "processingMs": 69.6
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 15.4,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 64,
+     "inputDelayMs": 19.8,
+     "processingMs": 31.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 12.1,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 96,
+     "inputDelayMs": 65.5,
+     "processingMs": 6.6
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 88,
+     "inputDelayMs": 57.3,
+     "processingMs": 5.7
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 80,
+     "inputDelayMs": 51.6,
+     "processingMs": 3.7
+    }
+   ]
+  },
+  {
+   "edition": "C",
+   "width": 390,
+   "visit": 3,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 72,
+     "inputDelayMs": 37.2,
+     "processingMs": 6.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 48,
+     "inputDelayMs": 23.5,
+     "processingMs": 5.1
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 21.8,
+     "processingMs": 6.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 24.3,
+     "processingMs": 3.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 21.6,
+     "processingMs": 3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 19.9,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 18.5,
+     "processingMs": 2.4
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 64,
+     "inputDelayMs": 27,
+     "processingMs": 10.4
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 16.7,
+     "processingMs": 3
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 21,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 20.8,
+     "processingMs": 2.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 24,
+     "processingMs": 3.7
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 112,
+     "inputDelayMs": 23,
+     "processingMs": 68.9
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 17.9,
+     "processingMs": 0.1
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 80,
+     "inputDelayMs": 19.7,
+     "processingMs": 43.1
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 16,
+     "inputDelayMs": 13.6,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 128,
+     "inputDelayMs": 87.3,
+     "processingMs": 9.4
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 104,
+     "inputDelayMs": 59.8,
+     "processingMs": 4.9
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 64,
+     "inputDelayMs": 38.7,
+     "processingMs": 3.3
+    }
+   ]
+  },
+  {
+   "edition": "C",
+   "width": 1440,
+   "visit": 1,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 15.5,
+     "processingMs": 5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 8.9,
+     "processingMs": 5.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 5.9,
+     "processingMs": 3.1
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 4.9,
+     "processingMs": 2.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 5.4,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 40,
+     "inputDelayMs": 11.1,
+     "processingMs": 8.2
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 5.1,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 6.4,
+     "processingMs": 3.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 7.4,
+     "processingMs": 2.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 5.2,
+     "processingMs": 4.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 6.3,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 5.7,
+     "processingMs": 2.9
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 120,
+     "inputDelayMs": 6,
+     "processingMs": 88.8
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 20.4,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 64,
+     "inputDelayMs": 3.9,
+     "processingMs": 43.4
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 32,
+     "inputDelayMs": 23.7,
+     "processingMs": 0.1
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 72,
+     "inputDelayMs": 23.6,
+     "processingMs": 7.2
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 72,
+     "inputDelayMs": 23.7,
+     "processingMs": 7.8
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 64,
+     "inputDelayMs": 20.9,
+     "processingMs": 6.5
+    }
+   ]
+  },
+  {
+   "edition": "C",
+   "width": 1440,
+   "visit": 2,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 56,
+     "inputDelayMs": 22.4,
+     "processingMs": 10.8
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 56,
+     "inputDelayMs": 20.1,
+     "processingMs": 9.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.4,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 5.5,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 6.6,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.3,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 5.2,
+     "processingMs": 3.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 1,
+     "processingMs": 0.6
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 7.4,
+     "processingMs": 2.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 40,
+     "inputDelayMs": 10.7,
+     "processingMs": 6.7
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 32,
+     "inputDelayMs": 6,
+     "processingMs": 4.2
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 7.3,
+     "processingMs": 5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 88,
+     "inputDelayMs": 6.4,
+     "processingMs": 60.8
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 27.3,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 72,
+     "inputDelayMs": 4.8,
+     "processingMs": 44.6
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 29.5,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 88,
+     "inputDelayMs": 33.4,
+     "processingMs": 8.1
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 80,
+     "inputDelayMs": 32.3,
+     "processingMs": 7.4
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 80,
+     "inputDelayMs": 29,
+     "processingMs": 7.7
+    }
+   ]
+  },
+  {
+   "edition": "C",
+   "width": 1440,
+   "visit": 3,
+   "placementActions": 12,
+   "contactActions": 2,
+   "flowActions": 3,
+   "events": [
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 72,
+     "inputDelayMs": 26,
+     "processingMs": 8.5
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 9.2,
+     "processingMs": 4.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 7.2,
+     "processingMs": 4.8
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 6.9,
+     "processingMs": 5.3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 6.4,
+     "processingMs": 3.7
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 24,
+     "inputDelayMs": 7.9,
+     "processingMs": 3.9
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 24,
+     "inputDelayMs": 6.4,
+     "processingMs": 3.6
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 40,
+     "inputDelayMs": 9,
+     "processingMs": 5.9
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 7.1,
+     "processingMs": 4.7
+    },
+    {
+     "group": "placement",
+     "selected": "1",
+     "durationMs": 32,
+     "inputDelayMs": 5.8,
+     "processingMs": 4.3
+    },
+    {
+     "group": "placement",
+     "selected": "2",
+     "durationMs": 24,
+     "inputDelayMs": 4.9,
+     "processingMs": 3.8
+    },
+    {
+     "group": "placement",
+     "selected": "0",
+     "durationMs": 32,
+     "inputDelayMs": 6.9,
+     "processingMs": 3.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 112,
+     "inputDelayMs": 10.2,
+     "processingMs": 73.4
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 21.5,
+     "processingMs": 0
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 96,
+     "inputDelayMs": 9,
+     "processingMs": 56.5
+    },
+    {
+     "group": "contact",
+     "selected": "contact",
+     "durationMs": 40,
+     "inputDelayMs": 22.2,
+     "processingMs": 0
+    },
+    {
+     "group": "flow",
+     "selected": "45",
+     "durationMs": 96,
+     "inputDelayMs": 31.4,
+     "processingMs": 9
+    },
+    {
+     "group": "flow",
+     "selected": "55",
+     "durationMs": 96,
+     "inputDelayMs": 28.8,
+     "processingMs": 11
+    },
+    {
+     "group": "flow",
+     "selected": "35",
+     "durationMs": 72,
+     "inputDelayMs": 27,
+     "processingMs": 5.6
+    }
+   ]
+  }
+ ],
+ "contactNote": "Actions count 36 openings followed by 36 Escape dismissals. The 72 groups at the header include the subsequent key releases. A follow-up on A at 390 and 1,440 px checked the event names after focus returned to the header."
+}
