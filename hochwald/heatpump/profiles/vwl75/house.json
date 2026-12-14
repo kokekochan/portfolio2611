@@ -1,0 +1,11 @@
+{
+  "window": [-2710, -554, 4290],
+  "windowPlane": -54,
+  "platformHeight": 130,
+  "sourceHeight": 635,
+  "sites": [
+    {"id":"free", "label":"Freistehend", "q":2, "center":[-1600,-4860], "note":"Der Boden reflektiert den Schall. Die Hauswand ist weiter entfernt."},
+    {"id":"wall", "label":"An der Wand", "q":4, "center":[-1540,-815], "note":"Hier kommen Reflexionen an der Fassade hinzu."},
+    {"id":"corner", "label":"In der Ecke", "q":8, "center":[1780,-815], "note":"Zwei Wände reflektieren den Schall. Das Fenster liegt weiter seitlich."}
+  ]
+}

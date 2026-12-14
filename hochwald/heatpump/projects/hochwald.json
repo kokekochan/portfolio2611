@@ -1,0 +1,15 @@
+{
+  "profile": "vwl75",
+  "name": "Hochwald",
+  "trade": "Wärmetechnik",
+  "designer": "Juno Henseler",
+  "mark": "hochwald-mark.svg",
+  "base": "https://kokekochan.github.io/portfolio2611/hochwald/",
+  "intro": "Wir planen und installieren Wärmepumpen.",
+  "editions": ["A", "B", "C"],
+  "scenarios": [
+    {"name":"Forsthaus", "fuel":"oil", "insulation":"alt", "area":130, "note":"Ein älteres Haus mit Ölkessel. Vor der Auslegung lohnt sich ein Blick auf Dach und Heizflächen."},
+    {"name":"Haus am Hang", "fuel":"gas", "insulation":"partial", "area":160, "note":"Neue Fenster, gedämmtes Dach und vorhandene Heizkörper. Entscheidend ist, wie warm das Wasser an kalten Tagen sein muss."},
+    {"name":"Gartenhaus", "fuel":"gas", "insulation":"new", "area":105, "note":"Kompakter Neubau mit Fußbodenheizung. Der Gaskessel dient hier nur als rechnerischer Vergleich."}
+  ]
+}

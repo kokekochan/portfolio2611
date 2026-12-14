@@ -1,0 +1,49 @@
+{
+  "covers":[
+    ["lid","lid","Der Deckel schützt den oberen Teil des Geräts vor Witterung.","Zwei Blechschrauben halten ihn oben am Gehäuse."],
+    ["right","right","Das Blech schließt die Seite neben dem Verflüssiger.","Die rechte Seite folgt auf den Deckel."],
+    ["front","front","Die Front verdeckt den Zugang zur Kompressorbaugruppe.","Sie ist mit zwei Blechschrauben befestigt."],
+    ["grille","grille","Das Gitter lässt Luft nach außen und schützt vor dem rotierenden Ventilator.","Erst fünf, dann drei Blechschrauben lösen das Gitter."],
+    ["left","left","Dieses Teil schützt die Seite des Verdampfers.","Die linke Seite bildet den Abschluss der Zerlegung."]
+  ],
+  "inside":[
+    ["evap","evap","An den Lamellen gibt die Außenluft Wärme an das Kältemittel ab.","Der Verdampfer liegt im Luftweg vor dem Ventilator."],
+    ["installer","installer","An dieser Platine laufen die Anschlüsse für die Installation zusammen.","Sie liegt über der Kompressorbaugruppe."],
+    ["hmu","hmu","Die Elektronik verarbeitet die Signale der Sensoren und steuert den Betrieb.","Die Anleitung zeigt diese Platine getrennt vom INSTALLER BOARD."],
+    ["pack","compressor","Hier sitzen der Kompressor, der Verflüssiger und die Armaturen des Kältekreises.","Die Anleitung zeigt Vorder- und Rückseite der Baugruppe.",10],
+    ["inverter","inverter","Die Leistungselektronik passt die Drehzahl des Kompressors an den Wärmebedarf an.","Sie sitzt im oberen Teil der Außeneinheit."],
+    ["fan","fan","Der Ventilator zieht Außenluft durch den Verdampfer.","Maximal 620 U/min und 2.300 m³/h Luftvolumenstrom.",47]
+  ],
+  "rear":[
+    ["airSensor","frame","Der Fühler erfasst die Temperatur der angesaugten Außenluft.","Er sitzt am rückseitigen Lufteintritt."],
+    ["rearCover","frame","Die Abdeckung schützt den Anschlussraum vor Witterung und Berührung.","Sie ragt über die Rückwand hinaus.",21],
+    ["return","frame","Hier fließt kühleres Wasser aus dem Haus zurück zum Gerät.","Der Anschluss sitzt unten auf der Rückseite."],
+    ["supply","frame","An diesem Anschluss verlässt erwärmtes Wasser die Außeneinheit.","Vorlauf und Rücklauf liegen 90 mm auseinander.",22]
+  ],
+  "compressorFront":[
+    ["vent","water","Hier kann Luft aus dem Heizwasser entweichen.","Der Entlüfter sitzt oben im Wasserweg."],
+    ["relief","water","Bei zu hohem Druck lässt das Ventil Heizwasser austreten.","Ein eigener Schlauch führt das austretende Wasser ab."],
+    ["waterPressure","sensors","Der Sensor erfasst den Druck des Heizwassers.","Die Anleitung unterscheidet ihn von den Sensoren im Kältekreis."],
+    ["hose","water","Dieser Schlauch leitet Wasser aus dem Sicherheitsventil ab.","Er verläuft vom Ventil nach unten."],
+    ["filterFront","water","Der Filter hält Partikel aus dem durchströmenden Medium zurück.","Die Vorderansicht kennzeichnet ihn mit Position 5."],
+    ["exchanger","exchanger","Im Plattenwärmetauscher gibt das Kältemittel Wärme an das Heizwasser ab.","Im Heizbetrieb wird das gasförmige Kältemittel hier flüssig.",8],
+    ["pump","pump","Die Pumpe hält das Heizwasser in Bewegung.","Sie liegt im Wasserweg der Kompressorbaugruppe."],
+    ["flow","water","Der Sensor misst, wie viel Heizwasser durch das Gerät strömt.","Er sitzt unten neben der Heizungspumpe."],
+    ["switchHigh","sensors","Der Druckwächter unterbricht bei zu hohem Druck den Betrieb des Kompressors.","Er ist ein eigenes Bauteil neben dem Drucksensor."],
+    ["serviceHigh","sensors","Hier hat der Fachbetrieb Zugang zur Hochdruckseite des Kältekreises.","Der Anschluss liegt auf der Vorderseite."],
+    ["compressor","compressor","Der Kompressor verdichtet den Dampf und hebt so seine Temperatur an.","Das Gerät hat einen Rollkolbenkompressor mit PAG-Öl.",48],
+    ["pressureHigh","sensors","Der Sensor misst den Druck auf der Hochdruckseite des Kältekreises.","Die Anleitung führt Sensor und Druckwächter getrennt auf."],
+    ["serviceLow","sensors","Dieser Anschluss gibt dem Fachbetrieb Zugang zur Niederdruckseite.","Beide Wartungsanschlüsse sind von vorn dargestellt."],
+    ["expansion","expansion","Das Ventil dosiert den Kältemittelstrom und senkt den Druck vor dem Verdampfer.","Es liegt im Heizbetrieb zwischen Verflüssiger und Verdampfer.",8],
+    ["reverse","reverse","Das Ventil kehrt die Strömungsrichtung um und tauscht die Rollen der Wärmetauscher.","Das Gerät nutzt die Umkehr auch beim Enteisen.",11]
+  ],
+  "compressorRear":[
+    ["filterBack","pipes","Der Filter hält Partikel aus der Leitung zurück.","Die Rückansicht zeigt ihn als Position 1."],
+    ["pressureLow","sensors","Dieser Sensor erfasst den Druck auf der Niederdruckseite.","Die Anleitung zeigt ihn auf der Rückseite."],
+    ["separator","separator","Der Abscheider hält flüssiges Kältemittel vom Eintritt in den Kompressor fern.","Er liegt auf der Saugseite des Kompressors.",43],
+    ["collector","collector","Der Sammler nimmt Kältemittel auf, das der Kreislauf gerade nicht benötigt.","Er ist in der Rückansicht unter dem Abscheider eingezeichnet."],
+    ["feed","water","Diese Leitung führt das erwärmte Wasser zum oberen Temperaturniveau des Heizkreises.","Sie endet am Vorlauf zur Inneneinheit."],
+    ["inlet","water","Die Leitung nimmt das kühlere Wasser aus dem Heizkreis auf.","Sie verbindet den Rücklauf mit dem Verflüssiger."],
+    ["evapSensor","evap","Der Fühler erfasst die Temperatur am Verdampfer.","Die Rückansicht weist den Fühler als Position 7 aus."]
+  ]
+}

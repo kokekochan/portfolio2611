@@ -1,0 +1,21 @@
+{
+  "status": "verified",
+  "kind": "Luft / Wasser",
+  "evidence": "docs/reference/geraet.json",
+  "measurements": "docs/reference/measurements.csv",
+  "model": "assets/models",
+  "art": "assets",
+  "fluid": "assets/data/r290.json",
+  "fit": "docs/qa/r290.json",
+  "geometry": "docs/reference/dimensions.json",
+  "short": "VWL 75/8.1 A 230V",
+  "trademark": "Unabhängige Konzeptstudie. Keine Verbindung zu Vaillant. Vaillant und aroTHERM sind Marken ihrer jeweiligen Inhaber.",
+  "reason": "Eine Außeneinheit mit einem Ventilator lässt den Weg der Luft gut erkennen. Die Montageanleitung zeigt die Verkleidung und benennt die Bauteile bis zum Drucksensor. Das macht diese Variante als Referenz für eine Zeichnung und eine Zerlegung geeignet.",
+  "sourceDate": "2026-12-14",
+  "heatingMode": "R290",
+  "order": ["lid","right","front","grille","left"],
+  "pump": ["compressor","jacket","collector","separator","exchanger","reverse","expansion","pipes","sensors","pump","water"],
+  "power": ["electronics","inverter","installer","hmu","loom"],
+  "air": ["fan","shroud","motor","evap"],
+  "view": {"hot":[1555.19,462.96],"cold":[1103.42,471.45],"focus":[1518,550],"magnification":1.42,"radius":221}
+}
