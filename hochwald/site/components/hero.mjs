@@ -87,7 +87,7 @@ export function hero(c) {
       <div class="reference"><span>${thermalMode?'Referenzgerät':'Abb. 01'}</span> ${c.facts.product}</div>
       ${thermalMode?`<div class="thermal-controls">
         <a class="method" href="quellen.html#waermebild">Modell, keine Messung</a>
-        <span class="scale" aria-label="Temperaturskala von null bis sechzig Grad Celsius">0 °C <i></i> 60 °C</span>
+        <span class="scale" role="img" aria-label="Temperaturskala von null bis sechzig Grad Celsius">0 °C <i></i> 60 °C</span>
         <button id="infrared" type="button" aria-pressed="true"><i></i>Wärmebild</button>
       </div>`:`<button class="light" type="button" aria-pressed="false">Licht bewegen ${icon('right')}</button>`}
     </div></section>`;

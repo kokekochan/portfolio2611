@@ -1,0 +1,421 @@
+{
+ "browser": "156.0.8078.79",
+ "method": "Sample HTML text by comparing black, white and unpainted glyphs in still screenshots. Test the original computed ink against rendered background pixels under glyphs with coverage above 150/255. Flag ratios below 4.5 and fonts smaller than 11 CSS px. Excludes disabled controls and SVG. Interactive charts and focus require separate checks.",
+ "views": 59,
+ "runs": 948,
+ "cases": [
+  {
+   "view": "A-320-entry",
+   "runs": 13,
+   "minContrast": 6.447,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-320-marked",
+   "runs": 5,
+   "minContrast": 14.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-320-menu",
+   "runs": 10,
+   "minContrast": 14.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-320-scroll",
+   "runs": 26,
+   "minContrast": 4.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-375-entry",
+   "runs": 17,
+   "minContrast": 6.447,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-375-marked",
+   "runs": 5,
+   "minContrast": 14.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-375-menu",
+   "runs": 10,
+   "minContrast": 14.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-375-scroll",
+   "runs": 26,
+   "minContrast": 4.756,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-768-entry",
+   "runs": 17,
+   "minContrast": 6.447,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-768-marked",
+   "runs": 7,
+   "minContrast": 14.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-768-menu",
+   "runs": 12,
+   "minContrast": 14.691,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-768-scroll",
+   "runs": 25,
+   "minContrast": 5.18,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-1280-entry",
+   "runs": 23,
+   "minContrast": 5.883,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-1280-marked",
+   "runs": 12,
+   "minContrast": 14.206,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-1280-scroll",
+   "runs": 30,
+   "minContrast": 5.55,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "A-1440-entry",
+   "runs": 23,
+   "minContrast": 5.883,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "A-1440-marked",
+   "runs": 12,
+   "minContrast": 14.557,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "A-1440-scroll",
+   "runs": 30,
+   "minContrast": 5.496,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "B-320-entry",
+   "runs": 12,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-320-marked",
+   "runs": 5,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-320-menu",
+   "runs": 10,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-320-scroll",
+   "runs": 23,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-375-entry",
+   "runs": 18,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-375-marked",
+   "runs": 5,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-375-menu",
+   "runs": 10,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-375-scroll",
+   "runs": 27,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-768-entry",
+   "runs": 18,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-768-marked",
+   "runs": 7,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-768-menu",
+   "runs": 12,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-768-scroll",
+   "runs": 25,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-1280-entry",
+   "runs": 28,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-1280-marked",
+   "runs": 12,
+   "minContrast": 14.428,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-1280-scroll",
+   "runs": 31,
+   "minContrast": 5.167,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "B-1440-entry",
+   "runs": 28,
+   "minContrast": 5.167,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "B-1440-marked",
+   "runs": 12,
+   "minContrast": 14.428,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "B-1440-scroll",
+   "runs": 31,
+   "minContrast": 5.167,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "C-320-entry",
+   "runs": 9,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-320-light",
+   "runs": 7,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-320-marked",
+   "runs": 5,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-320-menu",
+   "runs": 10,
+   "minContrast": 12.202,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-320-scroll",
+   "runs": 23,
+   "minContrast": 6.108,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-375-entry",
+   "runs": 11,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-375-light",
+   "runs": 11,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-375-marked",
+   "runs": 5,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-375-menu",
+   "runs": 10,
+   "minContrast": 12.202,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-375-scroll",
+   "runs": 26,
+   "minContrast": 5.366,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-768-entry",
+   "runs": 11,
+   "minContrast": 7.868,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-768-light",
+   "runs": 11,
+   "minContrast": 9.146,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-768-marked",
+   "runs": 7,
+   "minContrast": 12.089,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-768-menu",
+   "runs": 12,
+   "minContrast": 12.202,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-768-scroll",
+   "runs": 25,
+   "minContrast": 5.366,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-1280-entry",
+   "runs": 16,
+   "minContrast": 5.952,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-1280-light",
+   "runs": 16,
+   "minContrast": 5.881,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-1280-marked",
+   "runs": 12,
+   "minContrast": 5.453,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-1280-scroll",
+   "runs": 30,
+   "minContrast": 6.108,
+   "minPx": 11,
+   "review": []
+  },
+  {
+   "view": "C-1440-entry",
+   "runs": 16,
+   "minContrast": 6.75,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "C-1440-light",
+   "runs": 16,
+   "minContrast": 6.832,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "C-1440-marked",
+   "runs": 12,
+   "minContrast": 5.656,
+   "minPx": 11.52,
+   "review": []
+  },
+  {
+   "view": "C-1440-scroll",
+   "runs": 30,
+   "minContrast": 6.108,
+   "minPx": 11.52,
+   "review": []
+  }
+ ]
+}

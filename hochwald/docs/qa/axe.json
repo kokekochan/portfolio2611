@@ -75,7 +75,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -87,7 +86,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -99,7 +97,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -111,7 +108,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -145,7 +141,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -157,7 +152,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -169,7 +163,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -219,7 +212,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -231,7 +223,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -243,7 +234,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -255,7 +245,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -289,7 +278,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -301,7 +289,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -313,7 +300,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -363,7 +349,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -375,7 +360,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -387,7 +371,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -421,7 +404,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -433,7 +415,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -445,7 +426,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -495,7 +475,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -507,7 +486,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -519,7 +497,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -553,7 +530,6 @@
    "version": "4.14.1",
    "passes": 49,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -565,7 +541,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []
@@ -577,7 +552,6 @@
    "version": "4.14.1",
    "passes": 55,
    "incomplete": [
-    "aria-prohibited-attr",
     "color-contrast"
    ],
    "fail": []

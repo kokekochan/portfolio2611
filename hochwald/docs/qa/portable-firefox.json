@@ -2,7 +2,7 @@
  "engine": "firefox",
  "version": "153.0",
  "protocol": "file",
- "http": "blocked",
+ "outgoingNetwork": "blocked",
  "checks": [
   {
    "edition": "A",

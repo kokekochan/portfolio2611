@@ -2,7 +2,7 @@
  "engine": "webkit",
  "version": "26.5",
  "protocol": "file",
- "http": "blocked",
+ "outgoingNetwork": "blocked",
  "checks": [
   {
    "edition": "A",

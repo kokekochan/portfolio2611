@@ -81,6 +81,8 @@ if __name__=='__main__':
                 exercise(browser,key,width)
         browser.close()
     failed=[x for x in states if x['fail']]
+    unresolved=[x for x in states if 'aria-prohibited-attr' in x['incomplete']]
     results={'checks':len(states),'failures':len(failed),'browser':'Chromium','records':states}
     Path(os.getenv('AXE_REPORT','docs/qa/axe.json')).write_text(json.dumps(results,indent=1,ensure_ascii=False)+'\n')
     assert not failed,f'{len(failed)} scans with violations'
+    assert not unresolved,'Check elements with unsupported accessible labels'

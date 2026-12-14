@@ -65,11 +65,14 @@ try{
   if(enabled('keys')){
     await test('keyboard');
     await test('access');
+    await py('directions/contrast');
+    await test('legibility');
   }
   if(enabled('fallbacks'))await test('resilience');
   if(enabled('engines'))await test('engines',...engines);
   if(enabled('offline')){
     const folder=await portable('hochwald',out);
+    await test('studio');
     for(const browser of ['chromium',...engines])await test('portable',browser,folder);
   }
   if(enabled('graphics'))await test('realtime');
