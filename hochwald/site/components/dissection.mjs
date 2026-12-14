@@ -31,7 +31,7 @@ function stepText(c,step,i) {
     ${c.keyName==='C'?`<div class="detail-plate" data-macro="${step.detail}"></div>`:''}
     <h3>${head.join(' ')} <i>${end}</i><em>.</em></h3>
     ${step.official?`<div class="official">${step.official}</div>`:''}
-    <p>${step.message}</p>
+    <p id="step-summary-${i}">${step.message}</p>
     <div class="source-note">${step.note} · ${cite(step.page)}</div>
   </article>`;
 }
@@ -62,7 +62,7 @@ export function dissection(c) {
         <div class="track">
           <button type="button" id="back" class="arrow-btn" aria-label="Voriger Schritt" disabled>${icon('left')}</button>
           <div class="steps" role="group" aria-label="Schritte der Zerlegung">
-          ${steps.map((step,i)=>press(i,`<span>${two(i+1)}</span> <b>${step.label}</b>`,!i,`aria-label="${two(i+1)} ${step.label}"`)).join('')}
+          ${steps.map((step,i)=>press(i,`<span>${two(i+1)}</span> <b>${step.label}</b>`,!i,`aria-label="${two(i+1)} ${step.label}" aria-describedby="step-summary-${i}"`)).join('')}
           </div>
           <button type="button" id="forth" class="arrow-btn" aria-label="Nächster Schritt">${icon()}</button>
           <a class="step-next" href="#funktion" hidden>Zum Kältekreis ${icon()}</a>

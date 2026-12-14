@@ -210,3 +210,6 @@ dialog::backdrop{background:#010a09ae}
   .extended .head-row .brand{margin-right:0}
   .foot-brand .brand,.foot-brand .brand span{max-width:100%;min-width:0}
 }
+/* Extend the hit area of citations without changing the text baseline. */
+.source-note a,.selected-part a,.energy-note a,.assumptions a,.record a:not(.under),.note a:not(.under){padding-block:5px}
+.method,.demo footer a{display:inline-flex;min-height:26px;align-items:center}

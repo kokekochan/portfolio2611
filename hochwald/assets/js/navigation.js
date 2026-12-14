@@ -11,7 +11,12 @@ function setMenu(active) {
   menu.setAttribute('aria-expanded',String(active));
   menu.setAttribute('aria-label',active?'Menü schließen':'Menü öffnen');
 }
-menu.addEventListener('click',()=>setMenu(menu.getAttribute('aria-expanded')!=='true'));
+menu.addEventListener('click',event=>{
+  const opening=menu.getAttribute('aria-expanded')!=='true';
+  setMenu(opening);
+  // Mobile navigation precedes its trigger in DOM order.
+  if(opening&&event.detail===0)one('a',$nav).focus({preventScroll:true});
+});
 document.addEventListener('click',event=>{if(!menu.contains(event.target))setMenu(false)});
 document.addEventListener('focusin',event=>{if(!one('#head').contains(event.target))setMenu(false)});
 matchMedia('(max-width:940px)').addEventListener('change',()=>setMenu(false));

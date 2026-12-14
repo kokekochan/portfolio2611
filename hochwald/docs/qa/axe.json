@@ -1,0 +1,1647 @@
+{
+ "checks": 154,
+ "failures": 0,
+ "browser": "Chromium",
+ "records": [
+  {
+   "site": "D",
+   "width": 375,
+   "state": "desk",
+   "version": "4.14.1",
+   "passes": 32,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "D",
+   "width": 768,
+   "state": "desk",
+   "version": "4.14.1",
+   "passes": 32,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "D",
+   "width": 1280,
+   "state": "desk",
+   "version": "4.14.1",
+   "passes": 32,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "D",
+   "width": 1440,
+   "state": "desk",
+   "version": "4.14.1",
+   "passes": 32,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "menu",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 27,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 29,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 375,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "menu",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 768,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1280,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "aria-prohibited-attr",
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "A",
+   "width": 1440,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "menu",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 27,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 29,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 375,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "menu",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 768,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1280,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 53,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "B",
+   "width": 1440,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "menu",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 27,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 29,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 375,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 23,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "menu",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 48,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 55,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 768,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 56,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 56,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1280,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "quellen",
+   "version": "4.14.1",
+   "passes": 43,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "making-of",
+   "version": "4.14.1",
+   "passes": 40,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "hinweis",
+   "version": "4.14.1",
+   "passes": 34,
+   "incomplete": [],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "hero",
+   "version": "4.14.1",
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "switch",
+   "version": "4.14.1",
+   "passes": 50,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "assembly",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "explorer",
+   "version": "4.14.1",
+   "passes": 28,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "drawing",
+   "version": "4.14.1",
+   "passes": 30,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "cycle",
+   "version": "4.14.1",
+   "passes": 49,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "technical-open",
+   "version": "4.14.1",
+   "passes": 56,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "cost",
+   "version": "4.14.1",
+   "passes": 56,
+   "incomplete": [
+    "color-contrast"
+   ],
+   "fail": []
+  },
+  {
+   "site": "C",
+   "width": 1440,
+   "state": "consult",
+   "version": "4.14.1",
+   "passes": 22,
+   "incomplete": [],
+   "fail": []
+  }
+ ]
+}

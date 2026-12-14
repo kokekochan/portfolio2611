@@ -35,7 +35,7 @@ export function delayFrame(fn) {
 }
 export function reduced() {return matchMedia('(prefers-reduced-motion: reduce)').matches}
 export function observe(element, f, margin='0px') {
-  const observer = new IntersectionObserver(([entry])=>f(entry.isIntersecting), {rootMargin: margin});
+  const observer = new IntersectionObserver(entries=>f(entries.at(-1).isIntersecting), {rootMargin: margin});
   observer.observe(element);
   return observer;
 }

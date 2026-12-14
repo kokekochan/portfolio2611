@@ -83,3 +83,7 @@
 
 - Attached 238 distinct numeric fragments to an independent ledger. It distinguishes 113 sourced strings, 68 model statements and 57 pieces of editorial numbering, dates and interface labels. Checked 360 local links and their anchor targets on the 13 generated pages.
 - Compared heating cost results for 1,062 configurations and 22,302 annual values. Checked the five sound levels at each of the three placements. Rechecked 36,000 roller angles, 26 projected pins and the four thermal states at each of 108 operating points.
+## 14 December 2026 · Keyboard and accessibility
+
+- The first complete keyboard walk exposed two timing and focus issues. Opening the small-screen menu with Enter now sends focus to its first link. IntersectionObserver can deliver several visibility changes together during a fast Tab run. Used the most recent record, then verified the on-screen position at Play.
+- Passed 15 keyboard-only runs in Chromium on the three releases from 320 to 1,440 px. Covered the desk, skip link, menu, every major interaction, dialogs, sources and return. The initial 154 axe-core scans found no violations. Added explicit references from steps to their descriptions and from examples to their sound values.

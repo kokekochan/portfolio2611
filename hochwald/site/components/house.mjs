@@ -39,9 +39,9 @@ export function residence(c) {
         <h2>Wo steht sie <i>gut?</i></h2>
         <p>Wir prüfen den Platz, die Leitungswege und den Schall am nächsten Fenster. Probieren Sie drei Standorte am selben Haus aus.</p>
         <div class="site-options" role="group" aria-label="Standort">
-          ${h.sites.map((v,i)=>press(i,`<span>${two(i+1)}</span> ${v.label}${icon()}`,!i)).join('')}
+          ${h.sites.map((v,i)=>press(i,`<span>${two(i+1)}</span> ${v.label}${icon()}`,!i,`aria-describedby="sound-site-${i}"`)).join('')}
         </div>
-        <div class="acoustic"><div><span>Am Schlafzimmerfenster</span><strong id="noise">${db(a.db)}</strong></div>
+        <div class="acoustic" id="sound-result"><div><span>Am Schlafzimmerfenster</span><strong id="noise">${db(a.db)}</strong></div>
         <div><span>Abstand</span><strong id="metres">${unit(a.r,'m',2)}</strong></div></div>
         <p id="reflection" class="note">${h.sites[0].note}</p>
         <p class="note">Schätzung, keine Schallprognose. Haus und Aufstellung sind fiktiv.</p>
@@ -55,7 +55,7 @@ export function residence(c) {
           </svg>
         </div>
         <label class="volume">Schallleistung
-        <select id="volume">
+        <select id="volume" aria-describedby="sound-result">
           <option value="${s.heatingErpDbA}">Heizen · ErP · ${db(s.heatingErpDbA)}</option>
           <option value="${s.maxHeatingDbA}">Heizen · Maximum · ${db(s.maxHeatingDbA)}</option>
           ${Object.entries(s.quietAminus7W35DbA).map(([k,v])=>`<option value="${v}">Leise ${k} % · A−7/W35 · ${db(v)}</option>`).join('')}
@@ -72,7 +72,7 @@ export function residence(c) {
             <p class="formula">Lₚ = Lᵂᴬ + 10 · log₁₀(Q / (4π · r²))</p>
             <p>Vereinfachte Punktschallquelle. Wir rechnen mit dem räumlichen Abstand r in Metern vom Gerät bis 0,5 m vor dem Fenster. Q beschreibt die reflektierenden Flächen. In der Tabelle sehen Sie den gewählten Betrieb.</p>
             <table><thead><tr><th>Standort</th><th>Q</th><th>r</th><th>Pegel</th></tr></thead>
-            <tbody>${h.sites.map((v,i)=>`<tr><th>${v.label}</th><td>${v.q}</td><td>${unit(soundAt(h,v,0).r,'m',2)}</td><td data-db="${i}">${db(soundAt(h,v,s.heatingErpDbA).db)}</td></tr>`).join('')}</tbody></table>
+            <tbody>${h.sites.map((v,i)=>`<tr><th>${v.label}</th><td>${v.q}</td><td>${unit(soundAt(h,v,0).r,'m',2)}</td><td data-db="${i}" id="sound-site-${i}">${db(soundAt(h,v,s.heatingErpDbA).db)}</td></tr>`).join('')}</tbody></table>
             <a class="under" href="quellen.html#schall">Quellen und Modellgrenzen</a>
           </div>
         </div>

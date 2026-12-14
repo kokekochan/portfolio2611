@@ -1,0 +1,96 @@
+{
+ "browser": "156.0.8078.79",
+ "keysOnly": true,
+ "runs": [
+  {
+   "edition": "A",
+   "width": 375,
+   "tabSteps": 120,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "A",
+   "width": 768,
+   "tabSteps": 120,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "A",
+   "width": 1280,
+   "tabSteps": 123,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "A",
+   "width": 1440,
+   "tabSteps": 123,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "A",
+   "width": 320,
+   "tabSteps": 120,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "B",
+   "width": 375,
+   "tabSteps": 122,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "B",
+   "width": 768,
+   "tabSteps": 122,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "B",
+   "width": 1280,
+   "tabSteps": 125,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "B",
+   "width": 1440,
+   "tabSteps": 125,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "B",
+   "width": 320,
+   "tabSteps": 122,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "C",
+   "width": 375,
+   "tabSteps": 120,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "C",
+   "width": 768,
+   "tabSteps": 120,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "C",
+   "width": 1280,
+   "tabSteps": 123,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "C",
+   "width": 1440,
+   "tabSteps": 123,
+   "consoleErrors": 0
+  },
+  {
+   "edition": "C",
+   "width": 320,
+   "tabSteps": 120,
+   "consoleErrors": 0
+  }
+ ]
+}

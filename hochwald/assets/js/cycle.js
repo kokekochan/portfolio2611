@@ -222,12 +222,15 @@ export async function cycle(page,viewer) {
     frame=requestAnimationFrame(run);
   }
   function revealShot(){
-    if(innerWidth>720)return;
     const rect=onScreen.getBoundingClientRect();
     const top=one('#head').offsetHeight;
-    if(rect.top<top||rect.bottom>innerHeight){
+    if(rect.bottom<=top||rect.top>=innerHeight||
+       (innerWidth<=720&&(rect.top<top||rect.bottom>innerHeight))){
       onScreen.scrollIntoView({block:'nearest',behavior:'instant'});
     }
+    // A keyboard jump can cross the viewport twice before Observer delivers its batch.
+    const current=onScreen.getBoundingClientRect();
+    visible=current.bottom>0&&current.top<innerHeight;
   }
   function playRange(single=false) {
     stop();
