@@ -18,7 +18,7 @@
     "renderCalls": 40,
     "contrast": 67.85,
     "case": "gl-lod0-closed",
-    "bytes": 1756664
+    "bytes": 1755924
   },
   {
     "backend": "WebGL2",
@@ -39,7 +39,7 @@
     "renderCalls": 40,
     "contrast": 67.48,
     "case": "gl-lod1-closed",
-    "bytes": 738368
+    "bytes": 737628
   },
   {
     "backend": "WebGL2",
@@ -60,7 +60,7 @@
     "renderCalls": 40,
     "contrast": 39.68,
     "case": "gl-lod0-open",
-    "bytes": 1756664
+    "bytes": 1755924
   },
   {
     "backend": "WebGL2",
@@ -81,7 +81,7 @@
     "renderCalls": 40,
     "contrast": 39.84,
     "case": "gl-lod1-open",
-    "bytes": 738368
+    "bytes": 737628
   },
   {
     "backend": "WebGPU",
@@ -102,7 +102,7 @@
     "renderCalls": 40,
     "contrast": 67.79,
     "case": "gpu-lod0-closed",
-    "bytes": 1756664
+    "bytes": 1755924
   },
   {
     "backend": "WebGPU",
@@ -123,7 +123,7 @@
     "renderCalls": 40,
     "contrast": 67.41,
     "case": "gpu-lod1-closed",
-    "bytes": 738368
+    "bytes": 737628
   },
   {
     "backend": "WebGPU",
@@ -144,7 +144,7 @@
     "renderCalls": 40,
     "contrast": 39.58,
     "case": "gpu-lod0-open",
-    "bytes": 1756664
+    "bytes": 1755924
   },
   {
     "backend": "WebGPU",
@@ -165,6 +165,6 @@
     "renderCalls": 40,
     "contrast": 39.71,
     "case": "gpu-lod1-open",
-    "bytes": 738368
+    "bytes": 737628
   }
 ]

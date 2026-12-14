@@ -96,3 +96,8 @@
 
 - Found two obsolete 16-screw transform arrays after quantization. Removed them, compared the remaining 325 payloads with the original exports and found them byte-identical.
 - Checked all ten KTX2 images through the Khronos Basis validator with warnings treated as errors. The glTF CLI still emits diagnostics for three extensions it cannot inspect. Confirmed each reporting location against the live image and instance references. The public check now opens both release files without private export logs.
+## 14 December 2026 · Delivery weight and assembly links
+
+- Compressed the dimensioned front drawing from 83,756 to 35,834 bytes. A 16-color lossless palette on the original line work preserved edges more closely than the former export. Reduced the six web fonts to Western European coverage plus the site's scientific symbols. Checked the characters used in this project.
+- Prepared labels at resize and kept space for the tallest caption. A direct jump to a later step revealed a duplicate initial caption. Fixed its initial state and inspected the three designs at 900, 1,280 and 1,440 px. Added a regression check for the desk link directly to the exploded view.
+- Rechecked six physics tests, ten KTX textures, orthographic registration, eight rendered combinations of camera, renderer and level of detail, the material comparison, the numeric ledger, the p-h diagram and both disassembly paths. Browser fixtures now intercept requests for individual files without serving the project tree.

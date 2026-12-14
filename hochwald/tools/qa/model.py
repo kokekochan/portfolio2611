@@ -1,14 +1,15 @@
-"""Validate the actual KTX2 + meshopt payloads on a local server at port 3100."""
+"""Validate the actual KTX2 + meshopt payloads with intercepted local requests."""
 from pathlib import Path
 from PIL import Image, ImageStat
 import json
 from playwright.sync_api import sync_playwright
+from fixtures import fixtures,ORIGIN,CHROME
 ROOT=Path(__file__).resolve().parents[2]
 QA=ROOT/'_work/qa'
 QA.mkdir(parents=True,exist_ok=True)
 results=[]
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium',args=['--enable-unsafe-swiftshader',
+    browser=pw.chromium.launch(executable_path=CHROME,args=['--enable-unsafe-swiftshader',
         '--enable-unsafe-webgpu','--use-angle=swiftshader','--disable-dev-shm-usage',
         '--enable-features=Vulkan','--use-vulkan=swiftshader'])
     for api in ('gl','gpu'):
@@ -19,7 +20,8 @@ with sync_playwright() as pw:
         page.on('pageerror',lambda e: errors.append(str(e)))
         page.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
         page.on('response',lambda r: errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
-        page.goto(f'http://127.0.0.1:3100/tools/qa/model.html?api={api}&lod={lod}'+('&open' if opened else ''))
+        fixtures(page)
+        page.goto(f'{ORIGIN}tools/qa/model.html?api={api}&lod={lod}'+('&open' if opened else ''))
         for _ in range(220):
             result=page.evaluate('window.result')
             if result or errors: break

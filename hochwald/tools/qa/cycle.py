@@ -2,17 +2,19 @@
 from pathlib import Path
 import json
 from playwright.sync_api import sync_playwright
+from fixtures import fixtures,ORIGIN,CHROME
 ROOT=Path(__file__).resolve().parents[2]
 QA=ROOT/'_work/qa'
 QA.mkdir(parents=True,exist_ok=True)
-URL='http://127.0.0.1:3100/tools/qa/cycle.html'
+URL=ORIGIN+'tools/qa/cycle.html'
 errors=[]
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(executable_path='/usr/bin/chromium')
+    browser=pw.chromium.launch(executable_path=CHROME)
     p=browser.new_page(viewport=dict(width=1170,height=1000))
     p.on('pageerror',lambda e:errors.append(str(e)))
     p.on('console',lambda m:errors.append(m.text) if m.type=='error' else None)
-    p.on('request',lambda r:errors.append(r.url) if not r.url.startswith('http://127.0.0.1:3100/') else None)
+    p.on('request',lambda r:errors.append(r.url) if not r.url.startswith(ORIGIN) else None)
+    fixtures(p)
     p.goto(URL)
     p.wait_for_function('!!window.check')
     assert p.locator('#cop').inner_text()=='COP 4,91'
