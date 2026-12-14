@@ -3,7 +3,10 @@ import gzip,json,os,sys,statistics
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from realtime import base,flags,routes
-root=Path(os.getenv('TRACE_DIR','docs/qa/scroll'))
+# Keep the standard 4x stress trace. A second pass shows the normal desktop settings.
+desktop='--desktop' in sys.argv
+throttle=1 if desktop else 4
+root=Path(os.getenv('TRACE_DIR','docs/qa/scroll-desktop' if desktop else 'docs/qa/scroll'))
 root.mkdir(parents=True,exist_ok=True)
 watch=r'''{
   const log=window.sample={tasks:[],shifts:[],events:[],frames:[],slow:[]};
@@ -41,7 +44,7 @@ def sample(browser,site,w,force=False):
     p.on('console',lambda msg:errors.append(msg.text) if msg.type=='error' else None)
     p.add_init_script(watch)
     cdp=p.context.new_cdp_session(p)
-    cdp.send('Emulation.setCPUThrottlingRate',{'rate':4})
+    cdp.send('Emulation.setCPUThrottlingRate',{'rate':throttle})
     p.goto(base+routes[site]+('?gpu=gl#technik' if force else ''),timeout=90000)
     p.evaluate('document.fonts.ready')
     if force:p.wait_for_selector('#stage-3d.live canvas')
@@ -100,17 +103,18 @@ if __name__=='__main__':
     records=[]
     with sync_playwright() as pw:
         command=os.getenv('CHROMIUM','/usr/bin/chromium')
-        sites=sys.argv[1] if len(sys.argv)>1 else 'ABC'
+        args=[a for a in sys.argv[1:]if a!='--desktop']
+        sites=args[0] if args else 'ABC'
         if sites!='-':
             browser=pw.chromium.launch(executable_path=command,args=['--disable-gpu'])
             for k in sites:
-                for width in map(int,os.getenv('SCROLL_WIDTHS','390,1440').split(',')):records.append(sample(browser,k,width))
+                for width in map(int,os.getenv('SCROLL_WIDTHS','1440' if desktop else '390,1440').split(',')):records.append(sample(browser,k,width))
             browser.close()
-        if ('A' in sites or sites=='-') and not os.getenv('SKIP_GPU_TRACE'):
+        if not desktop and ('A' in sites or sites=='-') and not os.getenv('SKIP_GPU_TRACE'):
             browser=pw.chromium.launch(executable_path=command,args=flags)
             records.append(sample(browser,'A',1440,True))
             browser.close()
     (root/'summary.json').write_text(json.dumps({
-        'browser':browser.version,'cpuThrottle':4,'units':'Frame time in ms. Frame arrays contain rAF timestamp, vertical offset and optional renderer count.',
-        'method':'CDP scroll gestures to each page end on headless Chromium without a hardware GPU. The separate forced GL sample uses warmed SwiftShader and rAF-driven native scrolling during disassembly only. Long tasks count only during scroll. Event Timing follows trusted button and keyboard interactions after that scroll. Durations under the 16 ms reporting floor may be absent. This is a local INP proxy, not a field metric.',
+        'browser':browser.version,'cpuThrottle':throttle,'units':'Frame time in ms. Frame arrays contain rAF timestamp, vertical offset and optional renderer count.',
+        'method':'CDP scroll gestures to each page end on headless Chromium without a hardware GPU. Only the 4x pass includes a forced GL diagnostic using warmed SwiftShader and rAF-driven native scrolling during disassembly. Long tasks count only during scroll. Event Timing follows trusted button and keyboard interactions after that scroll. Durations under the 16 ms reporting floor may be absent. This is a local INP proxy, not a field metric.',
         'traces':records},indent=1)+'\n')

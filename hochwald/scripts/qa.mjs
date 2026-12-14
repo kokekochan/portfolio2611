@@ -54,6 +54,7 @@ const {server,origin}=await serve(out,0);
 env.DEMO_URL=origin+'/';
 try{
   if(enabled('performance')){
+    await test('scroll','--desktop');
     await test('scroll');
     await test('dials');
     await test('lighthouse');

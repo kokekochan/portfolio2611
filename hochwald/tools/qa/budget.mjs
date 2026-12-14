@@ -76,6 +76,10 @@ if(full){
   }
   assert.equal(lab.representative.length,6);
   assert.equal(trace.traces.length,7);
+  assert.equal(trace.cpuThrottle,4);
+  const desktop=await report('scroll-desktop/summary');
+  assert.equal(desktop.cpuThrottle,1);
+  assert.equal(desktop.traces.length,3);
   for(const r of lab.representative){
     const tag=r.site+' '+r.device;
     const target=[limits.performance[r.device],limits.accessibility,limits.practices,limits.seo];
@@ -86,7 +90,8 @@ if(full){
     }
     if(r.cls>limits.cls)misses.push(tag+' CLS '+r.cls);
   }
-  for(const r of trace.traces){
+  for (const set of [desktop,trace])for(const data of set.traces){
+    const r={...data,route:data.route+' '+set.cpuThrottle+'x'};
     if(r.maxInteractionMs>limits.inpMs)misses.push(r.route+' local Event Timing '+r.maxInteractionMs);
     if(r.scrollTasksOver50Ms.length)misses.push(r.route+' scroll tasks >50 ms · '+r.scrollTasksOver50Ms.join(', '));
     if(r.noInputShiftSum>limits.cls)misses.push(r.route+' total shift '+r.noInputShiftSum);
