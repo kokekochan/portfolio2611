@@ -1,5 +1,6 @@
 """Open an extracted no-server handout in a local browser with the network offline."""
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright,Error
+from urllib.parse import urlsplit
 from pathlib import Path
 import sys,json,os
 out=Path('_work/qa/offline')
@@ -9,20 +10,40 @@ engine=sys.argv[1]
 assert (folder/'START.html').is_file()
 assert not any(f.suffix in ('.map','.glb','.wasm','.mjs','.json') for f in folder.rglob('*'))
 records=[]
+origin='http://127.0.0.1:3100/'
+files={p.relative_to(folder).as_posix():p for p in folder.rglob('*') if p.is_file()}
+def local_resource(route):
+    url=route.request.url
+    name=urlsplit(url).path[1:]
+    if not url.startswith(origin) or name not in files:return route.abort()
+    route.fulfill(path=files[name])
 with sync_playwright() as pw:
     b=getattr(pw,engine).launch(timeout=35000,**({'executable_path':os.getenv('CHROMIUM','/usr/bin/chromium')} if engine=='chromium' else {}))
     print(engine,b.version,flush=True)
+    protocol='file'
+    if engine=='chromium':
+        # A managed browser can prohibit opening local files. Respect the policy.
+        check=b.new_page()
+        check.route('http://**/*',lambda route:route.abort())
+        check.route('https://**/*',lambda route:route.abort())
+        try:check.goto((folder/'START.html').as_uri())
+        except Error as e:
+            if 'ERR_BLOCKED_BY_ADMINISTRATOR' not in str(e):raise
+            print('Local file navigation blocked by browser policy. Testing the archive via an intercepted loopback origin.')
+            protocol='mock HTTP (file navigation blocked by policy)'
+        check.close()
     for i,site in enumerate(['A','B','C']):
         for width,height in [(375,812),(1440,900)]:
             p=b.new_page(viewport=dict(width=width,height=height),reduced_motion='reduce')
-            p.route('http://**/*',lambda route:route.abort())
+            p.route('http://**/*',local_resource if protocol!='file' else lambda route:route.abort())
             p.route('https://**/*',lambda route:route.abort())
             errors=[]
             p.set_default_timeout(20000)
-            p.on('request',lambda r:errors.append(r.url[:100]) if r.url.startswith('http') else None)
+            p.on('request',lambda r:errors.append(r.url[:100]) if r.url.startswith('http') and
+                 (protocol=='file' or not r.url.startswith(origin) or urlsplit(r.url).path[1:] not in files) else None)
             p.on('console',lambda msg:errors.append(msg.text[:240]) if msg.type=='error' else None)
             p.on('pageerror',lambda e:errors.append(str(e)))
-            p.goto((folder/'START.html').as_uri())
+            p.goto((folder/'START.html').as_uri() if protocol=='file' else origin+'START.html')
             p.evaluate('document.fonts.ready')
             def snap(name):
                 p.screenshot(type='jpeg',quality=85,path=str(out/f'{site}-{width}-{engine}-{name}.jpg'))
@@ -34,6 +55,7 @@ with sync_playwright() as pw:
             p.locator('.variant-'+site.lower()).click()
             p.wait_for_selector('#technik')
             p.wait_for_function("document.querySelector('#layers img.current')?.src.includes('/spread.webp')")
+            assert p.locator('.step-copy:not([hidden])').count()==1
             p.evaluate('document.fonts.ready')
             assert 'K08' in p.locator('.review-stamp').inner_text()
             assert not p.locator('#renderer').count()
@@ -64,4 +86,4 @@ with sync_playwright() as pw:
             print(records[-1],flush=True)
     b.close()
     assert not any(v['errors'] for v in records)
-    Path('docs/qa/portable-'+engine+'.json').write_text(json.dumps({'engine':engine,'version':b.version,'protocol':'file','http':'blocked','checks':records},indent=1)+'\n')
+    Path('docs/qa/portable-'+engine+'.json').write_text(json.dumps({'engine':engine,'version':b.version,'protocol':protocol,'outgoingNetwork':'blocked','checks':records},indent=1)+'\n')

@@ -35,7 +35,7 @@ Allow a few GB of free space for browser caches, around two thousand thumbnails 
 | `keys` | Keyboard-only visits at the five widths, plus axe-core scans of the main states and secondary pages. |
 | `fallbacks` | Disabled graphics, simulated Fast 3G, data saving and WebGL 2 without WebGPU. |
 | `engines` | Firefox and WebKit visits at four widths, using the prepared images. |
-| `offline` | Generate a distinct offline copy, block HTTP(S) and open the local files in Chromium, WebKit and Firefox. |
+| `offline` | Generate a distinct offline copy, block outgoing requests and open the local files in Chromium, WebKit and Firefox. If Chromium policy disallows local files, report this and exercise those bytes through an intercepted loopback origin instead. |
 | `graphics` | The production WebGPU and WebGL 2 paths, both detail levels, all three layouts, inspection modes, pipe route, idle and one-canvas checks. |
 | `motion` | Step the production scroll and cycle controls at 60 samples per second, encode two marked MP4s, verify every timestamp, compare adjacent pixels and check state changes and chart coordinates. |
 | `report` | Verify the manifest, count all scripts and renderer dependencies, compare measurements with limits, save `budget.json` and `release.sha256`. Exceptions are reported explicitly. |
