@@ -1,7 +1,7 @@
 """Open an extracted no-server handout in a local browser with the network offline."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import sys,json
+import sys,json,os
 out=Path('_work/qa/offline')
 out.mkdir(exist_ok=True,parents=True)
 folder=Path(sys.argv[2] if len(sys.argv)>2 else '_work/handoff/Hochwald-Offline').resolve()
@@ -10,7 +10,7 @@ assert (folder/'START.html').is_file()
 assert not any(f.suffix in ('.map','.glb','.wasm','.mjs','.json') for f in folder.rglob('*'))
 records=[]
 with sync_playwright() as pw:
-    b=getattr(pw,engine).launch(timeout=35000)
+    b=getattr(pw,engine).launch(timeout=35000,**({'executable_path':os.getenv('CHROMIUM','/usr/bin/chromium')} if engine=='chromium' else {}))
     print(engine,b.version,flush=True)
     for i,site in enumerate(['A','B','C']):
         for width,height in [(375,812),(1440,900)]:

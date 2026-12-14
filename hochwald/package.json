@@ -6,6 +6,8 @@
   "engines": { "node": ">=20" },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "test": "node scripts/qa.mjs quick",
+    "qa": "node scripts/qa.mjs",
     "demo": "node scripts/heatpump.mjs demo hochwald",
     "studio": "node scripts/studio.mjs",
     "portable": "node scripts/portable.mjs",
