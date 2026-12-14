@@ -1,0 +1,242 @@
+{
+  "source": "CoolProp 8.1.0 · HEOS · Propane",
+  "grid": 108,
+  "oracles": [
+    {
+      "name": "psat -20 °C",
+      "reference": 2.45,
+      "model": 2.445183,
+      "deltaPct": -0.19661
+    },
+    {
+      "name": "psat -10 °C",
+      "reference": 3.45,
+      "model": 3.452799,
+      "deltaPct": 0.08113
+    },
+    {
+      "name": "psat -5 °C",
+      "reference": 4.06,
+      "model": 4.06037,
+      "deltaPct": 0.00911
+    },
+    {
+      "name": "psat 0 °C",
+      "reference": 4.74,
+      "model": 4.744575,
+      "deltaPct": 0.09652
+    },
+    {
+      "name": "psat 35 °C",
+      "reference": 12.18,
+      "model": 12.178833,
+      "deltaPct": -0.00958
+    },
+    {
+      "name": "psat 40 °C",
+      "reference": 13.69,
+      "model": 13.694204,
+      "deltaPct": 0.03071
+    },
+    {
+      "name": "psat 45 °C",
+      "reference": 15.34,
+      "model": 15.343141,
+      "deltaPct": 0.02048
+    },
+    {
+      "name": "psat 50 °C",
+      "reference": 17.13,
+      "model": 17.133043,
+      "deltaPct": 0.01776
+    },
+    {
+      "name": "psat 55 °C",
+      "reference": 19.07,
+      "model": 19.071722,
+      "deltaPct": 0.00903
+    },
+    {
+      "name": "psat 60 °C",
+      "reference": 21.17,
+      "model": 21.167529,
+      "deltaPct": -0.01167
+    },
+    {
+      "name": "critical T",
+      "reference": 96.74,
+      "model": 96.740009,
+      "deltaPct": 1e-05
+    },
+    {
+      "name": "critical p",
+      "reference": 42.51,
+      "model": 42.511653,
+      "deltaPct": 0.00389
+    },
+    {
+      "name": "0/40 low",
+      "reference": 4.74,
+      "model": 4.744575,
+      "deltaPct": 0.09652
+    },
+    {
+      "name": "0/40 high",
+      "reference": 13.69,
+      "model": 13.694204,
+      "deltaPct": 0.03071
+    },
+    {
+      "name": "0/40 discharge",
+      "reference": 59.2,
+      "model": 59.226543,
+      "deltaPct": 0.04484
+    },
+    {
+      "name": "0/40 COP",
+      "reference": 4.91,
+      "model": 4.914034,
+      "deltaPct": 0.08216
+    },
+    {
+      "name": "0/40 Carnot",
+      "reference": 7.83,
+      "model": 7.82875,
+      "deltaPct": -0.01596
+    },
+    {
+      "name": "-5/40 low",
+      "reference": 4.06,
+      "model": 4.06037,
+      "deltaPct": 0.00911
+    },
+    {
+      "name": "-5/40 high",
+      "reference": 13.69,
+      "model": 13.694204,
+      "deltaPct": 0.03071
+    },
+    {
+      "name": "-5/40 discharge",
+      "reference": 61.6,
+      "model": 61.56549,
+      "deltaPct": -0.05602
+    },
+    {
+      "name": "-5/40 COP",
+      "reference": 4.34,
+      "model": 4.339287,
+      "deltaPct": -0.01643
+    },
+    {
+      "name": "-5/40 Carnot",
+      "reference": 6.96,
+      "model": 6.958889,
+      "deltaPct": -0.01596
+    },
+    {
+      "name": "-10/40 low",
+      "reference": 3.45,
+      "model": 3.452799,
+      "deltaPct": 0.08113
+    },
+    {
+      "name": "-10/40 high",
+      "reference": 13.69,
+      "model": 13.694204,
+      "deltaPct": 0.03071
+    },
+    {
+      "name": "-10/40 discharge",
+      "reference": 64.1,
+      "model": 64.083463,
+      "deltaPct": -0.0258
+    },
+    {
+      "name": "-10/40 COP",
+      "reference": 3.88,
+      "model": 3.881494,
+      "deltaPct": 0.03851
+    },
+    {
+      "name": "-10/40 Carnot",
+      "reference": 6.26,
+      "model": 6.263,
+      "deltaPct": 0.04792
+    },
+    {
+      "name": "-10/60 low",
+      "reference": 3.45,
+      "model": 3.452799,
+      "deltaPct": 0.08113
+    },
+    {
+      "name": "-10/60 high",
+      "reference": 21.17,
+      "model": 21.167529,
+      "deltaPct": -0.01167
+    },
+    {
+      "name": "-10/60 discharge",
+      "reference": 87.5,
+      "model": 87.46665,
+      "deltaPct": -0.03811
+    },
+    {
+      "name": "-10/60 COP",
+      "reference": 2.71,
+      "model": 2.70813,
+      "deltaPct": -0.069
+    },
+    {
+      "name": "-10/60 Carnot",
+      "reference": 4.76,
+      "model": 4.759286,
+      "deltaPct": -0.015
+    },
+    {
+      "name": "-20/60 low",
+      "reference": 2.45,
+      "model": 2.445183,
+      "deltaPct": -0.19661
+    },
+    {
+      "name": "-20/60 high",
+      "reference": 21.17,
+      "model": 21.167529,
+      "deltaPct": -0.01167
+    },
+    {
+      "name": "-20/60 discharge",
+      "reference": 92.7,
+      "model": 92.749828,
+      "deltaPct": 0.05375
+    },
+    {
+      "name": "-20/60 COP",
+      "reference": 2.35,
+      "model": 2.34928,
+      "deltaPct": -0.03064
+    },
+    {
+      "name": "-20/60 Carnot",
+      "reference": 4.16,
+      "model": 4.164375,
+      "deltaPct": 0.10517
+    }
+  ],
+  "manual": [
+    {
+      "name": "A7/W35",
+      "reference": 4.94,
+      "model": 4.914034,
+      "deltaPct": -0.52563
+    },
+    {
+      "name": "A2/W35",
+      "reference": 4.1,
+      "model": 4.339287,
+      "deltaPct": 5.83627
+    }
+  ]
+}
