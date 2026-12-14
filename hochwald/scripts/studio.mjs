@@ -1,8 +1,9 @@
 // Private authoring process, outside the static build. Bind only to this computer.
 import { readFile,readdir,access } from 'node:fs/promises';
-import { join } from 'node:path';
+import { join,relative } from 'node:path';
 import { localServer,files,listen,error } from './serve.mjs';
 import { build } from './build.mjs';
+import { available,portable } from './portable.mjs';
 import { root } from '../site/project.mjs';
 import { defaults,createInstaller,slugFor,library } from './heatpump.mjs';
 
@@ -12,6 +13,7 @@ const send=(res,body)=>{
 };
 const approved=defaults();
 const works=new Map();
+const offline=await available();
 const assets=new Map([
   ['/','heatpump/studio/index.html'],['/style.css','heatpump/studio/style.css'],['/create.js','heatpump/studio/create.js'],
   ['/base.css','assets/css/base.css'],['/unit.webp','assets/units/spread.webp'],['/mark.svg','assets/brand/flow.svg']
@@ -58,14 +60,19 @@ async function create(req,res) {
     if(!id)throw Error('Bitte wählen Sie einen kürzeren anderen Namen.');
     const dest=await build(id);
     works.set(id,await files(dest));
-    send(res,{id});
+    const response={id};
+    if(offline&&fields.offline===true){
+      try{response.file=relative(root,join(await portable(id,dest),'START.html'))}
+      catch(e){response.warning='Interaktive Seiten erstellt. Die Offline-Kopie fehlt. '+e.message}
+    }
+    send(res,response);
   }catch(e){error(res,400,e.message)}
   finally{building=false}
 }
 const server=localServer(async(req,res,path)=>{
   if(path==='/create')return create(req,res);
   if(req.method!=='GET')return error(res,405);
-  if(path==='/projects')return send(res,{projects:await catalogue(),houses:approved.scenarios});
+  if(path==='/projects')return send(res,{projects:await catalogue(),houses:approved.scenarios,offline});
   const match=path.match(/^\/show\/([a-z][a-z0-9-]{1,39})(\/.*)$/);
   if(match){
     const [,id,file]=match;

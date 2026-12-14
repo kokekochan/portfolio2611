@@ -69,21 +69,27 @@ form.addEventListener('submit',async e=>{
   submit.disabled=true;
   const first=text('first');
   result.textContent='Baue alle drei Entwürfe …';
-  const fields={name:text('name'),trade:text('trade'),intro:text('intro'),
+  const fields={offline:form.elements.namedItem('offline').checked,name:text('name'),trade:text('trade'),intro:text('intro'),
     editions:[first,...['A','B','C'].filter(key=>key!==first)],scenarios:houses()};
   try{
     const response=await fetch('/create',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(fields)});
     if(!response.ok)throw Error(await response.text()||'Eingaben prüfen.');
-    const {id}=await response.json();
+    const {id,file,warning}=await response.json();
     const a=link(id,'Präsentation öffnen');
     result.replaceChildren(a,'_work/projects/'+id+'/dist/');
+    if(file||warning){
+      const line=document.createElement('span');
+      line.textContent=warning||'Offline per Doppelklick · '+file;
+      result.append(line);
+    }
     a.focus();
     list((await read()).projects);
   }catch(e){result.textContent='Der Entwurf ist noch nicht fertig. '+e.message}
   finally{submit.disabled=false}
 });
 try{
-  const {projects,houses}=await read();
+  const {projects,houses,offline}=await read();
+  $('.offline').hidden=!offline;
   houses.forEach(house);list(projects);
   submit.disabled=false;
 }catch{result.textContent='Bitte starten Sie die Werkstatt mit npm run studio.'}

@@ -1,0 +1,38 @@
+{
+ "engine": "webkit",
+ "version": "26.5",
+ "protocol": "file",
+ "http": "blocked",
+ "checks": [
+  {
+   "edition": "A",
+   "width": 375,
+   "errors": []
+  },
+  {
+   "edition": "A",
+   "width": 1440,
+   "errors": []
+  },
+  {
+   "edition": "B",
+   "width": 375,
+   "errors": []
+  },
+  {
+   "edition": "B",
+   "width": 1440,
+   "errors": []
+  },
+  {
+   "edition": "C",
+   "width": 375,
+   "errors": []
+  },
+  {
+   "edition": "C",
+   "width": 1440,
+   "errors": []
+  }
+ ]
+}

@@ -23,13 +23,14 @@ export const image = (c,file,alt='',css='',attrs='loading="lazy"') => `<img clas
 export const close = (label='Schließen')=>`<button type="button" class="icon-btn close" data-dismiss aria-label="${label}">${icon('close')}</button>`;
 export const brand = c=>`<a class="brand" href="${c.home?'#start':'index.html'}">${c.mark}<span><b>${esc(c.client.name)}</b><small>${esc(c.client.trade)}</small></span></a>`;
 export const sections=[['technik','Technik'],['funktion','Funktion'],['haus','Ihr Haus'],['heizkosten','Heizkosten'],['faq','FAQ']];
+export const longBrand=({client})=>client.name.length>10||client.trade.length>16?' extended':'';
 function header(c) {
   const prefix=c.home?'':'index.html';
   return `<a class="skip" href="#inhalt">Zum Inhalt</a>
-  <header id="head"><div class="review-stamp" hidden></div><div class="wrap head-row">
+  <header id="head" class="${longBrand(c).trim()}"><div class="review-stamp" hidden></div><div class="wrap head-row">
     ${brand(c)}
     <nav id="nav" aria-label="Hauptmenü">${sections.map(([link,label])=>`<a href="${prefix}#${link}">${label}</a>`).join('')}</nav>
-    <div class="head-tools">${c.home?consult():`<a href="index.html" class="consult">Zur Studie ${icon('ne')}</a>`}
+    <div class="head-tools">${c.home?longBrand(c)?consult('<span class="complete-label">Beratung (Demo)</span><span class="compact-label" aria-hidden="true">Demo</span>'):consult():`<a href="index.html" class="consult">Zur Studie ${icon('ne')}</a>`}
     <button class="icon-btn menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menü öffnen">${icon('menu')}${icon('close')}</button></div>
   </div></header>`;
 }

@@ -106,6 +106,12 @@ export function assumptionTable() {
 export function costs(c) {
   const start=config.model.initialHouse,scenarios=c.client.scenarios;
   const base=scenarios[start],r=calculate(base);
+  const fields=[
+    ['gas-price','Gas','ct/kWh',1,35,assumptions.prices.gas.value*100,.01,2],
+    ['oil-price','Heizöl','€/l',.1,3,assumptions.prices.oil.value,.01,2],
+    ['tariff','Strom','ct/kWh',10,65,assumptions.prices.heatPump.value*100,.1,1],
+    ['investment','Investition','€',0,60000,assumptions.investment.value,500,0]
+  ];
   return `<section class="cost wrap" id="heizkosten">
     ${chapter(4,'Heizkosten')}
     <div class="cost-title"><h2>Was ändert sich <i>für Sie?</i></h2><p>Vergleichen Sie die laufenden Energiekosten. Wählen Sie ein fiktives Haus oder passen Sie die Werte selbst an.</p></div>
@@ -116,20 +122,20 @@ export function costs(c) {
         <label class="control"><span>Wohnfläche <b id="area-value">${unit(base.area,'m²')}</b></span>
           ${field('area','Wohnfläche',config.model.minArea,config.model.maxArea,base.area,5)}</label>
         <label class="control">Zustand
-        <select id="insulation"><option value="alt">Altbau, unsaniert</option><option value="partial" selected>Teilsaniert</option><option value="new">Neubau</option></select></label>
+        <select id="insulation">${Object.entries({alt:'Altbau, unsaniert',partial:'Teilsaniert',new:'Neubau'}).map(([v,name])=>`<option value="${v}"${v===base.insulation?' selected':''}>${name}</option>`).join('')}</select></label>
         <div class="control"><span>Heizung heute</span><div class="switch" id="fuel" role="group" aria-label="Heizung heute">${press('gas','Gas',base.fuel==='gas')}${press('oil','Heizöl',base.fuel==='oil')}</div></div>
         <label class="control"><span>Angenommene JAZ <b id="jaz-value">${num(assumptions.jaz.value,1)}</b></span>
           ${field('jaz','Angenommene Jahresarbeitszahl',1.5,5.5,assumptions.jaz.value,.1)}</label>
         <details class="adjust"><summary>Preise und Investition ändern</summary>
-          ${[['gas-price','Gas','ct/kWh',1,35,12.23,.01],['oil-price','Heizöl','€/l',.1,3,.94,.01],['tariff','Strom','ct/kWh',10,65,26.2,.1],['investment','Investition','€',0,60000,25000,500]].map(([id,label,units,min,max,val,step])=>`<label class="control"><span>${label} <b id="${id}-value">${val} ${units}</b></span>${field(id,label,min,max,val,step)}</label>`).join('')}
+          ${fields.map(([id,label,units,min,max,val,step,digits])=>`<label class="control"><span>${label} <b id="${id}-value">${unit(val,units,digits)}</b></span>${field(id,label,min,max,+val.toFixed(digits),step)}</label>`).join('')}
           <button type="button" class="under" id="reset-cost">Startwerte einsetzen</button>
         </details>
       </div>
       <div class="difference">
-        <p id="saving-title">Mögliche Ersparnis pro Jahr</p>
-        <strong id="saving">${price(r.yearlySaving)}</strong>
-        <span id="monthly">Im Schnitt ${price(r.yearlySaving/12)} im Monat</span>
-        <div class="meter"><div><b id="before-fuel">Gas</b><span id="before-price">${price(r.costOld)}</span></div><i></i></div>
+        <p id="saving-title">Mögliche ${r.yearlySaving<0?'Mehrkosten':'Ersparnis'} pro Jahr</p>
+        <strong id="saving">${price(Math.abs(r.yearlySaving))}</strong>
+        <span id="monthly">Im Schnitt ${price(Math.abs(r.yearlySaving)/12)} im Monat</span>
+        <div class="meter"><div><b id="before-fuel">${base.fuel==='oil'?'Heizöl':'Gas'}</b><span id="before-price">${price(r.costOld)}</span></div><i></i></div>
         <div class="meter"><div><b>Wärmepumpe</b><span id="after-price">${price(r.costHP)}</span></div><i></i></div>
         <div class="consumption"><p id="demand"></p><p id="carbon"></p></div>
         <p class="note">Modellrechnung für Raumwärme. Ohne Warmwasser, Wartung und Anschaffung. Kein Angebot.</p>

@@ -1,5 +1,5 @@
 import { config } from '../../assets/js/config.js';
-import { esc, icon } from '../components/common.mjs';
+import { esc, icon, longBrand } from '../components/common.mjs';
 import { two } from '../../assets/js/shared.js';
 
 export function demo(c) {
@@ -17,7 +17,7 @@ export function demo(c) {
   <script type="module" src="../assets/js/demo.js"></script>
 </head>
 <body>
-  <header class="wrap"><div class="brand">${c.mark}<span><b>${esc(c.client.name)}</b><small>${esc(c.client.trade)}</small></span></div>
+  <header class="wrap${longBrand(c)}"><div class="brand">${c.mark}<span><b>${esc(c.client.name)}</b><small>${esc(c.client.trade)}</small></span></div>
     <div class="byline">Juno Henseler <span>Konzept &amp; Art Direction</span></div>
   </header>
   <main class="wrap" id="inhalt">
@@ -50,7 +50,7 @@ export function demo(c) {
     </div>
     <div class="review-tools"><div>
       <label for="code">Prüfkennung</label>
-      <input id="code" maxlength="10" autocomplete="off" value="P01" pattern="[A-Za-z0-9-]{1,10}">
+      <input id="code" maxlength="10" autocomplete="off" value="P01" pattern="(?:[A-Za-z0-9]|-){1,10}">
       <p>Nur ein Kürzel, keine Namen. Die Kennung steht im Sichtvermerk und in der Adresse.</p>
     </div>
     <p>Während der Präsentation wechseln Sie über den Sichtvermerk zwischen den Entwürfen. Mit <kbd>Alt</kbd> + <kbd>Umschalt</kbd> + <kbd>D</kbd> kehren Sie hierher zurück.</p>

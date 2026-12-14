@@ -39,3 +39,17 @@ You can edit `_work/projects/waldhaus/project.json` and then run `npm run heatpu
 `npm run heatpump -- product neues-geraet` creates a blank, private intake in `_work/intake/neues-geraet/`. Follow [NEXT.md](NEXT.md). Only the Vaillant aroTHERM plus VWL 75/8.1 A 230V has a verified [adapter](profiles/vwl75/profile.json). A different physical product requires its own reference check, model, disassembly, fluid data, calibrated illustrations and terms. Renaming a file cannot produce a verified product.
 
 The local editor only accepts installer copy, the order of the editions and fictional house data. It cannot change credit, product identity, ratings, trademarks, sources or licenses. [check.mjs](check.mjs) compares the model, manual, known screw counts, COP points, 37 oracles and dimension report during every build. Full reconstruction and fresh solver checks have separate dependencies documented under [tools/blender](../tools/blender/README.md) and [tools/physics](../tools/physics/README.md).
+## Offline copy
+
+The prepared owner kit contains a compiled copy of the offline scripts. Tick **Offline-Kopie anlegen** in the editor and use the path it shows after the build. Open `START.html` from that folder. Keep all the files together. It works offline, including the diagrams, catalogue, calculator and prepared stills. Source links lead to the web and need a connection. Use `npm run demo` for the full interactive 3D version.
+
+A fresh repository checkout needs the optional developer tool once before exporting. In `hochwald/`, run the following, then restart the editor.
+
+```sh
+npm install --prefix _work/env --no-fund --no-audit esbuild@0.27.4
+npm run portable
+```
+
+Use `npm run portable -- waldhaus` to generate another named draft. The exporter prints the path to `START.html`. The original study goes into `_work/handoff/`. Named studies stay with their own projects. A repeat run creates a new folder. The cached script bundle is checked against the source before use. After changing JavaScript, repeat the developer setup if necessary.
+
+Use these files for your own presentation. A local folder with images and scripts is still copyable. To leave a viewer with a review sample, prefer the marked video.

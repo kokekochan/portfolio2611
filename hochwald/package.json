@@ -8,6 +8,7 @@
     "build": "node scripts/build.mjs",
     "demo": "node scripts/heatpump.mjs demo hochwald",
     "studio": "node scripts/studio.mjs",
+    "portable": "node scripts/portable.mjs",
     "heatpump": "node scripts/heatpump.mjs"
   }
 }

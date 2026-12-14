@@ -80,3 +80,6 @@ footer{color:var(--quiet);border-block:1px solid var(--quiet-line) 0;justify-con
   .variants img{max-width:42%;margin:0 .4em 0 0}
   .variants input{margin:0}
 }
+.offline{display:flex;align-items:start;gap:.7em}
+.offline input{accent-color:var(--hot);width:1.35em;height:1.35em;flex-shrink:0;margin:0}
+.offline small{display:block;color:var(--quiet);font-weight:420;font-size:14px;max-width:48ch}
